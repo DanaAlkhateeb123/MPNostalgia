@@ -1,0 +1,22 @@
+# API overview
+
+All routes are rooted at `/api`. Authentication uses ASP.NET Core Identity cookies; browser API calls must include credentials. `401` means sign in, `403` means the signed-in account lacks the required role.
+
+- `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`
+- `GET /categories`
+- `GET /listings`, `GET /listings/{id}`, `GET /listings/mine`, `POST /listings`, `PUT /listings/{id}`, `DELETE /listings/{id}`
+- `GET /public/stats`, `GET /categories`
+- `GET /listings`, `GET /listings/{id}`, `GET /users/me/listings`, `GET /users/me/listings/analytics`, `POST /listings`, `PUT /listings/{id}`, `DELETE /listings/{id}`
+- `GET /auctions`, `GET /auctions/{id}`, `POST /auctions/{id}/bids`, `PUT|DELETE /auctions/{id}/reminder`
+- `GET /users/me/favorites`, `PUT|DELETE /users/me/favorites/{listingId}`
+- `GET /users/me/orders`, `GET /users/me/orders/analytics`, `GET /orders/{id}`, `POST /orders`, `POST /checkout/quote`, order cancellation, shipment, tracking and delivery confirmation routes
+- `GET|PUT /users/me`, `GET|PUT /users/me/settings`, `GET|PUT /users/me/delivery-address`, `GET|PUT /users/me/pickup-address`, `PUT /users/me/password`
+- `GET /users/me/notifications`, notification read/update/delete routes
+- `GET /reviews`, `POST /reviews`, `POST /feedback`, `POST /contact-messages`
+- `/admin` dashboard, listings, feedback, settings, orders, auctions, and users endpoints (ADMIN role)
+
+## Data model notes
+
+The 19 supplied business entities are represented in `Models/Entities.cs` and configured in `Data/ApplicationDbContext.cs`. `NostalgiaUser` extends ASP.NET Core Identity with integer keys; this adds the standard Identity support tables in addition to the 19 business tables. The legacy user password salt/hash columns are replaced by Identity's password-hash mechanism. EF migrations are the sole schema management path; the SQL reference is not run.
+
+The payment intent route returns `501 Not Implemented` until a payment provider is integrated. It does not collect or store card details.

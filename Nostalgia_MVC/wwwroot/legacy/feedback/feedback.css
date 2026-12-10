@@ -1,0 +1,147 @@
+/* Feedback page */
+
+.feedback-main {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 48px 32px;
+}
+
+.feedback-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; width: 100%; }
+
+.feedback-intro { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; padding-top: 8px; }
+.feedback-intro .eyebrow { margin-bottom: 20px; color: var(--color-accent-dark); }
+
+:root body .feedback-intro h1 {
+    margin: 0 0 22px;
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4.2vw, 3.8rem);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.04;
+}
+
+.feedback-lead { max-width: 28rem; margin: 0; color: var(--color-muted); font-size: clamp(.94rem, 1.15vw, 1.04rem); line-height: 1.75; }
+
+.desktop-only { display: none; }
+
+.feedback-privacy { display: flex; align-items: center; gap: 10px; margin-top: 64px; padding-top: 16px; }
+.feedback-privacy span { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: color-mix(in srgb, var(--color-muted) 60%, transparent); }
+.feedback-privacy p { margin: 0; font-size: 12px; color: var(--color-muted); }
+
+/* Card */
+.feedback-card {
+    padding: 32px;
+    background: var(--color-card);
+    border: 1px solid var(--color-card-border);
+    border-radius: 2rem;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+.feedback-form { display: grid; gap: 32px; }
+
+.rating-set { min-width: 0; margin: 0; padding: 0; border: none; }
+.rating-set legend { padding: 0; font-size: 1.125rem; }
+.rating-hint { margin: 4px 0 0; font-size: 12px; color: var(--color-muted); }
+
+.rating-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding-top: 24px; }
+
+.rating { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
+
+.rating-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.rating:hover .rating-circle { border-color: var(--color-primary); }
+
+.rating input:checked + .rating-circle {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.rating input:focus-visible + .rating-circle {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.rating-label { margin-top: 8px; font-size: 11px; line-height: 1.2; color: var(--color-muted); }
+
+.seller-rating-set { min-width: 0; margin: 0; padding: 0; border: 0; }
+.seller-rating-set legend { padding: 0; font-size: 1.125rem; }
+.seller-star-rating { display: flex; align-items: center; gap: 7px; margin-top: 16px; }
+.seller-star { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-white); color: #b9afa4; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease; }
+.seller-star:hover, .seller-star.is-filled { border-color: color-mix(in srgb, var(--color-accent) 72%, var(--color-white)); background: #fbf7ef; color: var(--color-accent); }
+.seller-star:hover { transform: translateY(-2px); }
+.seller-star.is-filled { color: #b28d45; }
+.seller-star:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.star-glyph { font-size: 25px; line-height: 1; }
+.seller-rating-value { margin: 9px 0 0; color: var(--color-muted); font-size: 12px; }
+
+.fb-field { display: grid; gap: 8px; }
+.fb-label-row { display: flex; align-items: center; justify-content: space-between; }
+.fb-label-row label { font-size: 14px; font-weight: 500; }
+.fb-label-row span { font-size: 12px; color: var(--color-muted); }
+
+.fb-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    color: var(--color-text);
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea.fb-input { padding: 16px; resize: vertical; }
+.fb-input::placeholder { color: color-mix(in srgb, var(--color-muted) 70%, transparent); }
+
+.fb-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.fb-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 8px; }
+.fb-footer p { max-width: 20rem; margin: 0; font-size: 12px; line-height: 1.5; color: var(--color-muted); }
+
+.send-feedback { flex-shrink: 0; padding: 14px 28px; font-size: 14px; font-weight: 500; }
+.send-feedback .icon { width: 16px; height: 16px; transition: transform 0.2s ease; }
+.send-feedback:hover .icon { transform: translateX(4px); }
+
+/* Thank-you state */
+.feedback-thanks { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; text-align: center; }
+.feedback-thanks h2 { margin: 12px 0 0; font-size: 1.875rem; }
+.feedback-thanks p { margin: 0 0 12px; color: var(--color-muted); }
+
+@media (min-width: 640px) {
+    .feedback-lead { font-size: 1.0625rem; }
+    .desktop-only { display: inline; }
+    .feedback-card { padding: 48px; }
+    .rating-grid { gap: 16px; }
+    .rating-circle { width: 56px; height: 56px; font-size: 1.125rem; }
+    .rating-label { font-size: 12px; }
+    .fb-footer { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+@media (min-width: 1024px) {
+    .feedback-main { padding: 80px 64px; }
+    .feedback-grid { grid-template-columns: 5fr 7fr; gap: 80px; }
+    .feedback-intro { padding-top: 24px; }
+    .feedback-privacy { margin-top: 128px; }
+}

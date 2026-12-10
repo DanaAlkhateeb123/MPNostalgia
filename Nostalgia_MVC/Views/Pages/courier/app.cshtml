@@ -1,0 +1,58 @@
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <base href="/legacy/courier/">
+    <title>Nostalgia Courier</title>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="courier.css?v=3">
+</head>
+<body data-page="@ViewData["CourierPage"]">
+    <div class="courier-layout">
+        <aside class="courier-side">
+            <a class="brand" href="dashboard" aria-label="Nostalgia — Old Finds. New Stories">
+                <span class="brand-name"><span class="brand-initial">N</span><span>ostalgia</span></span>
+                <span class="brand-tagline">Old Finds. New Stories</span>
+            </a>
+            <p class="side-label">WORKSPACE</p>
+            <nav aria-label="Courier navigation">
+                <a href="dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
+                <a href="deliveries" data-nav="deliveries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.7 9-4.7M12 12.2V21"/></svg><span>My Deliveries</span></a>
+                <a href="history" data-nav="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5m4-1v5l3 2"/></svg><span>History</span></a>
+                <a href="notifications" data-nav="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg><span>Notifications</span></a>
+            </nav>
+            <p class="side-label side-label-account">ACCOUNT</p>
+            <nav aria-label="Account navigation">
+                <a href="profile" data-nav="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My Profile</span></a>
+                <a href="help" data-nav="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.5-2 3m0 3h.01"/></svg><span>Help &amp; Support</span></a>
+            </nav>
+            <div class="side-footer">
+                <span class="side-footer-mark">N</span>
+                <span><strong>Nostalgia</strong><small>Old finds. New stories.</small></span>
+            </div>
+            <button id="courier-logout" class="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg><span>Log out</span></button>
+        </aside>
+        <main class="courier-main">
+            <header class="courier-header">
+                <div class="courier-heading-copy">
+                    <p class="courier-eyebrow"><span></span>NOSTALGIA DELIVERY NETWORK</p>
+                    <h1 id="page-title">Courier portal</h1>
+                    <p id="courier-header-subtitle" class="courier-header-subtitle">Your deliveries, organized every step of the way.</p>
+                </div>
+                <div class="availability-card">
+                    <span class="availability-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.36-6.36-2.12 2.12M7.76 16.24l-2.12 2.12m12.72 0-2.12-2.12M7.76 7.76 5.64 5.64"/><circle cx="12" cy="12" r="4"/></svg></span>
+                    <span class="availability-copy"><label for="availability">Your availability</label><select id="availability" disabled aria-describedby="availability-guidance"><option value="Available">Available</option><option value="Busy">Busy</option></select><small id="availability-guidance">Busy is set automatically at 3 unfinished deliveries.</small></span>
+                </div>
+            </header>
+            <div id="courier-content" class="courier-content"><div class="loading"><span class="loading-mark">N</span><strong>Preparing your workspace</strong><span>Loading your courier information…</span></div></div>
+            <footer class="courier-footer"><span>PRE-LOVED. TIMELESS. YOURS.</span><span>Courier workspace</span></footer>
+            <div id="courier-toast" role="status" aria-live="polite"></div>
+        </main>
+    </div>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/api.js"></script>
+    <script src="courier.js?v=2"></script>
+</body>
+</html>

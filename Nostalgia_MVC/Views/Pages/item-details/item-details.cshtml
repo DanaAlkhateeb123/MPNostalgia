@@ -1,0 +1,105 @@
+@{ Layout = null; }
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/legacy/item-details/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marketplace item | Nostalgia Marketplace</title>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../navbar/navbar.css">
+    <link rel="stylesheet" href="item-details.css?v=20261207-instant">
+    <link rel="stylesheet" href="../shared/headings.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="item-main container" hidden>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../categories/categories.html">Explore</a>
+            <span>/</span>
+            <a href="../categories/categories.html?category=electronics">Electronics</a>
+            <span>/</span>
+            <span class="current">Marketplace item</span>
+        </nav>
+
+        <div class="item-grid">
+            <section class="gallery" aria-label="Product image">
+                <div class="gallery-frame">
+                    <img src="" alt="Marketplace listing image" hidden>
+                </div>
+            </section>
+
+            <section class="item-info" aria-label="Product information">
+                <div class="item-heading">
+                    <p class="item-category-label" id="item-category">Electronics</p>
+                    <h1 id="item-title">Marketplace item</h1>
+                    <div class="item-price-row">
+                        <span class="item-price" id="item-price">—</span>
+                        <span class="condition-pill" id="item-condition"></span>
+                    </div>
+                    <div class="detail-rating" aria-label="Seller rating unavailable">
+                        <span class="rating-stars" aria-hidden="true"></span>
+                        <span class="rating-value">—</span>
+                        <span class="rating-caption" id="seller-rating-caption">No ratings yet</span>
+                    </div>
+                </div>
+
+                <div class="seller-card card">
+                    <div class="avatar seller-avatar" id="seller-avatar-fallback" aria-hidden="true">ZO</div>
+                    <img class="avatar seller-avatar-image" id="seller-avatar-image" src="" alt="Seller" hidden>
+                    <div>
+                        <button class="seller-name seller-profile-trigger" id="seller-profile-trigger" type="button" aria-haspopup="dialog" aria-controls="seller-profile">Seller</button>
+                        <p>Seller</p>
+                    </div>
+                </div>
+
+                <div class="item-actions">
+                    <a class="btn-primary btn--pill item-buy" href="../checkout-order-summary/checkout-order-summary.html">Purchase Now</a>
+                    <button class="wishlist-button" id="wishlist-button" type="button" aria-label="Add to wishlist" aria-pressed="false">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg>
+                    </button>
+                </div>
+
+                <div class="specs card">
+                    <h2>Details</h2>
+                    <dl>
+                        <div><dt>Category</dt><dd id="detail-category">Electronics</dd></div>
+                        <div><dt>Condition</dt><dd id="detail-condition">Good</dd></div>
+                        <div><dt>Material / Composition</dt><dd id="detail-material" class="detail-unprovided">Not provided</dd></div>
+                        <div><dt>Listing type</dt><dd id="detail-listing-type">Fixed Price (Direct Buy)</dd></div>
+                        <div><dt>Location</dt><dd id="detail-location">—</dd></div>
+                    </dl>
+                </div>
+
+                <div class="item-description card">
+                    <h2>Description</h2>
+                    <p>Listing description will appear here.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <dialog class="seller-dialog" id="seller-profile" aria-labelledby="seller-profile-name">
+        <button class="seller-dialog-close" id="seller-dialog-close" type="button" aria-label="Close seller profile">&times;</button>
+        <div class="seller-profile-heading">
+            <div class="seller-profile-avatar-fallback" id="seller-profile-avatar-fallback" aria-hidden="true">ZO</div>
+            <img id="seller-profile-avatar" src="" alt="Seller" hidden>
+            <div><h2 id="seller-profile-name">Seller</h2><p class="verified-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.7 12.2 3l2.6-.1.8 2.5 2 1.7-.8 2.5.8 2.5-2 1.7-.8 2.5-2.6-.1L10 17.5l-2.2-1.3-2.6.1-.8-2.5-2-1.7.8-2.5-.8-2.5 2-1.7.8-2.5 2.6.1L10 1.7Z"/><path d="m6.7 9.8 2.1 2.1 4.6-4.6"/></svg><span id="seller-verification-label">Seller verification unavailable</span></p></div>
+        </div>
+        <div class="seller-profile-rating"><span id="seller-profile-stars" aria-label="No ratings yet"></span><strong id="seller-profile-rating">—</strong><small id="seller-profile-rating-caption">No ratings yet</small></div>
+        <dl class="seller-profile-facts">
+            <div><dt>Member since</dt><dd id="seller-member-since">—</dd></div>
+            <div><dt>Location</dt><dd id="seller-location">—</dd></div>
+        </dl>
+    </dialog>
+    <script id="initial-listing" type="application/json">@Html.Raw(ViewData["InitialListingJson"] ?? "null")</script>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/api.js"></script>
+    <script src="item-details.js?v=20261207-instant" defer></script>
+    <script src="../navbar/navbar.js?v=15"></script>
+    <script src="../shared/motion.js" defer></script>
+    <script src="../footer/footer.js?v=20261205-1" defer></script>
+</body>
+</html>
+

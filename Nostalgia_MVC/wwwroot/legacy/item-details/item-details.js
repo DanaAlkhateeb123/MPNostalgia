@@ -1,0 +1,139 @@
+document.addEventListener('DOMContentLoaded', async function () {
+    var antiqueItems = {};
+    var requestedItem = new URLSearchParams(window.location.search).get('item');
+    var page = document.querySelector('main.item-main');
+    page.hidden = true;
+    var initialNode = document.getElementById('initial-listing');
+    var initialListing = null;
+    try { initialListing = initialNode ? JSON.parse(initialNode.textContent || 'null') : null; } catch (_) { initialListing = null; }
+    if (!requestedItem) {
+        page.hidden = false;
+        page.textContent = 'Choose an item from the collection to see its details.';
+        return;
+    }
+    try {
+        var remote = initialListing;
+        if (!remote) remote = await window.NostalgiaAPI.listings.get(requestedItem);
+        if (remote && (remote.id || remote.listingId)) {
+            var sellerName = remote.sellerName || remote.seller && remote.seller.name || 'Nostalgia seller';
+            var categoryName = remote.categoryName || remote.category || 'Marketplace';
+            var money = Number(remote.price) || 0;
+            antiqueItems[requestedItem] = {
+                title: remote.title || 'Marketplace item',
+                price: money + ' JD',
+                condition: remote.itemCondition || remote.condition || 'Used', material: remote.material || 'See item description',
+                location: remote.itemLocation || remote.location || 'Jordan', seller: sellerName,
+                initials: sellerName.split(/\s+/).map(function (part) { return part.charAt(0); }).join('').slice(0, 2).toUpperCase(),
+                category: categoryName, categoryKey: remote.categoryKey || 'all', breadcrumbCategory: categoryName,
+                rating: remote.sellerRating != null ? String(remote.sellerRating) + '/5' : '—', reviewCount: Number(remote.sellerRatingCount) || 0, image: remote.imageUrl || remote.image || '',
+                avatarUrl: remote.sellerAvatarUrl || remote.seller && remote.seller.avatarUrl || '', verified: !!(remote.sellerVerified || remote.seller && remote.seller.isVerified),
+                memberSince: remote.sellerMemberSince || '',
+                description: remote.description || '', listingType: remote.listingType || 'Fixed Price', auctionId: remote.auctionId || ''
+            };
+        } else throw new Error('This listing is no longer available.');
+    } catch (error) {
+        page.hidden = false;
+        page.textContent = error.message || 'This item is unavailable. Return to the collection to explore other pieces.';
+        return;
+    }
+    var antique = antiqueItems[requestedItem];
+    if (antique) {
+        page.hidden = false;
+        document.title = antique.title + ' | Nostalgia';
+        document.querySelector('.breadcrumb a:nth-of-type(2)').href = '../categories/categories.html?category=' + encodeURIComponent(antique.categoryKey || 'antiques');
+        document.querySelector('.breadcrumb a:nth-of-type(2)').textContent = antique.breadcrumbCategory || 'Antiques';
+        document.querySelector('.breadcrumb .current').textContent = antique.title;
+        var galleryImage = document.querySelector('.gallery-frame img');
+        if (antique.image) { galleryImage.src = antique.image; galleryImage.hidden = false; } else galleryImage.hidden = true;
+        galleryImage.alt = antique.title;
+        document.getElementById('item-category').textContent = antique.category;
+        document.getElementById('item-title').textContent = antique.title;
+        document.getElementById('item-price').textContent = antique.price;
+        document.getElementById('item-condition').textContent = antique.condition;
+        document.getElementById('detail-category').textContent = antique.category;
+        document.getElementById('detail-condition').textContent = antique.condition;
+        document.getElementById('detail-material').textContent = antique.material;
+        document.getElementById('detail-material').classList.remove('detail-unprovided');
+        document.getElementById('detail-location').textContent = antique.location;
+        document.getElementById('detail-listing-type').textContent = antique.listingType;
+        document.querySelector('.detail-rating').setAttribute('aria-label', antique.rating === '—' ? 'Seller rating unavailable' : antique.rating + ' out of 5 stars');
+        document.querySelector('.rating-value').textContent = antique.rating;
+        document.getElementById('seller-profile-trigger').textContent = antique.seller;
+        document.getElementById('seller-avatar-fallback').textContent = antique.initials;
+        document.querySelector('.item-description > p').textContent = antique.description;
+        var purchaseButton = document.querySelector('.item-buy');
+        if (/auction|offer/i.test(antique.listingType)) {
+            purchaseButton.textContent = 'View Auction';
+            purchaseButton.href = '../auctions/auctions.html' + (antique.auctionId ? '?auction=' + encodeURIComponent(antique.auctionId) : '');
+        } else {
+            purchaseButton.textContent = 'Purchase Now';
+            purchaseButton.href = '../checkout-order-summary/checkout-order-summary.html?item=' + encodeURIComponent(requestedItem);
+        }
+    }
+
+    var seller = antique;
+    var parsedSellerRating = Number(String(seller.rating || '').split('/')[0]);
+    var hasSellerRating = seller.reviewCount > 0 && Number.isFinite(parsedSellerRating) && parsedSellerRating > 0;
+    var sellerRating = hasSellerRating ? parsedSellerRating : 0;
+    var roundedRating = Math.max(0, Math.min(5, Math.round(sellerRating)));
+    var sellerDialog = document.getElementById('seller-profile');
+    document.getElementById('seller-profile-trigger').textContent = seller.seller;
+    var cardAvatarFallback = document.getElementById('seller-avatar-fallback');
+    var cardAvatarImage = document.getElementById('seller-avatar-image');
+    var profileAvatarFallback = document.getElementById('seller-profile-avatar-fallback');
+    cardAvatarFallback.textContent = seller.initials || 'ZO';
+    profileAvatarFallback.textContent = seller.initials || 'ZO';
+    var sellerAvatar = document.getElementById('seller-profile-avatar');
+    function bindAvatar(image, fallback) {
+        image.addEventListener('load', function () { image.hidden = false; fallback.hidden = true; });
+        image.addEventListener('error', function () { image.hidden = true; fallback.hidden = false; });
+    }
+    bindAvatar(cardAvatarImage, cardAvatarFallback);
+    bindAvatar(sellerAvatar, profileAvatarFallback);
+    if (seller.avatarUrl) {
+        cardAvatarImage.src = seller.avatarUrl;
+        sellerAvatar.src = seller.avatarUrl;
+    }
+    sellerAvatar.alt = seller.seller;
+    document.getElementById('seller-profile-name').textContent = seller.seller;
+    var verificationLabel = document.getElementById('seller-verification-label');
+    if (verificationLabel) verificationLabel.textContent = seller.verified ? 'Verified seller' : 'Not verified';
+    document.getElementById('seller-profile-rating').textContent = hasSellerRating ? sellerRating.toFixed(1) + '/5' : '—';
+    document.getElementById('seller-profile-stars').textContent = hasSellerRating ? '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating) : '';
+    document.getElementById('seller-profile-stars').setAttribute('aria-label', hasSellerRating ? sellerRating + ' out of 5 stars' : 'Seller rating unavailable');
+    var ratingLabel = seller.reviewCount === 1 ? '1 completed-order review' : seller.reviewCount + ' completed-order reviews';
+    document.getElementById('seller-profile-rating-caption').textContent = hasSellerRating ? 'Average · ' + ratingLabel : 'No ratings yet';
+    document.getElementById('seller-rating-caption').textContent = hasSellerRating ? ratingLabel : 'No ratings yet';
+    document.querySelector('.rating-value').textContent = hasSellerRating ? sellerRating.toFixed(1) : '—';
+    document.querySelector('.rating-stars').textContent = hasSellerRating ? '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating) : '';
+    document.querySelector('.detail-rating').setAttribute('aria-label', hasSellerRating ? 'Average seller rating: ' + sellerRating.toFixed(1) + ' out of 5 from ' + seller.reviewCount + ' completed orders' : 'No completed-order ratings yet');
+    document.getElementById('seller-member-since').textContent = seller.memberSince && Number.isFinite(window.NostalgiaTime.parse(seller.memberSince)) ? window.NostalgiaTime.date(seller.memberSince) : '—';
+    document.getElementById('seller-location').textContent = seller.location || '—';
+    document.getElementById('seller-profile-trigger').addEventListener('click', function () {
+        sellerDialog.showModal();
+    });
+    document.getElementById('seller-dialog-close').addEventListener('click', function () {
+        sellerDialog.close();
+    });
+    sellerDialog.addEventListener('click', function (event) {
+        if (event.target === sellerDialog) sellerDialog.close();
+    });
+
+    var heart = document.getElementById('wishlist-button');
+    heart.setAttribute('aria-pressed', 'false');
+    window.NostalgiaAPI.favorites.list().then(function (rows) {
+        var ids = (Array.isArray(rows) ? rows : rows && rows.items || []).map(function (row) { return String(row.listingId || row.id || row.listing && row.listing.id); });
+        heart.setAttribute('aria-pressed', String(ids.indexOf(requestedItem) !== -1));
+    }).catch(function () {});
+
+    heart.addEventListener('click', async function () {
+        var on = heart.getAttribute('aria-pressed') === 'true';
+        heart.disabled = true;
+        try {
+            if (on) await window.NostalgiaAPI.favorites.remove(requestedItem);
+            else await window.NostalgiaAPI.favorites.add(requestedItem, remote);
+            heart.setAttribute('aria-pressed', String(!on));
+        } catch (error) { if (!error || error.status !== 401) window.NostalgiaDialogs.alert(error.message || 'This item could not be updated in your favorites.', { title: 'Favorite not updated', tone: 'error' }); }
+        finally { heart.disabled = false; }
+    });
+});

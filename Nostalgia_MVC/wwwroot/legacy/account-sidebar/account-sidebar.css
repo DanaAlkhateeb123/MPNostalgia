@@ -1,0 +1,78 @@
+.account-drawer-root { position: fixed; z-index: 2000; inset: 0; }
+.account-sidebar-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(31, 22, 21, .48); opacity: 0; cursor: default; transition: opacity .28s ease; }
+.account-sidebar { position: absolute; inset: 0 auto 0 0; box-sizing: border-box; display: flex; flex-direction: column; width: min(320px, 88vw); height: 100vh; height: 100dvh; padding: 24px 5px 20px; overflow: hidden; background: var(--color-primary); color: var(--color-white); box-shadow: 12px 0 40px rgba(41, 24, 24, .24); transform: translateX(-105%); transition: transform .3s cubic-bezier(.2,.75,.25,1); }
+.sidebar-pin-toggle { position: absolute; z-index: 3; top: 17px; right: 15px; display: grid; width: 36px; height: 36px; place-items: center; padding: 0; border: 1px solid color-mix(in srgb, var(--color-white) 24%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--color-white) 8%, transparent); color: var(--color-accent-light); cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.sidebar-pin-toggle[hidden] { display: none !important; }
+.sidebar-pin-toggle:hover, .sidebar-pin-toggle[aria-pressed="true"] { transform: translateY(-1px); background: color-mix(in srgb, var(--color-accent-light) 20%, transparent); color: var(--color-accent-light); }
+.sidebar-pin-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sidebar-pin-toggle:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 2px; }
+.account-drawer-root.is-open .account-sidebar-backdrop { opacity: 1; }
+.account-drawer-root.is-open .account-sidebar { transform: translateX(0); }
+.account-sidebar-brand { order: 0; display: grid; flex: 0 0 auto; justify-items: start; margin: 0 auto 42px 28px; color: var(--color-white); text-align: left; text-decoration: none; }
+.account-sidebar-brand .brand-name { font-size: 35px; }
+.account-sidebar-brand .brand-initial { color: var(--color-accent-light); font-size: 47px; }
+.account-sidebar-brand .brand-tagline { margin-top: 9px; color: color-mix(in srgb, var(--color-white) 72%, transparent); font-size: 8px; }
+.account-sidebar-nav { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; gap: 2px; overflow-y: auto; overscroll-behavior: contain; }
+.account-sidebar-nav a { position: relative; isolation: isolate; display: flex; flex: 0 0 46px; align-items: center; gap: 14px; min-height: 46px; margin-inline: 5px; padding: 8px 18px; overflow: hidden; border: 1px solid transparent; border-radius: 12px; color: color-mix(in srgb, var(--color-white) 96%, transparent) !important; font-size: 13px; text-decoration: none; transition: color .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
+.account-sidebar-nav a svg { width: 19px; height: 19px; flex: 0 0 19px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; color: var(--color-accent-light); transition: color .22s ease, transform .22s ease; }
+.account-sidebar-nav a .account-sidebar-label { display: block !important; flex: 1 1 auto; min-width: 0; color: var(--color-white) !important; font-family: var(--font-body); font-size: 13px !important; font-weight: 500; line-height: 1.4; visibility: visible !important; opacity: 1 !important; }
+.account-sidebar-nav a:hover { transform: translateX(3px); border-color: color-mix(in srgb, var(--color-white) 17%, transparent); background: color-mix(in srgb, var(--color-white) 13%, transparent); box-shadow: inset 0 1px color-mix(in srgb, var(--color-white) 18%, transparent), 0 5px 16px color-mix(in srgb, var(--color-primary-deep) 12%, transparent); -webkit-backdrop-filter: blur(12px) saturate(145%); backdrop-filter: blur(12px) saturate(145%); color: var(--color-white); }
+.account-sidebar-nav a:hover svg { transform: scale(1.08); color: var(--color-accent-light); }
+.account-sidebar-nav a.active { border-color: color-mix(in srgb, var(--color-accent-light) 28%, transparent); background: color-mix(in srgb, var(--color-white) 14%, transparent); box-shadow: inset 0 1px color-mix(in srgb, var(--color-white) 18%, transparent), 0 4px 14px color-mix(in srgb, var(--color-primary-deep) 10%, transparent); color: var(--color-white); font-weight: 600; }
+.account-sidebar-nav a.active svg { color: var(--color-accent-light); }
+.account-sidebar-nav a:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 2px; }
+.account-sidebar-bottom { display: grid; flex: 0 0 auto; gap: 14px; margin-top: auto; padding: 18px 10px 0; border-top: 1px solid color-mix(in srgb, var(--color-white) 18%, transparent); background: var(--color-primary); }
+.account-sidebar-identity { display: flex; align-items: center; gap: 12px; color: var(--color-white); text-decoration: none; }
+.account-sidebar-avatar { position: relative; display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--color-blush); color: var(--color-primary-dark); font-size: 14px; font-weight: 600; }
+.account-sidebar-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.account-sidebar-user-copy { display: grid; gap: 3px; }
+.account-sidebar-user-copy strong { font-size: 12px; font-weight: 600; }
+.account-sidebar-user-copy small { color: color-mix(in srgb, var(--color-white) 65%, transparent); font-size: 10px; }
+.account-logout { display: flex; width: 100%; min-height: 38px; align-items: center; gap: 10px; padding: 8px 11px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: color-mix(in srgb, var(--color-white) 78%, transparent); font-size: 12px; font-weight: 500; text-align: left; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.account-logout svg { width: 16px; height: 16px; flex: 0 0 16px; margin-left: auto; fill: none; stroke: var(--color-accent-light); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.account-logout:hover { transform: translateX(2px); border-color: color-mix(in srgb, var(--color-white) 16%, transparent); background: color-mix(in srgb, var(--color-white) 10%, transparent); color: var(--color-white); }
+.account-logout:hover svg { transform: translateX(2px); }
+.account-logout:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 2px; }
+body.account-sidebar-open { overflow: hidden; }
+body.account-sidebar-pinned { padding-left: 320px; overflow-x: hidden; }
+body.account-sidebar-pinned #site-header, body.account-sidebar-pinned #site-footer { display: none !important; }
+.account-drawer-root.is-pinned { z-index: 2100; inset: 0 auto 0 0; width: 320px; height: 100dvh; pointer-events: none; }
+.account-drawer-root.is-pinned .account-sidebar-backdrop { display: none; }
+.account-drawer-root.is-pinned .account-sidebar { width: 320px; transform: translateX(0); pointer-events: auto; }
+body.account-sidebar-pinned .account-sidebar { box-shadow: 5px 0 24px rgba(41, 24, 24, .16); }
+
+@media (max-width: 700px) {
+    body.account-sidebar-pinned { padding-left: 76px; }
+    .account-drawer-root.is-pinned { width: 76px; }
+    .account-drawer-root.is-pinned .account-sidebar { width: 76px; padding-inline: 4px; }
+    .account-drawer-root.is-pinned .account-sidebar-brand { justify-items: center; margin: 58px auto 28px; }
+    .account-drawer-root.is-pinned .account-sidebar-brand .brand-name { font-size: 0; }
+    .account-drawer-root.is-pinned .account-sidebar-brand .brand-initial { font-size: 38px; }
+    .account-drawer-root.is-pinned .account-sidebar-brand .brand-tagline,
+    .account-drawer-root.is-pinned .account-sidebar-label,
+    .account-drawer-root.is-pinned .account-sidebar-user-copy,
+    .account-drawer-root.is-pinned .account-logout span { display: none !important; }
+    .account-drawer-root.is-pinned .account-sidebar-nav a { justify-content: center; margin-inline: 2px; padding-inline: 4px; }
+    .account-drawer-root.is-pinned .account-sidebar-nav a svg { width: 21px; height: 21px; }
+    .account-drawer-root.is-pinned .account-sidebar-bottom { justify-items: center; padding-inline: 2px; }
+    .account-drawer-root.is-pinned .account-sidebar-identity { justify-content: center; }
+    .account-drawer-root.is-pinned .account-logout { justify-content: center; padding-inline: 4px; }
+    .account-drawer-root.is-pinned .account-logout svg { margin-left: 0; }
+    .account-drawer-root.is-pinned .sidebar-pin-toggle { right: 20px; }
+}
+
+@media (max-height: 620px) {
+    .account-sidebar { padding: 10px 5px 8px; }
+    .account-sidebar-brand { margin-bottom: 10px; }
+    .account-sidebar-brand .brand-name { font-size: 31px; }
+    .account-sidebar-brand .brand-initial { font-size: 41px; }
+    .account-sidebar-nav { gap: 1px; }
+    .account-sidebar-nav a { flex-basis: 33px; min-height: 33px; padding-block: 4px; }
+    .account-sidebar-bottom { gap: 6px; padding: 8px 8px 0; }
+    .account-sidebar-avatar { width: 34px; height: 34px; flex-basis: 34px; }
+    .account-logout { min-height: 32px; padding-block: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .account-sidebar-backdrop, .account-sidebar { transition: none; }
+}

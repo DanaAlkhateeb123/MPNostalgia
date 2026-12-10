@@ -1,0 +1,115 @@
+@{ Layout = null; }
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/legacy/login/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in to Nostalgia or create an account to give pre-loved pieces a second story.">
+    <title>Sign in or Register | Nostalgia</title>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../navbar/navbar.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="../shared/headings.css">
+</head>
+<body class="auth-page">
+    <svg class="auth-ornament" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="auth-paper-wash" x2="1" y2="1"><stop stop-color="currentColor" stop-opacity=".09"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
+            <g id="auth-leaf-sprig" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M64 242C59 190 36 133 14 75 8 55 4 29 4 8"/>
+                <path d="M15 80C-5 69-19 46-20 24 0 38 13 58 15 80ZM27 112C26 84 40 57 57 45 55 72 44 96 27 112ZM34 137C7 128-10 109-16 86 10 95 28 114 34 137ZM44 165C43 137 59 111 78 99 72 129 60 151 44 165ZM52 193C28 183 13 166 7 143 28 151 46 173 52 193ZM61 222C60 199 71 177 87 164 84 188 74 208 61 222Z"/>
+                <path d="m-20 24 35 56m42-35-30 67M-16 86l50 51m44-38-34 66M7 143l45 50m35-29-26 58"/>
+                <path d="m-13 41 9 2m-2 17 13 3m42 0-12 6m7 13-13 4M-5 104l15 4m4 16 11 2m45-10-16 9m9 7-14 9M17 159l14 6m44 16-11 11" stroke-opacity=".6"/>
+            </g>
+        </defs>
+        <g class="auth-linework" fill="none" stroke="currentColor" stroke-width=".8">
+            <path d="M-60 144C112 329 271 133 469 235S564 561 772 587 1320 532 1660 867"/>
+            <path d="M-70 725C132 915 260 915 409 744S659 490 875 527"/>
+            <path d="M747 108C551 107 443 394 584 487S979 514 1080 676" stroke-opacity=".45"/>
+        </g>
+        <g class="auth-paper-blocks" fill="url(#auth-paper-wash)"><rect x="495" y="151" width="205" height="353" rx="4"/><rect x="375" y="631" width="113" height="126" rx="2"/></g>
+        <g class="auth-botanicals"><use href="#auth-leaf-sprig" transform="translate(457 291) rotate(-18) scale(.93)"/><use href="#auth-leaf-sprig" transform="translate(300 685) rotate(-24) scale(1.05)"/></g>
+    </svg>
+
+    <header class="auth-topbar">
+        <a class="nav-brand auth-brand" href="../home/home.html" aria-label="Nostalgia &mdash; Old Finds. New Stories">
+            <span class="brand-name"><span class="brand-initial">N</span><span>ostalgia</span></span>
+            <span class="brand-tagline">Old Finds. New Stories</span>
+        </a>
+        <div class="auth-header-actions">
+            <span class="auth-account-prompt" id="auth-account-prompt">Don&rsquo;t have an account?</span>
+            <button class="btn-primary auth-switch-button" type="button" data-auth-switch data-mode="register">Register</button>
+        </div>
+    </header>
+
+    <main class="auth-layout">
+        <aside class="auth-story" aria-label="Welcome to Nostalgia">
+            <p class="auth-story-title"><span>Welcome to</span> <em>Nostalgia</em></p>
+            <p class="auth-story-caption">Where old stories find new homes...</p>
+            <div class="auth-story-links">
+                <div class="auth-story-feature"><span class="auth-story-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><span>Buy</span></div>
+                <div class="auth-story-feature"><span class="auth-story-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#tag"/></svg></span><span>Sell</span></div>
+                <div class="auth-story-feature"><span class="auth-story-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#landmark"/></svg></span><span>Antiques &amp; Auctions</span></div>
+            </div>
+        </aside>
+        <section class="auth-panel" aria-labelledby="auth-heading">
+            <div class="auth-box">
+                <h1 class="auth-heading" id="auth-heading">Welcome Back</h1>
+                <span class="auth-heading-rule" aria-hidden="true"></span>
+                <p class="auth-subtitle" id="auth-subtitle">Sign in to continue your journey with Nostalgia.</p>
+                <p class="auth-feedback" id="auth-feedback" role="alert" hidden></p>
+
+                <form class="auth-form" id="auth-form" action="#" method="POST">
+                    <div class="auth-field auth-name-field" id="first-name-field" hidden>
+                        <label class="visually-hidden" for="first-name">First name</label>
+                        <div class="auth-input-wrap"><svg class="icon auth-field-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#user"/></svg><input class="auth-input" id="first-name" name="firstName" type="text" placeholder="First name" autocomplete="given-name" required disabled></div>
+                    </div>
+                    <div class="auth-field auth-name-field" id="last-name-field" hidden>
+                        <label class="visually-hidden" for="last-name">Last name</label>
+                        <div class="auth-input-wrap"><svg class="icon auth-field-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#user"/></svg><input class="auth-input" id="last-name" name="lastName" type="text" placeholder="Last name" autocomplete="family-name" required disabled></div>
+                    </div>
+                    <div class="auth-field">
+                        <label class="visually-hidden" for="email">Email address</label>
+                        <div class="auth-input-wrap"><svg class="icon auth-field-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#mail"/></svg><input class="auth-input" id="email" name="email" type="email" placeholder="Email address" autocomplete="email" required></div>
+                    </div>
+                    <div class="auth-field">
+                        <label class="visually-hidden" for="password">Password</label>
+                        <div class="password-wrap auth-input-wrap">
+                            <svg class="icon auth-field-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#lock"/></svg>
+                            <input class="auth-input" id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+                            <button class="password-toggle" id="toggle-password" type="button" aria-label="Show password"><svg class="icon" aria-hidden="true"><use id="eye-use" href="../assets/icons/icons.svg#eye"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="auth-field" id="confirm-password-field" hidden>
+                        <label class="visually-hidden" for="confirm-password">Confirm password</label>
+                        <div class="password-wrap auth-input-wrap">
+                            <svg class="icon auth-field-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#lock"/></svg>
+                            <input class="auth-input" id="confirm-password" name="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" aria-describedby="confirm-password-error" required disabled>
+                            <button class="password-toggle" id="toggle-confirm-password" type="button" aria-label="Show confirmation password"><svg class="icon" aria-hidden="true"><use id="confirm-eye-use" href="../assets/icons/icons.svg#eye"/></svg></button>
+                        </div>
+                        <p class="auth-inline-error" id="confirm-password-error" role="alert" hidden>Passwords do not match.</p>
+                    </div>
+                    <div class="auth-help" id="forgot-links"><a class="forgot-link" href="https://www.etsy.com/forgot_password?email=">Forgot password?</a></div>
+                    <button class="btn-primary btn--block auth-submit" id="submit-button" type="submit">Sign in</button>
+                </form>
+
+                <div class="auth-divider"><span>Or continue with</span></div>
+                <div class="auth-social">
+                    <button class="social-button" type="button" data-provider="google"><img class="social-icon" src="google-icon.svg" alt="">Google</button>
+                    <button class="social-button" type="button" data-provider="apple"><svg class="social-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#apple"/></svg>Apple ID</button>
+                    <button class="social-button" type="button" data-provider="facebook"><img class="social-icon" src="facebook-icon.svg" alt="">Facebook</button>
+                </div>
+                <p class="auth-account-note"><span id="auth-footer-prompt">Don&rsquo;t have an account?</span> <button class="auth-text-switch" type="button" data-auth-switch data-mode="register">Create now</button></p>
+                <p class="auth-terms" id="auth-terms">By signing in, you agree to Nostalgia&rsquo;s <a href="https://www.etsy.com/legal/terms-of-use?ref=reg" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://www.etsy.com/legal/privacy?ref=reg" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+            </div>
+        </section>
+    </main>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/api.js"></script>
+    <script src="login.js" defer></script>
+</body>
+</html>
+

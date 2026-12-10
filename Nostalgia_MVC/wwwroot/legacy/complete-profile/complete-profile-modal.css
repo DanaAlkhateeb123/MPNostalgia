@@ -1,0 +1,20 @@
+/* Complete-profile modal follows the checkout address editor. */
+.profile-setup-dialog { width: min(760px, calc(100% - 28px)); max-width: none; max-height: 92vh; padding: 0; overflow: auto; color: var(--color-text); background: var(--color-white); border: 1px solid var(--color-card-border); border-radius: 22px; box-shadow: 0 24px 80px color-mix(in srgb, var(--color-text) 24%, transparent); }
+.profile-setup-dialog::backdrop { background: color-mix(in srgb, var(--color-text) 52%, transparent); backdrop-filter: blur(3px); }
+.profile-setup-dialog .profile-main { display: block; min-height: 0; padding: 30px; background: var(--color-white); }
+.profile-setup-dialog .profile-wrap { width: 100%; }
+.profile-setup-dialog .steps { margin-bottom: 20px; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 11px; }
+.profile-setup-dialog .profile-intro { margin-bottom: 24px; }
+.profile-setup-dialog .profile-intro::before { margin-bottom: 4px; color: var(--color-accent); font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+.profile-setup-dialog .profile-intro h1 { margin: 0 0 8px; color: var(--color-text); font-size: 1.7rem; letter-spacing: normal; }
+.profile-setup-dialog .profile-intro p { color: var(--color-muted); font-size: 12px; }
+.profile-setup-dialog .profile-form { gap: 16px; }
+.profile-setup-dialog .photo-row { min-height: 108px; padding: 0 0 16px; }
+.profile-setup-dialog .photo-upload { width: 96px; height: 96px; flex-basis: 96px; }
+.profile-setup-dialog .photo-empty { gap: 8px; font-size: 11px; }
+.profile-setup-dialog .photo-empty .icon { width: 26px; height: 26px; }
+.profile-setup-dialog .field { min-height: 44px; border-radius: 10px; background: var(--color-white); font-size: 13px; }
+.profile-setup-dialog .save-button { min-height: 44px; padding: 11px 20px; border-radius: var(--radius-pill); }
+.profile-setup-dialog .profile-skip-button { grid-column: 1 / -1; justify-self: center; padding: 8px 12px; border: 0; background: transparent; color: var(--color-muted); font-size: 12px; cursor: pointer; }
+.profile-setup-dialog .profile-skip-button:hover { color: var(--color-primary); }
+@media(max-width:560px) { .profile-setup-dialog .profile-main { padding: 22px 18px; } .profile-setup-dialog .profile-form, .profile-setup-dialog .two-cols { grid-template-columns: 1fr; } .profile-setup-dialog .photo-upload { width: 90px; height: 90px; flex-basis: 90px; } }

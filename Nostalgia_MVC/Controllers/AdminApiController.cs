@@ -1,0 +1,298 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Nostalgia_MVC.Models;
+using Nostalgia_MVC.Data;
+using Nostalgia_MVC.Services;
+
+namespace Nostalgia_MVC.Controllers;
+
+[ApiController, Authorize(Roles = "ADMIN"), Route("api/admin")]
+public sealed class AdminApiController(ApplicationDbContext db, UserManager<Models.NostalgiaUser> users) : ControllerBase
+{
+    private sealed record AdminFeedbackRow(int Id, int? ContactId, string Name, string? Email, string Type, int? Rating, string Subject, string Message, string Status, DateTime Date);
+
+    [HttpGet("overview")]
+    public async Task<IActionResult> Overview() => Ok(new { Users = await db.Users.CountAsync(), PendingListings = await db.Listings.CountAsync(l => l.Status == "pending"), Orders = await db.Orders.CountAsync(), OpenFeedback = await db.Feedback.CountAsync(f => f.Status == "New"), Auctions = await db.Auctions.CountAsync(a => a.Status == "active" || a.Status == "live") });
+
+    [HttpGet("dashboard")]
+    public async Task<IActionResult> Dashboard([FromQuery] string range = "30d")
+    {
+        if (range is not ("7d" or "30d" or "90d" or "12m")) range = "30d";
+        var now = DateTime.UtcNow; var jordanNow = JordanTime.Now;
+        DateTime PeriodStart(string key)
+        {
+            var today = jordanNow.Date;
+            return key switch { "7d" => today.AddDays(-6), "90d" => today.AddDays(-89), "12m" => new DateTime(jordanNow.Year, jordanNow.Month, 1).AddMonths(-11), _ => today.AddDays(-29) };
+        }
+        var startLocal = PeriodStart(range); var start = JordanTime.ToUtc(startLocal);
+        var completed = await db.Orders.AsNoTracking().Where(o => o.Status == "Completed" && o.CreatedAt >= start).Select(o => new { o.TotalAmount, o.CommissionAmount, o.CreatedAt, Listing = o.Listing.Category.CategoryName, City = o.Delivery == null ? "Unknown" : o.Delivery.City }).ToListAsync();
+        var allCurrentOrders = await db.Orders.AsNoTracking().CountAsync(o => o.CreatedAt >= start);
+        var historyStartLocal = new DateTime(jordanNow.Year, jordanNow.Month, 1).AddMonths(-25);
+        var historyStart = JordanTime.ToUtc(historyStartLocal);
+        var salesHistory = await db.Orders.AsNoTracking().Where(o => o.Status == "Completed" && o.CreatedAt >= historyStart).Select(o => new { o.TotalAmount, o.CreatedAt }).ToListAsync();
+        var orderHistory = await db.Orders.AsNoTracking().Where(o => o.CreatedAt >= historyStart).Select(o => o.CreatedAt).ToListAsync();
+        var memberHistory = await db.Users.AsNoTracking().Where(u => u.CreatedAt >= JordanTime.ToUtc(historyStartLocal.AddYears(-1))).Select(u => u.CreatedAt).ToListAsync();
+        object BuildPeriod(string key)
+        {
+            var monthly = key == "12m"; var count = key == "7d" ? 7 : monthly ? 12 : 10;
+            var periodStart = PeriodStart(key); var periodEnd = jordanNow.AddTicks(1); var span = periodEnd - periodStart; var previousStart = monthly ? periodStart.AddMonths(-12) : periodStart - span;
+            var labels = Enumerable.Range(0, count).Select(i => monthly ? periodStart.AddMonths(i) : periodStart.AddDays((int)Math.Floor((periodEnd - periodStart).TotalDays * i / count))).ToArray();
+            int Index(DateTime date, DateTime from, DateTime to)
+            {
+                if (date < from || date >= to) return -1;
+                if (monthly) return Math.Clamp((date.Year - from.Year) * 12 + date.Month - from.Month, 0, count - 1);
+                return Math.Clamp((int)((date - from).TotalDays / ((to - from).TotalDays / count)), 0, count - 1);
+            }
+            var currentSales = new decimal[count]; var previousSales = new decimal[count]; var currentOrders = new int[count]; var previousOrders = new int[count]; var currentMembers = new int[count]; var previousMembers = new int[count];
+            foreach (var row in salesHistory) { var localDate = JordanTime.ToJordan(row.CreatedAt); var i = Index(localDate, periodStart, periodEnd); if (i >= 0) currentSales[i] += row.TotalAmount; var p = Index(monthly ? localDate.AddMonths(12) : localDate + span, periodStart, periodEnd); if (p >= 0) previousSales[p] += row.TotalAmount; }
+            foreach (var date in orderHistory) { var localDate = JordanTime.ToJordan(date); var i = Index(localDate, periodStart, periodEnd); if (i >= 0) currentOrders[i]++; var p = Index(monthly ? localDate.AddMonths(12) : localDate + span, periodStart, periodEnd); if (p >= 0) previousOrders[p]++; }
+            foreach (var date in memberHistory) { var localDate = JordanTime.ToJordan(date); var i = Index(localDate, periodStart, periodEnd); if (i >= 0) currentMembers[i]++; var p = Index(monthly ? localDate.AddMonths(12) : localDate + span, periodStart, periodEnd); if (p >= 0) previousMembers[p]++; }
+            return new { labels = labels.Select(d => monthly ? d.ToString("MMM yyyy") : d.ToString("MMM d")).ToArray(), sales = currentSales, previousSales, orders = currentOrders, previousOrders, newMembers = currentMembers, previousNewMembers = previousMembers };
+        }
+        var periods = new Dictionary<string, object> { ["7d"] = BuildPeriod("7d"), ["30d"] = BuildPeriod("30d"), ["90d"] = BuildPeriod("90d"), ["12m"] = BuildPeriod("12m") };
+        var totalSales = completed.Sum(x => x.TotalAmount); var totalCommission = completed.Sum(x => x.CommissionAmount);
+        var categoryMix = completed.GroupBy(x => x.Listing).Select(g => new { name = g.Key, value = g.Sum(x => x.TotalAmount) }).ToArray();
+        var cityRows = completed.GroupBy(x => x.City).Select(g => new { name = g.Key, orders = g.Count() }).ToArray();
+        var allListings = await db.Listings.AsNoTracking().CountAsync(l => l.CreatedAt >= start);
+        var approvedListings = await db.Listings.AsNoTracking().CountAsync(l => l.CreatedAt >= start && l.Status == "approved");
+        var pending = await db.Listings.AsNoTracking().Where(l => l.Status == "pending").OrderBy(l => l.SubmittedAt).Select(l => new { id = l.ListingId, l.Title, sellerName = l.Seller.FirstName + " " + l.Seller.LastName, sellerEmail = l.Seller.Email, categoryName = l.Category.CategoryName, condition = l.ItemCondition, l.Material, location = l.ItemLocation, type = l.ListingType, price = l.Price, status = l.Status, l.ReviewReason, image = l.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), submittedAt = l.SubmittedAt, endAt = l.Auction == null ? (DateTime?)null : l.Auction.EndsAt }).ToListAsync();
+        var liveAuctions = await db.Auctions.AsNoTracking().Where(a => (a.Status == "active" || a.Status == "live") && a.StartsAt <= now && a.EndsAt > now).CountAsync();
+        var auctionRows = await db.Auctions.AsNoTracking().Where(a => a.Status == "active" || a.Status == "live").OrderBy(a => a.EndsAt).Take(8).Select(a => new { id = a.AuctionId, title = a.Listing.Title, sellerName = a.Listing.Seller.FirstName + " " + a.Listing.Seller.LastName, currentBid = a.CurrentBid, a.StartingPrice, a.CurrencyCode, a.EndsAt, bidCount = a.Bids.Count(), watcherCount = db.AuctionReminders.Count(r => r.AuctionId == a.AuctionId) }).ToListAsync();
+        var recentOrders = await db.Orders.AsNoTracking().OrderByDescending(o => o.CreatedAt).Take(12).Select(o => new { id = o.OrderId, o.OrderNumber, listingTitle = o.Listing.Title, categoryName = o.Listing.Category.CategoryName, buyerName = o.Buyer.FirstName + " " + o.Buyer.LastName, sellerName = o.Seller.FirstName + " " + o.Seller.LastName, o.TotalAmount, o.CurrencyCode, status = o.Status, o.CreatedAt }).ToListAsync();
+        var sellerTotals = await db.Orders.AsNoTracking().Where(o => o.Status == "Completed").GroupBy(o => o.SellerId).Select(g => new { UserId = g.Key, Sales = g.Sum(o => o.TotalAmount) }).OrderByDescending(x => x.Sales).Take(5).ToListAsync();
+        var sellerIds = sellerTotals.Select(x => x.UserId).ToArray();
+        var sellerUsers = await db.Users.AsNoTracking().Where(u => sellerIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id);
+        var bids = await db.Bids.AsNoTracking().Where(b => b.BidTime >= JordanTime.ToUtc(jordanNow.Date)).Select(b => new { b.BidTime, b.BidderId }).ToListAsync();
+        var upliftAuctions = await db.Auctions.AsNoTracking().Where(a => a.Bids.Any() && a.StartingPrice > 0).Select(a => new { a.StartingPrice, a.CurrentBid }).ToListAsync();
+        var bidUplift = upliftAuctions.Count == 0 ? 0 : Math.Round(upliftAuctions.Average(a => (double)((a.CurrentBid - a.StartingPrice) / a.StartingPrice * 100m)), 1);
+        var hourCounts = Enumerable.Range(0, 24).Select(h => bids.Count(b => JordanTime.ToJordan(b.BidTime).Hour == h)).ToArray();
+        var recentActivity = await db.OrderTrackingEvents.AsNoTracking().OrderByDescending(e => e.EventAt).Take(10).Select(e => new { message = e.Description ?? e.Status, createdAt = e.EventAt }).ToListAsync();
+        var activeMembers = await db.Users.CountAsync(u => u.LockoutEnd == null || u.LockoutEnd <= DateTimeOffset.UtcNow);
+        var totalOrders = completed.Count;
+        var funnel = new[] { new { name = "Listings created", count = allListings, percentage = 100d }, new { name = "Listings approved", count = approvedListings, percentage = allListings == 0 ? 0d : approvedListings * 100d / allListings }, new { name = "Orders completed", count = totalOrders, percentage = allListings == 0 ? 0d : totalOrders * 100d / allListings } };
+        var viewHistory = await db.ListingViews.AsNoTracking().Where(v => v.ViewedAt >= JordanTime.ToUtc(jordanNow.Date.AddDays(-6))).Select(v => v.ViewedAt).ToListAsync();
+        var heatmap = Enumerable.Range(0, 7).Select(day => { var date = jordanNow.Date.AddDays(-6 + day); return new { day = date.ToString("ddd"), values = Enumerable.Range(0, 24).Select(hour => viewHistory.Count(v => JordanTime.ToJordan(v).Date == date && JordanTime.ToJordan(v).Hour == hour)).ToArray() }; }).ToArray();
+        return Ok(new { currencyCode = "JOD", grossSales = totalSales, platformRevenue = totalCommission, completedOrders = completed.Count, activeMembers, newListings = allListings, liveAuctions, conversionRate = allCurrentOrders == 0 ? 0 : Math.Round(100d * completed.Count / allCurrentOrders, 1), averageOrderValue = completed.Count == 0 ? 0 : Math.Round(totalSales / completed.Count, 2), periods = periods, categoryMix, ordersByCity = cityRows, funnel, auctions = auctionRows, recentOrders, pendingListings = pending, topSellers = sellerTotals.Select(s => { var user = sellerUsers[s.UserId]; return new { name = user.FirstName + " " + user.LastName, city = user.City, sales = s.Sales, rating = db.Reviews.Where(r => r.Order.SellerId == s.UserId).Select(r => (double?)r.SellerRating).Average() }; }), bidsToday = bids.Count, activeBidders = bids.Select(b => b.BidderId).Distinct().Count(), bidUplift, bidsByHour = hourCounts.Select((count, hour) => new { hour, count }), heatmapDays = heatmap, heatmapHours = Enumerable.Range(0, 24).Select(h => h.ToString("00")), aiStats = Array.Empty<object>(), health = new[] { new { label = "Available listings", value = approvedListings.ToString(), percentage = allListings == 0 ? 0 : (int)Math.Round(100d * approvedListings / allListings) } }, activityFeed = recentActivity });
+    }
+
+    [HttpGet("listings")]
+    public async Task<IActionResult> Listings([FromQuery] string? status = null) => Ok(await db.Listings.AsNoTracking().Where(l => status == null || status == "all" || l.Status.ToLower() == status.ToLower()).OrderByDescending(l => l.SubmittedAt).Select(l => new { id = l.ListingId, listingId = l.ListingId, l.Title, l.Description, status = l.Status == "approved" || l.Status == "active" ? "published" : l.Status, price = l.Price, l.CurrencyCode, submittedAt = l.SubmittedAt, l.CreatedAt, l.ReviewReason, previousReviewReason = l.PreviousReviewReason, sellerName = l.Seller.FirstName + " " + l.Seller.LastName, seller = l.Seller.Email, sellerEmail = l.Seller.Email, categoryName = l.Category.CategoryName, category = l.Category.CategoryName, condition = l.ItemCondition, itemCondition = l.ItemCondition, material = l.Material, location = l.ItemLocation, type = l.ListingType, listingType = l.ListingType, image = l.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), endAt = l.Auction == null ? (DateTime?)null : l.Auction.EndsAt }).ToListAsync());
+
+    public sealed record ReviewListingRequest(string Decision, string? Reason);
+    [HttpPatch("listings/{id:int}"), HttpPost("listings/{id:int}/review")]
+    public async Task<IActionResult> ReviewListing(int id, ReviewListingRequest request)
+    {
+        var decision = request.Decision.Trim().ToLowerInvariant() switch { "approve" or "approved" => "approved", "return" or "returned" or "block" or "blocked" => "blocked", "reject" or "rejected" => "rejected", _ => "" };
+        if (decision.Length == 0) return BadRequest(new { message = "Decision must be approve, return or reject." });
+        if (decision == "blocked" && string.IsNullOrWhiteSpace(request.Reason)) return BadRequest(new { message = "A reason is required when returning a listing to the seller." });
+        var listing = await db.Listings.Include(l => l.Auction).SingleOrDefaultAsync(l => l.ListingId == id);
+        if (listing is null) return NotFound(); if (listing.Status == "sold") return Conflict(new { message = "Sold listings cannot be reviewed." });
+        if (decision == "approved" && listing.Auction is not null && listing.Auction.EndsAt <= DateTime.UtcNow) return Conflict(new { message = "This auction has expired and cannot be approved. Ask the seller to create a new listing." });
+        var adminId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        listing.PreviousReviewReason = listing.ReviewReason; listing.ReviewReason = request.Reason?.Trim(); listing.Status = decision; listing.ReviewedAt = DateTime.UtcNow; listing.ReviewedByUserId = adminId;
+        db.Notifications.Add(new Models.Notification { UserId = listing.SellerId, Category = "listings", NotificationType = decision == "approved" ? "ListingApproved" : decision == "blocked" ? "ListingReturned" : "ListingRejected", Title = decision == "approved" ? "Listing approved" : decision == "blocked" ? "Changes requested for your listing" : "Listing rejected", Body = decision == "approved" ? $"Your listing ‘{listing.Title}’ was approved and published." : listing.ReviewReason ?? $"Your listing ‘{listing.Title}’ needs changes.", ActionText = decision == "blocked" ? "Edit listing" : null, Href = "/legacy/user-listings/user-listings.html", ListingId = id });
+        if (listing.Auction is not null) listing.Auction.Status = decision == "approved" ? "active" : "pending_approval";
+        await db.SaveChangesAsync(); return NoContent();
+    }
+
+    [HttpGet("feedback"), HttpGet("contact-messages")]
+    public async Task<IActionResult> Feedback([FromQuery] string? status)
+    {
+        var messages = await db.Feedback.AsNoTracking().OrderByDescending(f => f.SubmittedAt)
+            .Select(f => new AdminFeedbackRow(f.FeedbackId, f.FeedbackId, f.Name, f.Email, "Contact", null, f.Topic, f.MessageText,
+                f.Status == "In progress" ? "Follow-up" : f.Status == "Resolved" || f.Status == "Closed" ? "Reviewed" : f.Status, f.SubmittedAt))
+            .ToListAsync();
+        var reviews = await db.Reviews.AsNoTracking().Where(r => r.Order.Status == "Completed").OrderByDescending(r => r.CreatedAt)
+            .Select(r => new AdminFeedbackRow(r.ReviewId, null, r.Order.Buyer.FirstName + " " + r.Order.Buyer.LastName,
+                r.FollowUpEmail, "Buyer review", r.SellerRating, "Marketplace review", r.ReviewText, "Reviewed", r.CreatedAt))
+            .ToListAsync();
+        IEnumerable<AdminFeedbackRow> rows = messages.Concat(reviews).OrderByDescending(row => row.Date);
+        if (!string.IsNullOrWhiteSpace(status)) rows = rows.Where(row => string.Equals(row.Status, status, StringComparison.OrdinalIgnoreCase));
+        return Ok(rows);
+    }
+
+    public sealed record FeedbackUpdate(string Status, string? AdminNote);
+    [HttpPatch("feedback/{id:int}"), HttpPatch("contact-messages/{id:int}")]
+    public async Task<IActionResult> UpdateFeedback(int id, FeedbackUpdate input)
+    {
+        var status = input.Status.Trim() switch { "New" => "New", "Follow-up" or "In progress" => "In progress", "Reviewed" or "Resolved" => "Resolved", "Closed" => "Closed", _ => "" };
+        if (status.Length == 0) return BadRequest(new { message = "Invalid feedback status." });
+        var item = await db.Feedback.SingleOrDefaultAsync(f => f.FeedbackId == id); if (item is null) return NotFound();
+        item.Status = status; item.AdminNote = input.AdminNote?.Trim(); item.ReviewedAt = DateTime.UtcNow; await db.SaveChangesAsync(); return NoContent();
+    }
+
+    [HttpGet("settings")]
+    public async Task<IActionResult> Settings()
+    {
+        var adminId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var settings = await db.AdminSettings.AsNoTracking().SingleOrDefaultAsync(s => s.AdminUserId == adminId);
+        return settings is null
+            ? Ok(new { MarketplaceName = "Nostalgia", DisplayCurrency = "JOD", SupportEmail = (string?)null, Announcement = (string?)null, ListingAlerts = true, OrderAlerts = true, AuctionAlerts = true, WeeklySummary = false })
+            : Ok(settings);
+    }
+
+    [HttpPut("settings")]
+    public async Task<IActionResult> SaveSettings(AdminSettingsInput input)
+    {
+        var adminId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var settings = await db.AdminSettings.SingleOrDefaultAsync(s => s.AdminUserId == adminId);
+        if (settings is null) { settings = new Models.AdminSetting { AdminUserId = adminId }; db.AdminSettings.Add(settings); }
+        settings.MarketplaceName=input.MarketplaceName.Trim(); settings.DisplayCurrency="JOD"; settings.SupportEmail=input.SupportEmail?.Trim(); settings.Announcement=input.Announcement?.Trim(); settings.ListingAlerts=input.ListingAlerts; settings.OrderAlerts=input.OrderAlerts; settings.AuctionAlerts=input.AuctionAlerts; settings.WeeklySummary=input.WeeklySummary;
+        await db.SaveChangesAsync(); return NoContent();
+    }
+
+    public sealed record AdminSettingsInput(string MarketplaceName, string DisplayCurrency, string? SupportEmail, string? Announcement, bool ListingAlerts, bool OrderAlerts, bool AuctionAlerts, bool WeeklySummary);
+    [HttpGet("orders")]
+    public async Task<IActionResult> Orders() => Ok(await db.Orders.AsNoTracking().OrderByDescending(o => o.CreatedAt).Select(o => new { id=o.OrderId, orderId=o.OrderId,o.OrderNumber,status=o.Status == "Completed" ? "Delivered" : o.Status,totalAmount=o.TotalAmount,o.CurrencyCode,createdAt=o.CreatedAt,listingTitle=o.Listing.Title,categoryName=o.Listing.Category.CategoryName,buyerName=o.Buyer.FirstName+" "+o.Buyer.LastName,sellerName=o.Seller.FirstName+" "+o.Seller.LastName,Listing=o.Listing.Title,Buyer=o.Buyer.Email,Seller=o.Seller.Email }).ToListAsync());
+    [HttpGet("orders/{id:int}/details")]
+    public async Task<IActionResult> OrderDetails(int id)
+    {
+        var order = await db.Orders.AsNoTracking().Where(o => o.OrderId == id).Select(o => new
+        {
+            id = o.OrderId, orderId = o.OrderId, o.OrderNumber, o.BuyerId, o.SellerId, o.ListingId,
+            listing = new { id = o.ListingId, title = o.Listing.Title, imageUrl = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), itemCondition = o.Listing.ItemCondition, location = o.Listing.ItemLocation, listingType = o.Listing.ListingType },
+            listingTitle = o.Listing.Title, title = o.Listing.Title,
+            sellerName = o.Seller.FirstName + " " + o.Seller.LastName, buyerName = o.Buyer.FirstName + " " + o.Buyer.LastName,
+            sellerEmail = o.Seller.Email, buyerEmail = o.Buyer.Email, status = o.Status,
+            itemAmount = o.ItemPrice, itemPrice = o.ItemPrice, o.DeliveryFee, o.TotalAmount, o.CurrencyCode, o.CreatedAt,
+            paymentStatus = o.Payment == null ? "Pending" : o.Payment.PaymentStatus,
+            paymentMethod = o.Payment == null ? null : o.Payment.PaymentMethod,
+            refundAmount = o.Payment == null ? 0 : o.Payment.RefundAmount,
+            refundStatus = o.Payment == null ? "None" : o.Payment.RefundStatus,
+            payoutStatus = o.Payment == null ? "Pending" : o.Payment.SellerPayoutStatus,
+            delivery = o.Delivery == null ? null : new { name = o.Delivery.RecipientName, recipientName = o.Delivery.RecipientName, phone = o.Delivery.PhoneNumber, o.Delivery.Governorate, o.Delivery.City, o.Delivery.Street, o.Delivery.Building, o.Delivery.Unit, notes = o.Delivery.DeliveryNotes, latitude = o.Delivery.Latitude, longitude = o.Delivery.Longitude, status = o.Delivery.Status, courierName = o.Delivery.Courier == null ? null : o.Delivery.Courier.FirstName + " " + o.Delivery.Courier.LastName },
+            trackingEvents = o.TrackingEvents.OrderBy(e => e.EventAt).Select(e => new { e.Status, e.Description, eventAt = e.EventAt, e.Location }),
+            auctionId = o.Listing.Auction == null ? (int?)null : o.Listing.Auction.AuctionId,
+            estimatedDelivery = (DateTime?)null, trackingNumber = (string?)null, sellerVerified = false,
+            sellerAvatarUrl = o.Seller.ProfilePhoto, buyerConfirmedDelivery = o.Status == "Completed", adminView = true
+        }).SingleOrDefaultAsync();
+        return order is null ? NotFound() : Ok(order);
+    }
+    [HttpPatch("orders/{id:int}")]
+    public async Task<IActionResult> UpdateOrder(int id, OrderStatusRequest input)
+    {
+        var order = await db.Orders.Include(o => o.Payment).Include(o => o.Delivery).ThenInclude(d => d!.PickupDetails).Include(o => o.TrackingEvents).SingleOrDefaultAsync(o => o.OrderId == id);
+        if (order is null) return NotFound();
+        if (input.Status is not ("Preparing" or "Picked Up" or "Out for Delivery" or "Delivered" or "Cancelled")) return BadRequest(new { message = "Unsupported order status." });
+        if (order.Delivery?.CourierId is not null && input.Status is "Picked Up" or "Out for Delivery" or "Delivered") return Conflict(new { message = "The assigned Courier must update pickup and delivery progress from the Courier workspace." });
+        if (order.Status is "Completed" or "Delivered" or "Cancelled") return Conflict(new { message = "Closed orders cannot be changed." });
+        var isCash = order.Payment?.PaymentMethod == "Cash on Delivery";
+        var isPaid = order.Payment?.PaymentStatus == "Paid";
+        var canTransition = input.Status switch
+        {
+            "Preparing" => order.Status == "Order Confirmed" && (isCash || isPaid),
+            "Picked Up" => order.Status == "Preparing" && order.Delivery?.PickupDetails is not null,
+            "Out for Delivery" => order.Status == "Picked Up",
+            "Delivered" => order.Status == "Out for Delivery",
+            "Cancelled" => (order.Status is "Order Confirmed" or "Preparing") && order.Delivery?.PickupDetails is null && !isPaid,
+            _ => false
+        };
+        if (!canTransition) return Conflict(new { message = input.Status switch
+        {
+            "Picked Up" => "The seller must save pickup details and prepare the order before pickup.",
+            "Out for Delivery" => "Only picked-up orders can go out for delivery.",
+            "Delivered" => "Only orders out for delivery can be marked delivered.",
+            "Cancelled" => "An order can only be cancelled before pickup is scheduled and before Nostalgia picks it up.",
+            _ => "This order cannot move to the requested status."
+        } });
+
+        order.Status = input.Status;
+        if (order.Delivery is not null) order.Delivery.Status = input.Status;
+        if (input.Status == "Picked Up" && order.Delivery?.PickupDetails is not null) order.Delivery.PickupDetails.Status = "picked-up";
+        if (input.Status == "Cancelled" && order.Delivery?.PickupDetails is not null) order.Delivery.PickupDetails.Status = "cancelled";
+        var now = DateTime.UtcNow;
+        var location = input.Status == "Picked Up" ? order.Delivery?.PickupDetails?.City + ", " + order.Delivery?.PickupDetails?.Governorate : order.Delivery?.City;
+        var description = input.Status switch
+        {
+            "Preparing" => "The seller started preparing the order.",
+            "Picked Up" => "Nostalgia picked up the item from the seller.",
+            "Out for Delivery" => "The item is on its way to the buyer.",
+            "Delivered" => "The order was marked delivered. The buyer can confirm receipt.",
+            _ => "The marketplace cancelled the order before pickup."
+        };
+        order.TrackingEvents.Add(new Models.OrderTrackingEvent { Status = input.Status, Description = description, EventAt = now, Location = location, RecordedByUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!) });
+        var message = input.Status switch
+        {
+            "Preparing" => $"Your order #{order.OrderNumber} is being prepared.",
+            "Picked Up" => $"Nostalgia picked up your order #{order.OrderNumber}.",
+            "Out for Delivery" => $"Your order #{order.OrderNumber} is out for delivery.",
+            "Delivered" => $"Your order #{order.OrderNumber} is marked delivered. Please confirm receipt.",
+            _ => $"Your order #{order.OrderNumber} was cancelled before pickup."
+        };
+        db.Notifications.Add(new Models.Notification { UserId = order.BuyerId, Category = "orders", NotificationType = "order_" + input.Status.ToLowerInvariant().Replace(' ', '_'), Title = "Order " + input.Status, Body = message, OrderId = order.OrderId });
+        if (input.Status == "Cancelled")
+        {
+            order.CancelledAt = now;
+            db.Notifications.Add(new Models.Notification { UserId = order.SellerId, Category = "orders", NotificationType = "order_cancelled", Title = "Order cancelled", Body = $"Order #{order.OrderNumber} was cancelled before pickup.", OrderId = order.OrderId });
+        }
+        await db.SaveChangesAsync(); return NoContent();
+    }
+    public sealed record OrderStatusRequest(string Status);
+    [HttpGet("auctions")]
+    public async Task<IActionResult> Auctions() => Ok(await db.Auctions.AsNoTracking().OrderByDescending(a => a.EndsAt).Select(a => new { id=a.AuctionId,auctionId=a.AuctionId,title=a.Listing.Title,sellerName=a.Listing.Seller.FirstName+" "+a.Listing.Seller.LastName,a.Status,a.StartingPrice,a.CurrentBid,a.CurrencyCode,a.StartsAt,a.EndsAt,bidCount=a.Bids.Count(),watcherCount=db.AuctionReminders.Count(r=>r.AuctionId==a.AuctionId) }).ToListAsync());
+    [HttpPatch("auctions/{id:int}")]
+    public async Task<IActionResult> UpdateAuction(int id, AuctionStatusRequest input)
+    {
+        var auction = await db.Auctions.Include(a => a.Listing).SingleOrDefaultAsync(a => a.AuctionId == id); if (auction is null) return NotFound();
+        var status = input.Status.Trim().ToLowerInvariant() switch { "live" => "active", "resume" => "active", "pause" => "paused", var value => value };
+        if (status is not ("active" or "paused" or "ended" or "cancelled")) return BadRequest(new { message = "Auction status must be active, paused, ended or cancelled." });
+        if (auction.Status is "ended" or "cancelled") return Conflict(new { message = "A closed auction cannot be reopened or changed." });
+        if (status == "active" && auction.EndsAt <= DateTime.UtcNow) return Conflict(new { message = "An expired auction cannot be resumed." });
+        auction.Status = status; auction.Listing.Status = status == "cancelled" ? "blocked" : status == "active" ? "approved" : auction.Listing.Status;
+        auction.ClosedAt = status is "ended" or "cancelled" ? DateTime.UtcNow : null;
+        await db.SaveChangesAsync(); return NoContent();
+    }
+    public sealed record AuctionStatusRequest(string Status);
+    [HttpGet("users")]
+    public async Task<IActionResult> Users()
+    {
+        var records = await db.Users.AsNoTracking().OrderByDescending(u => u.CreatedAt)
+            .Select(u => new { u.Id, u.FirstName, u.LastName, u.Email, u.City, u.CreatedAt, u.EmailConfirmed, u.LockoutEnabled, u.LockoutEnd })
+            .ToListAsync();
+        var ids = records.Select(u => u.Id).ToArray();
+        var adminIds = (await users.GetUsersInRoleAsync("ADMIN")).Select(u => u.Id).ToHashSet();
+        var listingCounts = await db.Listings.AsNoTracking().Where(l => ids.Contains(l.SellerId)).GroupBy(l => l.SellerId).Select(g => new { Id = g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.Id, x => x.Count);
+        var buyerOrderCounts = await db.Orders.AsNoTracking().Where(o => ids.Contains(o.BuyerId)).GroupBy(o => o.BuyerId).Select(g => new { Id = g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.Id, x => x.Count);
+        var sellerOrderCounts = await db.Orders.AsNoTracking().Where(o => ids.Contains(o.SellerId)).GroupBy(o => o.SellerId).Select(g => new { Id = g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.Id, x => x.Count);
+        var bidCounts = await db.Bids.AsNoTracking().Where(b => ids.Contains(b.BidderId)).GroupBy(b => b.BidderId).Select(g => new { Id = g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.Id, x => x.Count);
+        return Ok(records.Select(u =>
+        {
+            var asBuyer = buyerOrderCounts.GetValueOrDefault(u.Id);
+            var asSeller = sellerOrderCounts.GetValueOrDefault(u.Id);
+            var sellerListings = listingCounts.GetValueOrDefault(u.Id);
+            var bids = bidCounts.GetValueOrDefault(u.Id);
+            var activity = new List<string>();
+            if (sellerListings > 0) activity.Add($"Seller · {sellerListings} listings");
+            if (asBuyer > 0) activity.Add($"Buyer · {asBuyer} orders");
+            if (asSeller > 0) activity.Add($"Seller · {asSeller} orders");
+            if (bids > 0) activity.Add($"{bids} bids");
+            return new
+            {
+                u.Id, u.FirstName, u.LastName, u.Email, u.City, u.CreatedAt,
+                IsAdministrator = adminIds.Contains(u.Id),
+                Status = u.LockoutEnabled && u.LockoutEnd > DateTimeOffset.UtcNow ? "Suspended" : !u.EmailConfirmed ? "Review" : "Active",
+                Activity = activity.Count == 0 ? "No marketplace activity" : string.Join(" · ", activity)
+            };
+        }));
+    }
+
+    public sealed record UserStatusRequest(string Status);
+    [HttpPatch("users/{id:int}/status"), HttpPatch("users/{id:int}")]
+    public async Task<IActionResult> UpdateUserStatus(int id, UserStatusRequest input)
+    {
+        if (input.Status is not ("Active" or "Suspended")) return BadRequest(new { message = "Status must be Active or Suspended." });
+        var adminId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        if (id == adminId) return Conflict(new { message = "You cannot change your own account status." });
+        var user = await users.FindByIdAsync(id.ToString());
+        if (user is null) return NotFound();
+        if ((await users.GetRolesAsync(user)).Contains("ADMIN")) return Conflict(new { message = "Administrator accounts cannot be suspended here." });
+        var enabled = await users.SetLockoutEnabledAsync(user, true);
+        if (!enabled.Succeeded) return BadRequest(new { message = string.Join(" ", enabled.Errors.Select(e => e.Description)) });
+        var result = await users.SetLockoutEndDateAsync(user, input.Status == "Suspended" ? DateTimeOffset.MaxValue : null);
+        if (!result.Succeeded) return BadRequest(new { message = string.Join(" ", result.Errors.Select(e => e.Description)) });
+        return NoContent();
+    }
+}

@@ -1,0 +1,29 @@
+.settings-page{max-width:1160px}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.settings-card{padding:24px}.settings-form{display:grid;gap:16px}.settings-form>label:not(.settings-toggle){display:grid;gap:7px;color:#664438;font-size:12px}.settings-form input:not([type=checkbox]){width:100%;min-height:43px;padding:10px 12px;border:1px solid #e5d5ca;border-radius:10px;background:#fffaf6;color:#432e27;font:13px var(--font-body)}.settings-form label small,.settings-toggle small{display:block;color:#917d70;font-size:11px;line-height:1.5}.settings-feedback{min-height:18px;margin:0;color:#8b4c34;font-size:12px}.settings-feedback.is-error{color:#a33e32}.settings-feedback.is-success{color:#39744e}.settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #eee3da;color:#432e27}.settings-toggle strong{display:block;margin-bottom:3px;font-size:12px;font-weight:500}.settings-toggle input{width:18px;height:18px;accent-color:#8b4c34}.settings-shortcuts{grid-column:1/-1}.settings-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.settings-links a{display:flex;justify-content:space-between;padding:14px;border:1px solid #eee3da;border-radius:11px;color:#664438;text-decoration:none;font-size:12px}.settings-links a:hover{background:#faf3ed}.settings-links span{font-size:18px}@media(max-width:760px){.settings-grid{grid-template-columns:1fr}.settings-shortcuts{grid-column:auto}.settings-links{grid-template-columns:1fr}}
+.settings-notifications-form{gap:0}
+.settings-panel-head{justify-content:flex-start;gap:13px;margin-bottom:10px}
+.settings-heading-icon{display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;border-radius:12px;background:#f2dfcf;color:#713234}
+.settings-heading-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.settings-panel-head h3{margin:0 0 3px;color:#482727;font-family:var(--font-heading);font-size:21px;font-weight:600}
+.settings-panel-head p{margin:0;color:#806960;font-size:11px}
+.settings-toggle{justify-content:initial;gap:13px;min-height:47px;padding:8px 0}
+.settings-toggle-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:#644943;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.settings-toggle span{flex:1;min-width:0}
+.settings-toggle strong{margin:0;color:#3f2a26;font-size:12px;font-weight:500}
+.settings-toggle input[type=checkbox]{position:relative;width:36px;height:21px;flex:0 0 36px;margin:0;appearance:none;border:0;border-radius:99px;background:#d7c7bc;cursor:pointer;transition:background .18s ease}
+.settings-toggle input[type=checkbox]::before{position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #40251f30;content:"";transition:transform .18s ease}
+.settings-toggle input[type=checkbox]:checked{background:#6f3032}
+.settings-toggle input[type=checkbox]:checked::before{transform:translateX(15px)}
+.settings-toggle input[type=checkbox]:focus-visible{outline:3px solid #b9896b;outline-offset:2px}
+.settings-notifications-form .settings-feedback{margin-top:12px}
+.settings-notifications-form .d-btn{margin-top:10px;justify-self:start}
+.settings-password-wrap{position:relative;display:block}
+.settings-form input.settings-password-input,.settings-password-wrap input{padding-right:46px}
+.settings-password-toggle{position:absolute;top:50%;right:6px;display:grid;width:34px;height:34px;place-items:center;transform:translateY(-50%);border:0;border-radius:8px;background:transparent;color:#876e63;cursor:pointer}
+.settings-password-toggle:hover{background:#f3e8e0;color:#672f32}
+.settings-password-toggle:focus-visible{outline:2px solid #b9896b;outline-offset:1px}
+.settings-password-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.settings-password-toggle[aria-pressed="true"]{color:#672f32}
+.settings-password-submit{justify-self:start;min-height:40px;padding:8px 18px;font-size:12px;white-space:nowrap}
+.settings-grid>.settings-card:not(.settings-shortcuts){display:flex;flex-direction:column}
+.settings-password-form,.settings-notifications-form{display:flex;flex:1;flex-direction:column}
+.settings-password-submit,.settings-notifications-form>.d-btn{align-self:flex-start;width:fit-content;margin-top:auto}

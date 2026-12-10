@@ -1,0 +1,28 @@
+.nostalgia-message-dialog{width:min(580px,calc(100% - 32px));max-width:none;max-height:min(88dvh,760px);padding:0;overflow:auto;border:1px solid #e8dfda;border-radius:32px;background:#fff;color:#432421;box-shadow:0 28px 90px rgba(40,29,25,.26);font-family:var(--font-body,Inter,system-ui,sans-serif)}
+.nostalgia-message-dialog::backdrop{background:rgba(54,43,40,.68);backdrop-filter:blur(4px)}
+.nmd-frame{padding:28px clamp(25px,6.7vw,48px) 48px}
+.nmd-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}
+.nmd-eyebrow{display:flex;align-items:center;gap:13px;margin:0;color:#986451;font-size:11px;font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+.nmd-eyebrow::before{width:34px;height:1px;background:#bd985a;content:""}
+.nmd-title{margin:0;color:#432421;font-family:var(--font-display,'Cormorant Garamond',Georgia,serif);font-size:clamp(29px,6vw,36px);font-weight:500;line-height:1.12;letter-spacing:-.025em}
+.nmd-copy{margin:15px 0 0;color:#756b66;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.nmd-close{display:grid;flex:0 0 44px;place-items:center;width:44px;height:44px;border:1px solid #e4d8d0;border-radius:50%;background:#fff;color:#432421;font-size:25px;line-height:1;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.nmd-close:hover{border-color:#c7a369;background:#fbf8f4}
+.nmd-input{display:block;width:100%;min-height:108px;margin-top:20px;padding:14px 16px;resize:vertical;border:1px solid #e4d8d0;border-radius:13px;background:#fff;color:#432421;font:inherit;font-size:14px;line-height:1.55}
+.nmd-input::placeholder{color:#9b8c84}
+.nmd-input:focus{border-color:#bd985a;outline:3px solid rgba(189,152,90,.19)}
+.nmd-input--invalid{border-color:#a34843}
+.nmd-field-error{margin:7px 0 0;color:#a34843;font-size:12px;line-height:1.45}
+.nmd-field-error[hidden]{display:none}
+.nmd-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:40px}
+.nmd-button{min-height:56px;padding:0 27px;border:1px solid #432421;border-radius:999px;background:#fff;color:#432421;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.nmd-button:hover{transform:translateY(-1px);background:#fbf8f4}
+.nmd-button--primary{min-width:min(300px,62%);background:#432421;color:#fff;box-shadow:0 5px 12px rgba(67,36,33,.12)}
+.nmd-button--primary:hover{border-color:#56312c;background:#56312c}
+.nmd-button--quiet{min-width:105px}
+.nmd-button:focus-visible,.nmd-close:focus-visible{outline:3px solid rgba(189,152,90,.5);outline-offset:3px}
+.nostalgia-message-dialog--success .nmd-eyebrow::before{background:#78917a}
+.nostalgia-message-dialog--error .nmd-eyebrow::before,.nostalgia-message-dialog--danger .nmd-eyebrow::before{background:#a34843}
+.nostalgia-message-dialog--warning .nmd-eyebrow::before{background:#bd985a}
+@media(max-width:520px){.nmd-frame{padding:22px 21px 27px}.nmd-top{margin-bottom:12px}.nmd-actions{flex-direction:column-reverse;align-items:stretch;gap:9px;margin-top:28px}.nmd-button,.nmd-button--primary,.nmd-button--quiet{width:100%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.nmd-button,.nmd-close{transition:none}}

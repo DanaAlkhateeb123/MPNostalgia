@@ -1,0 +1,263 @@
+﻿#site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    min-height: 84px;
+    padding-top: 0;
+    flex-shrink: 0;
+}
+.site-header {
+    position: relative;
+    z-index: 1000;
+    isolation: isolate;
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid var(--color-primary);
+    border-radius: 0;
+    background: var(--color-primary);
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--color-primary) 30%, transparent), 0 5px 14px color-mix(in srgb, var(--color-primary) 18%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-white) 28%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--color-primary-dark) 35%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    backdrop-filter: blur(22px) saturate(155%);
+}
+.site-header::before {
+    position: absolute;
+    z-index: 0;
+    inset: 1px;
+    border-radius: inherit;
+    background: none;
+    content: "";
+    pointer-events: none;
+}
+.nav-container {
+    position: relative;
+    z-index: 1;
+    width: min(1320px, 94%);
+    min-height: 82px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 28px);
+}
+.nav-brand {
+    order: 0;
+    display: grid;
+    flex: 0 0 auto;
+    justify-items: center;
+    color: var(--color-white);
+    line-height: 1;
+}
+.brand-name {
+    display: flex;
+    align-items: baseline;
+    font-family: 'Cormorant Garamond', var(--font-heading);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+}
+.brand-initial {
+    position: relative;
+    top: 3px;
+    margin-right: -2px;
+    color: var(--color-accent);
+    font-family: var(--font-logo);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: .75;
+    text-shadow: 1px 1px 0 color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+.brand-tagline {
+    margin-top: 5px;
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 8px;
+    font-style: normal;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.nav-links { display: flex; order: 1; margin-left: clamp(18px, 2.5vw, 38px); flex: 0 0 auto; align-items: center; gap: clamp(12px, 1.7vw, 24px); }
+.nav-links a, .nav-sign-in {
+    position: relative;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+.nav-links a { padding-block: 9px; }
+.nav-links a::after { content: ""; position: absolute; right: 0; bottom: 2px; left: 0; height: 1px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-links a:hover, .nav-links a.active, .nav-sign-in:hover, .nav-sign-in.active { color: var(--color-accent-light); }
+.nav-search {
+    order: 2;
+    display: flex;
+    flex: 1 1 220px;
+    min-width: 170px;
+    max-width: 420px;
+    height: 42px;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-white) 62%, transparent);
+    box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-text) 3.5%, transparent);
+}
+.nav-search:focus-within { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 14%, transparent); }
+.nav-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 14px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 12px;
+}
+.nav-search input::placeholder { color: var(--color-muted); }
+.nav-search button {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--color-primary);
+}
+.nav-search svg, .nav-favorites svg, .nav-notifications svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.nav-actions { display: flex; order: 3; flex: 0 0 auto; align-items: center; gap: 16px; }
+.nav-sign-in[hidden], .nav-user-trigger[hidden] { display: none !important; }
+.nav-user-trigger { display: inline-flex; align-items: center; gap: 9px; padding: 4px 10px 4px 5px; border: 1px solid color-mix(in srgb, var(--color-accent-light) 38%, transparent); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-white) 9%, transparent); color: var(--color-white); font: inherit; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.nav-user-trigger:hover, .nav-user-trigger[aria-expanded="true"] { border-color: color-mix(in srgb, var(--color-accent-light) 75%, transparent); background: color-mix(in srgb, var(--color-white) 16%, transparent); }
+.nav-user-avatar { position: relative; display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--color-blush); color: var(--color-primary-dark); font-size: 11px; font-weight: 600; }
+.nav-user-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nav-user-name { max-width: 110px; overflow: hidden; color: var(--color-white); font-family: var(--font-heading); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.nav-favorites { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid transparent; border-radius: 50%; color: var(--color-white); transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.nav-favorites:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--color-accent-light) 42%, transparent); background: color-mix(in srgb, var(--color-white) 12%, transparent); color: var(--color-accent-light); }
+.nav-favorites.active { color: var(--color-accent-light); }
+.nav-favorites.active svg { fill: currentColor; stroke: currentColor; }
+.nav-toggle {
+    display: none;
+    padding: 7px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--color-white) 12%, transparent);
+    color: var(--color-white);
+    font-size: 21px;
+}
+
+.nav-brand { color: var(--color-white); }
+.brand-tagline { color: color-mix(in srgb, var(--color-white) 72%, transparent); }
+.nav-links a, .nav-sign-in { color: color-mix(in srgb, var(--color-white) 92%, transparent); }
+.nav-links a::after { background: var(--color-accent-light); }
+.nav-search { border-color: color-mix(in srgb, var(--color-white) 58%, transparent); background: color-mix(in srgb, var(--color-white) 92%, transparent); box-shadow: inset 0 1px 2px color-mix(in srgb, var(--color-text) 5%, transparent), 0 3px 10px color-mix(in srgb, var(--color-primary-deep) 10%, transparent); }
+.nav-search button { color: var(--color-primary); }
+@media (max-width: 1000px) {
+    .nav-links a { border-top-color: color-mix(in srgb, var(--color-white) 20%, transparent); }
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+@media (max-width: 1000px) {
+    :root { --nav-offset: 166px; }
+    #site-header { min-height: 148px; }
+    .nav-container { min-height: 76px; flex-wrap: wrap; gap: 12px 20px; padding-block: 10px; }
+    .nav-brand { order: 0; margin-right: auto; }
+    .nav-links { margin-left: 0; }
+    .nav-toggle { display: block; order: 2; }
+    .nav-actions { order: 3; }
+    .nav-search { order: 4; flex: 1 0 100%; max-width: none; }
+    .nav-links { display: none; order: 5; flex: 1 0 100%; align-items: stretch; flex-direction: column; gap: 0; padding-block: 4px; }
+    .nav-links.is-open { display: flex; }
+    .nav-links a { padding: 11px 4px; border-top: 1px solid var(--color-border); }
+}
+@media (max-width: 420px) {
+    .brand-name {
+    display: flex;
+    align-items: baseline;
+    font-family: 'Cormorant Garamond', var(--font-heading);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+}
+}
+
+@media (max-width: 420px) {
+    .nav-user-name { max-width: 64px; }
+    .nav-user-trigger { gap: 6px; padding-right: 7px; }
+    .nav-actions { gap: 8px; }
+}
+
+/* ==========================================================
+   Luxury polish (reads tokens from shared/global.css)
+   ========================================================== */
+.site-header {
+    transition: box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) ease;
+}
+
+/* a fine golden hairline along the bottom edge */
+.site-header::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 10%;
+    right: 10%;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    opacity: .8;
+    pointer-events: none;
+}
+
+/* shared/motion.js adds .is-scrolled once the page moves */
+.site-header.is-scrolled {
+    border-color: color-mix(in srgb, var(--color-accent-light) 70%, transparent);
+    box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-white) 28%, transparent);
+}
+
+.brand-initial { transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) ease; }
+.nav-brand:hover .brand-initial { transform: translateY(-2px) scale(1.07); color: var(--color-accent-light); }
+
+.nav-links a { letter-spacing: .02em; }
+
+.nav-search { transition: box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) ease, background-color var(--dur-base) ease; }
+.nav-search button { transition: transform var(--dur-base) var(--ease-out), color var(--dur-fast) ease; }
+.nav-search button:hover { transform: scale(1.12); color: var(--color-accent-dark); }
+
+/* "Sign in" becomes a quiet gold-outlined pill */
+.nav-sign-in {
+    padding: 8px 20px;
+    border: 1px solid color-mix(in srgb, var(--color-accent-light) 55%, transparent);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--dur-base) ease, border-color var(--dur-base) ease, color var(--dur-fast) ease, transform var(--dur-base) var(--ease-out);
+}
+
+.nav-sign-in:hover {
+    border-color: var(--color-accent-light);
+    background: color-mix(in srgb, var(--color-white) 10%, transparent);
+    transform: translateY(-1px);
+}
+
+.nav-user-trigger:hover { transform: translateY(-1px); }
+
+/* Notification bell beside Favorites. */
+.nav-notifications { position: relative; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--color-white); transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.nav-notifications svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav-notifications-count { position: absolute; top: -3px; right: -5px; display: grid; min-width: 19px; height: 19px; padding: 0 4px; place-items: center; border: 2px solid var(--color-primary); border-radius: 999px; background: var(--color-accent-light); color: var(--color-primary); font: 700 10px/1 var(--font-body); white-space: nowrap; }
+.nav-notifications-count[hidden] { display: none; }
+.nav-notifications:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--color-accent-light) 42%, transparent); background: color-mix(in srgb, var(--color-white) 12%, transparent); color: var(--color-accent-light); }
+.nav-notifications:active, .nav-notifications.active, .nav-notifications.active:hover { transform: none; border-color: transparent; background: transparent; color: var(--color-accent-light); }
+.nav-notifications:active svg, .nav-notifications.active svg { fill: currentColor; }
+.nav-notifications:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 3px; }
+.nav-favorites.nav-notifications.active svg { fill: none; }
+

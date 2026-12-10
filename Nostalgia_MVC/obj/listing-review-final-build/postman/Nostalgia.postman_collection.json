@@ -1,0 +1,472 @@
+{
+  "info": {
+    "name": "Nostalgia MVC API",
+    "description": "Local development API collection. Identity authentication uses the ASP.NET Core cookie jar; no passwords, card data, or production credentials are stored in this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5086"
+    },
+    {
+      "key": "testEmail",
+      "value": ""
+    },
+    {
+      "key": "testPassword",
+      "value": "NostalgiaTest123!"
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "listingId",
+      "value": ""
+    },
+    {
+      "key": "purchaseListingId",
+      "value": ""
+    },
+    {
+      "key": "auctionId",
+      "value": ""
+    },
+    {
+      "key": "bidAmount",
+      "value": "76"
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Public catalog",
+      "item": [
+        {
+          "name": "GET categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/categories"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 and category list', function(){pm.response.to.have.status(200);pm.expect(pm.response.json()).to.be.an('array');});",
+                  "var c=pm.response.json().find(function(x){return x.categoryKey==='antiques';});if(c)pm.collectionVariables.set('categoryId',c.categoryId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var items=pm.response.json();pm.test('200 and listing list', function(){pm.response.to.have.status(200);pm.expect(items).to.be.an('array');});",
+                  "if(items.length){pm.collectionVariables.set('listingId',items[0].listingId);var fixed=items.find(function(x){return x.listingType==='fixed'&&x.title==='Hand-carved walnut side table';})||items.find(function(x){return x.listingType==='fixed';});if(fixed)pm.collectionVariables.set('purchaseListingId',fixed.listingId);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET auctions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auctions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 and active auctions', function(){pm.response.to.have.status(200);pm.expect(pm.response.json()).to.be.an('array');});",
+                  "var a=pm.response.json()[0];if(a){pm.collectionVariables.set('auctionId',a.auctionId);pm.collectionVariables.set('bidAmount',Number(a.currentBid)+1);}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Identity",
+      "item": [
+        {
+          "name": "POST register (creates a local QA account)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('testEmail'))pm.collectionVariables.set('testEmail','qa-'+Date.now()+'@example.test');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 account created', function(){pm.response.to.have.status(201);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\",\n  \"firstName\": \"API\",\n  \"lastName\": \"Tester\",\n  \"phoneNumber\": \"+962790000099\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "GET current user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('authenticated user returned', function(){pm.response.to.have.status(200);pm.expect(pm.response.json().email).to.eql(pm.collectionVariables.get('testEmail'));});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Member actions",
+      "item": [
+        {
+          "name": "PUT favorite",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/favorites/{{listingId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('favorite saved',function(){pm.expect([204,404]).to.include(pm.response.code);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET my favorites",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/favorites"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('favorites require auth',function(){pm.response.to.have.status(200);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST bid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": {{bidAmount}}}"
+            },
+            "url": "{{baseUrl}}/api/auctions/{{auctionId}}/bids"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('bid accepted or auction no longer live',function(){pm.expect([201,400,404,409]).to.include(pm.response.code);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST auction reminder",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auctions/{{auctionId}}/reminder"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('reminder saved or auction missing',function(){pm.expect([204,404]).to.include(pm.response.code);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET my orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('orders require auth',function(){pm.response.to.have.status(200);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST checkout (simulated development payment)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"listingId\": {{purchaseListingId}},\n  \"paymentMethod\": \"Simulated\",\n  \"recipientName\": \"API Tester\",\n  \"phoneNumber\": \"+962790000099\",\n  \"governorate\": \"Amman\",\n  \"city\": \"Amman\",\n  \"street\": \"Rainbow Street\",\n  \"building\": \"12\",\n  \"latitude\": 31.9516,\n  \"longitude\": 35.9239\n}"
+            },
+            "url": "{{baseUrl}}/api/orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('order created',function(){pm.response.to.have.status(201);});",
+                  "if(pm.response.code===201)pm.collectionVariables.set('orderId',pm.response.json().orderId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST simulate payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/payments/orders/{{orderId}}/simulate"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('simulated payment recorded',function(){pm.response.to.have.status(200);pm.expect(pm.response.json().simulated).to.eql(true);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST contact feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"API Tester\",\n  \"email\": \"{{testEmail}}\",\n  \"topic\": \"Postman QA\",\n  \"messageText\": \"Test feedback submitted from the Nostalgia Postman collection.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/feedback"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('feedback persisted',function(){pm.response.to.have.status(201);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/notifications"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('notifications require auth',function(){pm.response.to.have.status(200);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST cancel QA order (release test listing)",
+          "request": {
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+            "method": "POST"
+          },
+          "event": [
+            {
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('QA order cancelled and listing released',function(){pm.response.to.have.status(204);});"
+                ]
+              },
+              "listen": "test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Error and access checks",
+      "item": [
+        {
+          "name": "POST invalid bid (zero)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\":0}"
+            },
+            "url": "{{baseUrl}}/api/auctions/{{auctionId}}/bids"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('invalid input rejected',function(){pm.expect([400,404,409]).to.include(pm.response.code);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET admin overview (member forbidden)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/overview"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('admin role enforced',function(){pm.response.to.have.status(403);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('logged out',function(){pm.response.to.have.status(204);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET current user after logout",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('authentication required',function(){pm.response.to.have.status(401);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

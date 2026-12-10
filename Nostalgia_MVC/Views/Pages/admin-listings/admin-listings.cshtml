@@ -1,0 +1,34 @@
+@{ Layout = null; }
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/legacy/admin-listings/">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/admin-guard.js"></script>
+    <title>Listings | Nostalgia Admin</title>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../navbar/navbar.css">
+    <link rel="stylesheet" href="../shared/dashboard.css">
+    <link rel="stylesheet" href="../shared/admin-section.css">
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="dash admin-section-page" data-admin-section="listings">
+        <header class="dash-head">
+            <div><p class="dash-eyebrow">Administration</p><h1 class="dash-title">Listings</h1><p class="dash-sub">Review marketplace inventory and listing quality.</p></div>
+            <div class="dash-actions"><span class="live-pill"><span class="live-dot"></span>Demo overview</span></div>
+        </header>
+        <section class="grid" data-admin-kpis></section>
+        <section class="grid" data-admin-content></section>
+    </main>
+    <div id="admin-toast-stack" aria-live="polite"></div>
+    <script src="../navbar/navbar.js?v=15"></script>
+    <script src="../shared/charts.js" defer></script>
+    <script src="../shared/api.js"></script>
+    <script src="../shared/admin-sections.js?v=4" defer></script>
+    <script src="../shared/motion.js" defer></script>
+</body>
+</html>
