@@ -57,8 +57,8 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         var userId = UserId;
         if (direction is not null && direction is not ("buying" or "selling")) return BadRequest(new { message = "Direction must be buying or selling." });
         var query = db.Orders.AsNoTracking().Where(o => direction == "buying" ? o.BuyerId == userId : direction == "selling" ? o.SellerId == userId : o.BuyerId == userId || o.SellerId == userId);
-        var rows = await query.OrderByDescending(o => o.CreatedAt).Select(o => new { o.OrderId, o.OrderNumber, o.BuyerId, o.SellerId, o.ListingId, listingTitle = o.Listing.Title, title = o.Listing.Title, status = o.Status, buyerCanCancel = o.BuyerId == userId && (o.Status == "Order Confirmed" || o.Status == "Awaiting Payment") && (o.Delivery == null || o.Delivery.PickupDetails == null), deliveryStatus = o.SellerId == userId && o.Delivery != null ? o.Delivery.Status : null, assignedCourierName = o.SellerId == userId && o.Delivery != null && o.Delivery.Courier != null ? o.Delivery.Courier.FirstName + " " + o.Delivery.Courier.LastName : null, buyerConfirmedDelivery = o.Status == "Completed", o.ItemPrice, o.DeliveryFee, o.TotalAmount, o.CurrencyCode, o.CreatedAt, imageUrl = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), sellerNetAmount = o.SellerAmount, payoutStatus = o.Payment == null ? "Pending" : o.Payment.SellerPayoutStatus, sellerName = o.Seller.FirstName + " " + o.Seller.LastName, buyerName = o.SellerId == userId ? "Nostalgia buyer" : o.Buyer.FirstName + " " + o.Buyer.LastName, city = o.BuyerId == userId && o.Delivery != null ? o.Delivery.City : "", auctionId = o.Listing.Auction == null ? (int?)null : o.Listing.Auction.AuctionId, paymentStatus = o.BuyerId == userId ? o.Payment == null ? "Pending" : o.Payment.PaymentStatus : null, refundAmount = o.BuyerId == userId && o.Payment != null ? o.Payment.RefundAmount : (decimal?)null, refundStatus = o.BuyerId == userId && o.Payment != null ? o.Payment.RefundStatus : null, paymentMethod = o.BuyerId == userId && o.Payment != null ? o.Payment.PaymentMethod : "" }).ToListAsync();
-        return Ok(rows.Select(o => new { id = o.OrderId, orderId = o.OrderId, o.OrderNumber, o.BuyerId, o.SellerId, o.ListingId, o.listingTitle, o.title, o.status, o.buyerCanCancel, o.deliveryStatus, o.assignedCourierName, o.buyerConfirmedDelivery, itemAmount = o.ItemPrice, o.ItemPrice, o.DeliveryFee, o.TotalAmount, o.CurrencyCode, o.CreatedAt, o.imageUrl, o.sellerNetAmount, o.payoutStatus, o.sellerName, o.buyerName, o.city, o.auctionId, o.paymentStatus, o.refundAmount, o.refundStatus, o.paymentMethod }));
+        var rows = await query.OrderByDescending(o => o.CreatedAt).Select(o => new { o.OrderId, o.OrderNumber, o.BuyerId, o.SellerId, o.ListingId, listingTitle = o.Listing.Title, title = o.Listing.Title, status = o.Status, buyerCanCancel = o.BuyerId == userId && (o.Status == "Order Confirmed" || o.Status == "Awaiting Payment") && (o.Delivery == null || o.Delivery.PickupDetails == null), deliveryStatus = o.SellerId == userId && o.Delivery != null ? o.Delivery.Status : null, assignedCourierName = o.SellerId == userId && o.Delivery != null && o.Delivery.Courier != null ? o.Delivery.Courier.FirstName + " " + o.Delivery.Courier.LastName : null, buyerConfirmedDelivery = o.Status == "Completed", hasReview = o.BuyerId == userId && o.Review != null, o.ItemPrice, o.DeliveryFee, o.TotalAmount, o.CurrencyCode, o.CreatedAt, imageUrl = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), sellerNetAmount = o.SellerAmount, payoutStatus = o.Payment == null ? "Pending" : o.Payment.SellerPayoutStatus, sellerName = o.Seller.FirstName + " " + o.Seller.LastName, buyerName = o.SellerId == userId ? "Nostalgia buyer" : o.Buyer.FirstName + " " + o.Buyer.LastName, city = o.BuyerId == userId && o.Delivery != null ? o.Delivery.City : "", auctionId = o.Listing.Auction == null ? (int?)null : o.Listing.Auction.AuctionId, paymentStatus = o.BuyerId == userId ? o.Payment == null ? "Pending" : o.Payment.PaymentMethod == "Cash on Delivery" && o.Delivery != null && o.Delivery.CashCollectedAt != null ? "Paid" : o.Payment.PaymentStatus : null, refundAmount = o.BuyerId == userId && o.Payment != null ? o.Payment.RefundAmount : (decimal?)null, refundStatus = o.BuyerId == userId && o.Payment != null ? o.Payment.RefundStatus : null, paymentMethod = o.BuyerId == userId && o.Payment != null ? o.Payment.PaymentMethod : "" }).ToListAsync();
+        return Ok(rows.Select(o => new { id = o.OrderId, orderId = o.OrderId, o.OrderNumber, o.BuyerId, o.SellerId, o.ListingId, o.listingTitle, o.title, o.status, o.buyerCanCancel, o.deliveryStatus, o.assignedCourierName, o.buyerConfirmedDelivery, o.hasReview, itemAmount = o.ItemPrice, o.ItemPrice, o.DeliveryFee, o.TotalAmount, o.CurrencyCode, o.CreatedAt, o.imageUrl, o.sellerNetAmount, o.payoutStatus, o.sellerName, o.buyerName, o.city, o.auctionId, o.paymentStatus, o.refundAmount, o.refundStatus, o.paymentMethod }));
     }
 
     [HttpGet("~/api/users/me/orders/analytics")]
@@ -81,19 +81,28 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         var order = await db.Orders.AsNoTracking().Where(o => o.OrderId == id && (o.BuyerId == userId || o.SellerId == userId)).Select(o => new
         {
             id = o.OrderId, orderId = o.OrderId, o.OrderNumber, o.BuyerId, o.SellerId, o.ListingId,
+            isBuyer = o.BuyerId == userId,
+            hasReview = o.BuyerId == userId && o.Review != null,
             listing = new { id = o.ListingId, title = o.Listing.Title, imageUrl = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), itemCondition = o.Listing.ItemCondition, location = o.Listing.ItemLocation, listingType = o.Listing.ListingType },
             listingTitle = o.Listing.Title, title = o.Listing.Title, sellerName = o.Seller.FirstName + " " + o.Seller.LastName,
             buyerName = o.SellerId == userId ? "Nostalgia buyer" : o.Buyer.FirstName + " " + o.Buyer.LastName,
             sellerEmail = o.SellerId == userId ? o.Seller.Email : null, buyerEmail = o.BuyerId == userId ? o.Buyer.Email : null,
-            o.Status, itemAmount = o.ItemPrice, itemPrice = o.ItemPrice, o.DeliveryFee, o.TotalAmount, o.CurrencyCode, o.CreatedAt,
-            paymentStatus = o.BuyerId == userId ? o.Payment == null ? "Pending" : o.Payment.PaymentStatus : null,
+            o.Status, itemAmount = o.ItemPrice, itemPrice = o.ItemPrice, o.DiscountAmount, o.CouponCode, o.DeliveryFee, o.TotalAmount, o.CurrencyCode, o.CreatedAt,
+            paymentStatus = o.BuyerId == userId ? o.Payment == null ? "Pending"
+                : o.Payment.PaymentMethod == "Cash on Delivery" && o.Delivery != null && o.Delivery.CashCollectedAt != null
+                    ? "Paid" : o.Payment.PaymentStatus : null,
             paymentMethod = o.BuyerId == userId && o.Payment != null ? o.Payment.PaymentMethod : null,
+            cashCollected = o.BuyerId == userId && o.Delivery != null && o.Delivery.CashCollectedAt != null,
             payoutStatus = o.SellerId == userId && o.Payment != null ? o.Payment.SellerPayoutStatus : null,
             delivery = o.BuyerId == userId && o.Delivery != null ? new { name = o.Delivery.RecipientName, recipientName = o.Delivery.RecipientName, phone = o.Delivery.PhoneNumber, o.Delivery.Governorate, o.Delivery.City, o.Delivery.Street, o.Delivery.Building, o.Delivery.Unit, notes = o.Delivery.DeliveryNotes, latitude = o.Delivery.Latitude, longitude = o.Delivery.Longitude, status = o.Delivery.Status } : null,
             trackingEvents = o.TrackingEvents.OrderBy(e => e.EventAt).Select(e => new { e.Status, e.Description, eventAt = e.EventAt, e.Location }),
             auctionId = o.Listing.Auction == null ? (int?)null : o.Listing.Auction.AuctionId,
             estimatedDelivery = (DateTime?)null, trackingNumber = (string?)null, sellerVerified = false, sellerAvatarUrl = o.Seller.ProfilePhoto,
-            buyerConfirmedDelivery = o.Status == "Completed"
+            buyerConfirmedDelivery = o.Status == "Completed",
+            buyerCanConfirmDelivery = o.BuyerId == userId && o.Delivery != null
+                && ((o.Delivery.CourierId != null && o.Status == "Delivered Awaiting Buyer"
+                    && o.Delivery.Status == "Delivered Awaiting Buyer" && o.Delivery.DeliveredAt != null)
+                    || (o.Delivery.CourierId == null && o.Status == "Delivered"))
         }).SingleOrDefaultAsync();
         return order is null ? NotFound() : Ok(order);
     }
@@ -110,8 +119,17 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         [Required, MaxLength(80)] string Governorate, [Required, MaxLength(100)] string City, [Required, MaxLength(200)] string Street,
         [Required, MaxLength(80)] string Building, [MaxLength(80)] string? Unit, [MaxLength(500)] string? Notes,
         [Range(-90, 90)] decimal Latitude, [Range(-180, 180)] decimal Longitude);
-    public sealed record CreateOrderInput(int? ListingId, int? AuctionId, [Required] AddressInput Delivery, [Required] string PaymentMethod);
-    public sealed record QuoteInput(int? ListingId, int? AuctionId, [Range(-90, 90)] decimal? Latitude, [Range(-180, 180)] decimal? Longitude);
+    public sealed record CreateOrderInput(int? ListingId, int? AuctionId, [Required] AddressInput Delivery, [Required] string PaymentMethod, string? CouponCode = null);
+    public sealed record QuoteInput(int? ListingId, int? AuctionId, [Range(-90, 90)] decimal? Latitude, [Range(-180, 180)] decimal? Longitude, string? CouponCode = null);
+
+    private Task<int?> ExistingBuyerOrder(int? listingId, int? auctionId, int buyerId)
+    {
+        if (buyerId <= 0 || listingId.HasValue == auctionId.HasValue) return Task.FromResult<int?>(null);
+        return db.Orders.Where(o => o.BuyerId == buyerId && o.Status != "Cancelled"
+            && (listingId.HasValue ? o.ListingId == listingId.Value :
+                o.Listing.Auction != null && o.Listing.Auction.AuctionId == auctionId!.Value))
+            .Select(o => (int?)o.OrderId).FirstOrDefaultAsync();
+    }
 
     private async Task<(Listing? Listing, Auction? Auction, decimal Amount, string? Error)> ResolveProduct(int? listingId, int? auctionId, int userId)
     {
@@ -121,9 +139,14 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
             var auction = await db.Auctions.Include(a => a.Listing).Include(a => a.Bids).SingleOrDefaultAsync(a => a.AuctionId == auctionId.Value);
             if (auction is null) return (null, null, 0, "Auction not found.");
             if (auction.CurrencyCode != Currency || auction.Listing.CurrencyCode != Currency) return (null, auction, 0, "All marketplace prices must use JOD.");
-            if (auction.EndsAt > DateTime.UtcNow || auction.StartsAt > DateTime.UtcNow || auction.Status is not ("active" or "live")) return (null, auction, 0, "This auction is not ready for checkout.");
-            var winner = auction.Bids.OrderByDescending(b => b.BidAmount).ThenBy(b => b.BidTime).FirstOrDefault();
-            if (winner is null || winner.BidderId != userId) return (null, auction, 0, "Only the winning bidder can check out this auction.");
+            if (auction.Status != "ended" || auction.ClosedAt is null || auction.WinnerUserId is null)
+                return (null, auction, 0, "This auction has not been closed with a winner.");
+            if (auction.WinnerUserId != userId || auction.Listing.SellerId == userId)
+                return (null, auction, 0, "Only the winning bidder can check out this auction.");
+            var winner = auction.Bids.Where(b => b.BidderId == userId).OrderByDescending(b => b.BidAmount).FirstOrDefault();
+            if (winner is null) return (null, auction, 0, "The winning bid could not be found.");
+            if (await db.Orders.AnyAsync(o => o.ListingId == auction.ListingId && o.Status != "Cancelled"))
+                return (null, auction, 0, "This auction already has an active order.");
             return (auction.Listing, auction, winner.BidAmount, null);
         }
         var listing = await db.Listings.SingleOrDefaultAsync(l => l.ListingId == listingId);
@@ -135,16 +158,32 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         return (listing, null, listing.Price.Value, null);
     }
 
+    private (string? Code, decimal Discount, string? Error) CalculateCoupon(string? code, decimal amount, bool isAuction)
+    {
+        if (string.IsNullOrWhiteSpace(code)) return (null, 0, null);
+        var normalized = code.Trim().ToUpperInvariant();
+        if (normalized.Length > 40 || normalized.Any(c => !char.IsAsciiLetterOrDigit(c)))
+            return (null, 0, "Enter a valid coupon code.");
+        if (isAuction) return (null, 0, "Coupons do not apply to auction bids.");
+        var percent = configuration.GetValue<decimal?>("Checkout:Coupons:" + normalized);
+        if (percent is null || percent <= 0 || percent > 100)
+            return (null, 0, "This coupon is invalid or unavailable.");
+        return (normalized, decimal.Round(amount * percent.Value / 100m, 2, MidpointRounding.AwayFromZero), null);
+    }
     [AllowAnonymous, HttpPost("~/api/checkout/quote")]
     public async Task<IActionResult> Quote(QuoteInput input)
     {
         if (input.Latitude.HasValue != input.Longitude.HasValue) return BadRequest(new { message = "Choose a complete delivery location to calculate the delivery fee." });
         var userId = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
+        var existing = await ExistingBuyerOrder(input.ListingId, input.AuctionId, userId);
+        if (existing.HasValue) return Conflict(new { message = "You already have an order for this item.", existingOrderId = existing.Value });
         var resolved = await ResolveProduct(input.ListingId, input.AuctionId, userId);
         if (resolved.Error is not null) return Conflict(new { message = resolved.Error });
         decimal? fee = input.Latitude.HasValue ? CalculateDeliveryFee(input.Latitude.Value, input.Longitude!.Value) : null;
-        decimal? total = fee.HasValue ? resolved.Amount + fee.Value : null;
-        return Ok(new { itemAmount = resolved.Amount, deliveryFee = fee, totalAmount = total, currencyCode = Currency });
+        var coupon = CalculateCoupon(input.CouponCode, resolved.Amount, input.AuctionId.HasValue);
+        if (coupon.Error is not null) return BadRequest(new { message = coupon.Error });
+        decimal? total = fee.HasValue ? resolved.Amount - coupon.Discount + fee.Value : null;
+        return Ok(new { itemAmount = resolved.Amount, discountAmount = coupon.Discount, couponCode = coupon.Code, deliveryFee = fee, totalAmount = total, currencyCode = Currency });
     }
 
     [HttpPost]
@@ -152,23 +191,32 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
     {
         var buyerId = UserId; var address = input.Delivery;
         if (address.Latitude is < -90 or > 90 || address.Longitude is < -180 or > 180) return BadRequest(new { message = "Choose a valid delivery location." });
-        var paymentMethod = input.PaymentMethod switch { "CashOnDelivery" or "Cash on Delivery" => "Cash on Delivery", "Card" => "Card", "ApplePay" => "Apple Pay", _ => null };
+        var paymentMethod = input.PaymentMethod switch { "CashOnDelivery" or "Cash on Delivery" => "Cash on Delivery", "JoPaccDemo" => "JoPACC Demo", "Card" => "Card", "ApplePay" => "Apple Pay", _ => null };
         if (paymentMethod is null) return BadRequest(new { message = "Choose a supported payment method." });
-        if (paymentMethod != "Cash on Delivery") return StatusCode(StatusCodes.Status501NotImplemented, new { message = "Online payments are not connected yet. Choose cash on delivery; no card payment or order was created." });
+        if (paymentMethod == "JoPACC Demo" && !configuration.GetValue<bool>("JoPacc:DemoEnabled"))
+            return Conflict(new { message = "JoPACC demo payments are disabled." });
+        if (paymentMethod is "Card" or "Apple Pay") return StatusCode(StatusCodes.Status501NotImplemented, new { message = "This payment method is not connected." });
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        var existing = await ExistingBuyerOrder(input.ListingId, input.AuctionId, buyerId);
+        if (existing.HasValue) return Ok(new { id = existing.Value, orderId = existing.Value });
         var resolved = await ResolveProduct(input.ListingId, input.AuctionId, buyerId);
         if (resolved.Error is not null || resolved.Listing is null) return Conflict(new { message = resolved.Error ?? "The item could not be loaded." });
+        var coupon = CalculateCoupon(input.CouponCode, resolved.Amount, input.AuctionId.HasValue);
+        if (coupon.Error is not null) return BadRequest(new { message = coupon.Error });
         var listing = resolved.Listing; var now = DateTime.UtcNow; var fee = CalculateDeliveryFee(address.Latitude, address.Longitude); var amount = resolved.Amount; var commission = decimal.Round(amount * 0.05m, 2);
-        var order = new Order { OrderNumber = $"NOS-{now:yyyyMMdd}-{Guid.NewGuid():N}"[..24], BuyerId = buyerId, SellerId = listing.SellerId, ListingId = listing.ListingId, Status = paymentMethod == "Cash on Delivery" ? "Order Confirmed" : "Awaiting Payment", ItemPrice = amount, DeliveryFee = fee, CommissionAmount = commission, SellerAmount = amount - commission, TotalAmount = amount + fee, CurrencyCode = Currency, CreatedAt = now };
+        if (paymentMethod == "JoPACC Demo" && amount - coupon.Discount + fee > 10000m)
+            return BadRequest(new { message = "CliQ payments cannot exceed 10,000 JOD per transaction." });
+        var order = new Order { OrderNumber = $"NOS-{now:yyyyMMdd}-{Guid.NewGuid():N}"[..24], BuyerId = buyerId, SellerId = listing.SellerId, ListingId = listing.ListingId, Status = paymentMethod == "Cash on Delivery" ? "Order Confirmed" : "Awaiting Payment", ItemPrice = amount, DiscountAmount = coupon.Discount, CouponCode = coupon.Code, DeliveryFee = fee, CommissionAmount = commission, SellerAmount = amount - commission, TotalAmount = amount - coupon.Discount + fee, CurrencyCode = Currency, CreatedAt = now };
         order.Payment = new Payment { PaymentMethod = paymentMethod, PaymentStatus = "Pending", Amount = order.TotalAmount, CurrencyCode = Currency, SellerPayoutStatus = "Pending" };
         order.Delivery = new Delivery { RecipientName = address.Name.Trim(), PhoneNumber = address.Phone.Trim(), Governorate = address.Governorate.Trim(), City = address.City.Trim(), Street = address.Street.Trim(), Building = address.Building.Trim(), Unit = address.Unit?.Trim(), DeliveryNotes = address.Notes?.Trim(), Latitude = address.Latitude, Longitude = address.Longitude, Status = "Pending" };
-        order.TrackingEvents.Add(new OrderTrackingEvent { Status = order.Status, Description = "The order was placed.", EventAt = now, RecordedByUserId = buyerId });
+        order.TrackingEvents.Add(new OrderTrackingEvent { Status = order.Status, Description = paymentMethod == "Cash on Delivery" ? "The order was placed." : "Awaiting payment confirmation.", EventAt = now, RecordedByUserId = buyerId });
         db.Orders.Add(order);
-        if (resolved.Auction is not null) { var winner = await db.Bids.Where(b => b.AuctionId == resolved.Auction.AuctionId).OrderByDescending(b => b.BidAmount).ThenBy(b => b.BidTime).FirstAsync(); resolved.Auction.WinnerUserId = winner.BidderId; resolved.Auction.ClosedAt = now; resolved.Auction.Status = "ended"; }
         await db.SaveChangesAsync();
-        db.Notifications.AddRange(new Notification { UserId = order.SellerId, Category = "selling", NotificationType = "seller_order_received", Title = "New Order Received", Body = $"Your listing ‘{listing.Title}’ has been ordered. Please prepare it for pickup.", OrderId = order.OrderId }, new Notification { UserId = buyerId, Category = "orders", NotificationType = "order_confirmed", Title = "Order Confirmed", Body = $"Your order #{order.OrderNumber} has been placed.", OrderId = order.OrderId });
+        if (paymentMethod == "Cash on Delivery")
+            db.Notifications.Add(new Notification { UserId = order.SellerId, Category = "selling", NotificationType = "seller_order_received", Title = "New Order Received", Body = $"Your listing ‘{listing.Title}’ has been ordered. Please prepare it for pickup.", OrderId = order.OrderId });
+        db.Notifications.Add(new Notification { UserId = buyerId, Category = "orders", NotificationType = "order_confirmed", Title = paymentMethod == "Cash on Delivery" ? "Order Confirmed" : "Payment pending", Body = $"Your order #{order.OrderNumber} has been placed.", OrderId = order.OrderId });
         await db.SaveChangesAsync(); await tx.CommitAsync();
-        return CreatedAtAction(nameof(Get), new { id = order.OrderId }, new { id = order.OrderId, orderId = order.OrderId, order.OrderNumber, itemAmount = order.ItemPrice, order.DeliveryFee, order.TotalAmount, order.CurrencyCode, order.Status, paymentStatus = order.Payment.PaymentStatus });
+        return CreatedAtAction(nameof(Get), new { id = order.OrderId }, new { id = order.OrderId, orderId = order.OrderId, order.OrderNumber, itemAmount = order.ItemPrice, order.DiscountAmount, order.CouponCode, order.DeliveryFee, order.TotalAmount, order.CurrencyCode, order.Status, paymentStatus = order.Payment.PaymentStatus });
     }
 
     [HttpPost("{id:int}/cancellation"), HttpPost("{id:int}/cancel")]
@@ -266,7 +314,7 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
             if (order.Status != "Delivered Awaiting Buyer" || order.Delivery.Status != "Delivered Awaiting Buyer" || order.Delivery.DeliveredAt is null)
                 return Conflict(new { message = "The Courier must confirm delivery before you can confirm receipt." });
         }
-        else if (order.Status is not ("Delivered" or "Shipped" or "Out for delivery")) return Conflict(new { message = "Only delivered orders can be confirmed as received." });
+        else if (order.Status != "Delivered") return Conflict(new { message = "Only delivered orders can be confirmed as received." });
         order.Status = "Completed";
         if (order.Delivery is not null) { order.Delivery.Status = "Completed"; order.Delivery.BuyerConfirmedAt = DateTime.UtcNow; }
         if (order.Payment?.PaymentMethod == "Cash on Delivery" && order.Delivery?.CourierId is not null)
@@ -336,3 +384,5 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         return NoContent();
     }
 }
+
+

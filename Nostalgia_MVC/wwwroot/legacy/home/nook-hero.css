@@ -1,0 +1,59 @@
+/* The reading nook belongs to the homepage category showcase. */
+.home-page .home > .home-category-showcase {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    overflow: hidden;
+    padding: clamp(35px, 5vw, 90px) 0 28px;
+    background: #e9cbb5;
+}
+.home-page .home-category-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #efd5c0 0%, #efd5c0e8 25%, #efd5c033 52%, transparent 72%),
+        url("reading-nook-hero.webp") right center / cover no-repeat;
+}
+.home-category-showcase .category-showcase-intro {
+    width: min(81%, 1400px);
+    margin: 0 auto clamp(28px, 4vw, 65px);
+    color: #2d1914;
+}
+.home-category-showcase .nook-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 18px; color: #764638;
+    font: 700 clamp(11px, .85vw, 15px)/1.4 var(--font-body), sans-serif;
+    letter-spacing: .18em; text-transform: uppercase;
+}
+.home-category-showcase .nook-eyebrow::before,
+.home-category-showcase .nook-eyebrow::after { content: ""; width: 28px; height: 1px; background: #946352; }
+.home-category-showcase .category-showcase-intro h2 {
+    margin: 0; color: #2d1914;
+    font: 400 clamp(44px, 5.2vw, 94px)/.98 var(--font-heading), Georgia, serif;
+    letter-spacing: -.035em;
+}
+:root body.home-page .home-category-showcase .category-showcase-intro h2 em { color: #792e2d; font-weight: 400; }
+.home-category-showcase .nook-description {
+    margin: 20px 0 0; color: #60483c;
+    font: 400 clamp(15px, 1.3vw, 23px)/1.45 var(--font-body), sans-serif;
+}
+.home-category-showcase .nook-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.home-category-showcase .nook-actions a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 13px 24px; border-radius: 999px; border: 1px solid #873c36;
+    font: 500 clamp(14px, 1.05vw, 18px)/1.2 var(--font-heading), Georgia, serif;
+    text-decoration: none;
+}
+.home-category-showcase .nook-actions .nook-primary { background: #782e2d; color: #fff5e9; }
+.home-category-showcase .nook-actions .nook-secondary { color: #782e2d; background: #f3d9c544; }
+.home-category-showcase .nook-actions a:hover { background: #552322; color: #fff5e9; }
+@media (max-width: 600px) {
+    .home-page .home-category-showcase::before {
+        background: linear-gradient(180deg, #efd5c0ed, #efd5c099 55%, #efd5c099), url("reading-nook-hero.webp") 65% center / cover no-repeat;
+    }
+    .home-category-showcase .category-showcase-intro { width: 90%; }
+    .home-category-showcase .category-showcase-intro h2 { font-size: clamp(40px, 10vw, 60px); }
+    .home-category-showcase .nook-desktop-break { display: none; }
+    .home-category-showcase .nook-actions a { padding: 11px 16px; }
+}

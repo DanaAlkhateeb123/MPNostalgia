@@ -93,3 +93,28 @@
 @media (max-width: 900px) { .admin-section-page [data-admin-kpis] > .kpi { grid-column: span 6; } }
 @media (max-width: 680px) { .admin-section-page { width: min(100% - 24px, 1440px); padding-top: 24px; } .admin-section-page [data-admin-kpis] > .kpi { grid-column: span 12; } .admin-auction-grid, .admin-settings-grid { grid-template-columns: 1fr; } .admin-settings-grid > .admin-setting-panel, .admin-settings-grid > .admin-save-row { grid-column: 1; } .admin-settings-grid > .admin-setting-panel { padding: 18px 16px; } .admin-auction-stats { gap: 4px; } .admin-table-tools { width: 100%; } .admin-table-tools .search { min-width: 100%; } }
 @media (max-width: 560px) { .admin-listing-dialog-inner { padding: 22px 17px; } .admin-listing-facts { grid-template-columns: 1fr; } .admin-listing-actions { justify-content: stretch; } .admin-listing-actions button { flex: 1; } }
+
+.admin-feedback-tabs {
+    display: flex;
+    gap: .5rem;
+    border-bottom: 1px solid #dfd1c4;
+    margin: 1rem 0 1.25rem;
+}
+.admin-feedback-tabs button {
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: #77665d;
+    padding: .75rem 1rem;
+    font: inherit;
+    cursor: pointer;
+}
+.admin-feedback-tabs button[aria-selected="true"] {
+    color: #432421;
+    border-bottom-color: #b89a62;
+    font-weight: 700;
+}
+.admin-feedback-tabs button:focus-visible {
+    outline: 2px solid #b89a62;
+    outline-offset: 2px;
+}

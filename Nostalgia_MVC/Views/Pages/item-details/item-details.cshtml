@@ -9,9 +9,12 @@
     <title>Marketplace item | Nostalgia Marketplace</title>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css">
-    <link rel="stylesheet" href="item-details.css?v=20261207-instant">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-brass1">
+    <link rel="stylesheet" href="item-details.css?v=20261222-layout">
+    <link rel="stylesheet" href="../shared/coupon-panel.css?v=2">
     <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js"></script>
 </head>
 <body>
     <div id="site-header"></div>
@@ -24,6 +27,24 @@
             <span class="current">Marketplace item</span>
         </nav>
 
+        <aside class="product-sidebar" aria-label="Browse products">
+            <details class="product-side-panel" open>
+                <summary>Categories</summary>
+                <nav class="product-side-categories" aria-label="Product categories">
+                    @foreach (var category in (IEnumerable<Nostalgia_MVC.Models.Category>)(ViewData["SidebarCategories"] ?? Array.Empty<Nostalgia_MVC.Models.Category>()))
+                    {
+                        var active = string.Equals(category.CategoryKey, ViewData["CurrentCategoryKey"] as string, StringComparison.OrdinalIgnoreCase);
+                        <a class="@(active ? "is-current" : "")" href="/legacy/categories/categories.html?category=@Uri.EscapeDataString(category.CategoryKey)#category-results" aria-current="@(active ? "true" : null)">@category.CategoryName</a>
+                    }
+                </nav>
+            </details>
+            <section class="product-side-panel" aria-labelledby="recent-side-title">
+                <h2 id="recent-side-title">Recently viewed products</h2>
+                <div class="product-side-recent" id="product-side-recent">
+                    <p class="recent-empty">Items you view will appear here.</p>
+                </div>
+            </section>
+        </aside>
         <div class="item-grid">
             <section class="gallery" aria-label="Product image">
                 <div class="gallery-frame">
@@ -46,6 +67,7 @@
                     </div>
                 </div>
 
+
                 <div class="seller-card card">
                     <div class="avatar seller-avatar" id="seller-avatar-fallback" aria-hidden="true">ZO</div>
                     <img class="avatar seller-avatar-image" id="seller-avatar-image" src="" alt="Seller" hidden>
@@ -62,7 +84,8 @@
                     </button>
                 </div>
 
-                <div class="specs card">
+                <div class="item-details-sections card">
+                <div class="specs">
                     <h2>Details</h2>
                     <dl>
                         <div><dt>Category</dt><dd id="detail-category">Electronics</dd></div>
@@ -73,9 +96,20 @@
                     </dl>
                 </div>
 
-                <div class="item-description card">
+                <div class="item-description">
                     <h2>Description</h2>
                     <p>Listing description will appear here.</p>
+                </div>
+                <section class="coupon-panel" aria-label="Discount coupon" hidden>
+                    <div class="coupon-heading"><span class="coupon-icon" aria-hidden="true">%</span><div><h2>Discount coupon</h2><p>Have a code? Apply it to your item price.</p></div></div>
+                    <form class="coupon-form">
+                        <label class="visually-hidden" for="item-coupon">Coupon code</label>
+                        <input id="item-coupon" class="coupon-input" type="text" maxlength="40" autocomplete="off" placeholder="Enter coupon code">
+                        <button class="coupon-apply" type="submit">Apply</button>
+                    </form>
+                    <p class="coupon-status" role="status" aria-live="polite"></p>
+                    <button class="coupon-remove" type="button" hidden>Remove coupon</button>
+                </section>
                 </div>
             </section>
         </div>
@@ -96,10 +130,11 @@
     <script id="initial-listing" type="application/json">@Html.Raw(ViewData["InitialListingJson"] ?? "null")</script>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js"></script>
-    <script src="item-details.js?v=20261207-instant" defer></script>
+    <script src="../shared/coupon-panel.js" defer></script>
+    <script src="product-sidebar.js?v=1" defer></script>
+    <script src="item-details.js?v=20261221-sidepanel" defer></script>
     <script src="../navbar/navbar.js?v=15"></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>
 </html>
-

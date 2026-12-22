@@ -154,3 +154,4 @@
     .cash-confirm-actions { flex-direction: column-reverse; }
     .cash-confirm-actions button { width: 100%; }
 }
+.pay-option[hidden] { display: none !important; }

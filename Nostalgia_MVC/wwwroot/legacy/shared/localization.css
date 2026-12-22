@@ -1,0 +1,24 @@
+.nostalgia-language-switch {
+    flex: 0 0 auto;
+    border: 1px solid #b89a62;
+    border-radius: 999px;
+    background: #f8f3eb;
+    color: #432421;
+    padding: 8px 13px;
+    font: 600 14px/1.3 "Segoe UI", Tahoma, Arial, sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.nostalgia-language-switch:focus-visible { outline: 2px solid #b89a62; outline-offset: 3px; }
+.nostalgia-language-floating { position: fixed; top: 16px; right: 16px; z-index: 50; }
+html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+html[dir="rtl"] :is(h1,h2,h3,h4,.eyebrow) { font-family: "Segoe UI", Tahoma, Arial, sans-serif; letter-spacing: normal; }
+html[dir="rtl"] :is(input[type="email"],input[type="password"],input[type="tel"],input[type="number"],input[type="url"]) { direction: ltr; text-align: left; }
+html[dir="rtl"] :is(.fb-card,.story-card,.hero-copy) { text-align: start; }
+.hero-title-arabic { display: none; }
+html[lang="ar"] .hero-title-english { display: none; }
+html[lang="ar"] .hero-title-arabic { display: block; }
+html[lang="ar"] .hero-title-arabic em { color: var(--color-accent-light); font-style: normal; }
+.language-arabic { display: none; }
+html[lang="ar"] .language-english { display: none; }
+html[lang="ar"] .language-arabic { display: inline; }

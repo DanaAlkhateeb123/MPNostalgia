@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!Number.isFinite(end)) end = now;
         var status = String(item.status || '').toLowerCase();
         var state = status.indexOf('complete') >= 0 || status === 'ended' || status === 'sold' || end <= now ? 'ended' : start > now ? 'upcoming' : 'live';
-        return { id: String(item.id || item.auctionId), title: item.title || item.listing && item.listing.title || 'Auction item', category: item.categoryName || item.category || 'Antiques', condition: item.itemCondition || item.condition || 'Used', price: Number(item.currentBid != null ? item.currentBid : item.price) || 0, startingPrice: Number(item.startingPrice) || 0, bids: Number(item.bidCount || item.bids) || 0, participants: Number(item.participantCount || item.participants) || 0, startsAt: start, endAt: end, state: state, group: state === 'ended' ? 'completed' : state === 'upcoming' ? 'upcoming' : end - Date.now() <= DAY ? 'ending' : 'live', image: item.imageUrl || item.image || '', images: item.images || [], description: item.description || '', location: item.itemLocation || item.location || '', material: item.material || '', seller: item.sellerName || item.seller || 'Nostalgia seller', userWinning: Boolean(item.currentUserWon || item.isCurrentUserWinner), userParticipating: Boolean(item.currentUserBid), userListing: true, bidHistory: item.recentBids || [] };
+        return { id: String(item.id || item.auctionId), title: item.title || item.listing && item.listing.title || 'Auction item', category: item.categoryName || item.category || 'Antiques', condition: item.itemCondition || item.condition || 'Used', increment: Number(item.minimumIncrement) || 10, price: Number(item.currentBid != null ? item.currentBid : item.price) || 0, startingPrice: Number(item.startingPrice) || 0, bids: Number(item.bidCount || item.bids) || 0, participants: Number(item.participantCount || item.participants) || 0, startsAt: start, endAt: end, state: state, group: state === 'ended' ? 'completed' : state === 'upcoming' ? 'upcoming' : end - Date.now() <= DAY ? 'ending' : 'live', image: item.imageUrl || item.image || '', images: item.images || [], description: item.description || '', location: item.itemLocation || item.location || '', material: item.material || '', seller: item.sellerName || item.seller || 'Nostalgia seller', userWinning: Boolean(item.userWinning || item.currentUserWon || item.isCurrentUserWinner), won: Boolean(item.currentUserWon || item.isCurrentUserWinner), userParticipating: Boolean(item.currentUserBid), userListing: true, bidHistory: item.recentBids || [] };
     }
     async function refreshAuctions() {
         var response = await window.NostalgiaAPI.auctions.list();
@@ -61,11 +61,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function completedCard(item, index) {
         return '<article class="auction-card" data-reveal="soft" style="--reveal-delay:' + (index * 65) + 'ms">' + imageMarkup(item, 'auction-card-image') +
-            '<div class="auction-card-body"><div class="auction-card-kicker"><span class="auction-card-category">' + escapeHtml(item.category) + '</span><span class="auction-sold-badge">' + icon('check') + ' Sold</span></div>' +
-            '<h3 class="auction-card-title">' + escapeHtml(item.title) + '</h3><div class="auction-card-divider"></div><div class="auction-card-bid-row"><div><span class="auction-card-bid-label">Final price</span><strong class="auction-card-bid">' + item.price + ' <small>JD</small></strong></div><span class="auction-card-activity"><b>' + item.bids + '</b> bids</span></div></div></article>';
+            '<div class="auction-card-body"><div class="auction-card-kicker"><span class="auction-card-category">' + escapeHtml(item.category) + '</span><span class="auction-sold-badge">' + icon('check') + (item.bids ? ' Ended' : ' No bids') + '</span></div>' +
+            '<h3 class="auction-card-title">' + escapeHtml(item.title) + '</h3><div class="auction-card-divider"></div><div class="auction-card-bid-row"><div><span class="auction-card-bid-label">Final price</span><strong class="auction-card-bid">' + item.price + ' <small>JD</small></strong></div><span class="auction-card-activity"><b>' + item.bids + '</b> bids</span></div>' + (item.won ? '<div class="auction-card-actions"><a class="auction-button auction-button-primary auction-card-action" href="../checkout-order-summary/checkout-order-summary.html?auction=' + encodeURIComponent(item.id) + '">Continue to checkout</a></div>' : '') + '</div></article>';
     }
     function render() {
-        var live = auctions.filter(function (item) { return item.group === 'live' && item.state === 'live'; });
+        // Ending-soon auctions are still live and must remain open for bidding.
+        var live = auctions.filter(function (item) { return item.state === 'live'; })
+            .sort(function (a, b) { return a.endAt - b.endAt; });
         var ending = getEndingSoonAuctions();
         var upcoming = auctions.filter(function (item) { return item.group === 'upcoming'; });
         var liveCount = document.querySelector('#auction-live-title .auction-count-badge');
@@ -93,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return auctions.filter(function (item) {
             var remaining = item.endAt - now;
             return item.state === 'live' && now >= (item.startsAt || 0) && remaining > 0 && remaining <= DAY;
-        });
+        }).sort(function (a, b) { return a.endAt - b.endAt; });
     }
     function updateTimers() {
         var now = Date.now();
@@ -121,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
             if (item.state === 'live' && now >= item.endAt) {
-                item.state = 'ended'; stateChanged = true;
+                item.state = 'ended'; stateChanged = true; window.setTimeout(function () { refreshAuctions().then(render).catch(function () {}); }, 11000);
             }
             var timerNodes = document.querySelectorAll('[data-auction-timer="' + item.id + '"]');
             timerNodes.forEach(function (node) {
@@ -134,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (endedCard) {
                         endedCard.classList.add('auction-ended');
                         endedCard.querySelectorAll('[data-open-bid]').forEach(function (button) {
-                            if (item.userWinning) {
+                            if (item.won) {
                                 var checkout = document.createElement('a');
                                 checkout.className = 'auction-button auction-button-primary auction-card-action';
                                 checkout.href = '../checkout-order-summary/checkout-order-summary.html?auction=' + encodeURIComponent(item.id);
@@ -146,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             }
                         });
                         var endedStatus = endedCard.querySelector('[data-auction-status]');
-                        if (endedStatus && item.userWinning) endedStatus.textContent = 'You won';
+                        if (endedStatus && item.won) endedStatus.textContent = 'You won';
                     }
                     return;
                 }
@@ -170,10 +172,10 @@ document.addEventListener('DOMContentLoaded', function () {
         returnFocus = opener;
         document.getElementById('auction-dialog-item').textContent = item.title;
         document.getElementById('auction-dialog-current').textContent = item.price + ' JD';
-        document.getElementById('auction-dialog-minimum').textContent = (item.price + 10) + ' JD';
-        bidInput.min = item.price + 10;
+        document.getElementById('auction-dialog-minimum').textContent = (item.price + item.increment) + ' JD';
+        bidInput.min = item.price + item.increment;
         bidInput.value = '';
-        bidInput.placeholder = String(item.price + 10);
+        bidInput.placeholder = String(item.price + item.increment);
         bidError.textContent = '';
         document.getElementById('auction-bid-success').hidden = true;
         document.getElementById('auction-submit-bid').hidden = false;
@@ -183,9 +185,10 @@ document.addEventListener('DOMContentLoaded', function () {
         document.body.classList.add('auction-modal-open');
         window.setTimeout(function () { bidInput.focus(); }, 0);
     }
-    function openDetails(id, opener) {
-        var item = auctions.find(function (auction) { return auction.id === id; });
+    async function openDetails(id, opener) {
+        var item = auctions.concat(completedAuctions).find(function (auction) { return auction.id === id; });
         if (!item) return;
+        try { item = normalizeAuction(await window.NostalgiaAPI.auctions.get(id)); } catch (_) { return; }
         var details = document.getElementById('auction-details-dialog');
         var now = Date.now();
         var start = item.startsAt ? window.NostalgiaTime.dateTime(item.startsAt) + ' · Jordan' : 'Already started';
@@ -257,7 +260,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 var sectionType = section.dataset.auctionSection;
                 section.hidden = filterValue !== 'all' && sectionType !== filterValue;
             });
-            if (filterValue !== 'all') document.getElementById('auction-live').scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            if (filterValue !== 'all') {
+                var selectedSection = document.querySelector('[data-auction-section="' + filterValue + '"]');
+                if (selectedSection) selectedSection.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            }
         });
     });
     document.querySelectorAll('[data-close-bid]').forEach(function (button) { button.addEventListener('click', closeBid); });
@@ -275,7 +281,7 @@ document.addEventListener('DOMContentLoaded', function () {
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!activeAuction || activeAuction.state !== 'live') return;
-        var value = Number(bidInput.value), minimum = activeAuction.price + 10;
+        var value = Number(bidInput.value), minimum = activeAuction.price + activeAuction.increment;
         if (!Number.isFinite(value) || value < minimum) {
             bidError.textContent = 'Your bid must be at least ' + minimum + ' JD.';
             bidInput.setAttribute('aria-invalid', 'true');
@@ -301,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-auction-participants="' + activeAuction.id + '"]').forEach(function (node) { node.textContent = activeAuction.participants; });
         document.querySelectorAll('[data-auction-status="' + activeAuction.id + '"]').forEach(function (node) { node.textContent = "You're winning"; });
         document.getElementById('auction-dialog-current').textContent = value + ' JD';
-        document.getElementById('auction-dialog-minimum').textContent = (value + 10) + ' JD';
+        document.getElementById('auction-dialog-minimum').textContent = (value + activeAuction.increment) + ' JD';
         document.getElementById('auction-success-amount').textContent = value + ' JD';
         document.getElementById('auction-bid-success').hidden = false;
         document.getElementById('auction-submit-bid').hidden = true;
@@ -315,6 +321,11 @@ document.addEventListener('DOMContentLoaded', function () {
         lastTick = now;
         updateTimers();
     }, 1000);
+    window.setInterval(function () { refreshAuctions().then(render).catch(function () {}); }, 30000);
     refreshAuctions().then(render).catch(function (error) { document.getElementById('auction-live-grid').textContent = error.message || 'Auctions could not be loaded.'; });
     window.addEventListener('nostalgia-auth-changed', function () { refreshAuctions().then(render).catch(function () {}); });
 });
+
+
+
+

@@ -14,8 +14,10 @@
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="feedback.css">
-    <link rel="stylesheet" href="../navbar/navbar.css">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-brass1">
     <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js"></script>
 </head>
 <body>
     <div id="site-header"></div>
@@ -25,7 +27,7 @@
             <section class="feedback-intro">
                 <div>
                     <p class="eyebrow">A note from you</p>
-                    <h1>Help us make<br class="desktop-only"> the experience<br class="desktop-only"> <em>better.</em></h1>
+                    <h1><span class="language-english" data-no-translate>Help us make<br class="desktop-only"> the experience<br class="desktop-only"> <em>better.</em></span><span class="language-arabic" data-no-translate>ساعدنا في تحسين<br>تجربة التسوق.</span></h1>
                     <p class="feedback-lead">Your perspective helps us shape a more thoughtful, useful place. Share what worked, what felt unclear, or what you would like to see next.</p>
                 </div>
                 <div class="feedback-privacy">
@@ -123,12 +125,10 @@
 
         </div>
     </main>
-    <script src="../shared/api.js"></script>
-    <script src="feedback.js" defer></script>
+    <script src="../shared/api.js?v=20261221-review-order"></script>
+    <script src="feedback.js?v=20261221-review-order" defer></script>
     <script src="../navbar/navbar.js?v=15"></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>
 </html>
-
-

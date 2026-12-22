@@ -1,0 +1,214 @@
+Nostalgia connects buyers and sellers through pre-loved items, everyday finds, and timeless antiques.|تجمع نوستالجيا البائعين والمشترين لبيع القطع المستعملة والمقتنيات اليومية والتحف الخالدة.
+Nostalgia gives pre-loved pieces, everyday finds and timeless antiques a place to begin again.|تمنح نوستالجيا القطع المستعملة والمقتنيات اليومية والتحف الخالدة فرصة لبداية جديدة.
+Nostalgia started with a simple thought: a piece does not lose its value when its first owner is ready to let it go. Sometimes, that is simply where its next story begins.|بدأت نوستالجيا بفكرة بسيطة وهي أن القطعة لا تفقد قيمتها عندما يستعد مالكها الأول للتخلي عنها. أحيانًا تبدأ من هنا حكايتها التالية.
+Vintage finds|مقتنيات من الماضي
+Create Courier accounts and manage their active status.|أنشئ حسابات المندوبين وأدر حالة تفعيلها.
+Create Courier account|إنشاء حساب مندوب
+Courier accounts|حسابات المندوبين
+Account access is separate from a Courier’s availability for deliveries.|تفعيل الحساب مستقل عن حالة توفر المندوب للتوصيل.
+Loading couriers…|جارٍ تحميل المندوبين…
+Add a Courier|إضافة مندوب
+DELIVERY TEAM|فريق التوصيل
+Courier team|فريق التوصيل
+Everything happening across the marketplace and the Antique & Vintage auctions — in one calm place.|تابع نشاط السوق ومزادات التحف والمقتنيات القديمة من مكان واحد.
+Antique & Vintage — ending soonest first|التحف والمقتنيات القديمة — الأقرب انتهاءً أولًا
+See the item price and delivery fee before placing your order. Cash on delivery is available.|اطّلع على سعر القطعة ورسوم التوصيل قبل تقديم طلبك. الدفع عند الاستلام متاح.
+A buyer can cancel an unpaid order before it ships. Paid or shipped orders cannot be cancelled through the current order flow. Contact support if something needs attention.|يمكن للمشتري إلغاء الطلب غير المدفوع قبل شحنه. لا يمكن إلغاء الطلبات المدفوعة أو المشحونة من صفحة الطلبات الحالية. تواصل مع الدعم عند الحاجة.
+Your auction order is confirmed. The seller will coordinate delivery through Nostalgia.|تم تأكيد طلب المزاد. سينسق البائع التوصيل عبر نوستالجيا.
+Order payment|دفع الطلب
+List your item|أضف إعلان قطعتك
+Discover & buy|اكتشف واشترِ
+Seller prepares the item|يجهّز البائع القطعة
+Keep the order organized|تابع تفاصيل الطلب
+Support when needed|الدعم عند الحاجة
+Cash on delivery is available now. Online card payments and seller payout processing are planned for a later update.|الدفع عند الاستلام متاح حاليًا. من المخطط إضافة الدفع بالبطاقة وتحويل مستحقات البائع لاحقًا.
+AI-Assisted Discovery|الاكتشاف بمساعدة الذكاء الاصطناعي
+Product classification, price suggestions and antique identification are planned for a later update.|تصنيف المنتجات واقتراح الأسعار والتعرف على التحف ميزات مخطط لها لاحقًا.
+From listing to payment|من الإعلان إلى الدفع
+Show antique gold necklace|عرض قلادة ذهبية أثرية
+Show engraved antique pocket watch|عرض ساعة جيب أثرية منقوشة
+Show hand-painted antique vase|عرض مزهرية أثرية مرسومة يدويًا
+Get Paid|استلم مستحقاتك
+10+ characters|10 أحرف على الأقل
+Temporary password|كلمة مرور مؤقتة
+Jordanian mobile number|رقم هاتف أردني
+No symbol is required.|لا يشترط استخدام رمز.
+At least 1 uppercase letter|حرف إنجليزي كبير واحد على الأقل
+At least 1 lowercase letter|حرف إنجليزي صغير واحد على الأقل
+At least 1 number|رقم واحد على الأقل
+At least 10 characters|10 أحرف على الأقل
+At least 3 different characters|3 أحرف مختلفة على الأقل
+Delivery offers|عروض التوصيل
+Active deliveries|عمليات التوصيل النشطة
+Courier|المندوب
+Couriers|المندوبون
+Courier Assigned|تم تعيين مندوب
+No Courier assigned|لم يُعيّن مندوب بعد
+Waiting for a Courier assignment|بانتظار تعيين مندوب
+Deliveries|عمليات التوصيل
+Available|متاح
+Busy|مشغول
+Pickup Scheduled|تم تنسيق الاستلام
+Out for Delivery|في الطريق إليك
+Delivered Awaiting Buyer|تم التوصيل بانتظار تأكيدك
+Buyer confirmation is still required.|نحتاج إلى تأكيدك لاستلام القطعة.
+Order Confirmed|تم تأكيد الطلب
+Order confirmed!|تم تأكيد طلبك!
+Order not placed|لم يتم تقديم الطلب
+Payment pending · awaiting confirmation|الدفع معلق بانتظار التأكيد
+Cash on Delivery|الدفع عند الاستلام
+Payment Status|حالة الدفع
+Payment Method|طريقة الدفع
+Delivery fee|رسوم التوصيل
+Shipping to|التوصيل إلى
+Leave feedback|أضف تقييمًا
+Receipt confirmed|تم تأكيد الاستلام
+I received my item|استلمت قطعتي
+Yes, I received it|نعم، استلمتها
+Report an issue|الإبلاغ عن مشكلة
+Please confirm that your item arrived in good condition. This will complete your order.|يرجى تأكيد وصول قطعتك بحالة جيدة لإكمال طلبك.
+Mark delivered|تأكيد التوصيل
+Order Summary|ملخص الطلب
+Order status|حالة الطلب
+Tracking history|سجل التتبع
+Order updates will appear here.|ستظهر تحديثات الطلب هنا.
+The order was placed.|تم تقديم الطلب.
+The seller saved pickup details. Pickup coordination is underway.|حفظ البائع تفاصيل الاستلام، ويجري تنسيقه الآن.
+Your item is on its way to you.|قطعتك في الطريق إليك.
+Your item has been delivered! Please confirm that you received it.|وصلت قطعتك! يرجى تأكيد استلامها.
+Please fill in the required address fields.|يرجى تعبئة حقول العنوان المطلوبة.
+Enter a valid Jordanian mobile number, e.g. 079 123 4567 or +962 79 123 4567.|أدخل رقم هاتف أردنيًا صحيحًا، مثل 079 123 4567 أو +962 79 123 4567.
+The number must start with 077, 078, or 079 (or the equivalent +962 format).|يجب أن يبدأ الرقم بـ 077 أو 078 أو 079 أو ما يعادلها بصيغة +962.
+No saved addresses yet.|لا توجد عناوين محفوظة بعد.
+Save this address for future orders|احفظ هذا العنوان للطلبات القادمة
+Save this address for future pickups|احفظ هذا العنوان لعمليات الاستلام القادمة
+Your session has ended. Sign in again to continue.|انتهت جلستك. سجّل الدخول مجددًا للمتابعة.
+This listing already has an active order.|يوجد طلب نشط لهذه القطعة بالفعل.
+This auction is not accepting bids.|هذا المزاد لا يقبل مزايدات حاليًا.
+Sign in to continue|سجّل الدخول للمتابعة
+Create an account|إنشاء حساب
+No feedback matches your filters.|لا توجد تقييمات تطابق الفلاتر.
+No messages match your filters.|لا توجد رسائل تطابق الفلاتر.
+Removed from Favorites|أُزيلت من المفضلة
+This favorite won't last!|حفظ المفضلة مؤقت!
+You can save this piece again anytime.|يمكنك حفظ القطعة مجددًا في أي وقت.
+Sign in or register to save items for more than 7 days.|سجّل الدخول أو أنشئ حسابًا لحفظ القطع لأكثر من 7 أيام.
+No orders yet.|لا توجد طلبات بعد.
+No Courier assigned|لم يُعيّن مندوب بعد
+Feedback & contact messages|التقييمات ورسائل التواصل
+Contact messages|رسائل التواصل
+Buyer review|تقييم المشتري
+Marketplace review|تقييم السوق
+Contact Us & Support|التواصل والدعم
+Search for something special...|ابحث عن شيء مميز...
+Old Finds. New Stories|مقتنيات قديمة. حكايات جديدة.
+Main navigation|قائمة التنقل الرئيسية
+Switch to English|التبديل إلى الإنجليزية
+We couldn’t complete that|تعذر إكمال العملية
+All done|تمت العملية
+Please check this|يرجى التحقق
+A quick note|ملاحظة
+Please confirm|يرجى التأكيد
+Are you sure?|هل أنت متأكد؟
+Place Cash Order|تأكيد الطلب والدفع عند الاستلام
+Proceed to Payment|المتابعة للدفع
+Explore Every|استكشف كل
+Category|التصنيف
+CURATED COLLECTIONS|مجموعات مختارة بعناية
+English|English
+Nostalgia assistant|مساعد نوستالجيا
+Here to help with your shopping journey|هنا لمساعدتك في التسوق
+How does buying work?|كيف تتم عملية الشراء؟
+How can I sell an item?|كيف أبيع قطعة؟
+Helpful answers from AI. Order and account details remain private.|إجابات بمساعدة الذكاء الاصطناعي. تبقى تفاصيل طلباتك وحسابك خاصة.
+Ask Nostalgia|اسأل نوستالجيا
+Ask Nostalgia…|اسأل نوستالجيا…
+YOUR NOSTALGIA GUIDE|دليلك في نوستالجيا
+Open Nostalgia assistant|افتح مساعد نوستالجيا
+Dismiss welcome message|أغلق رسالة الترحيب
+Drag to move; click to chat|اسحب لتحريك المساعد واضغط لبدء المحادثة
+Submit Listing for Review|أرسل الإعلان للمراجعة
+From timeless antiques to everyday finds, discover pieces with a story, chosen for every space and style.|من التحف الخالدة إلى القطع اليومية، اكتشف قطعًا لها حكاية وتناسب كل مكان وأسلوب.
+Objects with a past|قطع لها تاريخ
+Rooms with history|أثاث يحكي حكاية
+The modern edit|مختارات عصرية
+Dressed in stories|أزياء لها حكايات
+View All Categories|عرض كل التصنيفات
+Featured listings|إعلانات مختارة
+View all listings|عرض كل الإعلانات
+Why Nostalgia|لماذا نوستالجيا
+A calmer, kinder way to|طريقة أبسط وأكثر ودًا
+buy and sell|للبيع والشراء
+Everything you need to find, sell and love pre-owned pieces with confidence.|كل ما تحتاجه لاكتشاف القطع المستعملة وبيعها واقتنائها بثقة.
+Reviewed listings|إعلانات خاضعة للمراجعة
+Every new listing is reviewed by an admin before it appears in the marketplace.|يراجع أحد المشرفين كل إعلان جديد قبل ظهوره في السوق.
+Clear order totals|إجمالي طلب واضح
+Clear item details|تفاصيل واضحة للقطعة
+Review each item's condition, description, location and photos before you order.|اطّلع على حالة كل قطعة ووصفها وموقعها وصورها قبل الطلب.
+Free to list|الإعلان مجاني
+List an item in minutes. Share the story, we handle the rest.|أضف إعلان قطعتك خلال دقائق وشارك حكايتها، ونتولى بقية الخطوات.
+A second life|حياة ثانية
+Every purchase keeps good things in use and out of landfill.|كل عملية شراء تساعد على استمرار استخدام القطع وتقليل الهدر.
+Coordinated pickup|استلام منسّق
+Order and pickup details stay connected so buyers and sellers can follow the next steps.|تبقى تفاصيل الطلب والاستلام مترابطة ليتمكن البائع والمشتري من متابعة الخطوات التالية.
+Your perspective helps us shape a more thoughtful, useful place. Share what worked, what felt unclear, or what you would like to see next.|يساعدنا رأيك في تحسين نوستالجيا. أخبرنا بما أعجبك وما كان غير واضح وما تود رؤيته مستقبلًا.
+We read every response. Your details stay private.|نقرأ كل رد ونحافظ على خصوصية بياناتك.
+Community feedback|آراء المجتمع
+Average rating from our members|متوسط تقييمات أعضائنا
+Share your experience|شارك تجربتك
+Just now|الآن
+New Order Received|تم استلام طلب جديد
+Your order is being prepared|طلبك قيد التجهيز
+Your item is on its way|قطعتك في الطريق إليك
+Confirm your delivery|أكد استلام طلبك
+New delivery offer|عرض توصيل جديد
+Delivery accepted|تم قبول التوصيل
+Courier assigned|تم تعيين مندوب
+Pickup verified|تم التحقق من الاستلام
+Order completed|اكتمل الطلب
+Delivery completed|اكتمل التوصيل
+You won the auction|فزت بالمزاد
+New bid on your auction|مزايدة جديدة على مزادك
+You have been outbid|تجاوزت مزايدة أخرى مزايدتك
+Listing approved|تمت الموافقة على الإعلان
+Changes requested for your listing|مطلوب تعديل إعلانك
+Listing rejected|تم رفض الإعلان
+Get in touch|تواصل معنا
+Nostalgia · Contact|نوستالجيا · التواصل
+Questions, ideas or a little help with your order? We'd love to hear from you.|لديك سؤال أو فكرة أو تحتاج مساعدة في طلبك؟ يسعدنا سماعك.
+Contact details|بيانات التواصل
+We can help with|يمكننا مساعدتك في
+Support & inquiries|الدعم والاستفسارات
+Complaints & issues|الشكاوى والمشكلات
+Ideas & suggestions|الأفكار والاقتراحات
+General questions|الأسئلة العامة
+Send a Message|أرسل رسالة
+Full Name|الاسم الكامل
+Email Address|البريد الإلكتروني
+Enter your name|أدخل اسمك
+Enter your email|أدخل بريدك الإلكتروني
+Select a topic|اختر الموضوع
+General Question|سؤال عام
+Complaint|شكوى
+Suggestion / Idea|اقتراح أو فكرة
+Technical Issue|مشكلة تقنية
+Your Message|رسالتك
+Write your message here...|اكتب رسالتك هنا...
+Send Message|إرسال الرسالة
+MESSAGE RECEIVED|تم استلام الرسالة
+Thank you for reaching out.|شكرًا لتواصلك معنا.
+Send another message|أرسل رسالة أخرى
+Please enter your name.|يرجى إدخال اسمك.
+Please enter a valid email address.|يرجى إدخال بريد إلكتروني صحيح.
+Please choose a topic.|يرجى اختيار الموضوع.
+Please add a little more detail (at least 10 characters).|يرجى إضافة تفاصيل أكثر (10 أحرف على الأقل).
+BUY · SELL · DISCOVER|اشترِ · بِع · اكتشف
+Every item has a story.|لكل قطعة حكاية.
+From everyday essentials to unique finds, discover, buy, and sell things worth passing on.|من الاحتياجات اليومية إلى المقتنيات الفريدة، اكتشف وبِع واشترِ قطعًا تستحق أن تجد منزلًا جديدًا.
+Explore Marketplace|استكشف السوق
+FASHION|الأزياء
+TECHNOLOGY|التكنولوجيا
+HOME|المنزل
+BOOKS|الكتب
+COLLECTIBLES|المقتنيات
+MORE|المزيد

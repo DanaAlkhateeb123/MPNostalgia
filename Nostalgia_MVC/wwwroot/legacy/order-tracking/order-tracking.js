@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         var options = mode === 'date'
             ? { day: '2-digit', month: 'short', year: 'numeric' }
             : { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
-        try { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Amman' }, options)).format(new Date(stamp)); }
-        catch (_) { return new Date(stamp).toLocaleDateString('en-GB'); }
+        try { return new Intl.DateTimeFormat((window.NostalgiaLanguage && window.NostalgiaLanguage.get() === 'ar' ? 'ar-JO' : 'en-GB'), Object.assign({ timeZone: 'Asia/Amman' }, options)).format(new Date(stamp)); }
+        catch (_) { return new Date(stamp).toLocaleDateString((window.NostalgiaLanguage && window.NostalgiaLanguage.get() === 'ar' ? 'ar-JO' : 'en-GB')); }
     }
     document.querySelector('.track-ref strong').textContent = 'Loading order…';
     status.textContent = 'Loading…';
@@ -84,10 +84,15 @@ document.addEventListener('DOMContentLoaded', async function () {
     var amount = order.totalAmount == null || order.totalAmount === '' ? NaN : Number(order.totalAmount);
     var paid = paymentStatus.toLowerCase() === 'paid' || paymentStatus.toLowerCase() === 'succeeded';
     var delivered = /delivered|completed/i.test(orderStatus);
-    status.textContent = paymentStatus;
-    status.classList.toggle('is-paid', paid);
-    status.classList.toggle('is-pending', !paid);
-    document.getElementById('payment-method').textContent = (order.paymentMethod || 'Payment pending') + (paid ? ' · payment confirmed' : ' · awaiting confirmation');
+    var cashOnDelivery = String(order.paymentMethod || '').toLowerCase().replace(/\s/g, '') === 'cashondelivery';
+    var cancelled = orderStatus === 'Cancelled';
+    var collected = Boolean(order.cashCollected || paid);
+    status.textContent = cashOnDelivery ? (collected ? 'Cash collected' : cancelled ? 'Cancelled' : 'Pay on delivery') : paymentStatus;
+    status.classList.toggle('is-paid', paid || (cashOnDelivery && collected));
+    status.classList.toggle('is-pending', !paid && !(cashOnDelivery && collected));
+    document.getElementById('payment-method').textContent = cashOnDelivery
+        ? (collected ? 'Cash on delivery · cash collected' : cancelled ? 'Cash on delivery · no cash collected' : 'Cash on delivery · pay the Courier when your item arrives')
+        : (order.paymentMethod || 'Payment pending') + (paid ? ' · payment confirmed' : ' · awaiting confirmation');
     document.querySelector('.track-ref strong').textContent = 'Order #' + (order.orderNumber || order.id || orderId);
     document.querySelectorAll('.delivery-dialog-order').forEach(function (element) { element.textContent = 'Order #' + (order.orderNumber || order.id || orderId); });
     document.querySelector('.aside-product h4').textContent = item.title || order.listingTitle || 'Marketplace item';
@@ -107,6 +112,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.querySelector('.completion-delivery-note').textContent = Number.isFinite(deliveryFee) ? 'Including delivery: ' + (currency === '$' ? '$' + deliveryFee.toFixed(2) : deliveryFee + currency) : '';
     var asideFee = document.querySelector('.aside-price-note');
     if (asideFee) asideFee.textContent = Number.isFinite(deliveryFee) ? 'Includes delivery: ' + (currency === '$' ? '$' + deliveryFee.toFixed(2) : deliveryFee + currency) : '';
+    if (Number(order.discountAmount) > 0 && asideFee) {
+        asideFee.textContent += ' · Coupon ' + (order.couponCode || '') + ': −' + Number(order.discountAmount).toFixed(2) + currency;
+    }
     var seller = document.querySelector('.aside-seller-info p');
     if (seller) seller.textContent = order.sellerName || item.sellerName || 'Nostalgia seller';
     var sellerVerification = document.querySelector('.aside-seller-info div > span');
@@ -148,7 +156,19 @@ document.addEventListener('DOMContentLoaded', async function () {
         var marker = document.createElement('span'); marker.className = 'track-marker'; marker.textContent = index === events.length - 1 ? '•' : '✓';
         var body = document.createElement('div'); body.className = 'track-body';
         var title = document.createElement('h3'); title.textContent = entry.status || 'Order update';
-        var copy = document.createElement('p'); copy.textContent = [entry.description, entry.location].filter(Boolean).join(' · ');
+        var description = eventStatus === 'out for delivery' && entry.description === 'The item is on its way to the buyer.'
+            ? 'Your item is on its way to you! ❤️' : entry.description;
+        if (order.isBuyer) {
+            var buyerCopy = {
+                'The order was placed.': 'Your order has been placed.',
+                'The Courier marked the item delivered. Buyer confirmation is still required.': 'Your item has been delivered! Please confirm that you received it. ❤️',
+                'The order was marked delivered. The buyer can confirm receipt.': 'Your item has been delivered! Please confirm that you received it. ❤️',
+                'Buyer confirmed receipt of the order.': 'You confirmed that you received your item.',
+                'Buyer cancelled before seller preparation.': 'You cancelled your order before the seller started preparing it.'
+            };
+            description = buyerCopy[description] || description;
+        }
+        var copy = document.createElement('p'); copy.textContent = [description, entry.location].filter(Boolean).join(' · ');
         var time = document.createElement('time');
         var eventStamp = parseJordanTime(entry.eventAt || entry.createdAt || '');
         if (Number.isFinite(eventStamp)) { time.dateTime = new Date(eventStamp).toISOString(); time.textContent = formatJordanTime(eventStamp, 'dateTime') + ' · Jordan'; }
@@ -160,14 +180,31 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     var deliveryDialog = document.getElementById('confirm-delivery-dialog');
+    document.getElementById('delivery-dialog-title').textContent = 'Have you received your item?';
     var completionDialog = document.getElementById('order-completed-dialog');
+    var reviewLink = completionDialog.querySelector('a[href*="feedback"]');
+    if (reviewLink) {
+        reviewLink.href = '../feedback/feedback.html?order=' + encodeURIComponent(order.id || orderId);
+        reviewLink.hidden = order.hasReview === true;
+    }
     var confirmButton = document.getElementById('confirm-received-item');
-    openButton.hidden = Boolean(order.adminView) || !delivered || Boolean(order.buyerConfirmedDelivery);
-    openButton.addEventListener('click', function () { deliveryDialog.showModal(); });
+    // Older running API builds omit the explicit flag. The delivery address is
+    // returned only to the buyer, and both statuses must agree.
+    var canConfirm = typeof order.buyerCanConfirmDelivery === 'boolean'
+        ? order.buyerCanConfirmDelivery
+        : Boolean(order.delivery && order.status === 'Delivered Awaiting Buyer'
+            && order.delivery.status === 'Delivered Awaiting Buyer' && !order.buyerConfirmedDelivery);
+    openButton.hidden = Boolean(order.adminView) || !canConfirm;
+    openButton.addEventListener('click', function () {
+        if (canConfirm && !order.adminView) deliveryDialog.showModal();
+    });
     confirmButton.addEventListener('click', async function () {
         confirmButton.disabled = true;
         try {
             await window.NostalgiaAPI.orders.confirmDelivery(order.id || order.orderId || orderId);
+            order.buyerCanConfirmDelivery = false;
+            canConfirm = false;
+            openButton.hidden = true;
             deliveryDialog.close();
             completionDialog.showModal();
         } catch (error) { await window.NostalgiaDialogs.alert(error.message || 'We couldn’t confirm receipt of this order. Please try again.', { title: 'Receipt not confirmed', tone: 'error' }); }

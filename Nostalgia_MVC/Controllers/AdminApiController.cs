@@ -91,6 +91,8 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         var listing = await db.Listings.Include(l => l.Auction).SingleOrDefaultAsync(l => l.ListingId == id);
         if (listing is null) return NotFound(); if (listing.Status == "sold") return Conflict(new { message = "Sold listings cannot be reviewed." });
         if (decision == "approved" && listing.Auction is not null && listing.Auction.EndsAt <= DateTime.UtcNow) return Conflict(new { message = "This auction has expired and cannot be approved. Ask the seller to create a new listing." });
+        if (listing.Auction is not null && (listing.Auction.Status is "ended" or "cancelled" || (listing.Auction.Status is "active" or "live" && await db.Bids.AnyAsync(b => b.AuctionId == listing.Auction.AuctionId))))
+            return Conflict(new { message = "An auction with bids or a closed auction cannot be reviewed again." });
         var adminId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         listing.PreviousReviewReason = listing.ReviewReason; listing.ReviewReason = request.Reason?.Trim(); listing.Status = decision; listing.ReviewedAt = DateTime.UtcNow; listing.ReviewedByUserId = adminId;
         db.Notifications.Add(new Models.Notification { UserId = listing.SellerId, Category = "listings", NotificationType = decision == "approved" ? "ListingApproved" : decision == "blocked" ? "ListingReturned" : "ListingRejected", Title = decision == "approved" ? "Listing approved" : decision == "blocked" ? "Changes requested for your listing" : "Listing rejected", Body = decision == "approved" ? $"Your listing ‘{listing.Title}’ was approved and published." : listing.ReviewReason ?? $"Your listing ‘{listing.Title}’ needs changes.", ActionText = decision == "blocked" ? "Edit listing" : null, Href = "/legacy/user-listings/user-listings.html", ListingId = id });
@@ -209,8 +211,8 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         {
             "Preparing" => "The seller started preparing the order.",
             "Picked Up" => "Nostalgia picked up the item from the seller.",
-            "Out for Delivery" => "The item is on its way to the buyer.",
-            "Delivered" => "The order was marked delivered. The buyer can confirm receipt.",
+            "Out for Delivery" => "Your item is on its way to you! ❤️",
+            "Delivered" => "Your item has been delivered! Please confirm that you received it. ❤️",
             _ => "The marketplace cancelled the order before pickup."
         };
         order.TrackingEvents.Add(new Models.OrderTrackingEvent { Status = input.Status, Description = description, EventAt = now, Location = location, RecordedByUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!) });
@@ -241,6 +243,12 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         if (status is not ("active" or "paused" or "ended" or "cancelled")) return BadRequest(new { message = "Auction status must be active, paused, ended or cancelled." });
         if (auction.Status is "ended" or "cancelled") return Conflict(new { message = "A closed auction cannot be reopened or changed." });
         if (status == "active" && auction.EndsAt <= DateTime.UtcNow) return Conflict(new { message = "An expired auction cannot be resumed." });
+        if (status == "ended")
+        {
+            var lifecycle = HttpContext.RequestServices.GetRequiredService<AuctionLifecycleService>();
+            // The lifecycle service owns its transaction and persists the winning bid.
+            return await lifecycle.CloseAsync(id, administrator: true) ? NoContent() : Conflict(new { message = "This auction cannot be closed." });
+        }
         auction.Status = status; auction.Listing.Status = status == "cancelled" ? "blocked" : status == "active" ? "approved" : auction.Listing.Status;
         auction.ClosedAt = status is "ended" or "cancelled" ? DateTime.UtcNow : null;
         await db.SaveChangesAsync(); return NoContent();
@@ -296,3 +304,5 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         return NoContent();
     }
 }
+
+

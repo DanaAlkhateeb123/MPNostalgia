@@ -11,10 +11,15 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddHttpClient("nostalgia-ollama", client => client.Timeout = Timeout.InfiniteTimeSpan);
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantChatService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantSiteContext>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.DeliveryAssignmentService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.PickupCodeService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionLifecycleService>();
+builder.Services.AddHostedService<Nostalgia_MVC.Services.AuctionClosingWorker>();
+builder.Services.AddHostedService<Nostalgia_MVC.Services.EmailDeliveryService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.DeliveryOfferExpirationService>();
 builder.Services.AddDataProtection();
+builder.Services.AddScoped<Nostalgia_MVC.Services.EmailOtpService>();
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "RequestVerificationToken";
@@ -65,6 +70,7 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
 }
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication();
@@ -84,3 +90,5 @@ app.MapControllerRoute(
 await Nostalgia_MVC.Data.AdminBootstrapper.SeedAsync(app.Services, app.Configuration, app.Environment);
 
 app.Run();
+
+

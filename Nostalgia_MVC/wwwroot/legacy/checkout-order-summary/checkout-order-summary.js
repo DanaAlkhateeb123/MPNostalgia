@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     var checkoutItem = null;
     var currentOrder = null;
     var checkoutQuote = null;
+    var couponId = null, appliedCoupon = "";
     var savedDeliveryLoadFailed = false;
     var savedDeliveryRequest = window.NostalgiaAPI.delivery.get().catch(function () {
         savedDeliveryLoadFailed = true;
@@ -20,9 +21,19 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
         if (!checkoutItem && !auctionOrder) throw new Error('Choose a listing or auction before checkout.');
     } catch (error) { auctionOrder = null; checkoutItem = null; document.getElementById('delivery-location-required').textContent = error.message || 'The selected item could not be loaded.'; document.getElementById('delivery-location-required').hidden = false; }
+    if (checkoutItem) { couponId = String(checkoutItem.id || checkoutItem.listingId); appliedCoupon = window.NostalgiaCoupons.read(couponId); }
     if (auctionOrder || checkoutItem) {
-        try { checkoutQuote = await window.NostalgiaAPI.checkout.quote({ listingId: checkoutItem && (checkoutItem.id || checkoutItem.listingId) || null, auctionId: auctionOrder && (auctionOrder.id || auctionOrder.auctionId) || null }); }
-        catch (error) { checkoutQuote = null; document.getElementById('delivery-location-required').textContent = error.message || 'The server could not calculate this order.'; document.getElementById('delivery-location-required').hidden = false; }
+        try { checkoutQuote = await window.NostalgiaAPI.checkout.quote({ listingId: checkoutItem && (checkoutItem.id || checkoutItem.listingId) || null, auctionId: auctionOrder && (auctionOrder.id || auctionOrder.auctionId) || null, couponCode: appliedCoupon || null }); }
+        catch (error) {
+            if (error.payload && error.payload.existingOrderId) {
+                window.location.replace('../order-tracking/order-tracking.html?order=' + encodeURIComponent(error.payload.existingOrderId));
+                return;
+            }
+            if (appliedCoupon) { window.NostalgiaCoupons.save(couponId, ""); appliedCoupon = ""; window.location.reload(); return; }
+            checkoutQuote = null;
+            document.getElementById('delivery-location-required').textContent = error.message || 'The server could not calculate this order.';
+            document.getElementById('delivery-location-required').hidden = false;
+        }
     }
     var continueButton = document.getElementById('checkout-continue');
     if ((!checkoutItem && !auctionOrder) || !checkoutQuote) continueButton.disabled = true;
@@ -87,7 +98,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         cashStrong[2].textContent = itemTotalLabel;
         var cashConfirmationProduct = orderConfirmationDialog.querySelector('.confirmation-item');
         cashConfirmationProduct.querySelector('img').src = itemImage.src;
-        cashConfirmationProduct.querySelector('img').hidden = !checkoutItem.image;
+        cashConfirmationProduct.querySelector('img').hidden = !checkoutImage;
         cashConfirmationProduct.querySelector('img').alt = checkoutItem.title || 'Selected item';
         cashConfirmationProduct.querySelector('h3').textContent = checkoutItem.title || 'Selected item';
         cashConfirmationProduct.querySelector('p').textContent = 'Seller: ' + (checkoutItem.sellerName || checkoutItem.seller || 'Nostalgia member');
@@ -103,9 +114,36 @@ document.addEventListener('DOMContentLoaded', async function () {
     savedDelivery = await savedDeliveryRequest;
     if (savedDelivery && (!Number.isFinite(Number(savedDelivery.latitude)) || !Number.isFinite(Number(savedDelivery.longitude)))) savedDelivery = null;
     var deliveryForOrder = savedDelivery;
+    var couponPanel = document.querySelector('.coupon-panel');
+    function renderCouponQuote(quote) {
+        var row = document.querySelector('.coupon-discount-row');
+        row.hidden = !(Number(quote && quote.discountAmount) > 0);
+        document.getElementById('summary-discount').textContent = row.hidden ? '—' : '−' + Number(quote.discountAmount).toFixed(2) + ' JD';
+    }
+    if (couponId) {
+        var binding = window.NostalgiaCoupons.bind(couponPanel, couponId, async function (code) {
+            var quote = await window.NostalgiaAPI.checkout.quote({ listingId: Number(couponId), couponCode: code || null });
+            appliedCoupon = quote.couponCode || '';
+            checkoutQuote = quote;
+            renderCouponQuote(quote);
+            if (deliveryForOrder && deliveryForOrder.latitude != null && deliveryForOrder.longitude != null) {
+                await refreshDeliveryQuote(deliveryForOrder);
+            }
+            return quote;
+        });
+        if (appliedCoupon && checkoutQuote) binding.show(appliedCoupon, checkoutQuote.discountAmount);
+        renderCouponQuote(checkoutQuote);
+    }
     var selectedPoint = savedDelivery ? { lat: Number(savedDelivery.latitude), lng: Number(savedDelivery.longitude) } : null;
     var cashConfirmDialog = document.getElementById('cash-confirm-dialog');
     var paymentMethods = Array.from(document.querySelectorAll('input[name="payment_method"]'));
+    var cashTitle = document.getElementById('cash-confirm-title');
+    var cashCopy = cashConfirmDialog.querySelector('p');
+    var cashTitleHtml = cashTitle.innerHTML;
+    var cashCopyHtml = cashCopy.innerHTML;
+    window.NostalgiaAPI.request('/payments/methods').then(function (methods) {
+        if (methods && methods.joPaccCliQ) document.getElementById('jopacc-option').hidden = false;
+    }).catch(function () {});
 
     function updateContinueButton() {
         var selectedMethod = document.querySelector('input[name="payment_method"]:checked');
@@ -134,59 +172,96 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
         document.getElementById('delivery-location-required').hidden = true;
         var selectedMethod = document.querySelector('input[name="payment_method"]:checked');
-        var method = selectedMethod && selectedMethod.value === 'cod' ? 'CashOnDelivery' : selectedMethod && selectedMethod.value === 'apple_pay' ? 'ApplePay' : 'Card';
-        if (method !== 'CashOnDelivery') { await window.NostalgiaDialogs.alert('Online payments will be available when the payment provider is connected. Please choose cash on delivery for now.', { title: 'Payment method unavailable', tone: 'info' }); return; }
-        continueButton.disabled = true;
+        var method = selectedMethod && selectedMethod.value === 'cod' ? 'CashOnDelivery' : selectedMethod && selectedMethod.value === 'jopacc' ? 'JoPaccCliQ' : null;
+        if (!method) return;
+        cashTitle.innerHTML = cashTitleHtml;
+        cashCopy.innerHTML = cashCopyHtml;
+        if (method === 'JoPaccCliQ') {
+            cashTitle.textContent = 'Simulate CliQ payment?';
+            cashCopy.textContent = 'This is a local demo. Confirming simulates a successful payment without transferring money.';
+        }
+        cashConfirmDialog.showModal();
+    });
+
+    var placingOrder = false;
+    var confirmOrder = document.getElementById('confirm-cash-order');
+    function closeCashConfirmation() {
+        if (!placingOrder) cashConfirmDialog.close();
+    }
+    document.getElementById('cancel-cash-order').addEventListener('click', closeCashConfirmation);
+    document.getElementById('cash-confirm-close').addEventListener('click', closeCashConfirmation);
+    cashConfirmDialog.addEventListener('cancel', function (event) {
+        event.preventDefault();
+        closeCashConfirmation();
+    });
+    cashConfirmDialog.addEventListener('click', function (event) {
+        if (event.target === cashConfirmDialog) closeCashConfirmation();
+    });
+    confirmOrder.addEventListener('click', async function () {
+        if (placingOrder) return;
+        placingOrder = true;
+        confirmOrder.disabled = true;
+        confirmOrder.textContent = 'Placing order…';
         try {
             currentOrder = await window.NostalgiaAPI.orders.create({
                 listingId: checkoutItem && (checkoutItem.id || checkoutItem.listingId) || null,
                 auctionId: auctionOrder && (auctionOrder.id || auctionOrder.auctionId) || null,
                 delivery: deliveryForOrder,
-                paymentMethod: method
+                paymentMethod: document.querySelector('input[name="payment_method"]:checked').value === 'jopacc' ? 'JoPaccDemo' : 'CashOnDelivery', couponCode: appliedCoupon || null
             });
-            if (!currentOrder) throw new Error('The server did not return the created order.');
-            var orderCurrency = currentOrder.currencyCode || (checkoutQuote && checkoutQuote.currencyCode) || 'JOD';
-            var serverTotal = currentOrder.totalAmount == null || currentOrder.totalAmount === '' ? NaN : Number(currentOrder.totalAmount);
-            if (Number.isFinite(serverTotal)) {
-                var serverTotalLabel = serverTotal + ' JD';
-                var confirmation = orderConfirmationDialog.querySelector('.confirmation-item span');
-                if (confirmation) confirmation.textContent = (method === 'CashOnDelivery' ? 'Cash on delivery · ' : 'Order total · ') + serverTotalLabel;
-                orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order is confirmed. Pay ' + serverTotalLabel + (method === 'CashOnDelivery' ? ' in cash when the item is delivered.' : ' as shown in your order details.');
-                var cashTotal = document.querySelectorAll('#cash-confirm-dialog p strong');
-                if (cashTotal[2]) cashTotal[2].textContent = serverTotalLabel;
-            }
             var orderId = currentOrder && (currentOrder.id || currentOrder.orderId);
-            if (!orderId) throw new Error('The server did not return the order ID.');
-            if (currentOrder.totalAmount == null || currentOrder.totalAmount === '' || !Number.isFinite(Number(currentOrder.totalAmount))) throw new Error('The server did not return a valid order total. Please contact support before proceeding.');
-            var trackingLink = orderConfirmationDialog.querySelector('a[href*="order-tracking"]');
-            if (trackingLink) trackingLink.href = '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
-            if (method === 'CashOnDelivery') cashConfirmDialog.showModal();
-            else window.location.href = '../payment-details/payment-details.html?orderId=' + encodeURIComponent(orderId) + (method === 'ApplePay' ? '&method=apple' : '');
-        } catch (error) { await window.NostalgiaDialogs.alert(error.message || 'We couldn’t place your order. Please review your details and try again.', { title: 'Order not placed', tone: 'error' }); }
-        finally { continueButton.disabled = false; }
-    });
-    async function cancelCreatedCashOrder() {
-        if (!currentOrder) { cashConfirmDialog.close(); return; }
-        try {
-            await window.NostalgiaAPI.orders.cancel(currentOrder.id || currentOrder.orderId);
-            currentOrder = null;
+            if (!orderId) throw new Error('The server did not return the order ID. Check My Orders before trying again.');
+            if (currentOrder.paymentStatus === 'Pending' && document.querySelector('input[name="payment_method"]:checked').value === 'jopacc') {
+                try {
+                    await window.NostalgiaAPI.request('/payments/orders/' + encodeURIComponent(orderId) + '/simulate', { method: 'POST', body: {} });
+                    document.getElementById('order-confirmation-title').textContent = 'Demo payment complete';
+                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order is confirmed. The CliQ payment was simulated locally.';
+                    orderConfirmationDialog.querySelector('.confirmation-item span').textContent = 'JoPACC CliQ · Demo payment';
+                } catch (paymentError) {
+                    document.getElementById('order-confirmation-title').textContent = 'Payment pending';
+                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order was saved, but the simulation could not be completed.';
+                }
+                var viewPaymentOrder = orderConfirmationDialog.querySelector('.confirmation-actions a');
+                viewPaymentOrder.href = '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
+                viewPaymentOrder.textContent = 'View Order';
+                cashConfirmDialog.close();
+                orderConfirmationDialog.showModal();
+                return;
+            }
+            var actions = orderConfirmationDialog.querySelectorAll('.confirmation-actions a');
+            if (actions[0]) {
+                actions[0].href = '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
+                actions[0].textContent = 'View Order';
+            }
+            var total = currentOrder.totalAmount;
+            var totalLabel = total != null && Number.isFinite(Number(total)) ? Number(total).toFixed(2) + ' JD' : null;
+            if (totalLabel) {
+                orderConfirmationDialog.querySelector('.confirmation-copy').textContent =
+                    'Your order is confirmed. Pay ' + totalLabel + ' in cash when the item is delivered.';
+                orderConfirmationDialog.querySelector('.confirmation-item span').textContent = 'Cash on delivery · ' + totalLabel;
+            }
             cashConfirmDialog.close();
-        } catch (error) { await window.NostalgiaDialogs.alert(error.message || 'Your order could not be cancelled. Please try again.', { title: 'Order not cancelled', tone: 'error' }); }
+            orderConfirmationDialog.showModal();
+        } catch (error) {
+            cashConfirmDialog.close();
+            await window.NostalgiaDialogs.alert(error.message || 'Please check My Orders before trying again.', { title: 'Could not confirm order', tone: 'error' });
+            placingOrder = false;
+            confirmOrder.disabled = false;
+            confirmOrder.textContent = 'Confirm order';
+        }
+    });
+    function leaveConfirmedOrder() {
+        var id = currentOrder && (currentOrder.id || currentOrder.orderId);
+        if (id) window.location.replace('../order-tracking/order-tracking.html?order=' + encodeURIComponent(id));
+        else orderConfirmationDialog.close();
     }
-    document.getElementById('cancel-cash-order').addEventListener('click', cancelCreatedCashOrder);
-    document.getElementById('cash-confirm-close').addEventListener('click', cancelCreatedCashOrder);
-    cashConfirmDialog.addEventListener('cancel', function (event) { event.preventDefault(); cancelCreatedCashOrder(); });
-    document.getElementById('confirm-cash-order').addEventListener('click', function () {
-        if (!currentOrder) return;
-        cashConfirmDialog.close();
-        orderConfirmationDialog.showModal();
+    document.getElementById('close-order-confirmation').addEventListener('click', leaveConfirmedOrder);
+    orderConfirmationDialog.addEventListener('cancel', function (event) {
+        event.preventDefault();
+        leaveConfirmedOrder();
     });
-    document.getElementById('close-order-confirmation').addEventListener('click', function () { orderConfirmationDialog.close(); });
     orderConfirmationDialog.addEventListener('click', function (event) {
-        if (event.target === orderConfirmationDialog) orderConfirmationDialog.close();
-    });
-    cashConfirmDialog.addEventListener('click', function (event) {
-        if (event.target === cashConfirmDialog) cashConfirmDialog.close();
+        if (event.target === orderConfirmationDialog) leaveConfirmedOrder();
     });
     updateContinueButton();
 
@@ -244,10 +319,11 @@ document.addEventListener('DOMContentLoaded', async function () {
         var quote = await window.NostalgiaAPI.checkout.quote({
             listingId: checkoutItem && (checkoutItem.id || checkoutItem.listingId) || null,
             auctionId: auctionOrder && (auctionOrder.id || auctionOrder.auctionId) || null,
-            latitude: Number(address.latitude), longitude: Number(address.longitude)
+            latitude: Number(address.latitude), longitude: Number(address.longitude), couponCode: appliedCoupon || null
         });
         if (!quote || quote.deliveryFee == null || quote.totalAmount == null) throw new Error('The delivery fee could not be calculated for this map location.');
         checkoutQuote = quote;
+        renderCouponQuote(quote);
         var deliveryText = moneyJd(quote.deliveryFee);
         var totalText = moneyJd(quote.totalAmount);
         document.getElementById('summary-item-price').textContent = moneyJd(quote.itemAmount);

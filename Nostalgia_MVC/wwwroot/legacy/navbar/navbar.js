@@ -1,7 +1,7 @@
 (function installNostalgiaTime() {
     if (window.NostalgiaTime) return;
     var zone = 'Asia/Amman';
-    var formatter = new Intl.DateTimeFormat('en-GB', {
+    var formatter = new Intl.DateTimeFormat('en-GB-u-nu-latn', {
         timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
     });
@@ -39,7 +39,7 @@
     function format(value, options) {
         var stamp = typeof value === 'number' ? value : parse(value);
         if (!Number.isFinite(stamp)) return '';
-        return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: zone }, options || {})).format(new Date(stamp));
+        return new Intl.DateTimeFormat((window.NostalgiaLanguage && window.NostalgiaLanguage.get() === 'ar' ? 'ar-JO' : 'en-GB'), Object.assign({ timeZone: zone }, options || {})).format(new Date(stamp));
     }
     window.NostalgiaTime = {
         zone: zone,

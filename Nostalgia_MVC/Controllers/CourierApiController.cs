@@ -178,7 +178,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         if (delivery is null) return NotFound();
         if (delivery.Status != "Picked Up" || delivery.PickupDetails?.VerifiedAt is null) return Conflict(new { message = "The pickup must be verified before starting delivery." });
         var now = DateTime.UtcNow; delivery.Status = "Out for Delivery"; delivery.OutForDeliveryAt = now; delivery.Order.Status = "Out for Delivery";
-        delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Out for Delivery", Description = "The item is on its way to the buyer.", EventAt = now, Location = delivery.City + ", " + delivery.Governorate, RecordedByUserId = UserId });
+        delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Out for Delivery", Description = "Your item is on its way to you! ❤️", EventAt = now, Location = delivery.City + ", " + delivery.Governorate, RecordedByUserId = UserId });
         db.Notifications.AddRange(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "out_for_delivery", Title = "Your item is on its way", Body = $"Order #{delivery.Order.OrderNumber} is out for delivery.", OrderId = delivery.OrderId }, new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "out_for_delivery", Title = "Order out for delivery", Body = $"Order #{delivery.Order.OrderNumber} is on its way to the buyer.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); return NoContent();
     }
@@ -195,9 +195,11 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
             if (input?.CashCollected != true) return BadRequest(new { message = "Confirm that you collected the Cash on Delivery amount before marking this order delivered." });
             delivery.CashCollectedAt = DateTime.UtcNow;
             delivery.CashCollectedAmount = delivery.Order.TotalAmount;
+            delivery.Order.Payment.PaymentStatus = "Paid";
+            delivery.Order.Payment.PaidAt = delivery.CashCollectedAt;
         }
         var now = DateTime.UtcNow; delivery.Status = "Delivered Awaiting Buyer"; delivery.DeliveredAt = now; delivery.Order.Status = "Delivered Awaiting Buyer";
-        delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Delivered Awaiting Buyer", Description = "The Courier marked the item delivered. Buyer confirmation is still required.", EventAt = now, Location = delivery.City + ", " + delivery.Governorate, RecordedByUserId = UserId });
+        delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Delivered Awaiting Buyer", Description = "Your item has been delivered! Please confirm that you received it. ❤️", EventAt = now, Location = delivery.City + ", " + delivery.Governorate, RecordedByUserId = UserId });
         db.Notifications.AddRange(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "delivered_confirm_receipt", Title = "Confirm your delivery", Body = $"Order #{delivery.Order.OrderNumber} was delivered. Confirm receipt in My Orders to complete the order.", ActionText = "Confirm received", Href = "/legacy/user-orders/user-orders.html", OrderId = delivery.OrderId }, new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "delivered_awaiting_buyer", Title = "Delivery completed", Body = $"The Courier delivered order #{delivery.Order.OrderNumber}. It is waiting for the buyer to confirm receipt.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); return NoContent();
     }

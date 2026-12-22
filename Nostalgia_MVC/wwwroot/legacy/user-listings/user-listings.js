@@ -33,7 +33,7 @@
             var created = item.createdAt ? window.NostalgiaTime.parse(item.createdAt) : NaN;
             var publishedStatus = status === 'published';
             var auctionType = String(item.listingType || item.type || '').toLowerCase() === 'auction';
-            return { id: item.id || item.listingId, t: item.title || 'Untitled listing', cat: item.categoryName || item.category || 'Other', st: publishedStatus ? (auctionType ? 'auction' : 'active') : status, price: Number(item.currentBid || item.price) || 0, salePrice: item.saleAmount != null ? Number(item.saleAmount) : item.finalSaleAmount != null ? Number(item.finalSaleAmount) : null, currencyCode: item.currencyCode || 'JOD', createdAt: item.createdAt || '', age: Number.isFinite(created) ? Math.max(0, Math.floor((Date.now() - created) / 86400000)) : null, bids: Number(item.bidCount || item.bids) || 0, endsAt: item.endsAt ? window.NostalgiaTime.parse(item.endsAt) : 0, views: Number(item.viewCount) || 0, saves: Number(item.favoriteCount || item.saveCount) || 0, msgs: Number(item.messageCount) || 0, ph: '#eee7df', icon: auctionType ? 'gavel' : 'box', image: item.imageUrl || item.image || '', reason: item.reviewReason || '', insight: item.performanceInsight || '', description: item.description || '', images: item.images || [], trend: Array.isArray(item.viewTrend) ? item.viewTrend : [] };
+            return { hasOrder: item.hasOrder === true, canEdit: item.canEdit === true, canDelete: item.canDelete === true, id: item.id || item.listingId, t: item.title || 'Untitled listing', cat: item.categoryName || item.category || 'Other', st: publishedStatus ? (auctionType ? 'auction' : 'active') : status, price: Number(item.currentBid || item.price) || 0, salePrice: item.saleAmount != null ? Number(item.saleAmount) : item.finalSaleAmount != null ? Number(item.finalSaleAmount) : null, currencyCode: item.currencyCode || 'JOD', createdAt: item.createdAt || '', age: Number.isFinite(created) ? Math.max(0, Math.floor((Date.now() - created) / 86400000)) : null, bids: Number(item.bidCount || item.bids) || 0, endsAt: item.endsAt ? window.NostalgiaTime.parse(item.endsAt) : 0, views: Number(item.viewCount) || 0, saves: Number(item.favoriteCount || item.saveCount) || 0, msgs: Number(item.messageCount) || 0, ph: '#eee7df', icon: auctionType ? 'gavel' : 'box', image: item.imageUrl || item.image || '', reason: item.reviewReason || '', insight: item.performanceInsight || '', description: item.description || '', images: item.images || [], trend: Array.isArray(item.viewTrend) ? item.viewTrend : [] };
         });
     }
     function escapeHtml(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]; }); }
@@ -102,9 +102,8 @@
                 (l.reason ? '<div class="lcard-ai"><strong>Admin feedback:</strong> ' + escapeHtml(l.reason) + '</div>' : '') +
                 (l.ai ? '<div class="lcard-ai">✦ ' + l.ai + '</div>' : '') +
                 '<div class="lcard-stats"><span title="Views">' + svg('eye') + fmt.num(l.views) + '</span><span title="Saves">' + svg('heart') + l.saves + '</span><span title="Messages">' + svg('chat') + l.msgs + '</span><div class="lcard-spark" data-sp="' + l.id + '"></div></div>' +
-                '<div class="lcard-actions">' + (l.st === 'blocked' ? '<button class="d-btn d-btn--sm" type="button" data-resubmit="' + escapeHtml(l.id) + '">Edit &amp; resubmit</button>' : l.st === 'sold' ? '<a class="d-btn d-btn--ghost d-btn--sm" href="../user-orders/user-orders.html">View order</a>' : l.st === 'pending' ? '<span class="d-btn d-btn--ghost d-btn--sm">Under admin review</span>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../selling/selling.html?edit=' + encodeURIComponent(l.id) + '">' + (l.st === 'draft' ? 'Finish &amp; publish' : 'Edit') + '</a>') +
-                (l.st === 'active' ? '<button class="d-btn d-btn--sm" type="button" data-sold="' + l.id + '">Mark sold</button>' : '') +
-                (l.st !== 'sold' ? '<button class="icon-btn" type="button" data-del="' + l.id + '" aria-label="Delete ' + l.t + '">' + svg('trash') + '</button>' : '') + '</div></div></article>';
+                '<div class="lcard-actions">' + (l.hasOrder ? '<a class="d-btn d-btn--ghost d-btn--sm" href="../user-orders/user-orders.html?view=selling">View orders</a>' : l.st === 'sold' ? '<span class="d-btn d-btn--ghost d-btn--sm">Marked sold</span>' : !l.canEdit ? '<span class="d-btn d-btn--ghost d-btn--sm">Editing unavailable</span>' : l.st === 'blocked' ? '<button class="d-btn d-btn--sm" type="button" data-resubmit="' + escapeHtml(l.id) + '">Edit &amp; resubmit</button>' : l.st === 'pending' ? '<span class="d-btn d-btn--ghost d-btn--sm">Under admin review</span>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../selling/selling.html?edit=' + encodeURIComponent(l.id) + '">' + (l.st === 'draft' ? 'Finish &amp; publish' : 'Edit') + '</a>') +
+                (l.canDelete ? '<button class="icon-btn" type="button" data-del="' + l.id + '" aria-label="Delete ' + l.t + '">' + svg('trash') + '</button>' : '') + '</div></div></article>';
         }).join('');
         $('l-empty').hidden = rows.length > 0;
         rows.forEach(function (l) { var c = document.querySelector('[data-sp="' + l.id + '"]'); if (c && l.trend.length) NC.spark(c, l.trend, l.st === 'sold' ? C[2] : C[0]); });
@@ -121,8 +120,8 @@
         state.metric = b.dataset.metric; $('metric-seg').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderChart();
     });
     $('l-grid').addEventListener('click', async function (e) {
-        var sold = e.target.closest('[data-sold]'), del = e.target.closest('[data-del]'), resubmit = e.target.closest('[data-resubmit]');
-        if (!sold && !del && !resubmit) return;
+        var del = e.target.closest('[data-del]'), resubmit = e.target.closest('[data-resubmit]');
+        if (!del && !resubmit) return;
         if (resubmit) {
             var target = LIST.find(function (entry) { return String(entry.id) === String(resubmit.dataset.resubmit); });
             if (!target) return;
@@ -134,12 +133,11 @@
             resubmitDialog.showModal();
             return;
         }
-        var id = (sold || del).dataset[sold ? 'sold' : 'del'], item = LIST.filter(function (l) { return String(l.id) === String(id); })[0], card = (sold || del).closest('.lcard');
+        var id = del.dataset.del, item = LIST.filter(function (l) { return String(l.id) === String(id); })[0], card = del.closest('.lcard');
         if (!item) return;
         if (del && !await window.NostalgiaDialogs.confirm('Delete “' + item.t + '”? This action cannot be undone.', { title: 'Delete this listing?', confirmText: 'Delete listing', cancelText: 'Keep listing', tone: 'danger' })) return;
         try {
-            if (sold) { await window.NostalgiaAPI.listings.update(id, { status: 'Sold' }); item.st = 'sold'; toast('Nice! "' + item.t + '" is marked as sold'); }
-            else { await window.NostalgiaAPI.listings.remove(id); LIST.splice(LIST.indexOf(item), 1); toast('Listing deleted'); }
+            await window.NostalgiaAPI.listings.remove(id); LIST.splice(LIST.indexOf(item), 1); toast('Listing deleted');
             card.classList.add('is-leaving'); renderKpis(); renderChips(); renderGrid();
         } catch (error) { toast(error.message || 'Could not update this listing.'); }
     });

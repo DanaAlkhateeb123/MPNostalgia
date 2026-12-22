@@ -14,9 +14,11 @@
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="order-tracking.css">
-    <link rel="stylesheet" href="../navbar/navbar.css">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-brass1">
     <link rel="stylesheet" href="../shared/headings.css">
     <script src="../shared/auth.js"></script>
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -78,7 +80,7 @@
                     </div>
                 </li>
                 </ol>
-                <button class="btn-secondary btn--xl btn--upper confirm-link" id="open-confirm-delivery" type="button">I received my item</button>
+                <button class="btn-secondary btn--xl btn--upper confirm-link" id="open-confirm-delivery" type="button" hidden>I received my item</button>
             </section>
 
             <aside class="track-aside card" aria-label="Order details and delivery information">
@@ -132,7 +134,7 @@
             <span class="status-circle"><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#check"/></svg></span>
             <span class="delivery-dialog-order">Order reference</span>
         </div>
-        <h2 id="delivery-dialog-title">Have you received your camera?</h2>
+        <h2 id="delivery-dialog-title">Have you received your item?</h2>
         <div class="gold-rule"></div>
         <p>Please confirm that your item arrived in good condition. This will complete your order.</p>
         <div class="delivery-dialog-actions">
@@ -166,17 +168,9 @@
         </div>
     </dialog>
     <script src="../shared/api.js"></script>
-    <script src="order-tracking.js?v=20261209-admin-order-details" defer></script>
+    <script src="order-tracking.js?v=20261221-cod-status" defer></script>
     <script src="../navbar/navbar.js?v=15"></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>
 </html>
-
-
-
-
-
-
-
-

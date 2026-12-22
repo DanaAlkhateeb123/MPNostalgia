@@ -121,11 +121,40 @@ document.addEventListener('DOMContentLoaded', async function () {
         strong.textContent = name; small.textContent = review.listingTitle || review.context || '';
         attribution.append(strong, small); caption.append(avatar, attribution); figure.append(stars, quote, caption); return figure;
     }
+    var originalCards = [];
+    function fillMarquee() {
+        if (!originalCards.length) return;
+        var group = document.createElement('div');
+        group.className = 'fb-group';
+        track.replaceChildren(group);
+        originalCards.forEach(function (card) { group.appendChild(card.cloneNode(true)); });
+        var minimumWidth = track.parentElement.clientWidth;
+        while (group.getBoundingClientRect().width < minimumWidth && group.children.length < 200) {
+            originalCards.forEach(function (card) {
+                var copy = card.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true'); copy.tabIndex = -1;
+                group.appendChild(copy);
+            });
+        }
+        var duplicate = group.cloneNode(true);
+        duplicate.setAttribute('aria-hidden', 'true');
+        duplicate.querySelectorAll('.fb-card').forEach(function (card) { card.tabIndex = -1; });
+        track.appendChild(duplicate);
+        track.style.setProperty('--fb-duration', Math.max(20, group.getBoundingClientRect().width / 35) + 's');
+    }
     function renderReviews(reviews) {
         track.replaceChildren();
         reviews.forEach(function (review, index) { if (review && (review.reviewText || review.text)) track.appendChild(createCard(review, index)); });
         if (!track.children.length) sampleReviews.forEach(function (review, index) { track.appendChild(createCard(review, index)); });
-        Array.from(track.children).forEach(function (card) { var clone = card.cloneNode(true); clone.setAttribute('aria-hidden', 'true'); clone.tabIndex = -1; track.appendChild(clone); });
+        originalCards = Array.from(track.children);
+        fillMarquee();
+    }
+    if ('ResizeObserver' in window) {
+        var lastWidth = 0;
+        new ResizeObserver(function () {
+            var width = track.parentElement.clientWidth;
+            if (width !== lastWidth) { lastWidth = width; fillMarquee(); }
+        }).observe(track.parentElement);
     }
     window.NostalgiaAPI.reviews.list({ featured: true, limit: 8 }).then(function (response) {
         var reviews = Array.isArray(response) ? response : response && response.items || [];
@@ -335,9 +364,16 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
     function renderFeatured(items) {
         featuredGrid.replaceChildren();
-        items.filter(function (item) {
-            return item && !isAuction(item) && String(item.categoryKey || '').toLowerCase() === 'antiques' && Boolean(item.imageUrl || item.image);
-        }).slice(0, 4).forEach(function (item) {
+        var eligible = items.filter(function (item) {
+            return item && !isAuction(item) && item.title && (item.id || item.listingId) && Boolean(item.imageUrl || item.image);
+        });
+        var antiques = eligible.filter(function (item) { return String(item.categoryKey || '').toLowerCase() === 'antiques'; });
+        var otherPieces = eligible.filter(function (item) { return String(item.categoryKey || '').toLowerCase() !== 'antiques'; });
+        otherPieces.sort(function (a, b) {
+            function localImage(item) { return /^(\/legacy\/|data:)/i.test(item.imageUrl || item.image || ''); }
+            return Number(localImage(b)) - Number(localImage(a));
+        });
+        antiques.concat(otherPieces).slice(0, 4).forEach(function (item) {
             if (!item || !item.title || !(item.id || item.listingId)) return;
             var id = String(item.id || item.listingId);
             var card = document.createElement('article'); card.className = 'piece'; card.dataset.reveal = 'up';
@@ -356,7 +392,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             var details = document.createElement('a'); details.className = 'piece-link'; details.href = link.href; details.textContent = 'View details'; foot.append(price, details); body.append(category, heading, location, foot); card.append(media, body); featuredGrid.appendChild(card);
         });
     }
-    window.NostalgiaAPI.listings.list({ status: 'Published', categoryKey: 'antiques', featured: true, limit: 20 }).then(function (response) {
+    window.NostalgiaAPI.listings.list({ status: 'Published', featured: true, limit: 100 }).then(function (response) {
         renderFeatured(Array.isArray(response) ? response : response && response.items || []);
         return window.NostalgiaAPI.favorites.list().catch(function () { return []; });
     }).then(function (rows) {

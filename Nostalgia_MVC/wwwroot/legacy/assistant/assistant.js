@@ -58,10 +58,11 @@
         if (Array.isArray(saved)) history = saved.filter((m) => m && ['user', 'assistant'].includes(m.role) && typeof m.content === 'string').slice(-12);
     } catch (_) { history = []; }
 
-    function addMessage(role, text, status) {
+    function addMessage(role, text, status, welcome) {
         const bubble = document.createElement('div');
         bubble.className = 'na-msg ' + (role === 'user' ? 'na-msg-user' : 'na-msg-bot') + (status ? ' na-msg-status' : '');
         bubble.dir = 'auto';
+        if (!welcome) bubble.dataset.noTranslate = '';
         bubble.textContent = text;
         messages.appendChild(bubble);
         messages.scrollTop = messages.scrollHeight;
@@ -80,7 +81,7 @@
     }
     history.forEach((m) => addMessage(m.role, m.content));
     if (history.length) suggestions.hidden = true;
-    else addMessage('assistant', `Hi ${firstName}! I can help with buying, selling, listings, and how Nostalgia works. What would you like to know?`);
+    else addMessage('assistant', `Hi ${firstName}! I can help with buying, selling, listings, and how Nostalgia works. What would you like to know?`, false, true);
 
     setExpression('smile');
     try {

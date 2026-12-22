@@ -10,33 +10,32 @@
     <title>Contact Us | Nostalgia</title>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-brass1">
     <link rel="stylesheet" href="../shared/headings.css">
-    <link rel="stylesheet" href="contact-us.css">
+    <link rel="stylesheet" href="contact-us.css?v=6">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js"></script>
 </head>
 <body class="contact-page">
     <div id="site-header"></div>
 
     <main class="contact-main container">
         <section class="contact-layout" aria-label="Contact Nostalgia">
-            <header class="contact-hero" data-reveal="up">
-                <div class="contact-hero-copy">
-                    <p class="eyebrow">WE'RE HERE TO HELP</p>
-                    <h1>Contact <em>Us</em></h1>
-                    <h2>We'd love to hear from you!</h2>
+            <div class="contact-introduction">
+                <h1>Let's start a real <em>conversation</em></h1>
+                <p>Questions, ideas or a little help with your order? We'd love to hear from you.</p>
+                <address class="contact-info-list" aria-label="Contact details">
+                    <a class="contact-info-item" href="mailto:support@@nostalgia.com"><span class="contact-info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><strong>Email</strong><small dir="ltr">support@@nostalgia.com</small></span></a>
+                    <a class="contact-info-item" href="tel:+962790123456"><span class="contact-info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-8-8l3-2-2-5Z"/></svg></span><span><strong>Phone</strong><small dir="ltr">+962 7 9012 3456</small></span></a>
+                </address>
+                <div class="contact-help-topics">
+                    <h2>We can help with</h2>
+                    <ul><li>Support &amp; inquiries</li><li>Complaints &amp; issues</li><li>Ideas &amp; suggestions</li><li>General questions</li></ul>
                 </div>
-                <div class="contact-envelope-art">
-                    <img class="contact-hero-art" src="../assets/contact-envelope.png" alt="A vintage letter with a Nostalgia wax seal" width="1024" height="1024">
-                </div>
-                <p class="contact-hero-note">Questions or ideas? Send us a message and we'll be in touch.</p>
-            </header>
-
-            <div class="contact-form-card" data-reveal="up">
+            </div>
+            <div class="contact-form-card">
                 <form id="contact-form" novalidate>
-                    <div class="contact-form-heading">
-                        <div><h2>Send a Message</h2></div>
-                    </div>
-
+                    <div class="contact-form-heading"><h2>Send a Message</h2></div>
                     <div class="contact-fields">
                         <div class="form-group">
                             <label for="contact-name">Full Name <span class="contact-required">*</span></label>
@@ -48,15 +47,15 @@
                             <input class="contact-input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required maxlength="160">
                             <small class="contact-error" data-error-for="email"></small>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group contact-topic-field">
                             <label for="contact-topic">Subject <span class="contact-required">*</span></label>
                             <select class="contact-input" id="contact-topic" name="topic" required>
                                 <option value="" selected disabled>Select a topic</option>
-                                <option>General Question</option>
-                                <option>Complaint</option>
-                                <option>Suggestion / Idea</option>
-                                <option>Technical Issue</option>
-                                <option>Other</option>
+                                <option value="General Question">General Question</option>
+                                <option value="Complaint">Complaint</option>
+                                <option value="Suggestion / Idea">Suggestion / Idea</option>
+                                <option value="Technical Issue">Technical Issue</option>
+                                <option value="Other">Other</option>
                             </select>
                             <small class="contact-error" data-error-for="topic"></small>
                         </div>
@@ -66,38 +65,24 @@
                             <div class="contact-message-meta"><small class="contact-error" data-error-for="message"></small><small><span id="contact-char-count">0</span>/500</small></div>
                         </div>
                     </div>
-
                     <div class="contact-form-footer">
-                        <button class="btn-primary contact-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 14.5 21l-3.8-7.7L3 9.5 21 3Z"/><path d="m10.7 13.3 4.2-4.2"/></svg><span>Send Message</span></button>
+                        <button class="btn-primary contact-submit" type="submit"><span>Send Message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
                     </div>
                 </form>
-
                 <div class="contact-success" id="contact-success" role="status" tabindex="-1" hidden>
-                    <span class="contact-success-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+                    <span class="contact-success-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
                     <p class="contact-form-kicker">MESSAGE RECEIVED</p>
                     <h2>Thank you for reaching out.</h2>
                     <p>Your message has been saved. We'll be in touch at <strong id="contact-confirm-email"></strong>.</p>
                     <button class="btn-secondary" id="contact-another" type="button">Send another message</button>
                 </div>
+                <svg class="contact-botanical" viewBox="0 0 240 115" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M235 110C176 91 134 65 76 17M181 86c-2-23-1-39 7-57M148 67c-9 8-24 12-45 13M116 43c-3-16-2-25 3-36"/>
+                        <path d="M188 31c-9 7-12 20-8 33 12-8 17-21 8-33ZM177 80c-14-13-25-17-41-14 9 14 24 21 41 14ZM144 63c1-16 8-28 21-35 3 15-4 28-21 35ZM118 44C103 31 89 29 77 33c9 12 23 18 41 11ZM101 31C97 17 89 9 76 7c1 13 10 23 25 24ZM119 8c-7 10-7 20-2 30 9-8 10-20 2-30Z"/>
+                    </g>
+                </svg>
             </div>
-        <section class="contact-bottom-layout" aria-label="More contact information" data-reveal="up">
-            <aside class="contact-info-card" aria-labelledby="contact-info-title">
-                <h2 id="contact-info-title">Get in Touch</h2>
-                <div class="contact-info-list">
-                    <a class="contact-info-item" href="mailto:support@@nostalgia.com"><span class="contact-info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><strong>Email</strong><small>support@@nostalgia.com</small></span></a>
-                    <a class="contact-info-item" href="tel:+962790123456"><span class="contact-info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z"/></svg></span><span><strong>Phone</strong><small>+962 7 9012 3456</small></span></a>
-                </div>
-            </aside>
-            <aside class="contact-uses-card" aria-labelledby="contact-uses-title">
-                <h2 id="contact-uses-title">You Can Contact Us For</h2>
-                <div class="contact-uses-grid">
-                    <div class="contact-use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2ZM20 13h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2ZM17 19c-.7 1.3-2.2 2-5 2"/></svg><span>Support &amp; Inquiries</span></div>
-                    <div class="contact-use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg><span>Complaints &amp; Issues</span></div>
-                    <div class="contact-use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 15.5C7 14.4 6 12.6 6 10.5a6 6 0 1 1 12 0c0 2.1-1 3.9-2.5 5-.7.6-1 1.1-1 1.5h-5c0-.4-.3-.9-1-1.5Z"/></svg><span>Ideas &amp; Suggestions</span></div>
-                    <div class="contact-use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5a7.5 7.5 0 1 1 17-3Z"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .7-2 1.1-2 2.3M12 17h.01"/></svg><span>General Questions</span></div>
-                </div>
-            </aside>
-        </section>
         </section>
     </main>
 

@@ -531,6 +531,73 @@ namespace Nostalgia_MVC.Migrations
                     b.ToTable("DeliveryAssignmentOffers");
                 });
 
+            modelBuilder.Entity("Nostalgia_MVC.Models.EmailJob", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CodeAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("CodeConsumedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("CodeExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<Guid?>("LeaseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("LeaseUntil")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("NextAttemptAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("NotificationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProtectedCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("SentAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NotificationId")
+                        .IsUnique()
+                        .HasFilter("[NotificationId] IS NOT NULL");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("Status", "NextAttemptAt");
+
+                    b.ToTable("EmailJobs");
+                });
+
             modelBuilder.Entity("Nostalgia_MVC.Models.Favorite", b =>
                 {
                     b.Property<int>("UserId")
@@ -672,6 +739,9 @@ namespace Nostalgia_MVC.Migrations
                         .HasColumnType("nvarchar(20)")
                         .HasDefaultValue("pending");
 
+                    b.Property<Guid?>("SubmissionId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("SubmittedAt")
                         .HasColumnType("datetime2");
 
@@ -686,7 +756,9 @@ namespace Nostalgia_MVC.Migrations
 
                     b.HasIndex("ReviewedByUserId");
 
-                    b.HasIndex("SellerId");
+                    b.HasIndex("SellerId", "SubmissionId")
+                        .IsUnique()
+                        .HasFilter("[SubmissionId] IS NOT NULL");
 
                     b.ToTable("Listings", t =>
                         {
@@ -825,6 +897,9 @@ namespace Nostalgia_MVC.Migrations
                     b.Property<string>("ProfilePhoto")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("RequiresEmailConfirmation")
+                        .HasColumnType("bit");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -938,6 +1013,10 @@ namespace Nostalgia_MVC.Migrations
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
+                    b.Property<string>("CouponCode")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -949,6 +1028,10 @@ namespace Nostalgia_MVC.Migrations
                         .HasDefaultValue("JOD");
 
                     b.Property<decimal>("DeliveryFee")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal>("DiscountAmount")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)");
 
@@ -1584,6 +1667,22 @@ namespace Nostalgia_MVC.Migrations
                     b.Navigation("Courier");
 
                     b.Navigation("Delivery");
+                });
+
+            modelBuilder.Entity("Nostalgia_MVC.Models.EmailJob", b =>
+                {
+                    b.HasOne("Nostalgia_MVC.Models.Notification", "Notification")
+                        .WithMany()
+                        .HasForeignKey("NotificationId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Nostalgia_MVC.Models.NostalgiaUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Notification");
                 });
 
             modelBuilder.Entity("Nostalgia_MVC.Models.Favorite", b =>

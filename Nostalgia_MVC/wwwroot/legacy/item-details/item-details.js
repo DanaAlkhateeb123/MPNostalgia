@@ -66,10 +66,22 @@ document.addEventListener('DOMContentLoaded', async function () {
             purchaseButton.textContent = 'View Auction';
             purchaseButton.href = '../auctions/auctions.html' + (antique.auctionId ? '?auction=' + encodeURIComponent(antique.auctionId) : '');
         } else {
+            var couponPanel = document.querySelector('.coupon-panel');
+            var couponId = requestedItem;
+            var couponBinding = window.NostalgiaCoupons.bind(couponPanel, couponId, function (code) {
+                return window.NostalgiaAPI.checkout.quote({ listingId: Number(couponId), couponCode: code || null });
+            });
+            var savedCode = window.NostalgiaCoupons.read(couponId);
+            if (savedCode) {
+                window.NostalgiaAPI.checkout.quote({ listingId: Number(couponId), couponCode: savedCode })
+                    .then(function (q) { couponBinding.show(q.couponCode, q.discountAmount); })
+                    .catch(function () { window.NostalgiaCoupons.save(couponId, ''); });
+            }
             purchaseButton.textContent = 'Purchase Now';
             purchaseButton.href = '../checkout-order-summary/checkout-order-summary.html?item=' + encodeURIComponent(requestedItem);
         }
     }
+
 
     var seller = antique;
     var parsedSellerRating = Number(String(seller.rating || '').split('/')[0]);

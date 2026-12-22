@@ -398,3 +398,42 @@
 }
 @media(prefers-reduced-motion:reduce) { .ribbon-track { animation: none; } }
 .reduce-motion .ribbon-track { animation: none; }
+
+/* Keep the product results below the initial viewport. */
+.categories-intro {
+    min-height: calc(100svh - var(--nav-offset, 112px) - 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(20px, 3vh, 44px);
+}
+.categories-intro > .categories-content { flex: 0 0 auto; }
+.categories-intro .category-tabs { margin-bottom: 0; }
+.categories-intro + .collection-ribbon { margin-top: 0; }
+.categories-intro + .collection-ribbon + .categories-content { padding-top: 28px; }
+/* Product filters */
+.categories-main .category-header {
+    display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+    gap: 20px; padding: clamp(18px, 2vw, 30px); margin-bottom: 22px;
+    background: #fffaf6; border: 1px solid #e4d7cc; border-radius: 20px;
+    box-shadow: 0 6px 22px #4324210a;
+}
+.categories-main .category-heading { gap: 5px; }
+.categories-main .category-heading h2 { font: 400 clamp(1.7rem, 2.6vw, 2.8rem)/1.1 var(--font-heading), Georgia, serif; color: #432421; }
+.categories-main .category-controls { display: flex; flex-direction: row; align-items: center; gap: 14px; flex-wrap: wrap; }
+.categories-main .filter-pills { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid #e3d5c9; background: #f3eae3; border-radius: 999px; }
+.categories-main .filter-pill { border: 0; padding: 9px 17px; background: transparent; color: #614b40; font-weight: 600; }
+.categories-main .filter-pill.is-active { background: #432421; color: #fff9f4; box-shadow: 0 2px 5px #43242124; }
+.categories-main .sort-control { gap: 8px; font-weight: 600; font-size: 13px; color: #71594c; }
+.categories-main .sort-control select { min-height: 42px; border-radius: 12px; border: 1px solid #d9c8ba; background: #fffaf6; color: #432421; padding-inline: 12px 30px; }
+.categories-main .filter-pill:focus-visible, .categories-main .sort-control select:focus-visible { outline: 2px solid #a57944; outline-offset: 2px; }
+@media (max-width: 800px) {
+    .categories-main .category-header { flex-direction: column; align-items: stretch; }
+    .categories-main .category-controls { justify-content: space-between; }
+}
+@media (max-width: 480px) {
+    .categories-main .category-controls { gap: 12px; }
+    .categories-main .filter-pill { padding: 8px 13px; }
+    .categories-main .sort-control { width: 100%; }
+    .categories-main .sort-control select { flex: 1; min-width: 0; }
+}

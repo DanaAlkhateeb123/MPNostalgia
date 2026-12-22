@@ -12,10 +12,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css">
-    <link rel="stylesheet" href="home.css?v=20261204-3">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-brass1">
+    <link rel="stylesheet" href="home.css?v=20261222-shopby">
+    <link rel="stylesheet" href="/legacy/home/preview-hero.css?v=18">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="../shared/text-reveal.css">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js"></script>
 </head>
 <body class="home-page" data-scroll-progress>
 
@@ -23,40 +26,33 @@
 
     <main class="home">
 
-        <!-- ===== 1. Hero (dark) ===== -->
-        <section class="home-dark home-hero" id="top" aria-labelledby="home-hero-title">
-            <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-                <source src="/media/nostalgia-hero?v=20261204-2" type="video/mp4">
-            </video>
-            <span class="hero-video-shade" aria-hidden="true"></span>
-            <span class="hero-light" aria-hidden="true"></span>
-            <span class="hero-orb hero-orb--1" aria-hidden="true"></span>
-            <span class="hero-orb hero-orb--2" aria-hidden="true"></span>
-            <span class="hero-dust" aria-hidden="true"><i style="--x:8%;--y:72%;--s:3px;--d:11s;--l:-1s"></i><i style="--x:18%;--y:40%;--s:2px;--d:14s;--l:-6s"></i><i style="--x:30%;--y:84%;--s:4px;--d:12s;--l:-3s"></i><i style="--x:44%;--y:28%;--s:2px;--d:16s;--l:-9s"></i><i style="--x:56%;--y:78%;--s:3px;--d:13s;--l:-5s"></i><i style="--x:66%;--y:46%;--s:2px;--d:15s;--l:-2s"></i><i style="--x:76%;--y:86%;--s:4px;--d:12s;--l:-8s"></i><i style="--x:86%;--y:34%;--s:3px;--d:14s;--l:-4s"></i><i style="--x:24%;--y:60%;--s:2px;--d:17s;--l:-11s"></i><i style="--x:92%;--y:66%;--s:2px;--d:15s;--l:-7s"></i></span>
-
-            <div class="container home-hero-inner">
-                <div class="hero-copy">
-                    <h1 id="home-hero-title"><span class="hero-title-line"><span class="w w1">Give</span> <span class="w w2">Items</span> <span class="w w3">a</span></span><em class="hero-title-line"><span class="w w4">Second</span> <span class="w w5">Story.</span></em></h1>
-                    <p>Discover pre-loved treasures, sell what you no longer need, and find unique pieces with a story to tell.</p>
-                    <div class="hero-actions">
-                        <a class="btn-primary hero-btn" href="../categories/categories.html">Explore Collection <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></a>
-                        <a class="btn-secondary hero-btn hero-btn--ghost" href="../selling/selling.html">Start Selling</a>
-                    </div>
-                </div>
-            </div>
-
-            <dl class="hero-stats">
-                <div><dd><span data-public-stat="piecesRehomed" data-suffix="+">—</span></dd><dt>Completed orders</dt></div>
-                <div><dd><span data-public-stat="averageRating" data-decimals="1">—</span> / 5</dd><dt>Average rating</dt></div>
-                <div><dd>JOD</dd><dt>Prices shown clearly</dt></div>
-            </dl>
-            <a class="hero-scroll" href="#categories" aria-label="Scroll to categories"><i></i></a>
-        </section>
-
-        <!-- gold ticker -->
-        <div class="home-ticker" aria-hidden="true">
-            <div class="ticker-track"><span>Listings reviewed before publication</span><span>Cash on delivery available</span><span>Free to list</span><span>Coordinated pickup &amp; delivery</span><span>A second life for good things</span><span>Listings reviewed before publication</span><span>Cash on delivery available</span><span>Free to list</span><span>Coordinated pickup &amp; delivery</span><span>A second life for good things</span><span>Listings reviewed before publication</span><span>Cash on delivery available</span><span>Free to list</span><span>Coordinated pickup &amp; delivery</span><span>A second life for good things</span><span>Listings reviewed before publication</span><span>Cash on delivery available</span><span>Free to list</span><span>Coordinated pickup &amp; delivery</span><span>A second life for good things</span></div>
-        </div>
+        <!-- ===== 1. Interactive marketplace hero ===== -->
+        <section class="nh" id="top" aria-label="Nostalgia marketplace">
+  <div class="nh-light" aria-hidden="true"></div>
+  <div class="nh-wrap">
+    <div class="nh-video-stage">
+      <video class="nh-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback" preload="auto" poster="/legacy/home/marketplace-hero-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="/legacy/home/marketplace-hero-dec22.mp4" type="video/mp4">
+      </video>
+      <h1 class="visually-hidden">Nostalgia Marketplace</h1>
+      <div class="nh-hero-content">
+      <div class="nh-hero-titles">
+        <div class="nh-hero-slide is-active" aria-hidden="false"><p class="nh-hero-word">DISCOVER</p><p class="nh-hero-subtitle">Discover unique finds with stories to tell.</p></div>
+        <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">BUY</p><p class="nh-hero-subtitle">Find your next favorite piece.</p></div>
+        <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">SELL</p><p class="nh-hero-subtitle">Give your pre-loved pieces a new home.</p></div>
+        <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">VINTAGE</p><p class="nh-hero-subtitle">Every item has a story.</p></div>
+        <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">ANTIQUES</p><p class="nh-hero-subtitle">Timeless treasures from the past.</p></div>
+        <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">AUCTIONS</p><p class="nh-hero-subtitle">Bid on remarkable pieces. Make them yours.</p></div>
+      </div>
+      <div class="nh-hero-actions">
+        <a class="nh-hero-action nh-hero-action-primary" href="../categories/categories.html">Explore Collection <span aria-hidden="true">→</span></a>
+        <a class="nh-hero-action nh-hero-action-secondary" href="../selling/selling.html">Start Selling</a>
+      </div>
+      </div>
+      <button type="button" class="nh-video-toggle" aria-label="Pause background video" aria-pressed="false">Ⅱ</button>
+    </div>
+  </div>
+</section>
 
         <!-- ===== 2. Shop by category (light) ===== -->
         <section class="home-section home-light" id="categories" aria-labelledby="categories-title">
@@ -413,12 +409,21 @@
     <script src="../shared/jordan-phone.js"></script>
     <script src="../complete-profile/complete-profile.js?v=20261205-1" defer></script>
     <script src="../shared/api.js"></script>
-    <script src="home.js?v=20261205-4" defer></script>
+    <script src="home.js?v=20261221-1" defer></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../shared/text-reveal.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
+    <script src="/legacy/home/preview-hero.js?v=4" defer></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
 
 
 

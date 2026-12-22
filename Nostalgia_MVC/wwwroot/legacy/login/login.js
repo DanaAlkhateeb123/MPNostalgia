@@ -15,6 +15,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var forgotLinks = document.getElementById('forgot-links');
     var password = document.getElementById('password');
     var feedback = document.getElementById('auth-feedback');
+    var otpForm = document.getElementById('otp-form');
+    var otpCode = document.getElementById('otp-code');
+    var otpEmail = '';
     var mode = 'login';
     var administratorEmail = 'danakhateeb2003@gmail.com';
 
@@ -22,6 +25,47 @@ document.addEventListener('DOMContentLoaded', function () {
         feedback.textContent = message || '';
         feedback.hidden = !message;
     }
+
+    function showOtp(email, message) {
+        otpEmail = email;
+        form.hidden = true;
+        otpForm.hidden = false;
+        document.getElementById('resend-confirmation').hidden = true;
+        heading.textContent = 'Check your email';
+        subtitle.textContent = 'Enter the 6-digit code sent to ' + email + '.';
+        otpCode.value = '';
+        showFeedback(message || 'The code is valid for 10 minutes.');
+        otpCode.focus();
+    }
+
+    function closeOtp() {
+        otpForm.hidden = true;
+        form.hidden = false;
+        otpEmail = '';
+        setMode('login');
+    }
+
+    document.getElementById('otp-back').addEventListener('click', closeOtp);
+    otpForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!otpForm.reportValidity()) return;
+        var button = otpForm.querySelector('[type="submit"]');
+        button.disabled = true;
+        try {
+            var result = await window.NostalgiaAPI.auth.verifyEmail(otpEmail, otpCode.value);
+            closeOtp();
+            showFeedback(result.message);
+        } catch (error) { showFeedback(errorMessage(error)); }
+        finally { button.disabled = false; }
+    });
+    document.getElementById('otp-resend').addEventListener('click', async function () {
+        this.disabled = true;
+        try {
+            var result = await window.NostalgiaAPI.auth.resendConfirmation(otpEmail);
+            showFeedback(result.message + ' Please allow 2 minutes between requests.');
+        } catch (error) { showFeedback(errorMessage(error)); }
+        finally { this.disabled = false; }
+    });
 
     function validateConfirmation() {
         var mismatch = mode === 'register' && confirmPassword.value !== '' && confirmPassword.value !== password.value;
@@ -34,6 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
         mode = nextMode === 'register' ? 'register' : 'login';
         showFeedback('');
         var registering = mode === 'register';
+        document.getElementById('resend-confirmation').hidden = registering;
         switches.forEach(function (button) {
             button.dataset.mode = registering ? 'login' : 'register';
             button.textContent = registering ? 'Sign in' : (button.classList.contains('auth-text-switch') ? 'Create now' : 'Register');
@@ -106,6 +151,22 @@ document.addEventListener('DOMContentLoaded', function () {
     confirmPassword.addEventListener('input', validateConfirmation);
     password.addEventListener('input', validateConfirmation);
     setMode(new URLSearchParams(window.location.search).get('mode'));
+    var resend = document.getElementById('resend-confirmation');
+    var confirmation = new URLSearchParams(window.location.search).get('confirmation');
+    if (confirmation) {
+        showFeedback(confirmation === 'success' ? 'Email confirmed. You can now sign in.' : 'This confirmation link is invalid or expired. Enter your email to request another.');
+        resend.hidden = confirmation === 'success';
+    }
+    resend.addEventListener('click', async function () {
+        var emailField = document.getElementById('email');
+        if (!emailField.reportValidity() || !emailField.value.trim()) { emailField.focus(); return; }
+        resend.disabled = true;
+        try {
+            var result = await window.NostalgiaAPI.auth.resendConfirmation(emailField.value.trim());
+            showOtp(emailField.value.trim(), result.message + ' Please allow 2 minutes between requests.');
+        } catch (error) { showFeedback(errorMessage(error)); }
+        finally { resend.disabled = false; }
+    });
 
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
@@ -136,13 +197,17 @@ document.addEventListener('DOMContentLoaded', function () {
         submit.textContent = mode === 'register' ? 'Creating account…' : 'Signing in…';
         try {
             if (mode === 'register') {
-                await window.NostalgiaAPI.auth.register({
+                var registration = await window.NostalgiaAPI.auth.register({
                     email: email,
                     password: passwordValue,
                     firstName: firstName.value.trim(),
                     lastName: lastName.value.trim(),
                     phoneNumber: null
                 });
+                password.value = '';
+                confirmPassword.value = '';
+                showOtp(email, 'Enter the verification code from your email.');
+                return;
             } else {
                 await window.NostalgiaAPI.auth.login({ email: email, password: passwordValue, rememberMe: false });
             }
@@ -158,6 +223,7 @@ document.addEventListener('DOMContentLoaded', function () {
             window.location.assign(destination);
         } catch (error) {
             showFeedback(errorMessage(error));
+            if (error.status === 403) resend.hidden = false;
         } finally {
             submit.disabled = false;
             submit.textContent = mode === 'register' ? 'Register' : 'Sign in';

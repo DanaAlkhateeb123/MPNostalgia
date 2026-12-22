@@ -1,0 +1,23 @@
+# Visual Studio and .NET build output
+**/.vs/
+**/bin/
+**/obj/
+**/artifacts/
+**/TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+**/secrets.json
+*.pfx
+*.pem
+*.key
+
+# Tool and package caches
+**/node_modules/
+*.log

@@ -227,6 +227,8 @@
         ApiError: ApiError,
         baseUrl: baseUrl,
         auth: {
+            verifyEmail: function (email, code) { return request('/auth/verify-email', json('POST', { email: email, code: code })); },
+            resendConfirmation: function (email) { return request('/auth/resend-confirmation', json('POST', { email: email })); },
             login: function (data) { return request('/auth/login', json('POST', data)).then(function (result) { resetCsrfToken(); return result; }); },
             register: function (data) { return request('/auth/register', json('POST', data)).then(function (result) { resetCsrfToken(); return result; }); },
             logout: function () { return request('/auth/logout', json('POST', {})).then(function (result) { resetCsrfToken(); return result; }); },
@@ -306,7 +308,7 @@
         },
         feedback: {
             submit: function (data) { return request('/feedback', json('POST', data)); },
-            review: function (data) { return request('/reviews', json('POST', data)); }
+            review: function (data, orderId) { return request('/reviews' + (orderId ? query({ orderId: orderId }) : ''), json('POST', data)); }
         },
         reviews: { list: function (filters) { return request('/reviews' + query(filters)); } },
         contact: { submit: function (data) { return request('/contact-messages', json('POST', data)); } },

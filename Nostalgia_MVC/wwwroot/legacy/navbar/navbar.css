@@ -1,4 +1,4 @@
-﻿#site-header {
+#site-header {
     position: sticky;
     top: 0;
     z-index: var(--z-nav);
@@ -261,3 +261,33 @@
 .nav-notifications:focus-visible { outline: 2px solid var(--color-accent-light); outline-offset: 3px; }
 .nav-favorites.nav-notifications.active svg { fill: none; }
 
+/* Layered burgundy finish with a fine brass edge. */
+.site-header {
+    background: linear-gradient(180deg, #53332f 0%, #432724 52%, #39211f 100%);
+    border: 1px solid #63423b;
+    border-bottom-color: #795a43;
+    box-shadow: 0 10px 24px rgba(42, 24, 21, .24), 0 2px 5px rgba(42, 24, 21, .18), inset 0 1px 0 rgba(255, 228, 184, .19), inset 0 -3px 0 rgba(24, 12, 10, .18);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.site-header::after {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #795b43, #d2ae76 25%, #a67e53 65%, #795b43);
+    opacity: .8;
+}
+.site-header.is-scrolled {
+    border-color: #795a43;
+    box-shadow: 0 12px 28px rgba(42, 24, 21, .28), inset 0 1px 0 rgba(255, 228, 184, .15);
+}
+.site-header .nav-search {
+    background: #f5ece5;
+    border-color: #dfc8b6;
+    box-shadow: inset 0 1px 2px rgba(67, 39, 36, .08), 0 2px 7px rgba(20, 10, 8, .16);
+}
+.site-header .nav-search:focus-within {
+    border-color: #d2ae76;
+    box-shadow: 0 0 0 3px rgba(210, 174, 118, .24);
+}

@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('listing-form');
     var editId = new URLSearchParams(window.location.search).get('edit');
     var existingImages = [];
+    var submitting = false, submissionId = null;
     var preview = document.getElementById('listing-preview');
     var schedule = document.getElementById('auction-schedule');
     var auctionStart = document.getElementById('auction-start');
@@ -221,6 +222,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     form.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (submitting) return;
         if (selectedListingType() === 'Auction') {
             var startsAtUtc = window.NostalgiaTime.fromInput(auctionStart.value), endsAtUtc = window.NostalgiaTime.fromInput(auctionEnd.value);
             var startsAt = window.NostalgiaTime.parse(startsAtUtc), endsAt = window.NostalgiaTime.parse(endsAtUtc);
@@ -248,6 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
             endsAt: isAuction ? endsAtUtc : null
         };
         var button = document.getElementById('preview-publish');
+        submitting = true;
         button.disabled = true;
         try {
             if (editId) {
@@ -257,6 +260,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 window.location.href = '../user-listings/user-listings.html';
                 return;
             }
+            if (!submissionId) submissionId = crypto.randomUUID();
+            listing.submissionId = submissionId;
             var created = await window.NostalgiaAPI.listings.createWithImages(listing, imageFiles);
             var createdId = String(created && (created.id || created.listingId) || '');
             if (!createdId) throw new Error('The server did not confirm that it saved this listing. Please check My Listings before trying again.');
@@ -270,6 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (error) {
             await window.NostalgiaDialogs.alert(error.message || 'We couldn’t submit your listing. Please review it and try again.', { title: 'Listing not submitted', tone: 'error' });
         } finally {
+            submitting = false;
             button.disabled = false;
         }
     });
@@ -279,3 +285,5 @@ document.addEventListener('DOMContentLoaded', function () {
         if (editId) window.location.href = '../user-listings/user-listings.html';
     });
 });
+
+

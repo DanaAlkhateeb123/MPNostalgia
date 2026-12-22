@@ -296,8 +296,9 @@
 
 .fb-marquee { overflow: hidden; padding-block: 18px; -webkit-mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); }
 
-.fb-track { display: flex; width: max-content; animation: fb-scroll 80s linear infinite; }
-.fb-marquee:hover .fb-track, .fb-marquee:focus-within .fb-track { animation-play-state: paused; }
+.fb-track { display: flex; width: max-content; direction: ltr; animation: fb-scroll var(--fb-duration, 80s) linear infinite; }
+.fb-group { display: flex; flex: none; }
+.fb-marquee:focus-within .fb-track { animation-play-state: paused; }
 
 @keyframes fb-scroll { to { transform: translateX(-50%); } }   /* moves right to left; the list is duplicated for a seamless loop */
 
@@ -412,6 +413,7 @@
     .fb-track, .ticker-track, .hero-orb, .hero-ring, .hero-dust i, .hero-scroll i, .story-card::after { animation: none !important; }
     .fb-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
     .fb-card[aria-hidden="true"] { display: none; }
+    .fb-group[aria-hidden="true"] { display: none; }
     .w, .hero-copy > *, .hero-chip, .hero-stats, .hero-scroll { animation: none !important; }
 }
 
@@ -614,5 +616,47 @@ body.home-page #site-footer .site-footer { min-height: 0; margin-top: 0; padding
     .home-join-links .icon, .home-join-links a { transition: none !important; }
     .home-join-links a:hover .icon { transform: none; }
     .home-join-arrow-orbit, .home-join-star { animation: none !important; }
+}
+
+
+/* Homepage category photography */
+.home-category-showcase {
+    background: #f1dfd1;
+    padding: clamp(20px, 2.8vw, 44px) 0 26px;
+}
+.category-showcase-inner { width: min(94%, 1680px); margin-inline: auto; }
+.home-category-showcase .tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1vw, 18px); }
+.home-category-showcase .category-showcase-tile {
+    aspect-ratio: 1.5;
+    height: auto;
+    border: 1px solid #fff3e6;
+    border-radius: clamp(14px, 1.5vw, 25px);
+    box-shadow: 0 7px 20px #59332121;
+    transform: none;
+}
+.home-category-showcase .tile-frame { transform: none; }
+.home-category-showcase .tile img { object-fit: cover; }
+.home-category-showcase .tile-shade { background: linear-gradient(0deg, #32170fd4, #4b2a1529 35%, transparent 65%); }
+.home-category-showcase .category-showcase-label {
+    position: absolute; inset: auto 6% 8%; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #fff8ed;
+}
+.category-showcase-label strong { font: 400 clamp(17px, 1.65vw, 28px)/1.1 var(--font-heading), Georgia, serif; }
+.category-showcase-arrow { display: grid; place-items: center; width: clamp(29px, 2.5vw, 40px); aspect-ratio: 1; border: 1px solid #fff2dfb3; border-radius: 50%; font: 20px/1 Georgia, serif; flex-shrink: 0; }
+.home-category-showcase .tile::after { display: none; }
+.home-category-showcase .tile:hover { border-color: #fff8ed; box-shadow: 0 9px 24px #59332136; }
+.home-category-showcase .tile:focus-visible, .category-showcase-more:focus-visible { outline: 3px solid #77332c; outline-offset: 3px; }
+.category-showcase-more { display: flex; justify-content: center; align-items: center; gap: 10px; width: fit-content; margin: 26px auto 0; color: #795444; text-transform: uppercase; font: 600 12px/1.4 var(--font-body), sans-serif; letter-spacing: .16em; }
+.category-showcase-more::before, .category-showcase-more::after { content: ""; width: 36px; height: 1px; background: #b38a72; }
+@media (max-width: 850px) {
+    .home-category-showcase .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .category-showcase-label strong { font-size: clamp(17px, 3.5vw, 25px); }
+}
+@media (max-width: 420px) {
+    .home-category-showcase .category-showcase-label { inset-inline: 5%; }
+    .category-showcase-label strong { font-size: 15px; }
+    .category-showcase-arrow { width: 25px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-category-showcase .tile, .home-category-showcase .tile img { transition: none; }
 }
 

@@ -179,6 +179,7 @@
         // Contact messages and reviews are supplied by the admin API resource.
     }
     async function saveContactMessageStatus(item) { if (item.id) await window.NostalgiaAPI.admin.update(item.contactId ? 'contact-messages' : 'feedback', item.id, { status: item.status }); }
+    var feedbackTab = 'feedback';
     function renderFeedback() {
         syncContactMessages();
         var contacts = data.feedback.filter(function (item) { return item.contactId; });
@@ -187,7 +188,18 @@
         var rated = data.feedback.filter(function (item) { return Number(item.rating) > 0; });
         var average = rated.length ? rated.reduce(function (sum, item) { return sum + Number(item.rating); }, 0) / rated.length : 0;
         renderKpis([{ label: 'Average rating', value: average.toFixed(1) + ' / 5', delta: 'API data', note: rated.length + ' rated responses', icon: 'star' }, { label: 'Contact messages', value: String(contacts.length), delta: 'API data', note: newContacts + ' new', icon: 'users' }, { label: 'Needs attention', value: String(awaiting), delta: 'API data', note: 'new or follow-up', icon: 'flag' }, { label: 'Reviewed', value: String(data.feedback.filter(function (item) { return item.status === 'Reviewed'; }).length), delta: 'API data', note: 'records reviewed', icon: 'check' }]);
-        contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Feedback &amp; contact messages</h3><p>Submissions returned by the admin API</p></div><div class="admin-table-tools"><label class="search">' + icon('star') + '<input type="search" data-feedback-search placeholder="Search name, email, subject or message" aria-label="Search feedback and contact messages"></label><select class="select" data-feedback-filter aria-label="Filter feedback"><option value="all">All statuses</option><option>New</option><option>Follow-up</option><option>Reviewed</option></select></div></div><div class="admin-feedback-list" data-feedback-list></div><p class="empty" data-feedback-empty hidden>No feedback matches your filters.</p></article>';
+        contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Feedback &amp; contact messages</h3><p>Manage marketplace reviews and contact inquiries</p></div></div>' +
+            '<div class="admin-feedback-tabs" role="tablist" aria-label="Message type"><button type="button" role="tab" data-feedback-tab="feedback">Feedback</button><button type="button" role="tab" data-feedback-tab="contact">Contact messages</button></div>' +
+            '<div class="admin-table-tools"><label class="search">' + icon('star') + '<input type="search" data-feedback-search placeholder="Search name, email, subject or message" aria-label="Search messages"></label><select class="select" data-feedback-filter aria-label="Filter status"><option value="all">All statuses</option><option>New</option><option>Follow-up</option><option>Reviewed</option></select></div>' +
+            '<div class="admin-feedback-list" data-feedback-list role="tabpanel"></div><p class="empty" data-feedback-empty hidden>No messages match your filters.</p></article>';
+        contentHost.querySelectorAll('[data-feedback-tab]').forEach(function (button) {
+            button.setAttribute('aria-selected', String(button.dataset.feedbackTab === feedbackTab));
+            button.addEventListener('click', function () {
+                feedbackTab = button.dataset.feedbackTab;
+                contentHost.querySelectorAll('[data-feedback-tab]').forEach(function (tab) { tab.setAttribute('aria-selected', String(tab === button)); });
+                renderFeedbackList();
+            });
+        });
         renderFeedbackList();
         contentHost.querySelector('[data-feedback-search]').addEventListener('input', renderFeedbackList);
         contentHost.querySelector('[data-feedback-filter]').addEventListener('change', renderFeedbackList);
@@ -195,7 +207,7 @@
     function renderFeedbackList() {
         var q = (contentHost.querySelector('[data-feedback-search]').value || '').trim().toLowerCase();
         var status = contentHost.querySelector('[data-feedback-filter]').value;
-        var matches = data.feedback.filter(function (item) { return (status === 'all' || item.status === status) && (!q || (item.name + ' ' + item.email + ' ' + item.type + ' ' + item.subject + ' ' + item.message).toLowerCase().indexOf(q) > -1); });
+        var matches = data.feedback.filter(function (item) { return (feedbackTab === 'contact' ? Boolean(item.contactId) : !item.contactId) && (status === 'all' || item.status === status) && (!q || (item.name + ' ' + item.email + ' ' + item.type + ' ' + item.subject + ' ' + item.message).toLowerCase().indexOf(q) > -1); });
         contentHost.querySelector('[data-feedback-list]').innerHTML = matches.map(function (item) {
             var i = data.feedback.indexOf(item);
             var marker = item.contactId ? '<span class="admin-contact-tag">Contact Us</span>' : '<span class="admin-rating" aria-label="' + item.rating + ' out of 5">' + String(item.rating) + '/5</span>';
@@ -318,3 +330,4 @@
     contentHost.addEventListener('click', handleAction);
     loadPageData();
 })();
+

@@ -13,10 +13,13 @@
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="../shared/order-confirmation.css">
-    <link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="checkout-order-summary.css?v=20261207-delivery">
-    <link rel="stylesheet" href="../navbar/navbar.css">
+    <link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="checkout-order-summary.css?v=20261221-coupon">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-brass1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../shared/coupon-panel.css?v=2">
     <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -42,6 +45,11 @@
                 <div class="checkout-block">
                     <h4>Payment Method</h4>
                     <div class="pay-options">
+                        <label class="pay-option" id="jopacc-option" hidden>
+                            <input class="visually-hidden" type="radio" name="payment_method" value="jopacc">
+                            <span class="pay-radio"></span>
+                            <span class="pay-name">JoPACC CliQ <small>Local simulation</small></span>
+                        </label>
                         <label class="pay-option">
                             <input class="visually-hidden" type="radio" name="payment_method" value="card" disabled>
                             <span class="pay-radio"></span>
@@ -81,9 +89,11 @@
 
                     <hr>
 
+
                     <div class="summary-rows">
                         <div><span>Quantity</span><strong>1</strong></div>
                         <div><span>Item price</span><strong id="summary-item-price">—</strong></div>
+                        <div class="coupon-discount-row" hidden><span>Coupon discount</span><strong id="summary-discount">—</strong></div>
                         <div><span>Delivery fee</span><strong id="summary-delivery-fee">—</strong></div>
                     </div>
 
@@ -91,6 +101,16 @@
 
                     <div class="summary-total"><span>Total</span><strong id="summary-total">—</strong></div>
 
+                    <section class="coupon-panel" aria-label="Discount coupon" hidden>
+                    <div class="coupon-heading"><span class="coupon-icon" aria-hidden="true">%</span><div><h2>Discount coupon</h2><p>Have a code? Apply it to your item price.</p></div></div>
+                    <form class="coupon-form">
+                        <label class="visually-hidden" for="checkout-coupon">Coupon code</label>
+                        <input id="checkout-coupon" class="coupon-input" type="text" maxlength="40" autocomplete="off" placeholder="Enter coupon code">
+                        <button class="coupon-apply" type="submit">Apply</button>
+                    </form>
+                    <p class="coupon-status" role="status" aria-live="polite"></p>
+                    <button class="coupon-remove" type="button" hidden>Remove coupon</button>
+                </section>
                     <button class="btn-primary btn--xl btn--block btn--upper proceed-button" id="checkout-continue" type="button">Proceed to Payment</button>
                 </div>
             </aside>
@@ -152,11 +172,9 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js"></script>
     <script src="../shared/jordan-phone.js"></script>
-    <script src="checkout-order-summary.js?v=20261207-tracking-ref" defer></script>
+    <script src="../shared/coupon-panel.js" defer></script>
+    <script src="checkout-order-summary.js?v=20261222-jopacc" defer></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>
 </html>
-
-
-

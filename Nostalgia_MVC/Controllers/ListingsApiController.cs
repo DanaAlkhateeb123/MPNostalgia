@@ -29,7 +29,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
         [FromQuery] string? type, [FromQuery] string? status, [FromQuery] bool featured = false,
         [FromQuery] bool includeAuctions = false, [FromQuery] int limit = 0)
     {
-        var query = db.Listings.AsNoTracking().Where(x => (x.Status == "approved" || x.Status == "active" || x.Status == "published") && !db.Orders.Any(o => o.ListingId == x.ListingId && o.Status != "Cancelled"));
+        var query = db.Listings.AsNoTracking().Where(x => (x.Status == "approved" || x.Status == "active" || x.Status == "published") && !db.Orders.Any(o => o.ListingId == x.ListingId));
         query = includeAuctions
             ? query.Where(x => x.Auction == null || x.Auction.Status == "active" || x.Auction.Status == "live")
             : query.Where(x => x.Auction == null && (x.ListingType == null || !x.ListingType.ToLower().Contains("auction")));
@@ -58,6 +58,20 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
         return Ok(await rows.ToListAsync());
     }
 
+    public sealed record RecentListing(int Id, string Title, decimal? Price, string CurrencyCode, string? ImageUrl);
+
+    [HttpGet("recently-viewed")]
+    public async Task<IActionResult> RecentlyViewed([FromQuery] string? ids)
+    {
+        var keys = (ids ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Take(12)
+            .Select(s => int.TryParse(s, out var id) ? id : 0).Where(id => id > 0).Distinct().ToArray();
+        var rows = await db.Listings.AsNoTracking()
+            .Where(x => keys.Contains(x.ListingId) && (x.Status == "approved" || x.Status == "active" || x.Status == "published")
+                && !db.Orders.Any(o => o.ListingId == x.ListingId && o.Status != "Cancelled"))
+            .Select(x => new RecentListing(x.ListingId, x.Title, x.Price, x.CurrencyCode,
+                x.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault())).ToListAsync();
+        return Ok(keys.Select(id => rows.FirstOrDefault(x => x.Id == id)).Where(x => x != null).Take(5));
+    }
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
@@ -94,7 +108,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
 
     public sealed record ListingInput(string? Title, string? Description, string? ItemCondition, string? Material,
         string? ItemLocation, string? ListingType, decimal? Price, int? CategoryId, string? CategoryKey,
-        string? CurrencyCode, DateTime? StartsAt, DateTime? EndsAt, string? Status);
+        string? CurrencyCode, DateTime? StartsAt, DateTime? EndsAt, string? Status, Guid? SubmissionId = null);
 
     private async Task<(ListingInput? Input, List<IFormFile> Files)> ReadInputAsync()
     {
@@ -105,7 +119,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
             int? categoryId = int.TryParse(form["categoryId"], out var c) ? c : null;
             DateTime? startsAt = DateTime.TryParse(form["startsAt"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var start) ? start : null;
             DateTime? endsAt = DateTime.TryParse(form["endsAt"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var end) ? end : null;
-            var input = new ListingInput(form["title"], form["description"], form["itemCondition"], form["material"], form["itemLocation"], form["listingType"], price, categoryId, form["categoryKey"], form["currencyCode"], startsAt, endsAt, form["status"]);
+            var input = new ListingInput(form["title"], form["description"], form["itemCondition"], form["material"], form["itemLocation"], form["listingType"], price, categoryId, form["categoryKey"], form["currencyCode"], startsAt, endsAt, form["status"], Guid.TryParse(form["submissionId"], out var submissionId) ? submissionId : null);
             return (input, form.Files.GetFiles("images").ToList());
         }
         var json = await Request.ReadFromJsonAsync<ListingInput>();
@@ -142,9 +156,14 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
         if (images is null) return BadRequest(new { message = "Upload up to 10 JPEG, PNG, WEBP or GIF images, no larger than 8 MB each." });
         if (images.Count == 0) return BadRequest(new { message = "Add at least one photo to your listing." });
         var sellerId = CurrentUserId!.Value; var now = DateTime.UtcNow;
+        if (input.SubmissionId is Guid existingKey && existingKey != Guid.Empty)
+        {
+            var existingId = await db.Listings.Where(l => l.SellerId == sellerId && l.SubmissionId == existingKey).Select(l => (int?)l.ListingId).SingleOrDefaultAsync();
+            if (existingId.HasValue) return Ok(new { id = existingId.Value, listingId = existingId.Value, status = "Pending" });
+        }
         const string currency = "JOD";
         if (!string.IsNullOrWhiteSpace(input.CurrencyCode) && !string.Equals(input.CurrencyCode.Trim(), currency, StringComparison.OrdinalIgnoreCase)) return BadRequest(new { message = "All marketplace prices must use JOD." });
-        var item = new Listing { SellerId = sellerId, CategoryId = category.CategoryId, Title = title, Description = input.Description?.Trim(), ItemCondition = input.ItemCondition.Trim(), Material = input.Material.Trim(), ItemLocation = input.ItemLocation.Trim(), ListingType = type, Price = input.Price, CurrencyCode = currency, Status = "pending", SubmittedAt = now, CreatedAt = now, Images = images };
+        var item = new Listing { SubmissionId = input.SubmissionId == Guid.Empty ? null : input.SubmissionId, SellerId = sellerId, CategoryId = category.CategoryId, Title = title, Description = input.Description?.Trim(), ItemCondition = input.ItemCondition.Trim(), Material = input.Material.Trim(), ItemLocation = input.ItemLocation.Trim(), ListingType = type, Price = input.Price, CurrencyCode = currency, Status = "pending", SubmittedAt = now, CreatedAt = now, Images = images };
         if (type == "auction") item.Auction = new Auction { StartingPrice = input.Price!.Value, CurrentBid = input.Price.Value, CurrencyCode = currency, StartsAt = input.StartsAt!.Value, EndsAt = input.EndsAt!.Value, Status = "pending_approval" };
         db.Listings.Add(item);
         var adminRoleId = await db.Roles.Where(role => role.Name == AdminBootstrapper.AdminRole).Select(role => (int?)role.Id).SingleOrDefaultAsync();
@@ -166,7 +185,14 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
                 });
             }
         }
-        await db.SaveChangesAsync();
+        try { await db.SaveChangesAsync(); }
+        catch (DbUpdateException ex) when (input.SubmissionId.HasValue && ex.InnerException is Microsoft.Data.SqlClient.SqlException sql && (sql.Number == 2601 || sql.Number == 2627))
+        {
+            db.ChangeTracker.Clear();
+            var existingId = await db.Listings.Where(l => l.SellerId == sellerId && l.SubmissionId == input.SubmissionId).Select(l => (int?)l.ListingId).SingleOrDefaultAsync();
+            if (!existingId.HasValue) throw;
+            return Ok(new { id = existingId.Value, listingId = existingId.Value, status = "Pending" });
+        }
         return CreatedAtAction(nameof(GetById), new { id = item.ListingId }, new { id = item.ListingId, listingId = item.ListingId, status = "Pending" });
     }
 
@@ -176,7 +202,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
         var sellerId = CurrentUserId!.Value;
         var query = db.Listings.AsNoTracking().Where(x => x.SellerId == sellerId);
         if (!string.IsNullOrWhiteSpace(status)) query = query.Where(x => x.Status.ToLower() == status.ToLower());
-        return Ok(await query.OrderByDescending(x => x.CreatedAt).Select(x => new { id = x.ListingId, listingId = x.ListingId, x.Title, x.Description, x.ItemCondition, condition = x.ItemCondition, x.Material, x.ItemLocation, location = x.ItemLocation, x.ListingType, type = x.ListingType, x.Price, x.CurrencyCode, status = x.Auction != null && x.Auction.Status == "paused" ? "Paused" : x.Status == "approved" || x.Status == "active" || x.Status == "published" ? "Published" : x.Status == "pending" || x.Status == "pending_approval" ? "Pending" : x.Status == "sold" ? "Sold" : x.Status == "rejected" ? "Rejected" : x.Status == "blocked" ? "Blocked" : x.Status, x.CreatedAt, x.SubmittedAt, x.ReviewReason, previousReviewReason = x.PreviousReviewReason, x.Category.CategoryName, category = x.Category.CategoryName, categoryKey = x.Category.CategoryKey, imageUrl = x.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), image = x.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), viewCount = x.Views.Count, favoriteCount = x.Favorites.Count, saveCount = x.Favorites.Count, auctionId = x.Auction == null ? (int?)null : x.Auction.AuctionId, endsAt = x.Auction == null ? (DateTime?)null : x.Auction.EndsAt, currentBid = x.Auction == null ? (decimal?)null : x.Auction.CurrentBid, bidCount = x.Auction == null ? 0 : x.Auction.Bids.Count }).ToListAsync());
+        return Ok(await query.OrderByDescending(x => x.CreatedAt).Select(x => new { id = x.ListingId, listingId = x.ListingId, x.Title, x.Description, x.ItemCondition, condition = x.ItemCondition, x.Material, x.ItemLocation, location = x.ItemLocation, x.ListingType, type = x.ListingType, x.Price, x.CurrencyCode, hasOrder = db.Orders.Any(o => o.ListingId == x.ListingId), canEdit = x.Status != "sold" && !db.Orders.Any(o => o.ListingId == x.ListingId) && (x.Auction == null || !x.Auction.Bids.Any()), canDelete = !db.Orders.Any(o => o.ListingId == x.ListingId) && x.Auction == null, status = x.Auction != null && x.Auction.Status == "paused" ? "Paused" : x.Status == "approved" || x.Status == "active" || x.Status == "published" ? "Published" : x.Status == "pending" || x.Status == "pending_approval" ? "Pending" : x.Status == "sold" ? "Sold" : x.Status == "rejected" ? "Rejected" : x.Status == "blocked" ? "Blocked" : x.Status, x.CreatedAt, x.SubmittedAt, x.ReviewReason, previousReviewReason = x.PreviousReviewReason, x.Category.CategoryName, category = x.Category.CategoryName, categoryKey = x.Category.CategoryKey, imageUrl = x.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), image = x.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), viewCount = x.Views.Count, favoriteCount = x.Favorites.Count, saveCount = x.Favorites.Count, auctionId = x.Auction == null ? (int?)null : x.Auction.AuctionId, endsAt = x.Auction == null ? (DateTime?)null : x.Auction.EndsAt, currentBid = x.Auction == null ? (decimal?)null : x.Auction.CurrentBid, bidCount = x.Auction == null ? 0 : x.Auction.Bids.Count }).ToListAsync());
     }
 
     [Authorize, HttpGet("~/api/users/me/listings/analytics")]
@@ -202,8 +228,11 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
     public async Task<IActionResult> Update(int id)
     {
         var sellerId = CurrentUserId!.Value;
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var item = await db.Listings.Include(x => x.Images).SingleOrDefaultAsync(x => x.ListingId == id);
         if (item is null) return NotFound(); if (item.SellerId != sellerId) return Forbid(); if (item.Status == "sold") return Conflict(new { message = "Sold listings cannot be edited." });
+        if (await db.Orders.AnyAsync(o => o.ListingId == id))
+            return Conflict(new { message = "A listing linked to an order cannot be edited or marked sold manually." });
         var (input, files) = await ReadInputAsync(); if (input is null) return BadRequest(new { message = "Listing changes are required." });
         var nextStatus = input.Status?.Trim().ToLowerInvariant();
         if (!string.IsNullOrWhiteSpace(input.CurrencyCode) && !string.Equals(input.CurrencyCode.Trim(), "JOD", StringComparison.OrdinalIgnoreCase)) return BadRequest(new { message = "All marketplace prices must use JOD." });
@@ -214,12 +243,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
         }
         item.CurrencyCode = "JOD";
         if (item.Auction is not null) item.Auction.CurrencyCode = "JOD";
-        if (nextStatus == "sold")
-        {
-            if (item.Status is not ("approved" or "active") || await db.Orders.AnyAsync(o => o.ListingId == id && o.Status != "Cancelled")) return Conflict(new { message = "Only an available listing can be marked sold." });
-            item.Status = "sold"; await db.SaveChangesAsync(); return NoContent();
-        }
-        if (!string.IsNullOrWhiteSpace(nextStatus) && nextStatus is not ("pending" or "resubmit")) return BadRequest(new { message = "Seller listing status can only be resubmitted as Pending or marked Sold." });
+        if (!string.IsNullOrWhiteSpace(nextStatus) && nextStatus is not ("pending" or "resubmit")) return BadRequest(new { message = "Seller listing status can only be resubmitted for review." });
         if ((item.Status is "approved" or "active" or "published") && nextStatus != "pending") return Conflict(new { message = "An active listing must be resubmitted for review after editing." });
         if ((item.Status is "approved" or "active" or "published") && await db.Orders.AnyAsync(o => o.ListingId == id && o.Status != "Cancelled")) return Conflict(new { message = "A listing with an active order cannot be edited." });
         if (item.Auction is not null && await db.Bids.AnyAsync(b => b.AuctionId == item.Auction.AuctionId)) return Conflict(new { message = "An auction with bids cannot be edited." });
@@ -261,17 +285,22 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
                     db.Notifications.Add(new Notification { UserId = adminId, Category = "listings", NotificationType = "ListingResubmittedForReview", Title = "Listing resubmitted for review", Body = $"The seller updated ‘{item.Title}’ and it is waiting for your review.", ActionText = "Review listing", Href = "../admin-listings/admin-listings.html", Listing = item });
             }
         }
-        await db.SaveChangesAsync(); return NoContent();
+        await db.SaveChangesAsync(); await transaction.CommitAsync(); return NoContent();
     }
 
     [Authorize(Roles = AdminBootstrapper.UserRole), HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
         var sellerId = CurrentUserId!.Value;
+        await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
         var item = await db.Listings.SingleOrDefaultAsync(x => x.ListingId == id);
         if (item is null) return NotFound(); if (item.SellerId != sellerId) return Forbid();
         if (await db.Orders.AnyAsync(o => o.ListingId == id)) return Conflict(new { message = "A listing with an order cannot be deleted." });
-        if (await db.Auctions.AnyAsync(a => a.ListingId == id) || await db.Notifications.AnyAsync(n => n.ListingId == id)) return Conflict(new { message = "This listing has auction or notification history and cannot be deleted." });
-        db.Listings.Remove(item); await db.SaveChangesAsync(); return NoContent();
+        if (await db.Auctions.AnyAsync(a => a.ListingId == id)) return Conflict(new { message = "Auction listings with auction history cannot be deleted." });
+        var notices = await db.Notifications.Where(n => n.ListingId == id).ToListAsync();
+        foreach (var notice in notices) { notice.ListingId = null; notice.Href = null; notice.ActionText = null; }
+        await db.SaveChangesAsync();
+        db.Listings.Remove(item); await db.SaveChangesAsync(); await transaction.CommitAsync(); return NoContent();
     }
 }
+

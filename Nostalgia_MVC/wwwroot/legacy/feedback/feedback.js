@@ -33,14 +33,20 @@ document.addEventListener('DOMContentLoaded', function () {
         submit.disabled = true;
         try {
             var values = new FormData(form);
+            var orderId = new URLSearchParams(window.location.search).get('order');
             await window.NostalgiaAPI.feedback.review({
                 satisfactionRating: Number(values.get('satisfaction')),
                 sellerRating: Number(values.get('sellerRating')),
                 reviewText: String(values.get('feedback') || '').trim(),
                 email: String(values.get('email') || '').trim() || null
-            });
+            }, orderId);
             form.hidden = true;
             thanks.hidden = false;
+            var homeLink = thanks.querySelector('a');
+            if (orderId && homeLink) {
+                homeLink.href = '../user-orders/user-orders.html';
+                homeLink.textContent = 'Back to My Orders';
+            }
         } catch (error) {
             await window.NostalgiaDialogs.alert(error.message || 'Your feedback could not be submitted. Please try again.', { title: 'Feedback not sent', tone: 'error' });
         } finally { submit.disabled = false; }

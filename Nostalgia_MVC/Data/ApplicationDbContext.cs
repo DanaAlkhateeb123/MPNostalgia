@@ -24,15 +24,47 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<PickupDetails> PickupDetails => Set<PickupDetails>();
     public DbSet<OrderTrackingEvent> OrderTrackingEvents => Set<OrderTrackingEvent>();
     public DbSet<Notification> Notifications => Set<Notification>();
+    public DbSet<EmailJob> EmailJobs => Set<EmailJob>();
     public DbSet<Review> Reviews => Set<Review>();
     public DbSet<Feedback> Feedback => Set<Feedback>();
     public DbSet<AdminSetting> AdminSettings => Set<AdminSetting>();
     public DbSet<CourierProfile> CourierProfiles => Set<CourierProfile>();
     public DbSet<DeliveryAssignmentOffer> DeliveryAssignmentOffers => Set<DeliveryAssignmentOffer>();
 
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        QueueNotificationEmails();
+        return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
+
+    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    {
+        QueueNotificationEmails();
+        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    private void QueueNotificationEmails()
+    {
+        var queued = ChangeTracker.Entries<EmailJob>().Where(e => e.State == EntityState.Added)
+            .Select(e => e.Entity.Notification).ToHashSet();
+        var notifications = ChangeTracker.Entries<Notification>().Where(e => e.State == EntityState.Added)
+            .Select(e => e.Entity).Where(n => !queued.Contains(n)).ToList();
+        foreach (var notification in notifications)
+            EmailJobs.Add(new EmailJob { UserId = notification.UserId, Notification = notification });
+    }
+
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
+        b.Entity<EmailJob>(e => {
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Kind).HasMaxLength(30).IsRequired();
+            e.Property(x => x.Status).HasMaxLength(20).IsRequired();
+            e.HasIndex(x => new { x.Status, x.NextAttemptAt });
+            e.HasIndex(x => x.NotificationId).IsUnique().HasFilter("[NotificationId] IS NOT NULL");
+            e.HasOne<NostalgiaUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Notification).WithMany().HasForeignKey(x => x.NotificationId).OnDelete(DeleteBehavior.SetNull);
+        });
         b.Entity<NostalgiaUser>(e => {
             e.ToTable("Users"); e.Property(x => x.Id).HasColumnName("UserID");
             e.Property(x => x.FirstName).HasMaxLength(80).IsRequired(); e.Property(x => x.LastName).HasMaxLength(80).IsRequired();
@@ -46,6 +78,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         b.Entity<UserDeliveryAddress>(e => { e.HasKey(x => x.UserDeliveryAddressId); e.HasIndex(x => x.UserId).IsUnique(); Address(e.Property(x => x.RecipientName), e.Property(x => x.PhoneNumber), e.Property(x => x.Governorate), e.Property(x => x.City), e.Property(x => x.Street), e.Property(x => x.Building), e.Property(x => x.Unit)); Coordinate(e.Property(x => x.Latitude)); Coordinate(e.Property(x => x.Longitude)); e.HasOne(x => x.User).WithOne(x => x.DeliveryAddress).HasForeignKey<UserDeliveryAddress>(x => x.UserId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<Category>(e => { e.HasKey(x => x.CategoryId); e.HasIndex(x => x.CategoryKey).IsUnique(); e.HasIndex(x => x.CategoryName).IsUnique(); e.Property(x => x.CategoryKey).HasMaxLength(40).IsRequired(); e.Property(x => x.CategoryName).HasMaxLength(80).IsRequired(); });
         b.Entity<Listing>(e => {
+            e.HasIndex(x => new { x.SellerId, x.SubmissionId }).IsUnique().HasFilter("[SubmissionId] IS NOT NULL");
             e.HasKey(x => x.ListingId); e.Property(x => x.Title).HasMaxLength(200).IsRequired(); e.Property(x => x.Description).HasColumnType("nvarchar(max)");
             e.Property(x => x.ItemCondition).HasMaxLength(30).IsRequired(); e.Property(x => x.Material).HasMaxLength(150).IsRequired(); e.Property(x => x.ItemLocation).HasMaxLength(200).IsRequired(); e.Property(x => x.ListingType).HasMaxLength(40).IsRequired(); e.Property(x => x.CurrencyCode).HasMaxLength(3).HasDefaultValue("JOD"); e.Property(x => x.Status).HasMaxLength(20).HasDefaultValue("pending");
             Money(e.Property(x => x.Price)); e.ToTable(t => { t.HasCheckConstraint("CK_Listings_Price_NonNegative", "[Price] IS NULL OR [Price] >= 0"); t.HasCheckConstraint("CK_Listings_CurrencyJOD", "[CurrencyCode] = N'JOD'"); });
@@ -59,7 +92,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         b.Entity<Auction>(e => { e.ToTable(t => { t.HasCheckConstraint("CK_Auctions_Prices", "[StartingPrice] >= 0 AND [CurrentBid] >= [StartingPrice]"); t.HasCheckConstraint("CK_Auctions_Dates", "[EndsAt] > [StartsAt]"); t.HasCheckConstraint("CK_Auctions_CurrencyJOD", "[CurrencyCode] = N'JOD'"); }); e.HasKey(x => x.AuctionId); e.HasIndex(x => x.ListingId).IsUnique(); Money(e.Property(x => x.StartingPrice)); Money(e.Property(x => x.CurrentBid)); e.Property(x => x.CurrencyCode).HasMaxLength(3).HasDefaultValue("JOD"); e.Property(x => x.Status).HasMaxLength(20).HasDefaultValue("pending_approval"); e.HasOne(x => x.Listing).WithOne(x => x.Auction).HasForeignKey<Auction>(x => x.ListingId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Winner).WithMany().HasForeignKey(x => x.WinnerUserId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<Bid>(e => { e.ToTable(t => t.HasCheckConstraint("CK_Bids_Positive", "[BidAmount] > 0")); e.HasKey(x => x.BidId); Money(e.Property(x => x.BidAmount)); e.HasOne(x => x.Auction).WithMany(x => x.Bids).HasForeignKey(x => x.AuctionId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Bidder).WithMany().HasForeignKey(x => x.BidderId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<AuctionReminder>(e => { e.HasKey(x => new { x.UserId, x.AuctionId }); e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade); e.HasOne(x => x.Auction).WithMany().HasForeignKey(x => x.AuctionId).OnDelete(DeleteBehavior.Cascade); });
-        b.Entity<Order>(e => { e.ToTable(t => { t.HasCheckConstraint("CK_Orders_BuyerSeller", "[BuyerID] <> [SellerID]"); t.HasCheckConstraint("CK_Orders_CurrencyJOD", "[CurrencyCode] = N'JOD'"); }); e.HasKey(x => x.OrderId); e.HasIndex(x => x.OrderNumber).IsUnique(); e.Property(x => x.OrderNumber).HasMaxLength(30).IsRequired(); e.Property(x => x.Status).HasMaxLength(30).HasDefaultValue("Order Confirmed"); e.Property(x => x.CurrencyCode).HasMaxLength(3).HasDefaultValue("JOD"); Money(e.Property(x => x.ItemPrice)); Money(e.Property(x => x.DeliveryFee)); Money(e.Property(x => x.CommissionAmount)); Money(e.Property(x => x.SellerAmount)); Money(e.Property(x => x.CancellationFee)); Money(e.Property(x => x.TotalAmount)); e.HasOne(x => x.Buyer).WithMany().HasForeignKey(x => x.BuyerId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Seller).WithMany().HasForeignKey(x => x.SellerId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Restrict); });
+        b.Entity<Order>(e => { e.ToTable(t => { t.HasCheckConstraint("CK_Orders_BuyerSeller", "[BuyerID] <> [SellerID]"); t.HasCheckConstraint("CK_Orders_CurrencyJOD", "[CurrencyCode] = N'JOD'"); }); e.HasKey(x => x.OrderId); e.HasIndex(x => x.OrderNumber).IsUnique(); e.Property(x => x.OrderNumber).HasMaxLength(30).IsRequired(); e.Property(x => x.Status).HasMaxLength(30).HasDefaultValue("Order Confirmed"); e.Property(x => x.CurrencyCode).HasMaxLength(3).HasDefaultValue("JOD"); Money(e.Property(x => x.ItemPrice)); Money(e.Property(x => x.DiscountAmount)); e.Property(x => x.CouponCode).HasMaxLength(40); Money(e.Property(x => x.DeliveryFee)); Money(e.Property(x => x.CommissionAmount)); Money(e.Property(x => x.SellerAmount)); Money(e.Property(x => x.CancellationFee)); Money(e.Property(x => x.TotalAmount)); e.HasOne(x => x.Buyer).WithMany().HasForeignKey(x => x.BuyerId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Seller).WithMany().HasForeignKey(x => x.SellerId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<Payment>(e => { e.ToTable(t => t.HasCheckConstraint("CK_Payments_CurrencyJOD", "[CurrencyCode] = N'JOD'")); e.HasKey(x => x.PaymentId); e.HasIndex(x => x.OrderId).IsUnique(); e.Property(x => x.PaymentMethod).HasMaxLength(30).IsRequired(); e.Property(x => x.PaymentStatus).HasMaxLength(20).HasDefaultValue("Pending"); e.Property(x => x.CurrencyCode).HasMaxLength(3).HasDefaultValue("JOD"); e.Property(x => x.ProviderReference).HasMaxLength(200); e.Property(x => x.RefundStatus).HasMaxLength(30).HasDefaultValue("None"); e.Property(x => x.SellerPayoutStatus).HasMaxLength(30).HasDefaultValue("Pending"); Money(e.Property(x => x.Amount)); Money(e.Property(x => x.RefundAmount)); e.HasOne(x => x.Order).WithOne(x => x.Payment).HasForeignKey<Payment>(x => x.OrderId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<Delivery>(e => { e.HasKey(x => x.DeliveryId); e.HasIndex(x => x.OrderId).IsUnique(); e.HasIndex(x => new { x.CourierId, x.Status }); Address(e.Property(x => x.RecipientName), e.Property(x => x.PhoneNumber), e.Property(x => x.Governorate), e.Property(x => x.City), e.Property(x => x.Street), e.Property(x => x.Building), e.Property(x => x.Unit)); e.Property(x => x.DeliveryNotes).HasMaxLength(500); Money(e.Property(x => x.CashCollectedAmount)); e.Property(x => x.Status).HasMaxLength(30).HasDefaultValue("Pending"); Coordinate(e.Property(x => x.Latitude)); Coordinate(e.Property(x => x.Longitude)); e.HasOne(x => x.Order).WithOne(x => x.Delivery).HasForeignKey<Delivery>(x => x.OrderId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Courier).WithMany().HasForeignKey(x => x.CourierId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<CourierProfile>(e => { e.HasKey(x => x.UserId); e.Property(x => x.Availability).HasMaxLength(20).HasDefaultValue("Available"); e.Property(x => x.TransportMethod).HasMaxLength(40); Coordinate(e.Property(x => x.HomeLatitude)); Coordinate(e.Property(x => x.HomeLongitude)); e.HasOne(x => x.User).WithOne(x => x.CourierProfile).HasForeignKey<CourierProfile>(x => x.UserId).OnDelete(DeleteBehavior.Restrict); });
@@ -79,3 +112,4 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     private static void Address(Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string> name, Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string> phone, Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string> gov, Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string> city, Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string> street, Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string> building, Microsoft.EntityFrameworkCore.Metadata.Builders.PropertyBuilder<string?> unit)
     { name.HasMaxLength(160).IsRequired(); phone.HasMaxLength(30).IsRequired(); gov.HasMaxLength(80).IsRequired(); city.HasMaxLength(100).IsRequired(); street.HasMaxLength(200).IsRequired(); building.HasMaxLength(80).IsRequired(); unit.HasMaxLength(80); }
 }
+

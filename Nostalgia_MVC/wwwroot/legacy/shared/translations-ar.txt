@@ -1,0 +1,1387 @@
+Home|الرئيسية
+Explore|استكشف
+Sell with us|بع معنا
+About|عن نوستالجيا
+Contact Us|تواصل معنا
+Sign in|تسجيل الدخول
+Sign In|تسجيل الدخول
+Sign out|تسجيل الخروج
+Log out|تسجيل الخروج
+Register|إنشاء حساب
+Create account|إنشاء حساب
+Create an account|إنشاء حساب
+Create now|أنشئ حسابًا
+Welcome Back|مرحبًا بعودتك
+Email address|البريد الإلكتروني
+Password|كلمة المرور
+Forgot password?|نسيت كلمة المرور؟
+First name|الاسم الأول
+Last name|اسم العائلة
+Phone number|رقم الهاتف
+Search|بحث
+Search Nostalgia|ابحث في نوستالجيا
+Search for something special...|ابحث عن شيء مميز...
+Favorites|المفضلة
+Favorite items|القطع المفضلة
+Notifications|الإشعارات
+My profile|ملفي الشخصي
+My Profile|ملفي الشخصي
+My Listings|إعلاناتي
+My Orders|طلباتي
+Settings|الإعدادات
+Cancel|إلغاء
+Close|إغلاق
+Confirm|تأكيد
+Continue|متابعة
+Save|حفظ
+Save changes|حفظ التغييرات
+Edit|تعديل
+Delete|حذف
+Details|التفاصيل
+View details|عرض التفاصيل
+View Details|عرض التفاصيل
+View Order|عرض الطلب
+Continue Shopping|متابعة التسوق
+Explore collection|استكشف المجموعة
+Explore Collection|استكشف المجموعة
+Start Selling|ابدأ البيع
+Browse categories|تصفح التصنيفات
+Categories|التصنيفات
+All categories|كل التصنيفات
+All listings|كل الإعلانات
+All items|كل القطع
+All|الكل
+Category|التصنيف
+Condition|الحالة
+Good|جيدة
+Excellent|ممتازة
+New|جديدة
+Used|مستعملة
+Like new|كالجديدة
+Fair|مقبولة
+Price|السعر
+Location|الموقع
+Seller|البائع
+Buyer|المشتري
+Courier|المندوب
+Orders|الطلبات
+Listings|الإعلانات
+Administration|الإدارة
+Demo overview|نظرة عامة
+Dashboard|لوحة التحكم
+Users|المستخدمون
+Feedback|التقييمات
+Contact messages|رسائل التواصل
+Reports|التقارير
+Status|الحالة
+Completed|مكتمل
+Pending|قيد الانتظار
+Approved|تمت الموافقة
+Published|منشور
+Reviewed|تمت المراجعة
+Follow-up|متابعة
+Delivered|تم التوصيل
+Order Confirmed|تم تأكيد الطلب
+Preparing|قيد التجهيز
+Courier Assigned|تم تعيين مندوب
+Out for Delivery|في الطريق إليك
+Cancelled|ملغى
+Live auctions|المزادات المباشرة
+Live Auctions|المزادات المباشرة
+Auctions|المزادات
+Live|مباشر
+Upcoming|قادمة
+Ended|منتهية
+Current bid|المزايدة الحالية
+Place a bid|قدّم مزايدة
+Place a Bid|قدّم مزايدة
+Place your bid|قدّم مزايدتك
+Starting bid|المزايدة الافتتاحية
+Continue to checkout|المتابعة لإتمام الشراء
+Order Summary|ملخص الطلب
+Quantity|الكمية
+Item price|سعر القطعة
+Delivery fee|رسوم التوصيل
+Total|الإجمالي
+Full name|الاسم الكامل
+Governorate|المحافظة
+City / area|المدينة / المنطقة
+Street|الشارع
+Building number|رقم المبنى
+Apartment / floor|الشقة / الطابق
+Delivery Address|عنوان التوصيل
+Edit address|تعديل العنوان
+Payment Method|طريقة الدفع
+Cash on Delivery|الدفع عند الاستلام
+Payment Status|حالة الدفع
+Use my location|استخدم موقعي
+Optional|اختياري
+Choose|اختر
+Gender|الجنس
+Material / Composition|المادة / التركيب
+Electronics|الإلكترونيات
+Clothes|الملابس
+Furniture|الأثاث
+Antiques|التحف
+Books|الكتب
+Bags|الحقائب
+Amman|عمّان
+Irbid|إربد
+Zarqa|الزرقاء
+Aqaba|العقبة
+Madaba|مادبا
+Jerash|جرش
+Balqa|البلقاء
+Ajloun|عجلون
+Mafraq|المفرق
+Karak|الكرك
+Tafilah|الطفيلة
+Jordan|الأردن
+Buying|الشراء
+Selling|البيع
+My orders|طلباتي
+My listings|إعلاناتي
+Order confirmed!|تم تأكيد الطلب!
+Leave feedback|أضف تقييمًا
+Tracking history|سجل التتبع
+Order status|حالة الطلب
+Delivery details|تفاصيل التوصيل
+Save address|احفظ العنوان
+Mark reviewed|تحديد كمراجع
+Reply by email|الرد بالبريد الإلكتروني
+Contact Us|تواصل معنا
+Clear Item Details|تفاصيل واضحة للقطع
+Clear Item details|تفاصيل واضحة للقطع
+Pickup Coordination|تنسيق الاستلام
+Coordinated pickup & delivery|تنسيق الاستلام والتوصيل
+Cash on delivery available|الدفع عند الاستلام متاح
+Listings reviewed before publication|تُراجع الإعلانات قبل نشرها
+Clear Item Details|تفاصيل واضحة للقطع
+A second life for good things|حياة ثانية للأشياء الجميلة
+Give Items a Second Story.|امنح الأشياء قصة ثانية
+Discover pre-loved treasures, sell what you no longer need, and find unique pieces with a story to tell.|اكتشف قطعًا محبوبة سابقًا، وبع ما لم تعد تحتاجه، واعثر على قطع فريدة لها حكاية.
+ABOUT NOSTALGIA|عن نوستالجيا
+Our story|قصتنا
+Our Story|قصتنا
+How It Works|كيف يعمل الموقع
+View Live Auctions|عرض المزادات المباشرة
+Explore Live Auctions|استكشف المزادات المباشرة
+Antiques & Auctions|التحف والمزادات
+Antiques & Vintage|التحف والقطع القديمة
+Pre-loved Marketplace|سوق القطع المحبوبة
+Order item|قطعة الطلب
+Order Summary|ملخص الطلب
+Order Confirmed|تم تأكيد الطلب
+View Order|عرض الطلب
+Continue Shopping|متابعة التسوق
+Order not placed|لم يتم إنشاء الطلب
+Sign in to continue|سجّل الدخول للمتابعة
+Your session has ended. Sign in again to continue.|انتهت جلستك. سجّل الدخول مجددًا للمتابعة.
+Please fill in the required address fields.|يرجى تعبئة حقول العنوان المطلوبة.
+No exact map point selected yet.|لم تحدد نقطة على الخريطة بعد.
+No feedback matches your filters.|لا توجد تقييمات تطابق الفلاتر.
+No messages match your filters.|لا توجد رسائل تطابق الفلاتر.
+Close dialog|إغلاق النافذة
+Toggle navigation|فتح قائمة التنقل
+Open account menu|فتح قائمة الحساب
+Create a Courier|إنشاء حساب مندوب
+Courier team|فريق التوصيل
+Delivery offers|عروض التوصيل
+Active deliveries|عمليات التوصيل النشطة
+Available|متاح
+Busy|مشغول
+No orders yet.|لا توجد طلبات بعد.
+Feedback & contact messages|التقييمات ورسائل التواصل
+Manage marketplace reviews and contact inquiries|إدارة تقييمات السوق واستفسارات التواصل
+Contact Us|تواصل معنا
+Contact Us & Support|التواصل والدعم
+Submit|إرسال
+Message|الرسالة
+Subject|الموضوع
+Send message|إرسال الرسالة
+Search name, email, subject or message|ابحث بالاسم أو البريد أو الموضوع أو الرسالة
+All statuses|كل الحالات
+All statuses|كل الحالات
+Search for something special...|ابحث عن شيء مميز...
+Sign in or create an account|سجّل الدخول أو أنشئ حسابًا
+Maybe later|لاحقًا
+Confirm|تأكيد
+Remove|إزالة
+Loading...|جارٍ التحميل...
+Nostalgia assistant|مساعد نوستالجيا
+Here to help with your shopping journey|هنا لمساعدتك في التسوق
+Send|إرسال
+My orders|طلباتي
+Mark delivered|تحديد كمُسلّم
+I received my item|استلمت القطعة
+Report an issue|الإبلاغ عن مشكلة
+Yes, I received it|نعم، استلمتها
+Leave feedback|أضف تقييمًا
+Search|بحث
+
+Good things still have|الأمور الطيبة ما زالت تملك
+value.|قيمة.
+Nostalgia connects buyers and sellers through pre-loved items, everyday finds, and timeless antiques.|تُربط نوستالجيا البائعين والمشتريين عبر القطع المستعملة، والكتكبات اليومية، والأضخم الأبدية.
+It is a place to earn from what you no longer use and discover pieces that still have plenty to offer.|هي مكان لكسب المال من ما لا تستخدمه أكثر واكتشاف قطع لا تزال تملك الكثير لتقديمها.
+Buy & Sell|شراء وبيع
+Reviewed Listings|المراجعات للمقترحات
+Some things are too meaningful to be forgotten.|بعض الأمور معنوية جداً بحيث لا يمكن نسيانها.
+Nostalgia gives pre-loved pieces, everyday finds and timeless antiques a place to begin again.|تُمنح نوستالجيا القطع المستعملة والكتكبات اليومية والأضخم الأبدية فرصة للبدء من جديد.
+THE IDEA BEHIND NOSTALGIA|الفكرة وراء نوستالجيا
+Our|قصتنا
+Story|بدأت نوستالجيا بفكرة بسيطة: القطعة لا تفقد قيمتها عندما يكون صاحبها الأول مستعداً لتخليصها. أحياناً، هذا هو ببساطة حيث يبدأ قصتها التالية.
+Nostalgia started with a simple thought: a piece does not lose its value when its first owner is ready to let it go. Sometimes, that is simply where its next story begins.|أنشأنا سوقاً يمكن فيه للناس اكتشاف المنتجات المستعملة والكتكبات النادرة والأضخم الأبدية، بينما يمنحون ممتلكاتهم الخاصة فرصة أن يتم تقديرها من قبل شخص جديد.
+We created a marketplace where people can discover pre-loved products, rare vintage finds and antiques, while giving their own belongings the chance to be appreciated by someone new.|سواء كانت قطعة يومية، أو تحف جمع محبوبة، أو أضخم فريد من نوعه، فإن نوستالجيا هي عن مساعدة الأمور الطيبة على البقاء في الاستخدام، والوصول إلى منازل جديدة، ونقل قصصها للأمام.
+Whether it is an everyday item, a treasured collectible or a one-of-a-kind antique, Nostalgia is about helping good things stay in use, find new homes and carry their stories forward.|"قيمة أكثر. نفايات أقل."
+“More value. Less waste.”|من المقترحة إلى التسليم
+FROM LISTING TO DELIVERY|كيف
+How|نوستالجيا
+Nostalgia|تعمل:
+Works:|رحلة بسيطة لقطعك المستعملة.
+A simple journey for your pre-loved treasures.|قائمة
+List|استلام
+Pickup|تسليم
+Deliver|استقبال
+Receive|إكمال الطلب
+Complete Order|من المقترحة إلى التسليم، يبقى كل خطوة متصلة.
+From listing to delivery, every step stays connected.|تحتفظ نوستالجيا بالرحلة بأكملها ببساطة وارتباط:
+Nostalgia keeps the whole journey simple and connected:|قائمة على قطعتك
+List your item|أضف الصور، التفاصيل، الحالة، الفئة، والسعر.
+Add photos, details, condition, category, and price.|اكتشف واشترِ
+Browse pre-loved items, save favorites, place orders, or join selected auctions.|تصفح القطع المستعملة المحببة، احفظ المفضلة لديك، اطلبها أو انضم إلى المزادات المحددة.
+Seller prepares the item|يجهز البائع العنصر
+Once an order is placed, the seller prepares it and provides the pickup location.|بعد طلب العنصر، يجهزه البائع ويوفر موقع الاستلام.
+Keep the order organized|احافظ على تنسيق الطلب
+Order status, delivery details, and pickup information stay with the order while buyer and seller arrange delivery.|تظل معلومات حالة الطلب، تفاصيل التسليم ومعلومات الاستلام مرتبطة بالطلب بينما يتفق المشتري والبائع على التسليم.
+Order payment|دفع طلبك
+Cash on delivery is available now. Online card payments and seller payout processing are planned for a later update.|متوفر الدفع عند الاستلام الآن. تم التخطيط لدفعات البطاقات عبر الإنترنت وعمليات دفع البائعين في تحديث لاحق.
+Support when needed|الدعم عند الحاجة
+If something goes wrong, users can contact Nostalgia Support for help.|في حال حدوث أي خطأ، يمكن للمستخدمين الاتصال بدعم نوستالجيا للحصول على مساعدة.
+WHAT WE HOPE FOR|ما نأمل تحقيقه
+Vision|الرؤية
+To build a trusted community where buying pre-loved feels inspiring, selling feels simple, and timeless pieces continue moving from one home to another instead of being forgotten.|بناء مجتمع موثوق حيث يشعر الشراء من القطع المستعملة بالتحفيز، والشراء بالبساطة، والقطع الزمنية تستمر في الانتقال من منزل إلى آخر بدلاً من النسيان.
+A new home can become part of an old story.|يمكن أن يصبح منزل جديد جزءاً من قصة قديمة.
+HOW WE GET THERE|كيف نصل إليه
+Mission|المهمة
+To make discovering, buying and selling pre-loved pieces easier through clear listings, transparent order totals and coordinated pickup information.|جعل اكتشاف وشراء وبيع القطع المستعملة أسهل من خلال قوائم واضحة، ومجموع الطلبات الشفافة، ومعلومات الاستلام المنسقة.
+For antiques and vintage pieces, Nostalgia brings discovery and timed auctions together. AI-assisted tools are planned for a later update.|للقطع القديمة والقطعة الزمنية، يجمع نوستالجيا الاكتشاف والمزادات المؤقتة معاً. تم التخطيط لأدوات مدعومة بالذكاء الاصطناعي في تحديث لاحق.
+Every detail helps the story continue.|كل تفصيل يساعد على استمرار القصة.
+WHAT MATTERS TO US|ما يهمنا
+Values that shape|القيم التي تشكل
+The way a piece changes hands matters just as much as the piece itself.|تعتبر طريقة انتقال القطعة بنفس أهمية القطعة نفسها.
+Trust|الثقة
+Clear communication, transparent details and safer transactions help buyers and sellers move forward with confidence.|تساعد التواصل الواضح، والتفاصيل الشفافة والمعاملات الأكثر أماناً المشترين والبائعين على التقدم بثقة.
+Second Chances|فرص ثانية
+Useful and meaningful pieces deserve the opportunity to stay in use, find new homes and create new memories.|القطع المفيدة والمعنية تستحق الفرصة للاستمرار في الاستخدام، والوصول إلى منازل جديدة وإنشاء ذكريات جديدة.
+Connection|الاتصال
+Behind every listing is a person, a reason for letting go and someone new who may see value in what they found.|خلف كل قائمة شخص، وسبب ترك شيء، وشخص جديد قد يرى قيمة في ما وجدوه.
+MORE THAN A MARKETPLACE|أكثر من سوق
+What makes Nostalgia|ما الذي يجعل نوستالجيا
+different?|مختلفاً؟
+Nostalgia brings everyday resale, timeless pieces and smarter tools together in one thoughtful marketplace.|تجمع نوستالجيا بين إعادة البيع اليومي، القطع الزمنية، والأدوات الذكية في سوق تفاعلي متعمق.
+Buy and sell everyday products that still have more to give.|اشترِ وبع منتجات يومية لا تزال تحمل المزيد من القيمة.
+Discover unique vintage pieces and take part in timed auctions for items worth competing for.|اكتشف قطعاً فريدة من نوعها من العصور القديمة وانضم إلى المزادات المؤقتة لقطع تستحق المنافسة.
+AI-Assisted Discovery|اكتشاف بمساعدة الذكاء الاصطناعي
+Product classification, price suggestions and antique identification are planned for a later update.|تُخطط لتصنيف المنتجات، اقتراحات الأسعار، وتحديد القطع الأثرية في تحديث لاحق.
+A Clearer Buying Experience|تجربة شراء أكثر وضوحاً
+Transparent order totals, status updates and saved delivery details help buyers follow each order.|المبالغ الشفافة في الفواتير، وتحديثات الحالة، والتفاصيل المحفوظة للتوصيل تساعد المشترى على متابعة كل طلب.
+ANTIQUES & AUCTIONS|القطع الأثرية والمزادات
+Discover timeless pieces.|اكتشف قطعاً زمنية لا تُنسى.
+Bid on the ones worth waiting for.|افرض عرضك على ما يستحق الانتظار.
+Explore unique pieces with character, history, and lasting value.|استكشف قطعاً فريدة تحمل الشخصية والتاريخ والقيمة الدائمة.
+Timed Auctions|المزادات المؤقتة
+Join live and upcoming auctions, place your bid, and follow the countdown in real time.|انضم إلى المزادات الحية والقادمة، افرض عرضك، ومتابع العد التنازلي في الوقت الفعلي.
+From Winning to Delivery|من الفوز إلى التوصيل
+After an auction ends, the winner can continue to checkout and save delivery details. Cash on delivery is currently available, while the buyer and seller arrange delivery.|بعد انتهاء المزاد، يمكن للفائز متابعة عملية الدفع وحفظ تفاصيل التوصيل. حالياً متاح الدفع عند الاستلام، بينما يتفق المشتري والبائع على ترتيب التوصيل.
+Explore live auctions|استكشف المزادات الحية
+Browse antiques|تصفح القطع الأثرية
+Antique jewelry|جوهرات أثرية
+Pieces with a past|قطع تحمل الماضي
+Timed bidding|عرض مضبوط
+A closer look|نظرة أقرب
+Vintage finds|اكتشافات من العصر الحديث
+Ready for a new home|جاهز لبيت جديد
+Where|حيث
+Memories|الذكريات
+Nostalgia services|خدمات نوستالجيا
+Our services|خدماتنا
+From listing to payment|من التوثيق إلى الدفع
+Our vision and mission|رؤيتنا ورسالتنا
+Antique auction pieces|قطع المزاد الأثري
+Show antique gold necklace|إظهار قلادة ذهبية قديمة
+Show engraved antique pocket watch|إظهار ساعة جيب قديمة محفورة
+Show hand-painted antique vase|إظهار إناء مرسوم باليد قديم
+Get Paid|احصل على الدفع
+Keep order details together|حافظ على تفاصيل الطلب معاً
+Order status, delivery details, and pickup information are stored with the order.|تُخزن معلومات حالة الطلب، تفاصيل التسليم، ومعلومات الاستلام مع الطلب.
+Choose the available payment method|اختر طريقة الدفع المتاحة
+Cash on delivery is available. Card payments will be enabled after an online payment provider is connected.|يُتاح الدفع عند الاستلام. سيتم تفعيل مدفوعات البطاقة بعد ربط مزود دفع إلكتروني.
+After an auction ends, the winner can continue to checkout and save delivery details. Cash on delivery is currently available.|بعد انتهاء المزاد، يمكن للفائز متابعة عملية الدفع وحفظ تفاصيل التسليم. يُتاح الدفع عند الاستلام حالياً.
+Keep an eye on live bids, ending times and auction activity.|تابع العروض الحية، أوقات الانتهاء، وأنشطة المزاد.
+Create Courier accounts and manage their active status.|أنشئ حسابات البريد السريع وقم بإدارة حالتهم النشطة.
+TEAM MANAGEMENT|إدارة الفريق
+Add a Courier|أضف بريد سريع
+Create a separate sign-in for your delivery team member.|أنشئ تسجيل دخول منفصل لأحد أعضاء فريق التسليم الخاص بك.
+Jordanian mobile number|رقم هاتف أردني
+Use 077, 078, or 079, or an international format such as +962 79 123 4567.|استخدم 077، أو 078، أو 079، أو تنسيق دولي مثل +962 79 123 4567.
+Temporary password|كلمة المرور المؤقتة
+10+ characters|أكثر من 10 أحرف
+Password requirements|متطلبات كلمة المرور
+At least 10 characters|على الأقل 10 أحرف
+At least 3 different characters|على الأقل 3 أحرف مختلفة
+At least 1 number|على الأقل رقم واحد
+At least 1 uppercase letter|على الأقل حرف كبير واحد
+At least 1 lowercase letter|على الأقل حرف صغير واحد
+No symbol is required.|لا يُطلب رمز.
+Create Courier account|أنشئ حساب البريد السريع
+The Courier can use these details to sign in.|يمكن للبريد السريع استخدام هذه التفاصيل للتسجيل الدخول.
+DELIVERY TEAM|فريق التسليم
+Courier accounts|حسابات البريد السريع
+Account access is separate from a Courier’s availability for deliveries.|يتم الوصول إلى الحساب بشكل منفصل عن توفر البريد السريع في التسليم.
+Loading couriers…|جاري تحميل المورِّدين…
+Enter first name|أدخل الاسم الأول
+Enter last name|أدخل الاسم الأخير
+Create a temporary password|إنشاء كلمة مرور مؤقتة
+Admin access only|إدارة فقط
+This area is reserved for Nostalgia administrators. Please sign in with the admin account to continue.|هذا القسم محجوز لإداريين نوستالجيا. يرجى تسجيل الدخول بحساب الإدارة للمتابعة.
+Admin · Overview|إدارة · نظرة عامة
+morning|صباح الخير
+Admin|إدارة
+Everything happening across the marketplace and the Antique & Vintage auctions — in one calm place.|كل ما يحدث في السوق والمزادات القديمة والحديثة — في مكان هادئ واحد.
+Live ·|مباشر ·
+Export CSV|تصدير CSV
+Performance|الأداء
+Compared with the previous period|مقارنة مع الفترة السابقة
+Sales|المبيعات
+New members|أعضاء جدد
+Table|جدول
+Sales by channel|المبيعات حسب القناة
+Where the money comes from|من أين تأتي الأموال
+Buying journey|رحلة الشراء
+From first visit to paid order|من الزيارة الأولى إلى الطلب المدفوع
+Top categories|أفضل الفئات
+Sales in the selected period|المبيعات في الفترة المحددة
+Orders by city|الطلبات حسب المدينة
+Delivery destinations in Jordan|وجهات التوصيل في الأردن
+Antique & Vintage — ending soonest first|القديمة والحديثة — تنتهي أقرباً أولاً
+6 live|6 مباشر
+Bidding activity|نشاط المزاد
+Bids placed per hour · last 24 hours|مزادات تم وضعها كل ساعة · آخر 24 ساعة
+Bids today|المزادات اليوم
+Active bidders|المزودون النشطون
+Avg. over opening bid|متوسط العرض المفتوح
+When people shop|عندما تسوق الناس
+Visits by day and hour (Amman time) — plan promotions and auction endings around the peaks|زيارات يوميًا وساعة (وقت عمان) — خطط الحملات والنهايات المزروعة حول الذروات
+Nostalgia AI assistant|مساعد نوستالجيا
+Classification, price suggestions and antique identification|التصنيف، اقتراحات الأسعار، وتحديد القطع الأثرية
+Beta|بيتا
+AI insights|أدوات الذكاء الاصطناعي
+AI services are not connected yet. Marketplace reports above are loaded from the database.|خدمات الذكاء الاصطناعي غير متصلة بعد. تُحمّل تقارير السوق من قاعدة البيانات.
+Recent orders|الطلبات الأخيرة
+Latest transactions across the marketplace|أحدث المعاملات عبر السوق
+Paid|مدفوع
+Shipped|تم الشحن
+Disputed|منازع
+Order|طلب
+Item|قطعة
+Amount|المبلغ
+Date|التاريخ
+No orders match your search.|لا توجد طلبات تطابق بحثك.
+Live activity|النشاط المباشر
+What's happening right now|ماذا يحدث الآن
+Needs review|يحتاج إلى مراجعة
+Listings the AI flagged for a human look|العرض الذي أشار إليه الذكاء الاصطناعي للمراجعة البشرية
+5 pending|5 انتظار
+Top sellers|أفضل البائعين
+By sales this period|بالمبيعات في هذه الفترة
+Marketplace health|صحة السوق
+Trust & service quality|الثقة وجودة الخدمة
+Date range|نطاق التاريخ
+Key figures|أرقام رئيسية
+Metric|مترية
+Search order, item or buyer|بحث عن الطلبات أو العناصر أو المشترين
+Search orders|البحث عن الطلبات
+Filter by status|فلترة حسب الحالة
+Delivery operations|عمليات التسليم
+A clear view of every order moving through the delivery network.|نظرة واضحة لكل طلب يمر عبر شبكة التسليم.
+ORDER MANAGEMENT|إدارة الطلبات
+Orders in the delivery network|الطلبات في شبكة التسليم
+Search orders, review delivery stages, and assign available Couriers.|بحث عن الطلبات، مراجعة مراحل التسليم، وتعيين سائقي التوصيل المتاحين.
+Unassigned|غير مخصص
+Offer Pending|عرض قيد الانتظار
+Pickup In Progress|التوصيل قيد التنفيذ
+Picked Up|تم التقاطه
+Delivered Awaiting Buyer|تم التسليم بانتظار المشتري
+Loading deliveries…|جاري تحميل التوصيلات…
+Search by order, item, buyer, seller, or Courier…|البحث عن طلب، عنصر، مشتري، بائع، أو سائق…
+Clear search|مسح البحث
+Delivery pages|صفحات التسليم
+Listen to buyers and sellers and keep track of follow-up.|استمع إلى المشترين والبائعين وابعط على المتابعة.
+Review marketplace inventory and listing quality.|مراجعة مخزون السوق وجودة العروض.
+Follow orders from checkout through delivery.|تابع الطلبات من الدفع حتى التسليم.
+A quick view of marketplace sales, orders and member activity.|نظرة سريعة على مبيعات السوق والطلبات ونشاط الأعضاء.
+Manage marketplace preferences stored by the admin service.|إدارة تفضيلات السوق المحفوظة بواسطة خدمة الإدارة.
+Admin workspace|مساحة العمل الإدارية
+Explore members, account status and marketplace activity.|استكشف الأعضاء وحالة الحساب ونشاط السوق.
+ANTIQUES & VINTAGE|القطع القديمة والتراثية
+Timeless pieces,|قطع لا تُنسى،
+endless stories.|قصص لا تنتهي.
+Discover rare antiques and vintage treasures|اكتشف القطع النادرة والكنوز التراثية
+from forgotten eras to your home.|من العصور المغمورة إلى منزلك.
+Nostalgia connects collectors and lovers of history.|تُربط نوستالجيا المحترفين والمحبين للتاريخ.
+Explore Antiques|استكشف القطع الأثرية
+DISCOVER THE UNUSUAL|اكتشف المميز
+Timeless|زمن لا ينسى
+Treasures|كنوز
+Explore beautiful antiques, vintage finds, and unique pieces that carry stories from the past.|استكشف قطعاً أثرية جميلة، ومقتنيات قديمة فريدة، وأجزاء تحمل قصصاً من الماضي.
+Vintage Clocks|ساعات يد قديمة
+Vintage Lamps|مصابيح قديمة
+Classic Paintings|لوحات فنية كلاسيكية
+Antique Porcelain Vases|أواني برسلين أثرية
+Pocket Watches|ساعات جيب
+Vintage Books|كتب قديمة
+Antique Jewelry|جوهرات أثرية
+Antique Keepsake Boxes|صناديق تذكارية أثرية
+ALL ANTIQUE LISTINGS|جميع عروض القطع الأثرية
+Explore every|استكشف كل
+treasure|كنز
+Listing type|نوع العرض
+Fixed Price|سعر ثابت
+Auction|مزايدة
+Sort by price|فرز حسب السعر
+Recommended|موصى به
+Lowest to highest|من الأقل إلى الأعلى
+Highest to lowest|من الأعلى إلى الأدنى
+No listings match these filters.|لا توجد عروض تطابق هذه الفلاتر.
+LIVE AUCTIONS|المزايدة الحية
+Bid on unique|مقتنيات فريدة
+Join our ongoing auctions and own a piece|انضم إلى مزايدتنا المستمرة وأملك قطعة
+of history. Limited time, real value.|من تاريخ. وقت محدود، قيمة حقيقية.
+Highest Bid|أعلى عرض سعر
+12 Participants|12 مشارك
+Days|أيام
+Hours|ساعات
+Min|دقائق
+Sec|ثوانٍ
+OUR VISION|رؤيتنا
+Preserving the past,|حفظ الماضي،
+for a brighter tomorrow.|لمستقبل أكثر إشراقاً.
+At Nostalgia, we believe every piece has a story. We connect people with timeless treasures and help them give new life to the old.|في نوستالجيا، نؤمن أن كل قطعة تحمل قصة. نحن نربط الناس بالكنوز الأبدية ونساعدونهم على منح القديم حياة جديدة.
+Learn More|تعرف المزيد
+Admin-Reviewed Listings|العرضات المراجعة من الإدارة
+Listings are reviewed before publication.|تُراجع العروض قبل النشر.
+Delivery details stay with your order.|تفاصيل التوصيل تظل مرتبطة بطلبك.
+Pay for your order when it arrives.|ادفع لطلبك عند وصوله.
+Filter and sort listings|فلتر وتصنيف العروض
+Auction ends soon|تنهي العرض قريباً
+A collector looking through an old photograph|مجمع يتصفح صورة قديمة
+Bid on pieces|عرض سعر على القطع
+worth competing for.|التي تستحق المنافسة عليها.
+Discover unique antiques and vintage finds, place your bid, and follow the auction as it happens.|اكتشف قطعاً فريدة وكنوزاً من الماضي، قدم عرضك، ومتابع العرض كما يحدث.
+Unique pieces. Limited time. One winning bid.|قطع فريدة. وقت محدود. عرض سعر واحد للفائز.
+All auctions|جميع العروض
+Live now|مباشر الآن
+Ending soon|قريب الانتهاء
+Open for bids|افتح للعرضات
+4 active auctions|4 عروض نشطة
+The final stretch|المرحلة الأخيرة
+Ending Soon|قريب الانتهاء
+Auctions ending within 24 hours|المزادات التي تنتهي خلال 24 ساعة
+Coming to the rostrum|قريباً على المنصة
+Upcoming Auctions|المزادات القادمة
+5 upcoming auctions|5 مزادات قادمة
+A look back|نظرة رجعية
+Completed Auctions|المزادات المكتملة
+10 recently completed|10 مكتملة مؤخراً
+How auctions work|كيف تعمل المزادات
+Bid simply. Follow clearly.|افعل عرضك ببساطة. اتبع بوضوح.
+Win confidently.|فوز بثقة.
+Choose an active auction and enter an amount higher than the current minimum bid.|اختر مزاداً نشطاً واكتب مبلغاً أعلى من العرض الأدنى الحالي.
+Stay updated|ابق على اطلاع
+Follow the countdown and check back to see whether another bid has taken the lead.|تابع العد التنازلي وعُد لترى هل أخذ عرض آخر الزمام.
+Win the auction|فوز بالمزاد
+When the auction ends, the highest eligible bidder can continue through Nostalgia checkout and the usual delivery process.|عند انتهاء المزاد، يمكن للمعرض المؤهل الأعلى الاستمرار عبر نوستالجيا للتسوق والعمليات البريدية المعتادة.
+Learn about Nostalgia|تعرف على نوستالجيا
+Live auction|مزاد مباشر
+Minimum next bid|العرض الأدنى التالي
+Enter your bid|أدخل عرضك
+Your bid must be higher than the current minimum bid.|يجب أن يكون عرضك أعلى من العرض الأدنى الحالي.
+Bid placed successfully|تم وضع عرضك بنجاح
+Your bid:|عرضك:
+Current status:|الحالة الحالية:
+You're currently the highest bidder.|أنت حالياً الأعلى عرضاً.
+Place Bid|وضع عرض
+Auction details|تفاصيل المزاد
+Auction information|معلومات المزاد
+Item location|موقع العنصر
+Starts|البداية
+Ends|النهايات
+Participants|المشاركون
+Total bids|إجمالي العروض
+Filter auction sections|فلتر أقسام المزاد
+Close bid dialog|إغلاق نافذة العرض
+Close details|إغلاق التفاصيل
+Pre-loved pieces|قطع مستعملة مسبقاً
+Timeless finds|مكتشفات لا نهائية
+Curated for every story|تم اختيارها لكل قصة
+Vintage charm|جاذبية العصور القديمة
+Everyday essentials|أدوات الحياة اليومية
+Give items a second story|منح الأشياء قصة ثانية
+CURATED COLLECTIONS|مجموعات مختارة بعناية
+Explore Every|استكشف كل شيء
+01 &middot; OBJECTS WITH A PAST|01 · أشياء ذات الماضي
+02 &middot; ROOMS WITH HISTORY|02 · غرف ذات تاريخ
+03 &middot; THE MODERN EDIT|03 · التحرير الحديث
+04 &middot; DRESSED IN STORIES|04 · ملبس بالقصص
+05 &middot; STORIES TO KEEP|05 · قصص يجب الاحتفاظ بها
+06 &middot; PLAY IT AGAIN|06 · أعد تشغيلها
+Games|الألعاب
+07 &middot; FINISHING TOUCHES|07 · لمسات نهائية
+Accessories|الإكسسوارات
+08 &middot; CARRY YOUR STORY|08 · حمل قصتك معك
+09 &middot; EVERY STEP, A STORY|09 · كل خطوة، قصة
+Shoes|الأحذية
+10 &middot; THE UNEXPECTED|10 · المفاجآت
+Other|أخرى
+Pre-loved and new clothing for every style and age.|ملابس مستعملة مسبقاً وجديدة لكل نمط وعمر
+Sort by|ترتيب حسب
+Featured|المميز
+Price: low to high|السعر: من الأقل إلى الأعلى
+Newest to oldest|الأحدث إلى الأقدم
+Price: high to low|السعر: من الأعلى إلى الأدنى
+Oldest to newest|الأقدم إلى الأحدث
+Shop clothing for|تسوق ملابس لـ
+Men|الرجال
+Women|النساء
+Kids|الأطفال
+No published listings are available in this category yet.|لا توجد قوائم منشورة متاحة في هذا التصنيف بعد.
+SHOP WITH CONFIDENCE|تسوق بثقة
+A More Trusted Way to Shop|طريقة أكثر موثوقية للتسوق
+Pre-Loved|مستعمل مسبقاً
+From clear item descriptions to regular order updates and coordinated pickup and delivery, we make every step of your shopping journey easier and more reassuring.|من الوصف الواضح للمنتجات إلى تحديثات الطلبات المنتظمة وتنسيق عمليات الاستلام والتوصيل، نجعل كل خطوة في رحلة التسوق الخاصة بك أسهل وأكثر راحة.
+Reliable Order Updates|تحديثات موثوقة للطلبات
+Coordinated Pickup & Delivery|تنسيق الاستلام والتوصيل
+How Nostalgia Works|كيف تعمل نوستالجيا
+Pre-loved pieces. Timeless finds. Curated for every story.|قطع مستخدمة مسبقاً. اكتشافات لا تُنسى. مختارة لكل قصة.
+Pause collection ribbon|إيقاف شريط المجموعة
+Product categories|فئات المنتجات
+Clothing audience|جمهور الملابس
+Filter clothing by audience|فلتر الملابس حسب الجمهور
+Products|المنتجات
+What to expect on Nostalgia|ماذا يمكن أن تتوقعه على نوستالجيا
+Checking your saved address…|جاري التحقق من عنوانك المحفوظ...
+Loading delivery details for your account.|جاري تحميل تفاصيل التوصيل لحسابك.
+Please add a delivery location before continuing.|يرجى إضافة موقع توصيل قبل الاستمرار.
+Credit / Debit Card|بطاقة ائتمان / بطاقة ائتمان
+Coming later|قريباً
+Cash Payment (upon delivery)|الدفع النقدي (عند التسليم)
+Online card payments are not connected yet. Cash on delivery is available.|لا توجد مدفوعات بطاقات إلكترونية متاحة حالياً. الدفع عند الاستلام متاح.
+Loading selected item…|جاري تحميل العنصر المحدد…
+Seller details load from the server|جاري تحميل تفاصيل البائع من الخادم
+Proceed to Payment|الانتقال إلى الدفع
+Edit your address|تعديل عنوانك
+Select governorate|اختر المحافظة
+Delivery instructions|تعليمات التسليم
+Pin your delivery location|قم بتثبيت موقع التسليم الخاص بك
+Delivery is priced by distance from Irbid and capped at 5 JD. The map pin is used for the estimate.|يتم تسعير التسليم بناءً على المسافة من إربد ولا يتجاوز 5 دينار. يُستخدم دبوس الخريطة للتقدير.
+Save this address for future orders|احفظ هذا العنوان للطلبات المستقبلية
+You can change it anytime before another order.|يمكنك تغييره في أي وقت قبل طلب آخر.
+Use this address|استخدام هذا العنوان
+Confirm cash|تأكيد النقدي
+order?|طلب؟
+You’re placing an order for|أنت تقوم بطلب لـ
+from|من
+. Pay|. دفع
+when it’s delivered.|عند التسليم.
+Confirm order|تأكيد الطلب
+Nostalgia order|طلب نوستالجيا
+Order confirmation will display after the server creates the order.|سيتم عرض تأكيد الطلب بعد أن يقوم الخادم بإنشاء الطلب.
+Close address editor|إغلاق محرر العنوان
+079 XXX XXXX or +962 79 XXX XXXX|079 XXX XXXX أو +962 79 XXX XXXX
+City or neighborhood|المدينة أو الحي
+Street name|اسم الشارع
+Building or house number|رقم المبنى أو المنزل
+Apartment, floor, or unit|شقة، طابق، أو وحدة
+Landmark, gate code, or other notes|علامة مرجعية، رمز بوابة، أو ملاحظات أخرى
+Map to select delivery location|اختر موقع التسليم
+Close confirmation|تأكيد الإغلاق
+Close order confirmation|تأكيد إغلاق الطلب
+Complete Profile|اكتمال الملف الشخصي
+Start Exploring|ابدأ الاستكشاف
+Complete your|اكتمال
+profile|الملف الشخصي
+Tell us a little about yourself to get started with Nostalgia.|أخبرنا قليلاً عن نفسك لتبدأ مع نوستالجيا.
+Profile picture (optional)|صورة الملف الشخصي (اختياري)
+Upload photo|رفع الصورة
+A clear photo helps build trust with other members.|تساعد صورة واضحة في بناء الثقة مع الأعضاء الآخرين.
+Email|البريد الإلكتروني
+Male|ذكرى
+Female|أنثى
+Location (in Jordan)|الموقع (في الأردن)
+Select your city|اختر مدينتك
+Salt|ملح
+Save & Continue|حفظ ومتابعة
+Registration progress|تقدم التسجيل
+Select country code|اختر رمز الدولة
+WE'RE HERE TO HELP|هنا لن نساعدك
+Contact|اتصال
+We'd love to hear from you!|نحب أن نسمع منك!
+Questions or ideas? Send us a message and we'll be in touch.|أسئلة أو أفكار؟ أرسل لنا رسالة وسنتصل بك.
+Send a Message|إرسال رسالة
+Full Name|الاسم الكامل
+Email Address|عنوان البريد الإلكتروني
+Select a topic|اختر موضوعاً
+General Question|سؤال عام
+Complaint|شكوى
+Suggestion / Idea|اقتراح / فكرة
+Technical Issue|مشكلة تقنية
+Your Message|رسالتك
+Send Message|إرسال الرسالة
+MESSAGE RECEIVED|تم استلام الرسالة
+Thank you for reaching out.|شكراً لتواصلك معنا.
+Your message has been saved. We'll be in touch at|سننتظرك قريباً في
+Send another message|إرسال رسالة أخرى
+Get in Touch|تواصل معنا
+Phone|الهاتف
+You Can Contact Us For|يمكنك الاتصال بنا من أجل
+Support & Inquiries|الدعم والاستفسارات
+Complaints & Issues|الشكاوى والمشاكل
+Ideas & Suggestions|الأفكار والاقتراحات
+General Questions|الأسئلة العامة
+Contact Nostalgia|تواصل مع نوستالجيا
+Enter your name|أدخل اسمك
+Enter your email|أدخل بريدك الإلكتروني
+Write your message here...|اكتب رسالتك هنا...
+More contact information|معلومات اتصال إضافية
+Nostalgia Courier|نوستالجيا كورير
+Old Finds. New Stories|أشياء قديمة. قصص جديدة
+WORKSPACE|مساحة عمل
+My Deliveries|توصيلاتي
+History|السجل
+ACCOUNT|حسابي
+Help & Support|المساعدة والدعم
+Old finds. New stories.|أشياء قديمة. قصص جديدة.
+NOSTALGIA DELIVERY NETWORK|شبكة توصيل نوستالجيا
+Courier portal|بوابة البريد
+Your deliveries, organized every step of the way.|توصيلاتك، منظمّة في كل خطوة.
+Your availability|توفرتك
+Busy is set automatically at 3 unfinished deliveries.|الاحتلال يُحدَّد تلقائيًا عند وجود 3 توصيلات غير مكتملة.
+Preparing your workspace|تحضير مساحة عملك
+Loading your courier information…|جاري تحميل معلومات البريد...
+PRE-LOVED. TIMELESS. YOURS.|مُستعمَل سابقًا. خالد. خاص بك.
+Courier workspace|مساحة عمل البريد
+Nostalgia — Old Finds. New Stories|نوستالجيا — اكتشافات قديمة، قصص جديدة
+Courier navigation|تصفح البريد
+Account navigation|تصفح الحساب
+A note from you|ملاحظة منك
+Help us make|ساعدنا في صنع
+the experience|الخبرة
+better.|أفضل.
+Your perspective helps us shape a more thoughtful, useful place. Share what worked, what felt unclear, or what you would like to see next.|رؤيتك تساعدنا في تشكيل مكان أكثر تفكيرًا وفائدة. شارك ما نجح، وما كان غامضًا، أو ما ترغب في رؤيته قريبًا.
+We read every response. Your details stay private.|نقرأ كل رد. تظلّ بياناتك خاصة.
+How satisfied are you with your experience?|ما مدى رضاك عن خبرتك؟
+Choose one response|اختر رداً واحداً
+Not at all|بالتأكيد لا
+A little|قليلاً
+Neutral|محايد
+Satisfied|راضٍ
+Very|جداً
+How would you rate the seller?|كيف تقيم البائع؟
+Rate the person who helped you with your purchase|قم بتقييم الشخص الذي ساعدك في مشتريتك
+1 star|نجمة واحدة
+2 stars|نجمتان
+3 stars|ثلاث نجوم
+4 stars|أربع نجوم
+5 stars|نجمة واحدة
+Choose a rating from 1 to 5|اختر تقييمًا من 1 إلى 5
+Your feedback|ملاحظاتك
+Required|إلزامي
+Add an email only if you're happy for us to follow up.|أضف بريدًا إلكترونيًا فقط إذا كنت سعيدًا بأن نتابع معك.
+Send feedback|أرسل الملاحظات
+Thank|شكراً
+you!|لك!
+Your feedback has been sent. We read every response.|تم إرسال ملاحظاتك. نحن نقرأ كل رد.
+Back to home|العودة إلى الصفحة الرئيسية
+Seller rating out of five stars|تقييم البائع من بين خمس نجوم
+Tell us about your experience, in as much detail as you'd like...|أخبرنا عن تجربتك، بقدر التفاصيل التي ترغب فيها...
+Give|عطي
+Items|قطعاً
+Second|ثانياً
+Story.|قصة.
+Completed orders|طلبات مكتملة
+Average rating|التقييم المتوسط
+JOD|يو.د.
+Prices shown clearly|أسعار واضحة
+Free to list|مجاني للإعلان
+Shop by|تسوق عبر
+From timeless antiques to everyday finds, discover pieces with a story, chosen for every space and style.|من القطع الأثرية الزمنية إلى الاكتشافات اليومية، اكتشف قطعاً ذات قصة، مختارة لكل مساحة ونمط.
+01 &middot; Objects with a past|01 · أشياء لها الماضي
+02 &middot; Rooms with history|02 · غرف لها تاريخ
+03 &middot; The modern edit|03 · التعديل الحديث
+04 &middot; Dressed in stories|04 · ملبس بالقصص
+View All Categories|عرض جميع الفئات
+Featured listings|الترشيحات المميزة
+Handpicked|مختارة بعناية
+treasures|خزائن
+View all listings|عرض جميع العروض
+Why Nostalgia|لماذا نوستالجيا
+A calmer, kinder way to|طريقة أكثر هدوءً ورحمة في
+buy and sell|الشراء والبيع
+Everything you need to find, sell and love pre-owned pieces with confidence.|كل ما تحتاجه لإيجاد، بيع، والمحبة القطع المستعملة بثقة.
+Reviewed listings|العروض المراجعة
+Every new listing is reviewed by an admin before it appears in the marketplace.|يتم مراجعة كل عرض جديد من قبل المسؤول قبل ظهوره في السوق.
+Clear order totals|توضيح إجمالي الطلبات
+See the item price and delivery fee before placing your order. Cash on delivery is available.|شاهد سعر العينة ورسوم الشحن قبل وضع طلبك. متاح الدفع عند الاستلام.
+Clear item details|تفاصيل العينة الواضحة
+Review each item's condition, description, location and photos before you order.|راجع حالة كل عنصر، الوصف، الموقع، والصور قبل طلبك.
+List an item in minutes. Share the story, we handle the rest.|قائمة عنصر في دقائق. شارك القصة، نحن نتعامل مع الباقي.
+A second life|حياة ثانية
+Every purchase keeps good things in use and out of landfill.|كل شراء يحافظ على الأشياء الجيدة في الاستخدام وخارج المكبات.
+Coordinated pickup|التجميع المتناسق
+Order and pickup details stay connected so buyers and sellers can follow the next steps.|تظل تفاصيل الطلب والتجميع متصلة حتى يمكن للمشتري والبائع متابعة الخطوات التالية.
+Community feedback|ملاحظات المجتمع
+Words from our|كلمات من
+members|أعضائنا
+Average rating from our members|التقييم المتوسط من أعضائنا
+Share your experience|شارك تجربتك
+Turn unused items into something|حول العناصر غير المستخدمة إلى شيء
+usefull|مفيد
+again.|مرة أخرى.
+Nostalgia was created to make buying and selling pre-loved items simple and worthwhile. Instead of letting useful things go to waste,|تم إنشاء نوستالجيا لتبسيط وجعل شراء وبيع القطع المستعملة بسيطة ومجدية. بدلاً من ترك الأشياء المفيدة تذهب ضائع،
+sellers can turn items they no longer need into extra value, while buyers discover pieces they want at a better price.|يمكن للمبتاعين تحويل العناصر التي لا يحتاجونها إلى قيمة إضافية، بينما يكتشف المشترون قطعًا يريدونها بسعر أفضل.
+Read Our Story|اقرأ قصتنا
+Good things deserve to stay in use.|الأشياء الجيدة تستحق البقاء في الاستخدام.
+The Nostalgia promise|وعد نوستالجيا
+Pieces re-homed|تم إعادة إيواء القطع
+Cities across Jordan|مدن عبر الأردن
+QUESTIONS, ANSWERED|أسئلة، إجابات
+Everything you need to know|كل ما تحتاج معرفته
+before you begin.|قبل البدء.
+Buying, selling, payment, and delivery. Here are a few things worth knowing before your first Nostalgia order.|الشراء، البيع، الدفع، والتوصيل. إليك بعض الأشياء الجديّة في المعرفة قبل أول طلب نوستالجيا.
+What is Nostalgia?|ما هي نوستالجيا؟
+Nostalgia is a marketplace for pre-loved items, everyday finds, vintage pieces, and antiques. It helps people sell things they no longer need while giving buyers a place to discover useful and unique items from others.|نوستالجيا هي سوق للقطع المستعملة، والمواد اليومية، والقطع الفخمة، والأدوات القديمة. تساعد الناس على بيع الأشياء التي لم يعد لديهم حاجة إليها بينما تمنح المشترين مكانا لاكتشاف قطع مفيدة وفريدة من الآخرين.
+How do I sell an item?|كيف أبيع قطعة؟
+Start by creating a listing with clear photos, a description, condition, category, and price. Once your item is published, buyers can discover it and place an order through Nostalgia.|ابدأ بإنشاء إعلان مع صور واضحة، وصف، حالة، فئة، وسعر. بمجرد نشر قطعتك، يمكن للمشترين اكتشافها وإتمام الطلب عبر نوستالجيا.
+What happens when someone buys my item?|ماذا يحدث عندما يشتري شخص قطعتي؟
+You will receive an order notification. Prepare the item and share pickup details. The order page keeps delivery information and status updates together while the buyer and seller arrange delivery.|ستستلم إشعاراً بالطلب. جهز القطعة وقم بمشاركة تفاصيل الاستلام. يحافظ صفحة الطلب على معلومات التوصيل وتحديثات الحالة معاً بينما يترتب المشتري والبائع على التوصيل.
+How does payment work?|كيف يعمل الدفع؟
+Cash on delivery is currently the only available payment method. Card and Apple Pay options will be enabled after an online payment provider is connected.|الدفع عند الاستلام هو حالياً الطريقة الوحيدة المتاحة للدفع. سيتم تفعيل خيارات البطاقة و Apple Pay بعد ربط مزود دفع إلكتروني.
+When does the seller receive the money?|متى يستلم البائع المال؟
+Cash is due when the item arrives. Nostalgia does not process online payments or seller payouts yet; those services will be connected later.|يُطلب الدفع النقدي عند وصول القطعة. لا تقوم نوستالجيا بمعالجة المدفوعات الإلكترونية أو دفعات المبيعات حالياً؛ سيتم ربط هذه الخدمات لاحقاً.
+Who handles delivery?|من يتولى التوصيل؟
+The buyer and seller arrange pickup and delivery details. Nostalgia saves those details with the order and shows status updates, but a delivery provider is not integrated yet.|يرتب المشتري والبائع تفاصيل الاستلام والتوصيل. تحفظ نوستالجيا تلك التفاصيل مع الطلب وتعرض تحديثات الحالة، لكن مزود توصيل غير مدمج بعد.
+Can I cancel an order?|هل يمكنني إلغاء الطلب؟
+A buyer can cancel an unpaid order before it ships. Paid or shipped orders cannot be cancelled through the current order flow. Contact support if something needs attention.|يمكن للمشتري إلغاء الطلب غير المدفوع قبل شحنه. لا يمكن إلغاء الطلبات المدفوعة أو المرسلة عبر سير العمل الحالي للطلبات. اتصل بالدعم إذا كانت هناك حاجة للانتباه.
+How do auctions work?|كيف تعمل المزادات؟
+Some antiques and vintage pieces can be offered through timed auctions. Buyers place bids while the auction is live, and the highest eligible bidder can continue through Nostalgia checkout once the auction ends.|يمكن عرض بعض القطع الفخمة والقطعة القديمة من خلال مزادات زمنية. يضع المشترى عروضهم أثناء تشغيل المزاد، ويمكن للمزود المؤهل الأعلى الاستمرار عبر نوستالجيا عند انتهاء المزاد.
+Does Nostalgia charge a commission?|هل تفرض نوستالجيا عمولة؟
+The order record currently calculates a 5% marketplace commission. Collecting commission and processing seller payouts will be connected with the online payment service in a later update.|يحسب سجل الطلب حالياً عمولة سوق بنسبة 5%. سيتم جمع العمولة ومعالجة دفعات المبيعات مع مزود الدفع الإلكتروني في تحديث لاحق.
+Is there a fee if I cancel my order?|هل توجد رسوم إذا ألغيت طلبي؟
+The current system does not add a cancellation fee. Online refunds are not available until an online payment provider is connected.|لا يضيف النظام الحالي رسوم إلغاء. لا تتوفر إرجاعات إلكترونية حتى يتم ربط مزود دفع إلكتروني.
+What happens if the seller cancels the order?|ماذا يحدث إذا ألغى البائع الطلب؟
+Contact Nostalgia support if a seller cannot complete an order. The current system does not process seller cancellations or online refunds automatically.|اتصل بدعم نوستالجيا إذا لم يتمكن البائع من إتمام الطلب. لا يقوم النظام الحالي بمعالجة إلغاء المبيعات أو الإرجاعات الإلكترونية تلقائياً.
+What happens to the 5% commission if an order is cancelled?|ماذا يحدث للعمولة البالغة 5% إذا تم إلغاء الطلب؟
+The order record calculates a 5% commission, but commission collection and cancellation fee processing are not connected yet. The current system does not charge a cancellation fee.|يحسب سجل الطلب عمولة بنسبة 5%， لكن جمع العمولة ومعالجة رسوم إلغاء الطلب غير متصلان بعد. لا يفرض النظام الحالي رسوم إلغاء الطلب.
+Still have a question?|هل لديك سؤال آخر؟
+Contact us|تواصل معنا
+WHERE MEMORIES LIVE|حيث تعيش الذاكرة
+Ready to give something a second story?|هل أنت مستعد لتعطى شيئاً قصة ثانية؟
+Join us!|انضم إلينا!
+Discover something worth keeping, or pass on something ready for its next home.|اكتشف شيئاً يستحق الحفظ، أو اترك شيئاً جاهزاً لبيته الجديد.
+Explore the collection|استكشف المجموعة
+Share a piece|شارك قطعة
+Scroll to categories|اسحب للأسفل إلى التصنيفات
+5 out of 5 stars|5 من أصل 5 نجوم
+Member testimonials, moving slowly. Hover to pause.|آراء الأعضاء، تتحرك ببطء. مرر المؤشر لتوقف.
+Frequently asked questions|الأسئلة الشائعة
+Opening|الفتح
+Marketplace item|عنصري في السوق
+No ratings yet|لا توجد تقييمات بعد
+Purchase Now|شراء الآن
+Not provided|غير محدد
+Fixed Price (Direct Buy)|سعر ثابت (شراء مباشر)
+Description|الوصف
+Listing description will appear here.|سيظهر وصف العرض هنا.
+Seller verification unavailable|توثيق البائع غير متاح
+Member since|منذ انضمام الأعضاء
+Breadcrumb|محفظة
+Product image|صورة المنتج
+Product information|معلومات المنتج
+Seller rating unavailable|التقييم غير متاح
+Add to wishlist|أضف إلى قائمة المفضلة
+Close seller profile|غلق ملف البائع
+Don’t have an account?|ليس لديك حساب؟
+Welcome to|مرحباً بكم في
+Where old stories find new homes...|حيث تجد القصص القديمة منازلها الجديدة...
+Buy|شراء
+Sell|بيع
+Sign in to continue your journey with Nostalgia.|سجل الدخول لاستكمال رحلتك مع نوستالجيا.
+Resend confirmation email|إعادة إرسال بريد التأكيد
+Email verification code|رمز التحقق عبر البريد الإلكتروني
+Verify email|تحقق من البريد الإلكتروني
+Resend code|إعادة إرسال الرمز
+Back to sign in|العودة إلى تسجيل الدخول
+Confirm password|كلمة المرور
+Passwords do not match.|كلمات المرور غير متطابقة.
+Or continue with|أو استمر عبر
+By signing in, you agree to Nostalgia’s|بالتسجيل في الدخول، أنت توافق على نوستالجيا's
+Terms of Use|شروط الاستخدام
+and|و
+Privacy Policy|سياسة الخصوصية
+Nostalgia &mdash; Old Finds. New Stories|نوستالجيا &mdash; اكتشافات قديمة. قصص جديدة
+Welcome to Nostalgia|مرحباً بك في نوستالجيا
+Enter 6-digit code|أدخل الرمز المكون من 6 أرقام
+Show password|إظهار كلمة المرور
+Show confirmation password|إظهار رمز التأكيد
+Stay updated with your orders, sales, and latest activity.|ابق على اطلاع بطلباتك وبياعاتك وأحدث نشاطك.
+Mark all as read|تصنيف الكل كقراءة
+My sales|بياعاتي
+Payments|المدفوعات
+Unread|غير مقروءة
+Newest first|الأحدث أولاً
+Oldest first|الأقدم أولاً
+You are all caught|تم القبض على الجميع
+New activity will appear here.|ستظهر الأنشطة الجديدة هنا.
+Pickup details|تفاصيل الاستلام
+Edit your pickup address|عدّل عنوان استلامك
+Use my saved pickup address|استخدم عنوان استلامي المحفوظ
+Pickup instructions|تعليمات الاستلام
+Pin your pickup location|أقرّ موقع استلامك
+Click the map to place the marker as close as possible to your address.|انقر على الخريطة لوضع علامة أقرب ما يمكن إلى عنوانك.
+Save this address for future pickups|احفظ هذا العنوان للاستلامات المستقبلية
+Save pickup details|احفظ تفاصيل الاستلام
+Filter notifications|فلتر الإشعارات
+Sort notifications|رتب الإشعارات
+Map to select pickup location|اختر موقع الاستلام من الخريطة
+&#8592; Back to my orders|« رجوع إلى طلباتي
+YOUR NEXT CHAPTER|فصلك القادم
+A little closer to|أقرب قليلاً إلى
+yours.|الديار.
+Follow your find, every step of the way.|تابع بحثك خطوة بخطوة.
+Reference|مرجع
+Order reference pending|طلب المرجع قيد الانتظار
+The|رحلة
+journey|كل خطوة، من نظرة واحدة
+Every step, at a glance|تحديثات الطلب ستظهر هنا.
+Order updates will appear here.|تحديث الطلب
+Order update|القطعة التي يتم تحضيرها
+Item being prepared|11 أكتوبر 2026
+Oct 11, 2026|الحالة الحالية
+Current Status|يجهز البائع قطعتك للتسليم.
+Out for delivery|في طريق التسليم
+Your item is on the way.|منتجك في الطريق.
+Once received, confirm delivery to complete the order.|بعد الاستلام، تأكيد التسليم لإتمام الطلب.
+Your|طلبك
+order|إجمالي الطلب غير متاح
+Order total unavailable|الدفع والتوصيل
+Payment & Delivery|في انتظار تأكيد الدفع
+Awaiting payment confirmation|التوصيل إلى
+Shipping to|الموعد المتوقع للتسليم
+Estimated delivery|تحديثات الطلب
+Order updates|تظهر التحديثات هنا أثناء تقدم الطلب
+Updates appear here as the order progresses|أسئلة؟ اتصل بالدعم
+Questions? Contact Support|مراجع الطلب
+Order reference|هل استلمت منتجك؟
+Have you received your item?|يرجى تأكيد أن منتجك وصل بحالة جيدة. هذا سيكمل طلبك.
+Please confirm that your item arrived in good condition. This will complete your order.|تم إتمام الطلب!
+Order Completed!|شكراً لتسوق مع نوستالجيا. تم تحديد طلبك كاملاً.
+Thank you for shopping with Nostalgia. Your order has been marked complete.|عرض تفاصيل الطلب
+View Order Details|ترك مراجعة
+Leave a Review|تقدم حالة الطلب
+Order status progress|تفاصيل الطلب ومعلومات التوصيل
+Order details and delivery information|تفاصيل الدفع
+Payment details|الدفع
+Payment|لا توجد مدفوعات إلكترونية متصلة بعد. لا يمكن بدء دفع بطاقة هنا.
+Online payments are not connected yet. No card payment can be started here.|دفع بالبطاقة
+Card Payment|رقم البطاقة
+VISA|اسم حامل البطاقة
+Cardholder Name|تاريخ الانتهاء
+Save this card for future purchases|احفظ هذه البطاقة للشراء المستقبلي
+Apple Pay will open on your device when you continue.|سيتم فتح Apple Pay على جهازك عند استكمال العملية.
+PAY JOD|دفع جود
+Nostalgia does not collect or store card details. Use cash on delivery until an online payment provider is connected.|لا تجمع نوستالجيا أو تخزن تفاصيل البطاقة. استخدم الدفع عند الاستلام حتى يتم ربط مزود دفع إلكتروني.
+Loading order…|جاري تحميل الطلب…
+Payment status will be confirmed by the server.|سيتم تأكيد حالة الدفع من قبل الخادم.
+Payment status pending|حالة الدفع قيد الانتظار
+Full name as printed on card|الاسم الكامل كما هو مطبوع على البطاقة
+YOUR NOSTALGIA SPACE|مساحتك الخاصة بنوستالجيا
+Nostalgia member|عضو نوستالجيا
+Member since —|عضوية منذ —
+Verified account|حساب موثق
+Edit Profile|تعديل الملف الشخصي
+Personal Information|المعلومات الشخصية
+Manage your personal details and contact information.|إدارة تفاصيلك الشخصية ومعلومات الاتصال الخاصة بك.
+Phone Number|رقم الهاتف
+Quick|سريع
+Actions|الإجراءات
+Add New Listing|إضافة إعلان جديد
+Browse Antiques|تصفح القطع الأثرية
+Explore Categories|استكشف الفئات
+Contact Support|اتصل بالدعم الفني
+YOUR ACCOUNT|حسابك الخاص
+Edit profile|تعديل الملف الشخصي
+Change profile photo|اختر صورة واضحة لنفسك
+Choose a clear photo of yourself|أدخل رقم هاتف أردني.
+Email addresses can’t be changed here.|لا يمكن تغيير عناوين البريد الإلكتروني هنا.
+Enter a Jordanian mobile number.|اختر مدينتك
+Profile summary|ملخص الملف الشخصي
+Favorite|المفضلة
+items|قطع
+A little collection of things worth remembering.|مجموعة صغيرة من الأشياء الجديرة بالذكرى.
+0 saved pieces|0 قطع محفوظة
+Don't lose your favorites! Sign in or create an account.|لا تفقد مفضلاتك! قم بتسجيل الدخول أو أنشئ حساباً.
+Guest favorites are only saved to this device for 7 days, or until you clear your browser data. Sign in or register to keep your picks.|تُحفظ المفضلة كضيف فقط على هذا الجهاز لمدة 7 أيام، أو حتى مسح بيانات المتصفح. قم بتسجيل الدخول أو التسجيل للحفاظ على اختياراتك.
+Hand-knit Wool Sweater|سترة قطنية منسوجة يدوياً
+Sara Ahmad|سارة أحمد
+Amman, Jordan|عمان، الأردن
+Very good|جيد جداً
+Vintage Leather Jacket|جاكيت جلدي كلاسيكي
+Omar Ali|عمر علي
+Beige Two-Seat Sofa|كرسي قطني بيج مقاعد اثنين
+Hala Odeh|حالة عدّة
+Classic Board Game|لعبة ورقية كلاسيكية
+Nour Haddad|نور حداد
+YOUR SAVED PIECES|قطعك المحفوظة
+No favorites yet|لا توجد مفضلات بعد
+When a piece catches your eye, tap the heart to save it here. Your next favorite find is waiting.|عندما تلتقط قطعة عينك، اضغط على القلب لحفظها هنا. تجد المفضل التالي بانتظارك.
+Start exploring|ابدأ الاستكشاف
+We couldn’t load your saved pieces right now. Please try again in a moment.|تعذر تحميل قطعك المحفوظة حالياً. يرجى المحاولة مرة أخرى في لحظة.
+Guest favorite storage notice|تنبيه تخزين المفضلة كضيف
+Your favorite items|قطعك المفضلة
+Remove Hand-knit Wool Sweater from favorites|إزالة سترة قطنية منسوجة يدوياً من المفضلة
+Remove from favorites|إزالة من المفضلة
+Remove Vintage Leather Jacket from favorites|إزالة جاكيت جلدي كلاسيكي من المفضلة
+Remove Beige Two-Seat Sofa from favorites|إزالة كرسي قطني بيج مقاعد اثنين من المفضلة
+Remove Classic Board Game from favorites|إزالة لعبة ورقية كلاسيكية من المفضلة
+Consignment & Curations|التوصيل والتحفيزات
+Sell Your|اباع منتجك
+Create a listing and give your item a second story.|أنشئ إعلاناً وأعطِ عنصرك قصة ثانية.
+* Required fields|* حقول مطلوبة
+Title *|العنوان *
+Category *|الفئة *
+Choose a category|اختر فئة
+Condition *|الحالة *
+Choose condition|اختر الحالة
+Very Good|جيد جداً
+Poor|سيء
+Listing Type|نوع الإعلان
+Auction / Offer|مزاد / عرض سعر
+Auction start *|بدء المزاد *
+Jordan time (Asia/Amman)|وقت الأردن (Asia/Amman)
+Auction end *|نهاية المزاد *
+The auction will be reviewed by an admin before it appears on the auctions page.|سيتم مراجعة المزاد من قبل المسؤول قبل ظهوره في صفحة المزادات.
+Price (JOD)|السعر (ج.د)
+Note :|ملاحظة :
+Providing details sell 40% faster on Nostalgia.|توفير التفاصيل يجعل البيع أسرع بنسبة 40% على نوستالجيا.
+Photos|الصور
+Max 10 photos (8 MB each)|حد أقصى 10 صور (8 ميجابايت لكل صورة)
+Add Photos *|إضافة صور *
+Upload up to 10 images &bull; High quality photos attract more collectors|رفع حتى 10 صور • الصور عالية الجودة تجذب المزيد من المحترفين
+Click to browse or drag & drop|اضغط للتصفح أو اسحب وأفلت
+Description & Story|الوصف والقصة
+Include flaws, era, or origin|اشمل العيوب، العصر، أو الأصل
+Item Location|موقع العنصر
+Preview|معاينة
+Publish Listing|نشر الإعلان
+Review your listing|راجع عرضك
+No photo selected|لم يتم اختيار صورة
+Back to edit|رجوع للتعديل
+Submit for review|إرسال للمراجعة
+e.g. 1970s Leather Aviator Coat|مثال: معطف طيار جلدي من عشرينيات القرن العشرين
+e.g. Cotton, leather, wood|مثال: قطن، جلد، خشب
+Detail the fit, historical era, brand history, or any nostalgic memories associated with this piece...|وصف الملاءمة، الحقبة التاريخية، تاريخ العلامة التجارية، أو أي ذكريات نوستالجيا مرتبطة بهذا القطعة...
+Start typing a city or area in Jordan|ابدأ الكتابة باسم مدينة أو منطقة في الأردن
+Close preview|إغلاق المعاينة
+Account · Preferences|الحساب · التفضيلات
+settings|الإعدادات
+Keep your account secure and choose how Nostalgia keeps in touch.|احفظ حسابك واختر كيف تظل نوستالجيا على اتصال.
+Change password|تغيير كلمة المرور
+Use your current password to set a new one.|استخدم كلمة المرور الحالية لتحديد واحدة جديدة.
+Current password|كلمة المرور الحالية
+New password|كلمة المرور الجديدة
+Use at least 8 characters.|استخدم على الأقل 8 أحرف.
+Confirm new password|تأكيد كلمة المرور الجديدة
+Update password|تحديث كلمة المرور
+Choose what updates you want to receive.|اختر التحديثات التي تريد استلامها.
+Orders & Delivery Updates|طلبات وتحديثات التسليم
+Listings Activity|أنشطة العروض
+Auction Updates|تحديثات المزادات
+Promotions & Announcements|العروض والإعلانات
+Save preferences|حفظ التفضيلات
+Account details|تفاصيل الحساب
+Manage your profile and selling activity.|إدارة ملفك وأنشطتك كبايع.
+Show current password|عرض كلمة المرور الحالية
+Show new password|عرض كلمة المرور الجديدة
+Sign in to|تسجيل الدخول إلى
+continue|متابعة
+Manage the items you are selling and the auctions you started. Sign in to see them.|قم بإدارة العناصر التي تباعها والمزادات التي بدأتها. سجل الدخول لرؤيتها.
+Account &middot; Listings|الحساب · العروض
+listings|العروض
+See how your pieces are performing and keep them looking their best.|انظر إلى كيفية أداء قطعك وأبقِها في أفضل حالتها.
+New listing|عرض جديد
+Views on your listings|المشاهدات الخاصة بعروضك
+Daily visits to your items, last 30 days|الزيارات اليومية لعناصرك، آخر 30 يوماً
+Views|المشاهدات
+Saves|الحفظ
+AI price insight|رؤى سعرية بالذكاء الاصطناعي
+Suggestions based on similar sold items|اقتراحات مبنية على عناصر مشابهة تم بيعها
+Most viewed|الأكثر مشاهدة
+Highest price|أعلى سعر
+Nothing here.|لا يوجد هنا.
+List something new|قم بإضافة شيء جديد
+Update listing|تحديث العرض
+Edit & resubmit|تعديل وإعادة الإرسال
+Listing photo|صورة العرض
+Your changes will be sent to the admin for another review.|سيتم إرسال تغييراتك إلى المسؤول لمراجعة أخرى.
+Resubmit for review|إعادة الإرسال للمراجعة
+Summary|ملخص
+Search listings|بحث عن العروض
+Sort listings|فرز العروض
+Filter listings|تصفية العروض
+Update the description based on the admin feedback.|حدّث الوصف بناءً على ملاحظات المسؤول.
+Your purchases and sales live here. Sign in to see them.|شراءك وبياعاتك موجودة هنا. سجل الدخول لرؤيتها.
+Account &middot; Orders|الحساب · الطلبات
+orders|الطلبات
+Track what you've bought, and keep an eye on everything you've sold.|تتبع ما اشتريته، واحفظ عيناً على كل شيء بعتته.
+Purchases|المشتريات
+Everything you've ordered|كل ما تم طلبه
+No orders here yet.|لا توجد طلبات هنا بعد
+Explore Nostalgia|استكشف نوستالجيا
+Spending|الإنفاق
+Last 6 months|آخر 6 أشهر
+Spent so far|تم الإنفاق حتى الآن
+Cash on delivery is currently available. Online card payments are not connected yet.|الدفع عند الاستلام متاح حالياً. مدفوعات البطاقة عبر الإنترنت غير متصلة بعد.
+Confirm delivery only when the item is in your hands.|تأكيد التوصيل فقط عندما تكون البضاعة في يديك.
+Need help with an order? Contact Nostalgia support.|هل تحتاج إلى مساعدة مع طلب؟ اتصل بدعم نوستالجيا.
+Leave feedback to help the community buy with confidence.|تركيبة الطلبات
+Orders type|نوع الطلب
+Nostalgia account menu|قائمة حساب نوستالجيا
+ostalgia|نوستالجيا
+Dana|دانا
+Close account menu|إغلاق قائمة الحساب
+Your account|حسابك
+Pin sidebar|شريط جانبي الرمز
+Sign out wasn’t completed|لم يكتمل تسجيل الخروج
+Valid Jordanian mobile number.|رقم جوال أردني صالح.
+The number must start with 077, 078, or 079 (or the equivalent +962 format).|يجب أن يبدأ الرقم بـ 077 أو 078 أو 079 (أو الصيغة المكافئة +962).
+The prefix is correct; add the remaining digits to complete the number.|الرمز صحيح؛ أضف الباقي من الأرقام لإكمال الرقم.
+Enter a new password|أدخل كلمة مرور جديدة
+You are signed in as a regular member. The admin dashboard is only available to administrators.|أنت متصل كعضو عادي. لوحة تحكم المسؤول متاحة للمسؤولين فقط.
+Back to my account|عودة إلى حسابي
+No report data is available for this period.|لا توجد بيانات تقارير لهذا الفترة.
+Server report ·|تقرير الخادم ·
+Sales by category|المبيعات حسب الفئة
+No category data is available.|لا توجد بيانات فئة متاحة.
+No city data is available.|لا توجد بيانات مدينة متاحة.
+Approve|موافقة
+Return to seller with a reason|عودة إلى البائع مع سبب
+Bids per hour|العرضات في الساعة
+No bid activity data is available.|لا توجد بيانات نشاط عرض متاحة.
+No activity heatmap data is available.|لا توجد بيانات خريطة الحرارة للنشاط متاحة.
+Data could not be loaded.|تعذر تحميل البيانات.
+Request listing changes|طلب تغييرات في العرض
+Add a clear note for the seller…|أضف ملاحظة واضحة للبائع…
+Add a reason so the seller knows what to fix.|أضف سبباً لي يعرف البائع ما يجب إصلاحه.
+Previous page|الصفحة السابقة
+Next page|الصفحة التالية
+Close admin menu|إغلاق قائمة المسؤول
+Admin navigation|قائمة التنقل للإدارة
+Deliveries|الشحنات
+Couriers|الوكلاء
+Listing type:|نوع العرض:
+Seller:|البائع:
+View Details →|عرض التفاصيل →
+Favorite not updated|المفضلة لم يتم تحديثها
+Ready to help|جاهز للمساعدة
+Close assistant|إغلاق المساعد
+Ask Nostalgia…|اسأل نوستالجيا…
+Ask Nostalgia|اسأل نوستالجيا
+Dismiss welcome message|إلغاء رسالة الترحيب
+Open Nostalgia assistant|فتح مساعد نوستالجيا
+Drag to move; click to chat|اسحب للتحريك؛ انقر للمحادثة
+Time remaining|الوقت المتبقي
+Auction Ended|انتهى المزاد
+You won|لقد فزت
+Starts in|يبدأ خلال
+Reminder not updated|لم يتم تحديث التنبيه
+Your bid must be at least|يجب أن تكون عرضك على الأقل
+Confirm your bid|تأكيد عرضك
+Search results|نتائج البحث
+Items matching “|المنتجات المطابقة لـ «
+A little something from every category, ready to find a new home.|شيء بسيط من كل فئة، جاهز لإيجاد منزل جديد.
+Seller: Nostalgia member|البائع: عضو نوستالجيا
+Auction winner|فائز المزاد
+Your auction order is confirmed. The seller will coordinate delivery through Nostalgia.|تم تأكيد طلب مزادك. سيقوم البائع بتنسيق الشحن عبر نوستالجيا.
+Seller: Nostalgia member · Auction winner|البائع: عضو نوستالجيا · فائز المزاد
+Auction checkout ·|دفع عند الشراء من المزاد ·
+Cash on delivery ·|الدفع عند الاستلام ·
+Your order is confirmed. Pay|تم تأكيد طلبك. ادفع
+Delivery fee unavailable|رسوم التوصيل غير متاحة
+Payment method unavailable|طريقة الدفع غير متاحة
+Placing order…|جاري وضع الطلب...
+Could not confirm order|تعذر تأكيد الطلب
+No saved address|لا يوجد عنوان محفوظ
+Add your delivery location to continue.|أضف موقع توصيلك للمتابعة
+Map pin:|إبرة الخريطة:
+Address unavailable|العنوان غير متاح
+We could not check your saved address. You can still add one for this order.|تعذر التحقق من عنوانك المحفوظ. يمكنك ما زال إضافة واحد لهذا الطلب.
+Pinned:|مُثبتة:
+Location access is not available in this browser. Choose a point on the map.|لا يوجد وصول للموقع في هذا المتصفح. اختر نقطة على الخريطة.
+Finding your current location…|جاري تحديد موقعك الحالي...
+Could not access your location. Allow location access or choose a point on the map.|تعذر الوصول إلى موقعك. سمح بالوصول إلى الموقع أو اختر نقطة على الخريطة.
+Choose your exact delivery point on the map before saving.|اختر نقطة التوصيل الدقيقة على الخريطة قبل الحفظ.
+Choose a delivery location|اختر موقع توصيل
+Profile not saved|الملف الشخصي غير محفوظ
+Car, motorcycle…|سيارة، دراجة نارية...
+Describe how we can help. Include the order number if this is about a delivery.|وصف كيف يمكننا مساعدتك. شمل رقم الطلب إذا كان هذا يتعلق بتوصيل.
+Back to My Orders|العودة إلى طلباتي
+Feedback not sent|تعذر إرسال الملاحظات
+We’re on a mission to give good things another life.|نحن في مهمة لإعطاء الأشياء الجيدة حياة أخرى.
+Shop|متجر
+Become a seller|كن بائعاً
+How to sell|كيف تباع
+Seller support|دعم البائعين
+About Nostalgia|عن نوستالجيا
+Our Vision & Mission|رؤيتنا ورسالتنا
+Our Values|قيمنا
+What Makes Us Different|ما الذي يجعلنا مختلفين
+Policies & Safety|السياسات والأمان
+Fees & Commission|التكاليف والعمولة
+Cancellations & Refunds|الإلغاء والاسترداد
+Delivery & Pickup|الشحن والتوصيل
+Auction Rules|قواعد المزاد
+Back to top|رجوع إلى الأعلى
+Policies and safety|السياسات والأمان
+Skip for now|تخطي مؤقتاً
+Sample buyer feedback|ملاحظات المشترين النموذجية
+Choose an item from the collection to see its details.|اختر عنصرًا من المجموعة لعرض تفاصيله.
+View Auction|عرض المزاد
+Check your email|تحقق من بريدك الإلكتروني
+Enter the 6-digit code sent to|أدخل الرمز المكون من 6 أرقام المرسل إلى
+Main navigation|التنقل الرئيسي
+All notifications marked as read.|جميع الإشعارات مرقمة كقراءة.
+The map could not load. Check your connection and reopen this window.|تعذر تحميل الخريطة. تحقق من اتصالك وإعادة فتح هذا النافذة.
+Location access is not available. Choose a point on the map.|لا يمكن الوصول إلى الموقع. اختر نقطة على الخريطة.
+Finding your current location...|جاري تحديد موقعك الحالي...
+Pickup details saved. You can view or update the location anytime.|تم حفظ تفاصيل التوصيل. يمكنك عرض أو تحديث الموقع في أي وقت.
+Loading…|جاري التحميل…
+Loading order updates…|جاري تحميل تحديثات الطلب...
+Unavailable|غير متاح
+No order selected|لم يتم اختيار طلب
+Choose an order from My Orders to see its delivery progress.|اختر طلبًا من «طلباتي» لعرض تقدم توصيله.
+← Back to orders|« رجوع إلى الطلبات
+Order #|طلب رقم #
+Sold by|تم بيعه بواسطة
+Tracking updates will appear here when the order changes.|ستظهر تحديثات التتبع هنا عند تغيير الطلب.
+Receipt not confirmed|لم يتم تأكيد الفاتورة
+Payment details unavailable|بيانات الدفع غير متاحة
+Delivery details missing|تفاصيل التسليم مفقودة
+No online payment provider is connected. This order cannot be paid by card here yet.|لا يوجد مزود دفع إلكتروني متصل. لا يمكن دفع هذا الطلب بالبطاقة هنا حتى الآن.
+Online payments coming soon|الدفعات الإلكترونية قادمة قريباً
+Pay for|ادفع مقابل
+Auction purchase|شراء المزاد
+Arranged after checkout|تم ترتيبه بعد الدفع
+PAY|دفع
+Your payment for the auction item is confirmed. The seller will prepare it for delivery.|تم تأكيد دفعك للمزاد. سيجهز البائع التسليم.
+The server did not return a valid order total. Contact support before attempting payment.|لم يعيد الخادم إجمالي الطلب الصحيح. اتصل بالدعم قبل محاولة الدفع.
+Your payment for|دفعك مقابل
+This order is missing its server calculated total or item details. Payment is unavailable.|يُفقد هذا الطلب إجماله المحسوب من قبل الخادم أو تفاصيل العناصر. الدفع غير متاح.
+Connecting securely…|جاري الاتصال بأمان…
+Your payment was confirmed by the payment provider.|تم تأكيد دفعك من قبل مزود الدفع.
+Checkout could not start|تعذر بدء عملية الدفع
+Profile not updated|الملف الشخصي لم يتم تحديثه
+Profile unavailable|الملف الشخصي غير متاح
+Favorite not removed|لم يتم حذف المفضلة
+Tap the heart on any piece to save it here. Guest favorites stay on this device for 7 days, so start exploring and collect the finds you love.|اضغط على القلب في أي قطعة لحفظها هنا. تظل المفضلة الخاصة بالزوار على هذا الجهاز لمدة 7 أيام، لذا ابدأ بالاستكشاف وجمع ما تحبه.
+A listing type cannot be changed after submission.|لا يمكن تغيير نوع الإعلان بعد تقديمه.
+Your changes will be reviewed by an admin before they appear publicly.|سيتم مراجعة التغييرات من قبل المسؤول قبل ظهورها علناً.
+Maximum 10 photos. Please choose fewer.|الحد الأقصى 10 صور. يرجى اختيار أقل عدداً.
+Check auction dates|تحقق من تواريخ المزاد
+A photo is required|يُطلب صورة واحدة على الأقل
+Changes submitted|تم تقديم التغييرات
+Listing submitted|تم تقديم الإعلان
+Listing not submitted|لم يتم تقديم الإعلان
+Listing form unavailable|نموذج الإعلان غير متاح
+Your new password must be at least 8 characters.|يجب أن يكون كلمة المرور الجديدة على الأقل 8 أحرف.
+The new passwords do not match.|كلمات المرور الجديدة لا تطابق بعضها البعض.
+Choose a new password different from your current one.|اختر كلمة مرور جديدة مختلفة عن الحالية.
+Your password has been updated.|تم تحديث كلمة المرور الخاصة بك.
+Your notification preferences have been saved.|تم حفظ تفضيلات الإشعارات الخاصة بك.
+Members|الأعضاء
+Active accounts|الحسابات النشطة
+New this week|جديد هذا الأسبوع
+Search name, email or city|ابحث عن الاسم أو البريد الإلكتروني أو المدينة
+Search users|بحث عن المستخدمين
+Filter users by status|فلتر المستخدمين حسب الحالة
+Listings in system|العرض في النظام
+Pending review|قيد المراجعة
+Blocked|م被封禁
+Search item, seller or category|ابحث عن العنصر أو البائع أو الفئة
+Filter listings by status|فلتر العروض حسب الحالة
+Explain what needs to be changed. The seller will see this reason.|اشرح ما يجب تغييره. سيشاهد البائع هذا السبب.
+Orders returned|الطلبات المرتدة
+Waiting for pickup|في انتظار الاستلام
+In delivery|في التسليم
+Disputes|النزاعات
+Filter orders by status|فلتر الطلبات حسب الحالة
+Auction watchers|مشاهد المزاد
+Bids|العرضات
+Highest bid|أعلى عرض
+Gross sales|المبيعات الصافية
+Conversion|التحويل
+Report period|فترة التقرير
+No report data for this period.|لا توجد بيانات تقرير لهذه الفترة.
+No category data available.|لا توجد بيانات فئة متاحة.
+Sales over time|المبيعات عبر الزمن
+Category mix|خليط الفئات
+Needs attention|يتطلب انتباهًا
+Message type|نوع الرسالة
+Search messages|بحث في الرسائل
+Filter status|فلتر الحالة
+Settings saved.|تم حفظ الإعدادات.
+Listing approved and published.|تم اعتماد العرض ونشره.
+Listing returned to the seller with your reason.|تم إرجاع العرض إلى البائع مع سببك الخاص.
+Listing details are ready for review.|معلومات العرض جاهزة للمراجعة.
+This order is not ready for the next delivery stage.|هذا الطلب ليس جاهزًا لمرحلة التسليم التالية.
+Feedback marked as reviewed.|تم وضع الملاحظات على أنها تم مراجعتها.
+No report data is available for export.|لا توجد بيانات تقارير متاحة للتصدير.
+Report exported.|تم تصدير التقرير.
+Please check:|يرجى التحقق من:
+You can save this piece again anytime.|يمكنك حفظ هذا القطعة مرة أخرى في أي وقت.
+Loading performance…|جاري تحميل الأداء…
+No performance history is available.|لا يوجد سجل أداء متوفر.
+Messages|الرسائل
+Delete this listing?|حذف هذا العرض؟
+Loading order history…|جاري تحميل سجل الطلبات…
+No order history is available for this period.|لا يوجد سجل طلبات متوفر لهذه الفترة.
+Monthly totals|الإجماليات الشهرية
+Cancel this order?|إلغاء هذا الطلب؟
+Your pickup verification code:|كود التحقق من استلامك:
+Pickup code unavailable|كود الاستلام غير متاح
+Available listings|العرض المتاح
+Decision must be approve, return or reject.|يجب أن يكون القرار هو الموافقة أو الإرجاع أو الرفض.
+A reason is required when returning a listing to the seller.|يُطلب سبب عند إرجاع العرض إلى البائع.
+Sold listings cannot be reviewed.|لا يمكن مراجعة العروض المباعة.
+This auction has expired and cannot be approved. Ask the seller to create a new listing.|انتهت هذه المزيدة ولا يمكن اعتمادها. اطلب من البائع إنشاء عرض جديد.
+An auction with bids or a closed auction cannot be reviewed again.|لا يمكن مراجعة مزيدة بها عروض أو مزيدة مغلقة مرة أخرى.
+Invalid feedback status.|حالة الملاحظات غير صحيحة.
+Unsupported order status.|حالة الطلب غير مدعومة.
+The assigned Courier must update pickup and delivery progress from the Courier workspace.|يجب على الموكيل المعين تحديث تقدم الاستلام والتوصيل من مساحة العمل الخاصة بالموكيل.
+Closed orders cannot be changed.|لا يمكن تغيير الطلبات المغلقة.
+Order cancelled|تم إلغاء الطلب
+Auction status must be active, paused, ended or cancelled.|يجب أن تكون حالة المزاد نشطة أو معلقة أو انتهت أو تم إلغاؤها.
+A closed auction cannot be reopened or changed.|لا يمكن إعادة فتح المزاد المغلق أو تغييره.
+An expired auction cannot be resumed.|لا يمكن استئناف المزاد المنتهي صلاحيته.
+This auction cannot be closed.|لا يمكن إغلاق هذا المزاد.
+Status must be Active or Suspended.|يجب أن تكون الحالة نشطة أو معلقة.
+You cannot change your own account status.|لا يمكنك تغيير حالة حسابك الخاص.
+Administrator accounts cannot be suspended here.|لا يمكن تعليق حساب المسؤول هنا.
+The administrator account cannot be used as a Courier.|لا يمكن استخدام حساب المسؤول كموكيل.
+Reassign or complete this Courier’s active delivery before deactivating the account.|يجب إعادة تعيين أو إكمال توصيل الموكيل النشط قبل تعطيل الحساب.
+Choose an active Courier account.|اختر حساب موكيل نشط.
+The seller must confirm preparation and pickup details before assignment. Deliveries already in pickup or transit cannot be reassigned here.|يجب على البائع تأكيد تفاصيل التحضير والاستلام قبل التخصيص. لا يمكن إعادة تخصيص التوصيلات الموجودة بالفعل في مرحلة الاستلام أو النقل هنا.
+This Courier is already assigned to the delivery.|تم تعيين هذا الموكيل بالفعل للتوصيل.
+This Courier already has 3 active deliveries or pending offers.|يوجد لدى هذا الموكيل بالفعل 3 توصيلات نشطة أو عروض معلقة.
+Delivery reassigned|تم إعادة تعيين التوصيل
+An administrator assigned a Courier to the delivery.|قام المسؤول بتعيين موكيل للتوصيل.
+Delivery assigned to you|تم تعيين التوصيل لك
+Courier assigned|تم تعيين الموكيل
+Sellers cannot bid on their own listing.|لا يمكن للبائعين تقديم عروض على قائمتهم الخاصة.
+This auction is not accepting bids.|هذا المزاد لا يقبل العروض.
+New bid on your auction|عرض جديد على مزادك
+You have been outbid|لقد تم تجاوز عرضك
+Reminders are available only for open auctions.|توفر التنبيهات فقط للمزادات المفتوحة.
+This address is reserved for the marketplace administrator.|هذا العنوان محجوز للمسؤول في السوق.
+Enter the verification code sent to your email.|أدخل رمز التحقق المرسل إلى بريدك الإلكتروني.
+Email or password is incorrect.|البريد الإلكتروني أو كلمة المرور غير صحيحة.
+Please confirm your email before signing in. You can resend the confirmation below.|يرجى تأكيد بريدك الإلكتروني قبل تسجيل الدخول. يمكنك إعادة إرسال التأكيد أدناه.
+This Courier account is inactive. Contact Nostalgia support.|حساب Courier الخاص بك غير نشط. اتصل بدعم نوستالجيا.
+Code is invalid or expired. Request a new code.|الكود غير صالح أو منتهي الصلاحية. اطلب كوداً جديداً.
+Incorrect code. Check the code or request a new one.|الكود غير صحيح. تحقق من الكود أو اطلب واحداً جديداً.
+Please try again.|يرجى المحاولة مرة أخرى.
+Email confirmed. You can now sign in.|تم تأكيد البريد الإلكتروني. يمكنك الآن تسجيل الدخول.
+If this address needs confirmation, a verification code will be sent shortly.|إذا كان هذا العنوان يحتاج إلى تأكيد، سيتم إرسال كود تحقق قريباً.
+Courier availability is automatic and cannot be changed manually.|توفر Courier تلقائي ولا يمكن تغييره يدوياً.
+This delivery offer has expired or was already answered.|انتهت صلاحية هذه العروض التسليم أو تم الرد عليها بالفعل.
+This order is no longer available for assignment.|هذا الطلب غير متاح حالياً للتعيين.
+You already have the maximum of 3 active deliveries or offers.|لديك بالفعل الحد الأقصى من 3 توصيلات نشطة أو عروض.
+A Courier accepted the delivery assignment.|قبل Courier التوصيل الموكول إليه.
+Delivery accepted|تم قبول التوصيل
+This delivery offer has already been answered.|انتهت صلاحية هذه العروض التسليم أو تم الرد عليها بالفعل.
+This delivery is not ready for pickup verification.|هذا الطلب ليس جاهزاً للتحقق من الاستلام.
+The Courier arrived at the seller pickup location.|وصل Courier إلى موقع استلام البائع.
+Arrive at the pickup location before verifying the item.|تصل إلى موقع الاستلام قبل التحقق من العنصر.
+The item was handed to the Courier after pickup code verification.|تم تسليم العنصر لـ Courier بعد التحقق من كود الاستلام.
+Your item has been picked up|تم استلام عنصرك
+Pickup verified|تم التحقق من الاستلام
+The pickup must be verified before starting delivery.|يجب التحقق من الاستلام قبل بدء التوصيل.
+Your item is on its way to you! ❤️|عنصرك في طريقه إليك! ❤️
+Your item is on its way|عنصرك في طريقه
+Order out for delivery|الطلب خارج المنزل للتوصيل
+Only an order out for delivery can be marked delivered.|فقط طلب خارج المنزل للتوصيل يمكن أن يُشار إليه بأنه تم التسليم.
+Confirm that you collected the Cash on Delivery amount before marking this order delivered.|تأكد من أنك جمعت مبلغ الدفع عند الاستلام قبل تحديد هذا الطلب كتم تسليمه.
+Your item has been delivered! Please confirm that you received it. ❤️|تم تسليم عنصرك! يرجى تأكيد أنك استلمته. ❤️
+Confirm your delivery|تأكيد توصيلك
+Delivery completed|اكتمل التوصيل
+Set both home coordinates together, or leave both empty.|حدد إحداثيات المنزل معاً، أو اتركهما فارغين.
+Listing details are required.|المعلومات التفصيلية للسجل مطلوبة.
+Title, condition, material, and location are required.|يُطلب العنوان، الحالة، المادة، والموقع.
+Category is unavailable.|التصنيف غير متاح.
+A fixed price listing needs a positive price.|تحتاج قائمة السعر الثابت إلى سعر إيجابي.
+Provide a positive auction starting price and a valid time range.|قم بتقديم سعر بدء مزاد إيجابي ونطاق زمني صالح.
+Upload up to 10 JPEG, PNG, WEBP or GIF images, no larger than 8 MB each.|قم برفع ما يصل إلى 10 صور بصيغ JPEG أو PNG أو WEBP أو GIF، ولا تتجاوز حجم كل صورة 8 ميجابايت.
+Add at least one photo to your listing.|أضف على الأقل صورة واحدة لقائمةك.
+All marketplace prices must use JOD.|يجب أن تستخدم جميع أسعار السوق وحدة الجنيه الأردني (JOD).
+New listing awaiting review|قائمة جديدة بانتظار المراجعة.
+Metric must be views or saves.|يجب أن تكون الوحدة عدد المشاهدات أو الحفظ.
+Sold listings cannot be edited.|لا يمكن تعديل قوائم المباعة.
+A listing linked to an order cannot be edited or marked sold manually.|لا يمكن تعديل قائمة مرتبطة بطلب، ولا يمكن تحديد أنها مبيعة يدويًا.
+Listing changes are required.|يُطلب إجراء تغييرات في القائمة.
+Seller listing status can only be resubmitted for review.|يمكن إعادة إرسال حالة قائمة البائع للمراجعة فقط.
+An active listing must be resubmitted for review after editing.|يجب إعادة إرسال القائمة النشطة للمراجعة بعد التعديل.
+A listing with an active order cannot be edited.|لا يمكن تعديل قائمة بها طلب نشط.
+An auction with bids cannot be edited.|لا يمكن تعديل المزادات التي تحتوي على عروض.
+The listing price must be greater than zero.|يجب أن يكون سعر القائمة أكبر من صفر.
+Choose a future auction start and an end time after it.|اختر وقت بدء مزاد مستقبلي ووقت نهاية بعده.
+Upload up to 10 valid listing images, no larger than 8 MB each.|قم برفع ما يصل إلى 10 صور قائمة صالحة، ولا تتجاوز حجم كل صورة 8 ميجابايت.
+Listing resubmitted for review|تم إعادة إرسال القائمة للمراجعة.
+A listing with an order cannot be deleted.|لا يمكن حذف قائمة بها طلب.
+Auction listings with auction history cannot be deleted.|لا يمكن حذف مزادات تحتوي على سجل المزاد.
+This notification is not linked to an order.|هذه الإشعارات غير مرتبطة بطلب.
+Pickup details are required.|يُطلب تفاصيل الاستلام.
+Pickup details can only be changed before the order ships.|يمكن تغيير تفاصيل الاستلام فقط قبل شحن الطلب.
+Direction must be buying or selling.|يجب أن تكون الاتجاه الشراء أو البيع.
+Choose a complete delivery location to calculate the delivery fee.|اختر موقع توصيل كامل لحساب رسوم التوصيل.
+You already have an order for this item.|لديك بالفعل طلبًا لهذا العنصر.
+Choose a valid delivery location.|اختر موقع توصيل صالح.
+Choose a supported payment method.|اختر طريقة دفع مدعومة.
+Online payments are not connected yet. Choose cash on delivery; no card payment or order was created.|لا توجد مدفوعات إلكترونية متصلة بعد. اختر الدفع عند الاستلام؛ لا يوجد دفع ببطاقة أو تم إنشاء الطلب.
+The order was placed.|تم وضع الطلب.
+New Order Received|تم استلام طلب جديد
+An order can only be cancelled before the seller schedules pickup or starts preparing it.|يمكن إلغاء الطلب فقط قبل أن يحدد البائع موعد الاستلام أو يبدأ في تحضيره.
+Delivery cancelled|تم إلغاء التوصيل
+This order is not ready to be prepared.|هذا الطلب ليس جاهزاً للتحضير.
+The seller started preparing the order.|بدأ البائع في تحضير الطلب.
+Your order is being prepared|يتم تحضير طلبك الآن
+A Courier must accept the delivery before a pickup code is issued.|يجب على السائق قبول التوصيل قبل إصدار كود الاستلام.
+The pickup code is available only while the Courier is preparing to collect the item.|متوفر كود الاستلام فقط أثناء استعداد السائق لجمع العنصر.
+The pickup code has expired. Contact Nostalgia Admin to reassign this delivery.|انتهى صلاحية كود الاستلام. اتصل بإدارة نوستالجيا لإعادة تعيين هذا التوصيل.
+The pickup code is no longer available.|كود الاستلام غير متوفر الآن.
+The Courier must confirm delivery before you can confirm receipt.|يجب على السائق تأكيد التوصيل قبل أن يمكنك تأكيد الاستلام.
+Only delivered orders can be confirmed as received.|يمكن تأكيد استلام الطلبات التي تم توصيلها فقط.
+The Courier has not recorded the Cash on Delivery collection for this order.|لم يسجل السائق جمع الدفع عند الاستلام لهذا الطلب.
+Buyer confirmed receipt of the order.|أقر المشتري باستلام الطلب.
+Order Completed|اكتمل الطلب
+Order completed|اكتمل الطلب
+Online payment provider is not configured yet. No payment was started.|لا يوجد مزود دفع إلكتروني مُعدّل بعد. لم يبدأ أي دفع.
+Only explicitly simulated development payments can be completed here.|يمكن إكمال الدفع هنا فقط إذا كان محاكياً بشكل صريح في بيئة التطوير.
+This payment is no longer pending.|انتهى هذا الدفع من الانتظار.
+This order is not waiting for payment.|هذا الطلب لا ينتظر الدفع.
+Payment confirmed. The order is ready for seller preparation.|تم تأكيد الدفع. جاهز الطلب لتهيئة البائع.
+Paid order ready|الطلب المدفوع جاهز
+A completed, not-yet-reviewed order is required.|يُطلب طلب مكتمل لم يتم مراجعته بعد.
+Reviews are available after order completion.|توجد المراجعات بعد اكتمال الطلب.
+This order already has a review.|هذا الطلب يحتوي بالفعل على مراجعة.
+Profile data is required.|تُطلب بيانات الملف الشخصي.
+Profile photos must be 3 MB or smaller.|يجب أن تكون صور الملف الشخصي أقل من أو تساوي 3 ميجابايت.
+Choose a valid image file.|اختر ملف صورة صالحاً.

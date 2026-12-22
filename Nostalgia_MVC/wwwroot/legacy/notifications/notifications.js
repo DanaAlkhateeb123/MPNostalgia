@@ -35,7 +35,9 @@ document.addEventListener('DOMContentLoaded', function () {
             var copy=el('div');var heading=el('h2');var link=el('a','notification-link',n.title);
             var allowed=['../user-listings/user-listings.html','/legacy/user-listings/user-listings.html','../order-tracking/order-tracking.html','../user-orders/user-orders.html','../antiqes/antiqes.html','../saved-favorites/saved-favorites.html','/legacy/auctions/auctions.html'];
             if (window.NostalgiaAuth && window.NostalgiaAuth.isAdmin()) allowed.push('../admin-listings/admin-listings.html');
-            var auctionCheckout = n.category === 'auctions' && /^\.\.\/checkout-order-summary\/checkout-order-summary\.html\?auction=[a-zA-Z0-9._%\-]+$/.test(n.href || '');
+            var auctionCheckout = n.category === 'auctions' && (
+                /^\/legacy\/checkout-order-summary\/checkout-order-summary\.html\?auction=[0-9]+$/.test(n.href || '') ||
+                /^\.\.\/checkout-order-summary\/checkout-order-summary\.html\?auction=[0-9]+$/.test(n.href || ''));
             link.href=allowed.indexOf(n.href)>=0||auctionCheckout?n.href:'../user-orders/user-orders.html';link.addEventListener('click',function(){n.read=true;save();});heading.append(link);copy.append(heading,el('p','',n.body));
             if (auctionCheckout && (/won the auction/i.test(n.title) || /^auction-won-/.test(n.id))) {
                 var paymentAction=el('a','auction-payment-button','Continue to payment');
@@ -73,3 +75,4 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('nostalgia-auth-changed',load);load();
     window.setInterval(function () { if (!document.hidden) load(); }, 45000);
 });
+
