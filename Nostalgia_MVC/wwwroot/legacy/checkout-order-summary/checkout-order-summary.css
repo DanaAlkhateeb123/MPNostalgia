@@ -2,7 +2,7 @@
 
 .checkout-main { max-width: 1280px; padding-block: 48px 64px; }
 
-.checkout-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
 
 .checkout-steps { display: grid; gap: 20px; }
 
@@ -40,7 +40,7 @@
 .address-city { margin: 4px 0 0; font-size: 12px; color: var(--color-muted); }
 .address-extra, .address-pin { margin: 6px 0 0; color: var(--color-muted); font-size: 12px; line-height: 1.5; }
 .address-pin { color: var(--color-primary); font-size: 11px; }
-.address-save-state { width: fit-content; margin: 10px 0 0; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent); border-radius: var(--radius-pill); background: var(--color-tint); color: var(--color-primary); font-size: 10px; }
+.address-save-state { width: fit-content; margin: 10px 0 0; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent); border-radius: var(--radius-pill); background: var(--color-tint); color: var(--color-primary); font-size: 11px; }
 .save-address-option { display: flex; align-items: flex-start; gap: 11px; margin-top: 18px; padding: 13px 15px; border: 1px solid var(--color-card-border); border-radius: 12px; background: var(--color-surface); cursor: pointer; }
 .save-address-option input { flex: 0 0 auto; width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--color-primary); }
 .save-address-option span { display: grid; gap: 4px; }

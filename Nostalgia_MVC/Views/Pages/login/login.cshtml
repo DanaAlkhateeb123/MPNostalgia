@@ -11,10 +11,10 @@
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3">
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="login.css?v=20261224-3">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js"></script>
+    <script src="/legacy/shared/localization.js?v=20261224-2"></script>
 </head>
 <body class="auth-page">
     <svg class="auth-ornament" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
@@ -74,6 +74,31 @@
                     <button class="auth-text-switch" id="otp-back" type="button">Back to sign in</button>
                 </form>
 
+                <form class="auth-form" id="reset-form" hidden>
+                    <div class="auth-field">
+                        <label for="reset-email">Email address</label>
+                        <input class="auth-input auth-input--plain" id="reset-email" type="email" autocomplete="email" placeholder="Email address" maxlength="255" required>
+                    </div>
+                    <div class="auth-form" id="reset-code-fields" hidden>
+                        <div class="auth-field">
+                            <label for="reset-code">Reset code</label>
+                            <input class="auth-input auth-input--plain" id="reset-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit code" required disabled>
+                        </div>
+                        <div class="auth-field">
+                            <label for="reset-password">New password</label>
+                            <input class="auth-input auth-input--plain" id="reset-password" type="password" autocomplete="new-password" minlength="10" placeholder="New password" required disabled>
+                        </div>
+                        <p class="auth-password-hint">Use at least 10 characters, with uppercase and lowercase letters and a number.</p>
+                        <div class="auth-field">
+                            <label for="reset-confirm">Confirm new password</label>
+                            <input class="auth-input auth-input--plain" id="reset-confirm" type="password" autocomplete="new-password" minlength="10" placeholder="Confirm new password" required disabled>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn--block auth-submit" id="reset-submit" type="submit">Send reset code</button>
+                    <button class="auth-text-switch" id="reset-resend" type="button" hidden>Resend code</button>
+                    <button class="auth-text-switch" id="reset-back" type="button">Back to sign in</button>
+                </form>
+
                 <form class="auth-form" id="auth-form" action="#" method="POST">
                     <div class="auth-field auth-name-field" id="first-name-field" hidden>
                         <label class="visually-hidden" for="first-name">First name</label>
@@ -95,6 +120,7 @@
                             <button class="password-toggle" id="toggle-password" type="button" aria-label="Show password"><svg class="icon" aria-hidden="true"><use id="eye-use" href="../assets/icons/icons.svg#eye"/></svg></button>
                         </div>
                     </div>
+                    <p class="auth-password-hint" id="password-hint" hidden>Use at least 10 characters, with uppercase and lowercase letters and a number.</p>
                     <div class="auth-field" id="confirm-password-field" hidden>
                         <label class="visually-hidden" for="confirm-password">Confirm password</label>
                         <div class="password-wrap auth-input-wrap">
@@ -104,23 +130,21 @@
                         </div>
                         <p class="auth-inline-error" id="confirm-password-error" role="alert" hidden>Passwords do not match.</p>
                     </div>
-                    <div class="auth-help" id="forgot-links"><a class="forgot-link" href="https://www.etsy.com/forgot_password?email=">Forgot password?</a></div>
+                    <div class="auth-help" id="forgot-links"><button class="auth-text-switch forgot-link" id="forgot-password" type="button">Forgot password?</button></div>
                     <button class="btn-primary btn--block auth-submit" id="submit-button" type="submit">Sign in</button>
                 </form>
 
-                <div class="auth-divider"><span>Or continue with</span></div>
-                <div class="auth-social">
-                    <button class="social-button" type="button" data-provider="google"><img class="social-icon" src="google-icon.svg" alt="">Google</button>
-                    <button class="social-button" type="button" data-provider="apple"><svg class="social-icon" aria-hidden="true"><use href="../assets/icons/icons.svg#apple"/></svg>Apple ID</button>
-                    <button class="social-button" type="button" data-provider="facebook"><img class="social-icon" src="facebook-icon.svg" alt="">Facebook</button>
+                <div id="auth-google" hidden>
+                    <div class="auth-divider"><span>Or continue with</span></div>
+                    <a class="social-button" id="google-button" href="/api/auth/google"><img class="social-icon" src="google-icon.svg" alt=""><span>Continue with Google</span></a>
                 </div>
                 <p class="auth-account-note"><span id="auth-footer-prompt">Don&rsquo;t have an account?</span> <button class="auth-text-switch" type="button" data-auth-switch data-mode="register">Create now</button></p>
-                <p class="auth-terms" id="auth-terms">By signing in, you agree to Nostalgia&rsquo;s <a href="https://www.etsy.com/legal/terms-of-use?ref=reg" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://www.etsy.com/legal/privacy?ref=reg" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+                <p class="auth-terms" id="auth-terms">By signing in, you agree to Nostalgia&rsquo;s <a href="../terms/terms.html">Terms of Use</a> and <a href="../privacy/privacy.html">Privacy Policy</a>.</p>
             </div>
         </section>
     </main>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/api.js"></script>
-    <script src="login.js" defer></script>
+    <script src="../shared/api.js?v=20261224-2"></script>
+    <script src="login.js?v=20261224-3" defer></script>
 </body>
 </html>

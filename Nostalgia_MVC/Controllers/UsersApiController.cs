@@ -93,7 +93,7 @@ public sealed class UsersApiController(ApplicationDbContext db, UserManager<Nost
         await db.SaveChangesAsync(); return NoContent();
     }
 
-    public sealed record PasswordInput([Required] string CurrentPassword, [Required, MinLength(8)] string NewPassword);
+    public sealed record PasswordInput([Required] string CurrentPassword, [Required, MinLength(10)] string NewPassword);
 
     [HttpPut("password")]
     public async Task<IActionResult> ChangePassword(PasswordInput input)

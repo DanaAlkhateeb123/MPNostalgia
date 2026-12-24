@@ -2,12 +2,12 @@
 
 All routes are rooted at `/api`. Authentication uses ASP.NET Core Identity cookies; browser API calls must include credentials. `401` means sign in, `403` means the signed-in account lacks the required role.
 
-- `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`
+- `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `GET /auth/providers`, `GET /auth/google`
 - `GET /categories`
 - `GET /listings`, `GET /listings/{id}`, `GET /listings/mine`, `POST /listings`, `PUT /listings/{id}`, `DELETE /listings/{id}`
 - `GET /public/stats`, `GET /categories`
 - `GET /listings`, `GET /listings/{id}`, `GET /users/me/listings`, `GET /users/me/listings/analytics`, `POST /listings`, `PUT /listings/{id}`, `DELETE /listings/{id}`
-- `GET /auctions`, `GET /auctions/{id}`, `POST /auctions/{id}/bids`, `PUT|DELETE /auctions/{id}/reminder`
+- `GET /auctions`, `GET /auctions/{id}`, `POST /auctions/{id}/bids`, `PUT|DELETE /auctions/{id}/reminder`, `PUT|DELETE /auctions/{id}/auto-bid`, `GET /auctions/live` (event stream)
 - `GET /users/me/favorites`, `PUT|DELETE /users/me/favorites/{listingId}`
 - `GET /users/me/orders`, `GET /users/me/orders/analytics`, `GET /orders/{id}`, `POST /orders`, `POST /checkout/quote`, order cancellation, shipment, tracking and delivery confirmation routes
 - `GET|PUT /users/me`, `GET|PUT /users/me/settings`, `GET|PUT /users/me/delivery-address`, `GET|PUT /users/me/pickup-address`, `PUT /users/me/password`

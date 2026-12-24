@@ -28,12 +28,12 @@
     function renderKpis() {
         var rows = [
             ['Total sales', snapshot.grossSales, money, 'Gross merchandise value'],
-            ['Platform revenue', snapshot.platformRevenue, money, 'Revenue reported by server'],
+            ['Platform revenue', snapshot.platformRevenue, money, 'Commission from completed orders'],
             ['Completed orders', snapshot.completedOrders, fmt.num, 'Selected period'],
             ['Active members', snapshot.activeMembers, fmt.num, 'Current accounts'],
             ['New listings', snapshot.newListings, fmt.num, 'Selected period'],
             ['Live auctions', snapshot.liveAuctions, fmt.num, 'Currently active'],
-            ['Conversion rate', snapshot.conversionRate, function (v) { return Number(v || 0).toFixed(1) + '%'; }, 'Reported by server'],
+            ['Conversion rate', snapshot.conversionRate, function (v) { return Number(v || 0).toFixed(1) + '%'; }, 'Orders that were completed'],
             ['Average order value', snapshot.averageOrderValue, money, 'Completed orders']
         ];
         $('kpi-grid').innerHTML = rows.map(function (row, index) {
@@ -109,7 +109,7 @@
         } catch (_) { /* Keep the last loaded queue visible if a refresh fails. */ }
     }
     $('admin-name').textContent = user && (user.firstName || user.name) || 'Admin';
-    var hour = Number(window.NostalgiaTime.format(Date.now(), { hour: '2-digit', hourCycle: 'h23' })); $('greet-part').textContent = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
+    var hour = Number(window.NostalgiaTime.format(Date.now(), { hour: '2-digit', hourCycle: 'h23' })); $('greet-part').textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
     function tick() { setText('clock', window.NostalgiaTime.time(Date.now()) + ' · Jordan'); } tick(); setInterval(tick, 15000);
     $('range-seg').addEventListener('click', function (event) { var button = event.target.closest('[data-range]'); if (!button || button.dataset.range === range) return; range = button.dataset.range; $('range-seg').querySelectorAll('button').forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); }); load(); });
     $('metric-seg').addEventListener('click', function (event) { var button = event.target.closest('[data-metric]'); if (!button) return; metric = button.dataset.metric; $('metric-seg').querySelectorAll('button').forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); }); renderPerformance(); });

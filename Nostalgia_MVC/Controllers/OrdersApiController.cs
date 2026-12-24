@@ -191,11 +191,10 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
     {
         var buyerId = UserId; var address = input.Delivery;
         if (address.Latitude is < -90 or > 90 || address.Longitude is < -180 or > 180) return BadRequest(new { message = "Choose a valid delivery location." });
-        var paymentMethod = input.PaymentMethod switch { "CashOnDelivery" or "Cash on Delivery" => "Cash on Delivery", "JoPaccDemo" => "JoPACC Demo", "Card" => "Card", "ApplePay" => "Apple Pay", _ => null };
+        var paymentMethod = input.PaymentMethod switch { "CashOnDelivery" or "Cash on Delivery" => "Cash on Delivery", "JoPaccDemo" => "JoPACC Demo", _ => null };
         if (paymentMethod is null) return BadRequest(new { message = "Choose a supported payment method." });
         if (paymentMethod == "JoPACC Demo" && !configuration.GetValue<bool>("JoPacc:DemoEnabled"))
             return Conflict(new { message = "JoPACC demo payments are disabled." });
-        if (paymentMethod is "Card" or "Apple Pay") return StatusCode(StatusCodes.Status501NotImplemented, new { message = "This payment method is not connected." });
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         var existing = await ExistingBuyerOrder(input.ListingId, input.AuctionId, buyerId);
         if (existing.HasValue) return Ok(new { id = existing.Value, orderId = existing.Value });
@@ -302,9 +301,28 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         if (delivery is null) return NotFound();
         if (delivery.CourierId is null || delivery.PickupDetails is null) return Conflict(new { message = "A Courier must accept the delivery before a pickup code is issued." });
         if (delivery.Status is not ("Courier Assigned" or "Pickup In Progress")) return Conflict(new { message = "The pickup code is available only while the Courier is preparing to collect the item." });
-        if (delivery.PickupDetails.VerificationCodeExpiresAt <= DateTime.UtcNow) return Conflict(new { message = "The pickup code has expired. Contact Nostalgia Admin to reassign this delivery." });
+        if (delivery.PickupDetails.VerificationCodeExpiresAt <= DateTime.UtcNow) return Conflict(new { message = "The pickup code has expired. Request a new code.", canRenew = true });
         var code = pickupCodes.Reveal(delivery.PickupDetails);
-        return code is null ? Conflict(new { message = "The pickup code is no longer available." }) : Ok(new { code, expiresAt = delivery.PickupDetails.VerificationCodeExpiresAt });
+        return code is null ? Conflict(new { message = "The pickup code is no longer available. Request a new code.", canRenew = true }) : Ok(new { code, expiresAt = delivery.PickupDetails.VerificationCodeExpiresAt });
+    }
+
+    [HttpPost("{id:int}/pickup-code/renew")]
+    public async Task<IActionResult> RenewPickupCode(int id)
+    {
+        var delivery = await db.Deliveries.Include(x => x.PickupDetails).SingleOrDefaultAsync(x => x.OrderId == id && x.Order.SellerId == UserId);
+        if (delivery is null) return NotFound();
+        var pickup = delivery.PickupDetails;
+        if (delivery.CourierId is null || pickup is null || pickup.VerifiedAt is not null || delivery.Status is not ("Courier Assigned" or "Pickup In Progress"))
+            return Conflict(new { message = "The pickup code is available only while the Courier is preparing to collect the item." });
+        var now = DateTime.UtcNow;
+        // Replacing a working code would also reset the wrong-attempt lock, so only a dead code can be renewed.
+        if (pickup.VerificationCodeExpiresAt > now && pickupCodes.Reveal(pickup) is not null)
+            return Conflict(new { message = "The current pickup code is still valid." });
+        var status = pickup.Status;
+        var code = pickupCodes.Issue(pickup, now);
+        pickup.Status = status;
+        await db.SaveChangesAsync();
+        return Ok(new { code, expiresAt = pickup.VerificationCodeExpiresAt });
     }
 
     [HttpPost("{id:int}/delivery-confirmation"), HttpPost("{id:int}/received")]

@@ -66,6 +66,7 @@
         return r.text();
     }).then(function (text) {
         text.split(/\r?\n/).forEach(function (line) {
+            line = line.replace(/&middot;/g, '·').replace(/&mdash;/g, '—').replace(/&bull;/g, '•').replace(/&#8592;/g, '←');
             var split = line.indexOf('|');
             if (split > 0) {
                 var source = line.slice(0, split), target = line.slice(split + 1);
@@ -109,8 +110,98 @@
         [/^Your listing ‘(.+)’ needs changes\.$/, 'يحتاج إعلانك «{1}» إلى تعديلات.'],
         [/^A new listing, ‘(.+)’, was submitted and is waiting for your review\.$/, 'أُرسل إعلان جديد «{1}» وهو بانتظار مراجعتك.'],
         [/^The seller updated ‘(.+)’ and it is waiting for your review\.$/, 'حدّث البائع «{1}» وهو بانتظار مراجعتك.'],
+        [/^You won ‘(.+)’ for (\S+) JOD\. Complete checkout within (\d+) hours\.$/, 'فزت بـ«{1}» بسعر {2} دينار. أكمل الشراء خلال {3} ساعة.'],
+        [/^Order #(\S+) was cancelled because it was not paid in time\.$/, 'أُلغي الطلب رقم #{1} لأنه لم يُدفع في الوقت المحدد.'],
+        [/^You did not complete checkout for ‘(.+)’ in time\.$/, 'لم تُكمل شراء «{1}» في الوقت المحدد.'],
+        [/^The winner of ‘(.+)’ did not check out in time\. You can create a new listing for this item\.$/, 'لم يُكمل الفائز بـ«{1}» الشراء في الوقت المحدد. يمكنك إنشاء إعلان جديد لهذه القطعة.'],
+        [/^Seller · (\d+) listings · Seller · (\d+) orders(.*)$/, 'بائع · الإعلانات: {1} · الطلبات: {2}'],
+        [/^Seller · (\d+) listings$/, 'بائع · الإعلانات: {1}'],
+        [/^Seller · (\d+) orders$/, 'بائع · الطلبات: {1}'],
+        [/^Buyer · (\d+) orders · (\d+) bids$/, 'مشترٍ · الطلبات: {1} · المزايدات: {2}'],
+        [/^Buyer · (\d+) orders$/, 'مشترٍ · الطلبات: {1}'],
+        [/^‘(.+)’ ended without bids\.$/, 'انتهى مزاد «{1}» دون مزايدات.'],
+        [/^Assigned (.+\d.*)$/, 'عُيّن في {1}'],
+        [/^Delivered (.*\d.*)$/, 'سُلّم في {1}'],
+        [/^Completed (.*\d.*)$/, 'اكتمل في {1}'],
+        [/^(.+) · (Pending|Accepted|Declined|Expired|Cancelled) · Current$/, '{1} · {t2} · الحالي'],
+        [/^- (Buyer review|Contact|Marketplace review)$/, '- {t1}'],
+        [/^(Marketplace review|Buyer review) - (.+)$/, '{t1} - {2}'],
+        [/^(\d+) completed-order reviews?$/, 'التقييمات من طلبات مكتملة: {1}'],
+        [/^(.+(?:[.!]|❤️)) · (.+)$/, '{t1} · {t2}'],
+        [/^Order #(\S+)$/, 'طلب رقم #{1}'],
+        [/^(\d+) active auctions?$/, 'المزادات النشطة: {1}'],
+        [/^(\d+) upcoming auctions?$/, 'المزادات القادمة: {1}'],
+        [/^(\d+) recently completed$/, 'انتهت مؤخرًا: {1}'],
+        [/^(\d+) auctions? ending within 24 hours$/, 'تنتهي خلال 24 ساعة: {1}'],
+        [/^(\d+) auctions?$/, 'المزادات: {1}'],
+        [/^(\d+) listings?$/, 'الإعلانات: {1}'],
+        [/^(\d+) sold listings?$/, 'المباع: {1}'],
+        [/^Across (\d+) orders?$/, 'الطلبات: {1}'],
+        [/^(\d+) saved pieces?$/, 'القطع المحفوظة: {1}'],
+        [/^(\d+) of (\d+) accounts?$/, '{1} من {2} حساب'],
+        [/^(\d+) rated responses?$/, 'التقييمات بالنجوم: {1}'],
+        [/^(\d+) new$/, 'جديد: {1}'],
+        [/^(\d+) pending$/, 'قيد الانتظار: {1}'],
+        [/^(\d+) live$/, 'مباشر: {1}'],
+        [/^Starts in (.+)$/, 'يبدأ خلال {1}'],
+        [/^(\S+) JD • (.+)$/, '{1} دينار • {t2}'],
+        [/^(\S+) JD total$/, 'الإجمالي {1} دينار'],
+        [/^(\S+) JD$/, '{1} دينار'],
+        [/^JOD (\S+)$/, '{1} دينار'],
+        [/^(\S+) JOD$/, '{1} دينار'],
+        [/^Seller: (.+)$/, 'البائع: {1}'],
+        [/^Buyer: (.+?)( ·)?$/, 'المشتري: {1}{2}'],
+        [/^Include(?:s|ing) delivery: (\S+) JD$/, 'يشمل التوصيل: {1} دينار'],
+        [/^Item: (\S+) JD · Commission: (\S+) JD$/, 'القطعة: {1} دينار · العمولة: {2} دينار'],
+        [/^Delivery: (.+)$/, 'التوصيل: {t1}'],
+        [/^Payout: (.+)$/, 'المستحقات: {t1}'],
+        [/^Member since (.+)$/, 'عضو منذ {1}'],
+        [/^(.+) · Jordan$/, '{1} · الأردن'],
+        [/^· Jordan$/, '· الأردن'],
+        [/^ORDER (NOS-\S+)$/, 'طلب {1}'],
+        [/^Showing (\d+)–(\d+) of (\d+) deliver(?:y|ies)$/, 'عرض {1}–{2} من {3} توصيلة'],
+        [/^Server report · (\d+)d$/, 'تقرير آخر {1} يومًا'],
+        [/^Welcome, (.+)$/, 'أهلًا، {1}'],
+        [/^(\d+) of 3 unfinished deliveries or offers$/, '{1} من 3 توصيلات أو عروض غير مكتملة'],
+        [/^Offer expires (.+)$/, 'ينتهي العرض {1}'],
+        [/^Average · (.+)$/, 'المتوسط · {1}'],
+        [/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,4})$/, '{2} {t1}'],
+        [/^(Electronics|Clothes|Furniture|Antiques|Books|Bags|Games|Accessories|Shoes|Other) ·$/, '{t1} ·'],
+        [/^(.+) · (Pending|Accepted|Declined|Expired|Cancelled)$/, '{1} · {t2}'],
+        [/^(.+), Jordan$/, '{1}، الأردن'],
+        [/^Order cancelled\. Refund of (\S+) JOD?(.*)$/, 'أُلغي الطلب. مبلغ الاسترداد {1} دينار.'],
+        [/^Your order was cancelled\. (\S+) JOD is marked for refund;.*$/, 'أُلغي طلبك. سُجّل {1} دينار للاسترداد بعد خصم عمولة 5%.'],
+        [/^Buyer cancelled before seller preparation\. A refund of (\S+) JOD.*$/, 'ألغى المشتري الطلب قبل التجهيز. مبلغ الاسترداد {1} دينار، بعد خصم عمولة 5%.'],
+        [/^The minimum next bid is (\S+) JOD\.$/, 'أقل مزايدة تالية هي {1} دينار.'],
+        [/^A new bid of (\S+) JOD was placed on ‘(.+)’\.$/, 'مزايدة جديدة بقيمة {1} دينار على «{2}».'],
+        [/^A higher bid was placed on ‘(.+)’\. Place another bid before the auction ends\.$/, 'توجد مزايدة أعلى على «{1}». زايد مجددًا قبل انتهاء المزاد.'],
+        [/^Your order #(\S+) is being prepared\.$/, 'طلبك رقم #{1} قيد التجهيز.'],
+        [/^Nostalgia picked up your order #(\S+)\.$/, 'استلمت نوستالجيا طلبك رقم #{1} من البائع.'],
+        [/^Your order #(\S+) is out for delivery\.$/, 'طلبك رقم #{1} في الطريق إليك.'],
+        [/^Your order #(\S+) is marked delivered\. Please confirm receipt\.$/, 'وصل طلبك رقم #{1}. يرجى تأكيد الاستلام.'],
+        [/^Your order #(\S+) was cancelled before pickup\.$/, 'أُلغي طلبك رقم #{1} قبل الاستلام.'],
+        [/^Demo payment for order #(\S+) is complete\. Please prepare the item for pickup\.$/, 'اكتمل الدفع التجريبي للطلب رقم #{1}. يرجى تجهيز القطعة للاستلام.'],
+        [/^(\d+) bids?$/, 'المزايدات: {1}'],
+        [/^(\d+) watching$/, 'المتابعون: {1}'],
+        [/^Sales · this period: JOD (\S+)$/, 'مبيعات هذه الفترة: {1} دينار'],
+        [/^(.+) · listed 0d ago$/, '{t1} · أُضيف اليوم'],
+        [/^(.+) · listed (\d+)d ago$/, '{t1} · أُضيف قبل {2} يوم'],
         [/^(\d+) minutes ago$/, 'قبل {1} دقيقة'],
+        [/^Sold to (.+)\.$/, 'بيعت لـ {1}.'],
+        [/^Bidding for you up to ([\d.]+) JD$/, 'نزايد عنك حتى {1} دينار'],
+        [/^We will bid for you up to ([\d.]+) JOD\. If you win, you agree to buy the item\.$/, 'سنزايد عنك حتى {1} دينار. إذا فزت فأنت توافق على شراء القطعة.'],
+        [/^Your bid must be at least ([\d.]+) JD\.$/, 'يجب ألا تقل مزايدتك عن {1} دينار.'],
+        [/^Your maximum must be at least ([\d.]+) JOD\.$/, 'يجب ألا يقل أعلى مبلغ لك عن {1} دينار.'],
+        [/^The minimum next bid is ([\d.]+) JOD\.$/, 'أقل مزايدة تالية هي {1} دينار.'],
+        [/^1 day$/, 'يوم واحد'],
+        [/^(\d+) days$/, 'الأيام: {1}'],
+        [/^(New|Like new|Excellent|Very good|Good|Fair|Used|Vintage) condition$/i, 'الحالة: {t1}'],
+        [/^You’re about to place a bid of ([\d.]+) JOD on “(.+)”\. Please check the amount before you continue\.$/, 'ستزايد بمبلغ {1} دينار على «{2}». راجع المبلغ قبل المتابعة.'],
+        [/^Your order is confirmed\. Pay ([\d.]+) JD in cash when the item is delivered\.$/, 'تم تأكيد طلبك. ادفع {1} دينار نقدًا عند استلام القطعة.'],
+        [/^Cash on delivery · ([\d.]+) JD$/, 'الدفع نقدًا عند الاستلام · {1} دينار'],
+        [/^Show photo (\d+)$/, 'اعرض الصورة {1}'],
         [/^(\d+) hours ago$/, 'قبل {1} ساعة'],
+        [/^Enter the 6-digit code sent to (\S+)\.$/, 'أدخل الرمز المكون من 6 أرقام المرسل إلى {1}'],
         [/^(\d+) days ago$/, 'قبل {1} يوم'],
         [/^(\d+) hour ago$/, 'قبل ساعة'],
         [/^(\d+) day ago$/, 'قبل يوم']
@@ -122,7 +213,7 @@
         if (direct) return direct;
         for (var i = 0; i < messagePatterns.length; i++) {
             var match = normalized.match(messagePatterns[i][0]);
-            if (match) return messagePatterns[i][1].replace(/\{(\d+)\}/g, function (_, n) { return match[Number(n)] || ''; });
+            if (match) return messagePatterns[i][1].replace(/\{(t?)(\d+)\}/g, function (_, nested, n) { var part = match[Number(n)] || ''; return nested ? translate(part) : part; });
         }
         return value;
     }
@@ -138,7 +229,7 @@
         originals.set(node, original);
     }
     function walk(root) {
-        var excluded = 'script,style,pre,code,[data-no-translate],.admin-feedback-card p,.listing-description,.review-text,.chat-message,.piece-title,.fb-card blockquote,#nav-user-name';
+        var excluded = 'script,style,pre,code,[data-no-translate],.brand-name,.brand-tagline,.admin-feedback-card p,.listing-description,.review-text,.chat-message,.piece-title,#nav-user-name';
         if (!root || (root.nodeType === 1 && root.closest(excluded))) return;
         if (root.nodeType === 3) {
             if (!root.parentElement || !root.parentElement.closest(excluded)) applyText(root);

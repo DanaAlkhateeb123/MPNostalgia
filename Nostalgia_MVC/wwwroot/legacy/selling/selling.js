@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var uploadPreviews = document.getElementById('upload-previews');
     var form = document.getElementById('listing-form');
     var editId = new URLSearchParams(window.location.search).get('edit');
+    var savedAuctionStart = '';
     var existingImages = [];
     var submitting = false, submissionId = null;
     var preview = document.getElementById('listing-preview');
@@ -60,6 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         if (isAuction && item.auction) {
             auctionStart.value = item.auction.startsAt ? window.NostalgiaTime.toInput(item.auction.startsAt) : '';
+            savedAuctionStart = auctionStart.value;
             auctionEnd.value = item.auction.endsAt ? window.NostalgiaTime.toInput(item.auction.endsAt) : '';
         }
         upload.required = false;
@@ -84,8 +86,9 @@ document.addEventListener('DOMContentLoaded', function () {
         var publishButton = document.querySelector('.publish-button');
         if (publishButton) publishButton.firstChild.textContent = auction ? 'Submit Auction for Review ' : 'Submit Listing for Review ';
         if (auction) {
-            auctionStart.min = window.NostalgiaTime.nowInput();
-            auctionEnd.min = auctionStart.value || auctionStart.min;
+            var nowInput = window.NostalgiaTime.nowInput();
+            auctionStart.min = savedAuctionStart && savedAuctionStart < nowInput ? savedAuctionStart : nowInput;
+            auctionEnd.min = auctionStart.value > nowInput ? auctionStart.value : nowInput;
         } else {
             auctionStart.value = '';
             auctionEnd.value = '';
@@ -226,8 +229,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (selectedListingType() === 'Auction') {
             var startsAtUtc = window.NostalgiaTime.fromInput(auctionStart.value), endsAtUtc = window.NostalgiaTime.fromInput(auctionEnd.value);
             var startsAt = window.NostalgiaTime.parse(startsAtUtc), endsAt = window.NostalgiaTime.parse(endsAtUtc);
-            if (!startsAtUtc || !endsAtUtc || !Number.isFinite(startsAt) || !Number.isFinite(endsAt) || startsAt <= Date.now() || endsAt <= startsAt) {
-                await window.NostalgiaDialogs.alert('Choose a start time in the future and an end time after it.', { title: 'Check auction dates', tone: 'warning' });
+            if (!startsAtUtc || !endsAtUtc || !Number.isFinite(startsAt) || !Number.isFinite(endsAt) || (startsAt <= Date.now() && auctionStart.value !== savedAuctionStart) || endsAt <= Date.now() || endsAt <= startsAt) {
+                await window.NostalgiaDialogs.alert('Choose a start time in the future and an end time after it. The end time must also be in the future.', { title: 'Check auction dates', tone: 'warning' });
                 return;
             }
         }

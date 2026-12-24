@@ -19,6 +19,7 @@
     --color-accent: #B89A62;
     --color-accent-light: #EAD7AD;
     --color-accent-dark: #B88932;
+    --color-accent-text: #8A6424; /* gold that stays readable as small text on light backgrounds */
     --color-on-primary: #FFFFFF;
 
     /* derived from the palette above - no need to edit */
@@ -35,7 +36,7 @@
     --color-card: #FFFFFF;
     --color-card-border: #e6ddd7;
     --color-text: #292322;
-    --color-muted: #817471;
+    --color-muted: #6A5D59;
     --color-border: #ded3cc;
     --color-overlay: color-mix(in srgb, var(--color-text) 56%, transparent);
 

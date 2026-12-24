@@ -11,7 +11,11 @@
 }
 .nostalgia-language-switch:focus-visible { outline: 2px solid #b89a62; outline-offset: 3px; }
 .nostalgia-language-floating { position: fixed; top: 16px; right: 16px; z-index: 50; }
-html[dir="rtl"] body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+/* One Arabic typeface everywhere: the Latin serif has no Arabic letters. */
+html[dir="rtl"] body, html[dir="rtl"] body :not(.brand-name, .brand-name *, .brand-tagline) { font-family: "Segoe UI", Tahoma, Arial, sans-serif !important; }
+/* Arabic has no italic form, so emphasis keeps its colour only. */
+html[dir="rtl"] body * { font-style: normal !important; }
+html[dir="rtl"] svg:has(use[href$="#arrow-right"]), html[dir="rtl"] svg:has(use[href$="#arrow-left"]) { scale: -1 1; }
 html[dir="rtl"] :is(h1,h2,h3,h4,.eyebrow) { font-family: "Segoe UI", Tahoma, Arial, sans-serif; letter-spacing: normal; }
 html[dir="rtl"] :is(input[type="email"],input[type="password"],input[type="tel"],input[type="number"],input[type="url"]) { direction: ltr; text-align: left; }
 html[dir="rtl"] :is(.fb-card,.story-card,.hero-copy) { text-align: start; }
@@ -22,3 +26,7 @@ html[lang="ar"] .hero-title-arabic em { color: var(--color-accent-light); font-s
 .language-arabic { display: none; }
 html[lang="ar"] .language-english { display: none; }
 html[lang="ar"] .language-arabic { display: inline; }
+/* Arabic letters are joined, so spaced-out labels must not be stretched. */
+html[dir="rtl"] body :not(.brand-name, .brand-name *, .brand-tagline) { letter-spacing: 0 !important; }
+/* The logo is always the same Latin wordmark: N first, then "ostalgia". */
+html[dir="rtl"] :has(> .brand-name), html[dir="rtl"] :is(.brand-name, .brand-tagline) { direction: ltr; }

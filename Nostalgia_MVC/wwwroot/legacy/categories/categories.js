@@ -3,8 +3,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     var title = document.getElementById('category-title');
     var description = document.getElementById('category-description');
     var conditionButtons = Array.from(document.querySelectorAll('[data-filter]'));
-    var genderSection = document.getElementById('gender-filter');
-    var genderButtons = Array.from(document.querySelectorAll('#gender-filter [data-gender]'));
     var sortSelect = document.getElementById('sort-products');
     var grid = document.getElementById('product-grid');
     var emptyMessage = document.getElementById('empty-category');
@@ -113,7 +111,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
     var state = {
         category: matchedCategory ? matchedCategory.dataset.category : (categoryFromUrl ? categoryFromUrl.dataset.category : 'all'),
-        condition: 'all', gender: 'all', sort: 'default',
+        condition: 'all', sort: 'default',
         search: searchQuery && !matchedCategory ? normalizedSearch : ''
     };
 
@@ -139,12 +137,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     function applyFilters() {
         var visibleCount = 0;
         var matchingCards = cards.filter(function (card) {
-            var audienceLabel = card.querySelector('.product-audience');
-            var audience = audienceLabel ? audienceLabel.textContent.toLocaleLowerCase() : '';
             var matches = (state.category === 'all' || card.dataset.category === state.category) &&
                 (state.condition === 'all' || card.dataset.condition === state.condition) &&
-                (state.category !== 'clothes' || state.gender === 'all' || audience === ("for " + state.gender)) &&
-                (!state.search || (card.querySelector('.product-title').textContent + ' ' + card.querySelector('img').alt).toLocaleLowerCase().includes(state.search));
+                (!state.search || (card.querySelector('.product-title').textContent).toLocaleLowerCase().includes(state.search));
             card.hidden = !matches;
             if (matches) visibleCount += 1;
             return matches;
@@ -162,7 +157,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         matchingCards.forEach(function (card) { grid.appendChild(card); });
 
         emptyMessage.hidden = visibleCount > 0;
-        genderSection.hidden = state.category !== 'clothes';
     }
 
     tabs.forEach(function (tab) {
@@ -197,18 +191,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         button.addEventListener('click', function () {
             state.condition = button.dataset.filter;
             conditionButtons.forEach(function (item) {
-                var selected = item === button;
-                item.classList.toggle('is-active', selected);
-                item.setAttribute('aria-pressed', String(selected));
-            });
-            applyFilters();
-        });
-    });
-
-    genderButtons.forEach(function (button) {
-        button.addEventListener('click', function () {
-            state.gender = button.dataset.gender;
-            genderButtons.forEach(function (item) {
                 var selected = item === button;
                 item.classList.toggle('is-active', selected);
                 item.setAttribute('aria-pressed', String(selected));

@@ -155,18 +155,17 @@
         const signedInUser = await (window.NostalgiaAuth && window.NostalgiaAuth.ready || Promise.resolve(null));
         const isAdmin = Boolean(window.NostalgiaAuth && window.NostalgiaAuth.isAdmin(signedInUser));
         const sidebarPath = isAdmin ? "../admin-sidebar/admin-sidebar.html" : "../account-sidebar/account-sidebar.html";
-        const sidebarCssPath = isAdmin ? "../admin-sidebar/admin-sidebar.css" : "../account-sidebar/account-sidebar.css";
         const sidebarScriptPath = isAdmin ? "../admin-sidebar/admin-sidebar.js" : "../account-sidebar/account-sidebar.js";
 
         const sidebarStyles = document.createElement("link");
         sidebarStyles.rel = "stylesheet";
-        const sidebarCssUrl = new URL(sidebarCssPath, document.baseURI);
-        sidebarCssUrl.searchParams.set("v", "18");
+        const sidebarCssUrl = new URL("../shared/sidebar.css", document.baseURI);
+        sidebarCssUrl.searchParams.set("v", "22");
         sidebarStyles.href = sidebarCssUrl.href;
         document.head.appendChild(sidebarStyles);
 
         const navbarUrl = new URL("../navbar/navbar.html", document.baseURI);
-        navbarUrl.searchParams.set("v", "5");
+        navbarUrl.searchParams.set("v", "6");
         const response = await fetch(navbarUrl, { cache: "no-store" });
         if (!response.ok) throw new Error(`Navbar request failed: ${response.status}`);
         mount.innerHTML = await response.text();
@@ -281,10 +280,10 @@
                         copy.append(title, body);
                         if (n.createdAt) {
                             const stamp = document.createElement('time');
-                            const date = new Date(n.createdAt);
+                            const date = new Date(window.NostalgiaTime.parse(n.createdAt));
                             if (!Number.isNaN(date.getTime())) {
                                 stamp.dateTime = date.toISOString();
-                                stamp.textContent = new Intl.DateTimeFormat(document.documentElement.lang || 'en', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+                                stamp.textContent = window.NostalgiaTime.dateTime(n.createdAt);
                                 copy.append(stamp);
                             }
                         }
@@ -443,7 +442,7 @@
         document.body.insertAdjacentHTML("beforeend", sidebarDocument.body.innerHTML);
         const sidebarScript = document.createElement("script");
         const sidebarScriptUrl = new URL(sidebarScriptPath, document.baseURI);
-        sidebarScriptUrl.searchParams.set("v", "8");
+        sidebarScriptUrl.searchParams.set("v", "9");
         sidebarScript.src = sidebarScriptUrl.href;
         sidebarScript.onload = () => isAdmin ? window.initAdminSidebar?.() : window.initAccountSidebar?.();
         document.body.appendChild(sidebarScript);

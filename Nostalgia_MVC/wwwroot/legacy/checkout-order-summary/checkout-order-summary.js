@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         itemImage.alt = checkoutItem.title || 'Selected item';
         itemImage.addEventListener('error', function () { itemImage.hidden = true; }, { once: true });
         var cashCopy = document.querySelector('#cash-confirm-dialog p');
-        cashCopy.innerHTML = 'You\u2019re placing an order for the <strong></strong> from <strong></strong>. Pay <strong></strong> in cash when it\u2019s delivered.';
+        cashCopy.innerHTML = 'You\u2019re placing an order for <strong></strong> from <strong></strong>. Pay <strong></strong> in cash when it\u2019s delivered.';
         var cashStrong = cashCopy.querySelectorAll('strong');
         cashStrong[0].textContent = checkoutItem.title || 'Selected item';
         cashStrong[1].textContent = checkoutItem.sellerName || checkoutItem.seller || 'Nostalgia member';
@@ -176,6 +176,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (!method) return;
         cashTitle.innerHTML = cashTitleHtml;
         cashCopy.innerHTML = cashCopyHtml;
+        var amountText = cashCopy.querySelectorAll('strong')[2];
+        if (amountText) amountText.textContent = moneyJd(checkoutQuote.totalAmount);
         if (method === 'JoPaccCliQ') {
             cashTitle.textContent = 'Simulate CliQ payment?';
             cashCopy.textContent = 'This is a local demo. Confirming simulates a successful payment without transferring money.';
@@ -212,18 +214,20 @@ document.addEventListener('DOMContentLoaded', async function () {
             var orderId = currentOrder && (currentOrder.id || currentOrder.orderId);
             if (!orderId) throw new Error('The server did not return the order ID. Check My Orders before trying again.');
             if (currentOrder.paymentStatus === 'Pending' && document.querySelector('input[name="payment_method"]:checked').value === 'jopacc') {
+                var paymentFailed = false;
                 try {
                     await window.NostalgiaAPI.request('/payments/orders/' + encodeURIComponent(orderId) + '/simulate', { method: 'POST', body: {} });
                     document.getElementById('order-confirmation-title').textContent = 'Demo payment complete';
                     orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order is confirmed. The CliQ payment was simulated locally.';
                     orderConfirmationDialog.querySelector('.confirmation-item span').textContent = 'JoPACC CliQ · Demo payment';
                 } catch (paymentError) {
+                    paymentFailed = true;
                     document.getElementById('order-confirmation-title').textContent = 'Payment pending';
-                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order was saved, but the simulation could not be completed.';
+                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order was saved, but the demo payment did not go through. You can try again from My Orders.';
                 }
                 var viewPaymentOrder = orderConfirmationDialog.querySelector('.confirmation-actions a');
-                viewPaymentOrder.href = '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
-                viewPaymentOrder.textContent = 'View Order';
+                viewPaymentOrder.href = paymentFailed ? '../user-orders/user-orders.html' : '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
+                viewPaymentOrder.textContent = paymentFailed ? 'My orders' : 'View Order';
                 cashConfirmDialog.close();
                 orderConfirmationDialog.showModal();
                 return;

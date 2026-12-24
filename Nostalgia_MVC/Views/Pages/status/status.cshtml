@@ -1,0 +1,49 @@
+@{
+    Layout = null;
+    var code = ViewData["StatusCode"] as int? ?? 404;
+    var signedIn = code == 403 && User.IsInRole(Nostalgia_MVC.Data.AdminBootstrapper.CourierRole);
+    var title = code == 403 ? "You cannot open this page" : code >= 500 ? "Something went wrong" : "Page not found";
+    var text = code == 403 ? "Your account does not have permission to open this page." : code >= 500 ? "Please try again in a moment." : "The page you are looking for does not exist or has moved.";
+}
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/legacy/status/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@title | Nostalgia</title>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="../shared/legal.css">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js?v=20261224-2"></script>
+</head>
+<body>
+    <main class="legal-page container">
+        <h1>@title</h1>
+        <p class="legal-intro">@text</p>
+        @if (signedIn)
+        {
+            <p><button class="btn btn-primary" type="button" id="status-sign-out">Sign out</button></p>
+        }
+        else
+        {
+            <p><a class="btn btn-primary" href="/legacy/home/home.html">Back to home</a></p>
+        }
+    </main>
+    <script src="../shared/api.js?v=20261224-2"></script>
+    @* The shared header redirects Couriers to their workspace, which would loop when that workspace is closed to them. *@
+    <script>
+        (function () {
+            var button = document.getElementById('status-sign-out');
+            if (button) button.addEventListener('click', async function () {
+                button.disabled = true;
+                try { await window.NostalgiaAPI.auth.logout(); window.location.href = '/legacy/login/login.html'; }
+                catch (error) { button.disabled = false; }
+            });
+        })();
+    </script>
+</body>
+</html>

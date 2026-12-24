@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -14,8 +15,11 @@ builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantChatService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantSiteContext>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.DeliveryAssignmentService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.PickupCodeService>();
-builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionLifecycleService>();
+builder.Services.AddSingleton<Nostalgia_MVC.Services.AuctionLiveFeed>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionBiddingService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionLifecycleService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.AuctionClosingWorker>();
+builder.Services.AddHostedService<Nostalgia_MVC.Services.PaymentDeadlineService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.EmailDeliveryService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.DeliveryOfferExpirationService>();
 builder.Services.AddDataProtection();
@@ -63,20 +67,69 @@ builder.Services.ConfigureApplicationCookie(options =>
     };
 });
 
+// Google sign-in turns on by itself once its two keys are saved (see README).
+var google = builder.Configuration.GetSection("Authentication:Google");
+if (!string.IsNullOrWhiteSpace(google["ClientId"]) && !string.IsNullOrWhiteSpace(google["ClientSecret"]))
+    builder.Services.AddAuthentication().AddOAuth("Google", "Google", options =>
+    {
+        options.SignInScheme = IdentityConstants.ExternalScheme;
+        options.CallbackPath = "/signin-google";
+        options.AuthorizationEndpoint = "https://accounts.google.com/o/oauth2/v2/auth";
+        options.TokenEndpoint = "https://oauth2.googleapis.com/token";
+        options.UserInformationEndpoint = "https://openidconnect.googleapis.com/v1/userinfo";
+        options.UsePkce = true;
+        options.CorrelationCookie.SameSite = SameSiteMode.Lax;
+        options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        options.Scope.Add("openid"); options.Scope.Add("email"); options.Scope.Add("profile");
+        google.Bind(options);
+        options.ClaimActions.MapJsonKey(System.Security.Claims.ClaimTypes.NameIdentifier, "sub");
+        options.ClaimActions.MapJsonKey(System.Security.Claims.ClaimTypes.Email, "email");
+        options.ClaimActions.MapJsonKey(System.Security.Claims.ClaimTypes.GivenName, "given_name");
+        options.ClaimActions.MapJsonKey(System.Security.Claims.ClaimTypes.Surname, "family_name");
+        options.ClaimActions.MapJsonKey("email_verified", "email_verified");
+        options.Events.OnCreatingTicket = async context =>
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, context.Options.UserInformationEndpoint);
+            request.Headers.Authorization = new("Bearer", context.AccessToken);
+            using var response = await context.Backchannel.SendAsync(request, context.HttpContext.RequestAborted);
+            response.EnsureSuccessStatusCode();
+            using var profile = System.Text.Json.JsonDocument.Parse(await response.Content.ReadAsStringAsync(context.HttpContext.RequestAborted));
+            context.RunClaimActions(profile.RootElement);
+        };
+        // Cancelled or failed at Google: back to the sign-in page with a clear message.
+        options.Events.OnRemoteFailure = context =>
+        {
+            context.Response.Redirect("/legacy/login/login.html?google=failed");
+            context.HandleResponse();
+            return Task.CompletedTask;
+        };
+    });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler("/status/500");
 }
-app.UseStaticFiles();
+// Browser pages get a friendly message; API responses and assets keep their plain status code.
+app.UseWhen(context => !context.Request.Path.StartsWithSegments("/api")
+        && context.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase),
+    pages => pages.UseStatusCodePagesWithReExecute("/status/{0}"));
+// Browsers re-check pages, scripts and styles so an update shows without a manual refresh.
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = context =>
+    {
+        if (Path.GetExtension(context.File.Name) is ".css" or ".js" or ".html" or ".txt")
+            context.Context.Response.Headers.CacheControl = "no-cache";
+    }
+});
 app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.UseStaticFiles();
 
 app.MapStaticAssets();
 
@@ -86,7 +139,9 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 // The app connects to the existing Code First schema. Migrations are applied explicitly
-// by the developer; startup never inserts sample data or changes the database schema.
+// by the developer; startup only adds the base categories when there are none, and never changes the database schema.
+// A new database only receives the roles and the fixed category list the site needs.
+await Nostalgia_MVC.Data.CategorySeeder.SeedAsync(app.Services);
 await Nostalgia_MVC.Data.AdminBootstrapper.SeedAsync(app.Services, app.Configuration, app.Environment);
 
 app.Run();

@@ -13,7 +13,6 @@ Courier team|فريق التوصيل
 Everything happening across the marketplace and the Antique & Vintage auctions — in one calm place.|تابع نشاط السوق ومزادات التحف والمقتنيات القديمة من مكان واحد.
 Antique & Vintage — ending soonest first|التحف والمقتنيات القديمة — الأقرب انتهاءً أولًا
 See the item price and delivery fee before placing your order. Cash on delivery is available.|اطّلع على سعر القطعة ورسوم التوصيل قبل تقديم طلبك. الدفع عند الاستلام متاح.
-A buyer can cancel an unpaid order before it ships. Paid or shipped orders cannot be cancelled through the current order flow. Contact support if something needs attention.|يمكن للمشتري إلغاء الطلب غير المدفوع قبل شحنه. لا يمكن إلغاء الطلبات المدفوعة أو المشحونة من صفحة الطلبات الحالية. تواصل مع الدعم عند الحاجة.
 Your auction order is confirmed. The seller will coordinate delivery through Nostalgia.|تم تأكيد طلب المزاد. سينسق البائع التوصيل عبر نوستالجيا.
 Order payment|دفع الطلب
 List your item|أضف إعلان قطعتك
@@ -212,3 +211,840 @@ HOME|المنزل
 BOOKS|الكتب
 COLLECTIBLES|المقتنيات
 MORE|المزيد
+See the item price and delivery fee before placing your order. You can pay in cash when it arrives.|اطّلع على سعر القطعة ورسوم التوصيل قبل تقديم طلبك. يمكنك الدفع نقدًا عند الاستلام.
+You will receive an order notification. Save your pickup location, prepare the item, and hand it to the Nostalgia Courier with your pickup code. You can follow every step from My Orders.|سيصلك إشعار بالطلب. احفظ موقع الاستلام، وجهّز القطعة، ثم سلّمها لمندوب نوستالجيا مع رمز الاستلام. يمكنك متابعة كل خطوة من صفحة طلباتي.
+After the buyer confirms receipt, your payout is marked as due: the item price minus the 5% commission. Automatic transfers to sellers are not connected yet.|بعد أن يؤكد المشتري الاستلام، تُسجَّل مستحقاتك: سعر القطعة ناقص عمولة 5%. التحويل التلقائي للبائعين غير متاح بعد.
+A Nostalgia Courier collects the item from the seller and delivers it to the buyer. The delivery fee depends on the distance and is shown before you confirm the order.|يستلم مندوب نوستالجيا القطعة من البائع ويوصلها إلى المشتري. تعتمد رسوم التوصيل على المسافة وتظهر قبل تأكيد الطلب.
+Yes, from My Orders, until the seller saves the pickup details. After that the order cannot be cancelled online, so contact support if something needs attention.|نعم، من صفحة طلباتي، إلى أن يحفظ البائع تفاصيل الاستلام. بعد ذلك لا يمكن إلغاء الطلب من الموقع، لذا تواصل مع الدعم عند الحاجة.
+Yes. Nostalgia keeps 5% of the item price from each sale. The delivery fee is separate and paid by the buyer.|نعم. تحتفظ نوستالجيا بنسبة 5% من سعر القطعة عن كل عملية بيع. رسوم التوصيل منفصلة ويدفعها المشتري.
+Cancelling an unpaid order is free. If the order was already paid, Nostalgia keeps 5% of the item price and marks the rest, including the delivery fee, for refund.|إلغاء الطلب غير المدفوع مجاني. إذا كان الطلب مدفوعًا، تحتفظ نوستالجيا بنسبة 5% من سعر القطعة ويُسجَّل الباقي، مع رسوم التوصيل، للاسترداد.
+If the order was not paid, no commission is charged. If it was paid and the buyer cancels, Nostalgia keeps the 5% commission.|إذا لم يكن الطلب مدفوعًا فلا تُحتسب عمولة. إذا كان مدفوعًا وألغاه المشتري، تحتفظ نوستالجيا بعمولة 5%.
+Some antiques and vintage pieces can be offered through timed auctions. Buyers place bids while the auction is live. The highest bidder wins and has 72 hours after the auction ends to complete checkout.|يمكن عرض بعض التحف والقطع القديمة في مزادات محددة الوقت. يقدّم المشترون عروضهم أثناء المزاد، ويفوز صاحب أعلى عرض ولديه 72 ساعة بعد انتهاء المزاد لإتمام الشراء.
+A Nostalgia Courier collects and delivers the item, and every status update stays with the order.|يستلم مندوب نوستالجيا القطعة ويوصلها، وتبقى كل تحديثات الحالة مع الطلب.
+After an auction ends, the winner can continue to checkout and save delivery details. Cash on delivery is available, and a Nostalgia Courier handles the delivery.|بعد انتهاء المزاد، يمكن للفائز متابعة الشراء وحفظ تفاصيل التوصيل. الدفع عند الاستلام متاح، ويتولى مندوب نوستالجيا التوصيل.
+Terms of Use | Nostalgia|شروط الاستخدام | نوستالجيا
+Privacy Policy | Nostalgia|سياسة الخصوصية | نوستالجيا
+These terms explain how buying and selling works on Nostalgia.|توضح هذه الشروط كيف يتم البيع والشراء على نوستالجيا.
+Your account|حسابك
+Use your own email address and correct details, and keep your password private. You are responsible for what happens through your account.|استخدم بريدك الإلكتروني وبيانات صحيحة، واحتفظ بكلمة المرور لنفسك. أنت مسؤول عما يتم من خلال حسابك.
+Selling an item|بيع قطعة
+Only list items you own and may legally sell. Describe the condition honestly and use real photos. An administrator reviews every listing before it is published.|اعرض فقط القطع التي تملكها ويحق لك بيعها قانونيًا. صِف الحالة بصدق واستخدم صورًا حقيقية. يراجع المسؤول كل إعلان قبل نشره.
+Buying an item|شراء قطعة
+Prices are in Jordanian dinars. The delivery fee and the total are shown before you confirm an order. Cash on delivery is paid to the Courier when the item arrives. The CliQ option is a demo and does not transfer real money.|الأسعار بالدينار الأردني. تظهر رسوم التوصيل والمجموع قبل تأكيد الطلب. يُدفع المبلغ نقدًا للمندوب عند وصول القطعة. خيار كليك تجريبي ولا يحوّل أموالًا حقيقية.
+An online order that is not paid within 24 hours is cancelled and the item returns to the marketplace.|يُلغى الطلب الإلكتروني الذي لا يُدفع خلال 24 ساعة، وتعود القطعة إلى السوق.
+Auctions|المزادات
+A bid is a commitment to buy at that price. The highest bidder has 72 hours after the auction ends to complete checkout. After that, the win expires.|المزايدة التزام بالشراء بذلك السعر. لدى صاحب أعلى عرض 72 ساعة بعد انتهاء المزاد لإتمام الشراء، وبعدها ينتهي حقه في الفوز.
+Commission and cancellation|العمولة والإلغاء
+Nostalgia keeps 5% of the item price from each sale. A buyer can cancel until the seller saves the pickup details. If a paid order is cancelled, the 5% is kept and the rest is marked for refund.|تحتفظ نوستالجيا بنسبة 5% من سعر القطعة عن كل عملية بيع. يمكن للمشتري الإلغاء إلى أن يحفظ البائع تفاصيل الاستلام. إذا أُلغي طلب مدفوع، تُحتفظ نسبة 5% ويُسجَّل الباقي للاسترداد.
+Breaking the rules|مخالفة القواعد
+Nostalgia can return or block a listing, cancel an auction, or suspend an account that breaks these terms.|يمكن لنوستالجيا إعادة إعلان أو حظره، أو إلغاء مزاد، أو تعليق حساب يخالف هذه الشروط.
+This page explains what information Nostalgia keeps and who can see it.|توضح هذه الصفحة المعلومات التي تحتفظ بها نوستالجيا ومن يمكنه رؤيتها.
+Information we keep|المعلومات التي نحتفظ بها
+We keep your name, email address, phone number, profile details, addresses, listings, bids, orders, reviews and messages to support. Your password is stored in a protected form that we cannot read.|نحتفظ باسمك وبريدك الإلكتروني ورقم هاتفك وتفاصيل ملفك وعناوينك وإعلاناتك ومزايداتك وطلباتك وتقييماتك ورسائلك إلى الدعم. تُخزَّن كلمة المرور بصيغة محمية لا يمكننا قراءتها.
+How we use it|كيف نستخدمها
+We use it to run your account, process and deliver orders, send the updates you choose, and answer support requests.|نستخدمها لتشغيل حسابك، ومعالجة الطلبات وتوصيلها، وإرسال التحديثات التي تختارها، والرد على طلبات الدعم.
+Who can see it|من يمكنه رؤيتها
+Visitors can see your public name, profile photo, listings and seller rating. Your email address is not shown on listings.|يمكن للزوار رؤية اسمك العام وصورة ملفك وإعلاناتك وتقييمك كبائع. لا يظهر بريدك الإلكتروني في الإعلانات.
+The Courier assigned to an order sees the names, phone numbers and addresses needed to deliver it. Administrators can see account and order details to manage the marketplace.|يرى المندوب المعيّن للطلب الأسماء وأرقام الهواتف والعناوين اللازمة للتوصيل. يمكن للمسؤولين رؤية تفاصيل الحسابات والطلبات لإدارة السوق.
+Cookies and saved settings|ملفات تعريف الارتباط والإعدادات المحفوظة
+We use cookies to keep you signed in and to protect forms. Your browser also remembers your language and the favorites you save before signing in.|نستخدم ملفات تعريف الارتباط لإبقائك مسجلًا ولحماية النماذج. يتذكر متصفحك أيضًا لغتك والمفضلة التي تحفظها قبل تسجيل الدخول.
+Your choices|خياراتك
+You can edit your profile and choose your notifications in Settings. To ask about your information or request its deletion, use the Contact Us page.|يمكنك تعديل ملفك واختيار إشعاراتك من الإعدادات. للاستفسار عن معلوماتك أو طلب حذفها، استخدم صفحة تواصل معنا.
+By signing in, you agree to Nostalgia’s|بتسجيل الدخول، أنت توافق على
+By signing in, you agree to Nostalgia's|بتسجيل الدخول، أنت توافق على
+By creating an account, you agree to Nostalgia's|بإنشاء حساب، أنت توافق على
+Confirm password|تأكيد كلمة المرور
+useful|مفيد
+Reset your password|إعادة تعيين كلمة المرور
+Enter your email and we will send you a 6-digit code.|أدخل بريدك الإلكتروني وسنرسل لك رمزًا من 6 أرقام.
+Enter the code from your email and choose a new password.|أدخل الرمز الذي وصل إلى بريدك واختر كلمة مرور جديدة.
+Send reset code|إرسال رمز إعادة التعيين
+Reset code|رمز إعادة التعيين
+Change password|تغيير كلمة المرور
+New password|كلمة المرور الجديدة
+Confirm new password|تأكيد كلمة المرور الجديدة
+If this address has an account, a reset code will be sent shortly.|إذا كان لهذا البريد حساب، فسيصلك رمز إعادة التعيين قريبًا.
+If this address has an account, a reset code will be sent shortly. Please allow 2 minutes between requests.|إذا كان لهذا البريد حساب، فسيصلك رمز إعادة التعيين قريبًا. انتظر دقيقتين بين الطلبات.
+Your password has been changed. You can now sign in.|تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.
+Code is invalid or expired. Request a new code.|الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزًا جديدًا.
+Use at least 10 characters, with uppercase and lowercase letters and a number.|استخدم 10 أحرف على الأقل، مع حروف إنجليزية كبيرة وصغيرة ورقم.
+Your new password must be at least 10 characters.|يجب ألا تقل كلمة المرور الجديدة عن 10 أحرف.
+Complete demo payment|إتمام الدفع التجريبي
+Demo payment complete. Your order is confirmed.|اكتمل الدفع التجريبي. تم تأكيد طلبك.
+Your order was saved, but the demo payment did not go through. You can try again from My Orders.|حُفظ طلبك، لكن الدفع التجريبي لم يكتمل. يمكنك المحاولة مجددًا من صفحة طلباتي.
+That pickup code is incorrect or expired. The seller can get a new code from My Orders if it expired.|رمز الاستلام غير صحيح أو منتهي الصلاحية. إذا انتهت صلاحيته، يمكن للبائع الحصول على رمز جديد من صفحة طلباتي.
+End now|إنهاء الآن
+Cancel auction|إلغاء المزاد
+End this auction now?|إنهاء هذا المزاد الآن؟
+Cancel this auction?|إلغاء هذا المزاد؟
+Go back|رجوع
+The highest bidder wins and can continue to checkout. This cannot be undone.|يفوز صاحب أعلى عرض ويمكنه متابعة الشراء. لا يمكن التراجع عن هذا الإجراء.
+The auction closes without a winner and the listing is hidden. This cannot be undone.|يُغلق المزاد دون فائز ويُخفى الإعلان. لا يمكن التراجع عن هذا الإجراء.
+Choose a start time in the future and an end time after it. The end time must also be in the future.|اختر وقت بدء في المستقبل ووقت انتهاء بعده. يجب أن يكون وقت الانتهاء في المستقبل أيضًا.
+Choose an auction start time in the future.|اختر وقت بدء للمزاد في المستقبل.
+Choose an auction end time in the future and after the start.|اختر وقت انتهاء للمزاد في المستقبل وبعد وقت البدء.
+This auction was cancelled by the marketplace. Create a new listing instead.|ألغت إدارة السوق هذا المزاد. أنشئ إعلانًا جديدًا بدلًا منه.
+A listing with an active order cannot be edited.|لا يمكن تعديل إعلان مرتبط بطلب نشط.
+A listing with order history cannot be deleted.|لا يمكن حذف إعلان له سجل طلبات.
+The order was cancelled because it was not paid in time.|أُلغي الطلب لأنه لم يُدفع في الوقت المحدد.
+Your auction win has expired|انتهت مهلة فوزك بالمزاد
+The auction winner did not complete checkout|لم يُتم الفائز بالمزاد عملية الشراء
+Create a listing|إنشاء إعلان
+DISCOVER|اكتشف
+VINTAGE|قطع قديمة
+Discover unique finds with stories to tell.|اكتشف قطعًا فريدة لكل منها حكاية.
+Find your next favorite piece.|اعثر على قطعتك المفضلة القادمة.
+Give your pre-loved pieces a new home.|امنح قطعك المستعملة بيتًا جديدًا.
+Timeless treasures from the past.|كنوز خالدة من الماضي.
+Bid on remarkable pieces. Make them yours.|زايد على قطع مميزة واجعلها لك.
+Pending approval|بانتظار الموافقة
+You cannot open this page|لا يمكنك فتح هذه الصفحة
+Your account does not have permission to open this page.|حسابك لا يملك صلاحية فتح هذه الصفحة.
+Page not found|الصفحة غير موجودة
+The page you are looking for does not exist or has moved.|الصفحة التي تبحث عنها غير موجودة أو تم نقلها.
+Please try again in a moment.|يرجى المحاولة مرة أخرى بعد قليل.
+Something went wrong|حدث خطأ ما
+Unpin sidebar|إلغاء تثبيت القائمة الجانبية
+Please try signing out again.|يرجى محاولة تسجيل الخروج مجددًا.
+Complete all password requirements shown below.|أكمل متطلبات كلمة المرور الظاهرة بالأسفل.
+Account active|الحساب نشط
+Account deactivated|الحساب متوقف
+Deactivate account|إيقاف الحساب
+Activate account|تفعيل الحساب
+Could not load couriers.|تعذر تحميل المندوبين.
+Courier account created.|تم إنشاء حساب المندوب.
+Could not create the account.|تعذر إنشاء الحساب.
+Courier details saved.|تم حفظ بيانات المندوب.
+Could not update the account.|تعذر تحديث الحساب.
+Temporary password copied. Share it with the Courier securely.|نُسخت كلمة المرور المؤقتة. أرسلها للمندوب بطريقة آمنة.
+Password selected. Copy it and share it with the Courier securely.|تم تحديد كلمة المرور. انسخها وأرسلها للمندوب بطريقة آمنة.
+Courier password reset successfully.|تم تغيير كلمة مرور المندوب.
+Could not reset the Courier password.|تعذر تغيير كلمة مرور المندوب.
+COURIER ACCOUNT|حساب مندوب
+Courier account|حساب مندوب
+Mobile number|رقم الهاتف
+Completed deliveries|توصيلات مكتملة
+Reset password|تغيير كلمة المرور
+No Courier accounts yet|لا توجد حسابات مندوبين بعد
+Create the first delivery team account using the form above.|أنشئ أول حساب لفريق التوصيل من النموذج أعلاه.
+ACCOUNT SECURITY|أمان الحساب
+Reset Courier password|تغيير كلمة مرور المندوب
+Set a new temporary password for|عيّن كلمة مرور مؤقتة جديدة لـ
+. The Courier’s current password cannot be viewed.|. لا يمكن عرض كلمة المرور الحالية للمندوب.
+New temporary password|كلمة المرور المؤقتة الجديدة
+Set new password|تعيين كلمة المرور
+Password updated successfully.|تم تحديث كلمة المرور.
+Share the temporary password with the Courier through a private channel.|أرسل كلمة المرور المؤقتة للمندوب برسالة خاصة.
+Copy password|نسخ كلمة المرور
+Search name, email or phone|ابحث بالاسم أو البريد أو الهاتف
+Total sales|إجمالي المبيعات
+Gross merchandise value|قيمة القطع المباعة
+Platform revenue|إيرادات الموقع
+Commission from completed orders|عمولة الطلبات المكتملة
+Selected period|الفترة المحددة
+selected period|الفترة المحددة
+Active members|الأعضاء النشطون
+Current accounts|الحسابات الحالية
+New listings|إعلانات جديدة
+Currently active|نشطة حاليًا
+currently active|نشطة حاليًا
+Conversion rate|معدل الإتمام
+Orders that were completed|الطلبات التي اكتملت
+orders completed|طلبات اكتملت
+Average order value|متوسط قيمة الطلب
+This period|هذه الفترة
+Previous period|الفترة السابقة
+All clear|لا يوجد ما يحتاج مراجعة
+The dashboard API returned an invalid response.|تعذر قراءة بيانات لوحة التحكم.
+Dashboard data could not be loaded.|تعذر تحميل بيانات لوحة التحكم.
+Share what the seller needs to update before this listing can be approved.|اكتب ما يجب على البائع تعديله قبل الموافقة على الإعلان.
+Reason for return|سبب الإعادة
+Send back for changes|إعادة للتعديل
+Changes requested. The seller has been notified.|تم طلب التعديلات وإبلاغ البائع.
+The listing review could not be saved.|تعذر حفظ مراجعة الإعلان.
+No report data is available.|لا توجد بيانات للتقرير.
+Previous|السابق
+Next|التالي
+No listings are waiting for review.|لا توجد إعلانات بانتظار المراجعة.
+All deliveries|كل التوصيلات
+Need assignment|بحاجة إلى مندوب
+Offers sent|عروض مرسلة
+In progress|قيد التنفيذ
+Awaiting buyer|بانتظار المشتري
+Seller pickup details missing|تفاصيل الاستلام من البائع ناقصة
+Delivery address unavailable|عنوان التوصيل غير متاح
+Assign Courier|تعيين مندوب
+Choose an available Courier first.|اختر مندوبًا متاحًا أولًا.
+Courier assignment saved.|تم تعيين المندوب.
+Could not assign this delivery.|تعذر تعيين هذه التوصيلة.
+PICKUP · SELLER|الاستلام · البائع
+DELIVERY · BUYER|التوصيل · المشتري
+COURIER|المندوب
+Choose Courier with capacity|اختر مندوبًا متاحًا
+Assignment history|سجل التعيين
+No offers have been sent for this delivery.|لم تُرسل أي عروض لهذه التوصيلة.
+No deliveries found|لا توجد توصيلات
+Try another search or change the status filter.|جرّب بحثًا آخر أو غيّر فلتر الحالة.
+Loading delivery records…|جارٍ تحميل التوصيلات…
+Could not load deliveries|تعذر تحميل التوصيلات
+Antique listings could not be loaded.|تعذر تحميل إعلانات التحف.
+This item could not be updated in your favorites.|تعذر تحديث هذه القطعة في مفضلتك.
+Live auction item|قطعة في مزاد مباشر
+Nostalgia robot assistant|روبوت مساعد نوستالجيا
+Reading your message|أقرأ رسالتك
+Here to help|هنا للمساعدة
+Please sign in again to use the assistant.|يرجى تسجيل الدخول مجددًا لاستخدام المساعد.
+The assistant could not answer. Please try again.|تعذر على المساعد الرد. يرجى المحاولة مجددًا.
+The assistant is unavailable right now.|المساعد غير متاح حاليًا.
+Auction item|قطعة مزاد
+Remind Me|ذكّرني
+Reminder Set|تم ضبط التذكير
+No bids|لا مزايدات
+You're winning|أنت المتقدم
+Already started|بدأ بالفعل
+Not available|غير متاح
+No description provided.|لا يوجد وصف.
+Category not provided|التصنيف غير محدد
+Nostalgia seller|بائع في نوستالجيا
+Nostalgia buyer|مشترٍ من نوستالجيا
+We couldn’t update your auction reminder. Please try again.|تعذر تحديث تذكير المزاد. يرجى المحاولة مجددًا.
+You’re about to place a bid of|أنت على وشك تقديم مزايدة بقيمة
+JOD on “|دينار على «
+Place bid|قدّم المزايدة
+Review amount|راجع المبلغ
+Your bid could not be submitted.|تعذر تقديم مزايدتك.
+Auctions could not be loaded.|تعذر تحميل المزادات.
+bids|مزايدات
+bid|مزايدة
+people|مشاركون
+person|مشارك
+Starts in —|يبدأ خلال —
+Final price|السعر النهائي
+Marketplace listings could not be loaded.|تعذر تحميل إعلانات السوق.
+Furniture to make every room feel like home.|أثاث يجعل كل غرفة بيتًا.
+Video games, board games and playtime favorites.|ألعاب فيديو وألعاب لوحية وكل ما تحبه للتسلية.
+Jewelry and finishing touches to make every outfit yours.|مجوهرات ولمسات أخيرة تميّز إطلالتك.
+Everyday sneakers, dress shoes and more for every step.|أحذية رياضية ورسمية وأكثر لكل خطوة.
+The useful, unusual and wonderful finds that do not fit anywhere else.|قطع مفيدة وغريبة وجميلة لا مكان لها في تصنيف آخر.
+Resume collection ribbon|تشغيل شريط المجموعة
+This auction is not available for checkout.|هذا المزاد غير متاح للشراء.
+Choose a listing or auction before checkout.|اختر قطعة أو مزادًا قبل إتمام الشراء.
+The selected item could not be loaded.|تعذر تحميل القطعة المحددة.
+The server could not calculate this order.|تعذر حساب هذا الطلب.
+Selected item|القطعة المحددة
+Condition not provided|الحالة غير محددة
+Location not provided|الموقع غير محدد
+Choose a delivery location to calculate the fee.|اختر موقع التوصيل لحساب الرسوم.
+Simulate CliQ payment?|تجربة الدفع عبر CliQ؟
+This is a local demo. Confirming simulates a successful payment without transferring money.|هذه تجربة فقط. التأكيد يحاكي دفعًا ناجحًا دون تحويل أي مبلغ.
+The server did not return the order ID. Check My Orders before trying again.|تحقق من «طلباتي» قبل المحاولة مجددًا.
+Demo payment complete|اكتمل الدفع التجريبي
+Your order is confirmed. The CliQ payment was simulated locally.|تم تأكيد طلبك. دفعة CliQ كانت تجريبية.
+JoPACC CliQ · Demo payment|كليك CliQ · دفع تجريبي
+JoPACC CliQ|كليك CliQ
+Demo · no real money|تجريبي · بدون مال حقيقي
+Payment pending|الدفع معلق
+Please check My Orders before trying again.|يرجى التحقق من «طلباتي» قبل المحاولة مجددًا.
+Saved for future orders|محفوظ للطلبات القادمة
+For this order only · Not saved|لهذا الطلب فقط · غير محفوظ
+The delivery fee could not be calculated for this map location.|تعذر حساب رسوم التوصيل لهذا الموقع.
+The delivery fee could not be calculated.|تعذر حساب رسوم التوصيل.
+The delivery details could not be used.|تعذر استخدام تفاصيل التوصيل.
+Your profile could not be saved. Please check your details and try again.|تعذر حفظ ملفك الشخصي. تحقق من بياناتك وحاول مجددًا.
+Your message could not be sent. Please try again.|تعذر إرسال رسالتك. يرجى المحاولة مجددًا.
+Your dashboard|لوحتك
+Delivery History|سجل التوصيل
+A clear view of your assignments and delivery progress.|نظرة واضحة على توصيلاتك وتقدّمها.
+Review new offers and manage the deliveries assigned to you.|راجع العروض الجديدة وتابع توصيلاتك.
+Everything you need to complete this hand-off.|كل ما تحتاجه لإتمام هذه التوصيلة.
+Your completed delivery record, confirmed by buyers.|توصيلاتك المكتملة التي أكدها المشترون.
+Important updates about your delivery assignments.|آخر المستجدات عن توصيلاتك.
+Keep your contact details current for smooth pickups.|حدّث معلومات التواصل ليسهل الوصول إليك.
+Support for assignments, pickup codes, and delivery issues.|مساعدة في التوصيلات ورموز الاستلام والمشاكل.
+Offer expires|ينتهي العرض
+New offers|عروض جديدة
+Accepted|مقبولة
+Accepted deliveries|توصيلات مقبولة
+Awaiting buyer confirmation|بانتظار تأكيد المشتري
+Assigned deliveries|التوصيلات المعيّنة لك
+When you reach the seller, mark that you have arrived at pickup.|عند وصولك إلى البائع، سجّل وصولك.
+Ask the seller for the 6-digit pickup code and confirm collection of the item.|اطلب من البائع رمز الاستلام المكوّن من 6 أرقام وأكّد استلام القطعة.
+Once you are ready to head to the buyer, start the delivery.|عندما تكون جاهزًا للتوجه إلى المشتري، ابدأ التوصيل.
+Hand the item to the buyer, collect the total in cash, then check the confirmation and mark it delivered.|سلّم القطعة للمشتري، واستلم المبلغ نقدًا، ثم أكّد التوصيل.
+Hand the item to the buyer, then mark it delivered.|سلّم القطعة للمشتري ثم أكّد التوصيل.
+Delivery has been recorded. The buyer will confirm receipt.|تم تسجيل التوصيل. سيؤكد المشتري الاستلام.
+Follow the available action for the current delivery status.|اتبع الخطوة الظاهرة حسب حالة التوصيل.
+We could not complete that action. Please try again.|تعذر إكمال العملية. يرجى المحاولة مجددًا.
+Courier profile photo|صورة المندوب
+Profile saved.|تم حفظ الملف الشخصي.
+Your message was sent to Nostalgia support.|أُرسلت رسالتك إلى دعم نوستالجيا.
+Could not load this page.|تعذر تحميل هذه الصفحة.
+Delivery accepted.|تم قبول التوصيلة.
+Offer declined.|تم رفض العرض.
+Pickup arrival recorded.|تم تسجيل وصولك.
+Delivery started.|بدأ التوصيل.
+Confirm cash collection before marking this COD order delivered.|أكّد استلام المبلغ نقدًا قبل تأكيد التوصيل.
+Marked delivered. The buyer will confirm receipt.|تم تأكيد التوصيل. سيؤكد المشتري الاستلام.
+Open in Maps ↗|افتح في الخرائط ↗
+Decline|رفض
+Accept delivery →|قبول التوصيلة ←
+View details →|عرض التفاصيل ←
+Drop-off|التسليم
+Total assigned|إجمالي التوصيلات
+All of your deliveries|كل توصيلاتك
+Ready for your next step|جاهزة للخطوة التالية
+Delivery hand-off recorded|تم تسليم القطعة
+Confirmed by the buyer|أكدها المشتري
+Waiting for your response|بانتظار ردك
+No new offers right now. We’ll show them here when a delivery is available.|لا توجد عروض جديدة الآن. ستظهر هنا عند توفر توصيلة.
+You have no active deliveries.|لا توجد لديك توصيلات نشطة.
+No deliveries are waiting for buyer confirmation.|لا توجد توصيلات بانتظار تأكيد المشتري.
+Recent activity|آخر النشاط
+Your delivery activity will appear here.|سيظهر نشاط توصيلاتك هنا.
+Completed deliveries will appear here.|ستظهر التوصيلات المكتملة هنا.
+New delivery offers|عروض توصيل جديدة
+No new offers right now.|لا توجد عروض جديدة الآن.
+No deliveries in this filter.|لا توجد توصيلات بهذه الحالة.
+← Back to deliveries|→ رجوع إلى التوصيلات
+Delivery steps|خطوات التوصيل
+I’ve arrived at pickup|وصلت إلى موقع الاستلام
+Seller’s 6-digit pickup code|رمز الاستلام من البائع (6 أرقام)
+Verify pickup|تأكيد الاستلام
+Start delivery|بدء التوصيل
+Waiting for the buyer to confirm receipt.|بانتظار تأكيد المشتري للاستلام.
+No tracking events yet.|لا توجد تحديثات بعد.
+Your notifications|إشعاراتك
+You’re all caught up. New delivery updates will appear here.|لا جديد الآن. ستظهر التحديثات هنا.
+YOUR COURIER ACCOUNT|حسابك كمندوب
+Profile details|بيانات الملف الشخصي
+Profile photo|الصورة الشخصية
+Transport method|وسيلة النقل
+Home latitude|خط عرض المنزل
+Home longitude|خط طول المنزل
+Save profile changes →|حفظ التغييرات ←
+Your contact details are used to coordinate delivery assignments.|تُستخدم معلومات تواصلك لتنسيق التوصيلات.
+Contact Courier support|تواصل مع دعم المندوبين
+We’re here to help|نحن هنا لمساعدتك
+Send a message about an assignment, pickup code, or delivery issue. Include the order number so support can find it quickly.|أرسل رسالة عن توصيلة أو رمز استلام أو مشكلة. اذكر رقم الطلب لنجده بسرعة.
+Sending as|الإرسال باسم
+Topic|الموضوع
+Delivery assignment|توصيلة
+Pickup code|رمز الاستلام
+Delivery issue|مشكلة في التوصيل
+Account support|مساعدة في الحساب
+Send to support →|إرسال إلى الدعم ←
+Courier support|دعم المندوبين
+Your feedback could not be submitted. Please try again.|تعذر إرسال رأيك. يرجى المحاولة مجددًا.
+Lina A.|لينا أ.
+Sara M.|سارة م.
+Omar K.|عمر ك.
+Rana H.|رنا ح.
+I found a lovely piece with a story, and the whole experience felt clear and easy.|وجدت قطعة جميلة لها حكاية، وكانت التجربة كلها واضحة وسهلة.
+The listing had the details I needed, and I knew what to expect at every step.|كان في الإعلان كل التفاصيل التي أحتاجها، وعرفت ما أتوقعه في كل خطوة.
+A thoughtful way to find pre-loved treasures and give them a new home.|طريقة جميلة لإيجاد كنوز محبوبة سابقًا ومنحها بيتًا جديدًا.
+Browsing was simple, and coordinating my order felt reassuring.|كان التصفح بسيطًا، وتنسيق طلبي مطمئنًا.
+Featured listings could not be loaded.|تعذر تحميل الإعلانات المختارة.
+Could not update saved item.|تعذر تحديث القطعة المحفوظة.
+Mute video sound|كتم صوت الفيديو
+Enable video sound|تشغيل صوت الفيديو
+Play background video|تشغيل فيديو الخلفية
+Pause background video|إيقاف فيديو الخلفية
+See item description|راجع وصف القطعة
+This listing is no longer available.|لم يعد هذا الإعلان متاحًا.
+This item is unavailable. Return to the collection to explore other pieces.|هذه القطعة غير متاحة. ارجع إلى المجموعة لاستكشاف قطع أخرى.
+Verified seller|بائع موثق
+Verified Seller|بائع موثق
+Not verified|غير موثق
+Average seller rating:|متوسط تقييم البائع:
+No completed-order ratings yet|لا توجد تقييمات من طلبات مكتملة بعد
+Price unavailable|السعر غير متاح
+Recently viewed products|شاهدتها مؤخرًا
+Wood|خشب
+Leather|جلد
+Cotton|قطن
+Wool|صوف
+Brass|نحاس
+fixed|سعر ثابت
+auction|مزاد
+The code is valid for 10 minutes.|الرمز صالح لمدة 10 دقائق.
+Please allow 2 minutes between requests.|يرجى الانتظار دقيقتين بين كل طلب وآخر.
+Already have an account?|لديك حساب بالفعل؟
+Create Your Account|أنشئ حسابك
+Give good things another chapter with Nostalgia.|امنح الأشياء الجميلة فصلًا جديدًا مع نوستالجيا.
+Create a password|أنشئ كلمة مرور
+Enter your password|أدخل كلمة المرور
+This email is already in use or reserved.|هذا البريد مستخدم بالفعل.
+Authentication could not be completed. Please try again.|تعذر إكمال تسجيل الدخول. يرجى المحاولة مجددًا.
+Please continue using your email and password.|يرجى المتابعة بالبريد الإلكتروني وكلمة المرور.
+Hide password|إخفاء كلمة المرور
+Hide confirmation password|إخفاء تأكيد كلمة المرور
+This confirmation link is invalid or expired. Enter your email to request another.|رابط التأكيد غير صالح أو منتهٍ. أدخل بريدك لطلب رابط جديد.
+Enter your first and last name.|أدخل اسمك الأول واسم العائلة.
+Passwords do not match. Please confirm your password.|كلمتا المرور غير متطابقتين. يرجى التأكيد.
+Creating account…|جارٍ إنشاء الحساب…
+Signing in…|جارٍ تسجيل الدخول…
+Enter the verification code from your email.|أدخل رمز التحقق من بريدك.
+The server did not establish a signed-in session.|تعذر تسجيل دخولك. يرجى المحاولة مجددًا.
+Close message|إغلاق الرسالة
+Write a short reason…|اكتب سببًا قصيرًا…
+Your response|ردك
+Please enter a reason to continue.|يرجى كتابة السبب للمتابعة.
+Got it|حسنًا
+Close notifications|إغلاق الإشعارات
+Loading notifications…|جارٍ تحميل الإشعارات…
+Sign in to view your notifications.|سجّل الدخول لرؤية إشعاراتك.
+Could not load notifications.|تعذر تحميل الإشعارات.
+No notifications yet.|لا توجد إشعارات بعد.
+Could not load notifications. Please try again.|تعذر تحميل الإشعارات. يرجى المحاولة مجددًا.
+Settings unavailable|الإعدادات غير متاحة
+View all notifications →|عرض كل الإشعارات ←
+Changes could not be saved.|تعذر حفظ التغييرات.
+Continue to payment|المتابعة للدفع
+View Pickup Details|عرض تفاصيل الاستلام
+Arrange Pickup|تنسيق الاستلام
+Arrange pickup|تنسيق الاستلام
+Mark as read|تحديد كمقروء
+Notifications could not be loaded.|تعذر تحميل الإشعارات.
+Could not update notifications.|تعذر تحديث الإشعارات.
+Update Location|تحديث الموقع
+Save Pickup Details|حفظ تفاصيل الاستلام
+Pickup details could not be opened.|تعذر فتح تفاصيل الاستلام.
+Enter your full name, governorate, city, street, and building details.|أدخل اسمك الكامل والمحافظة والمدينة والشارع والمبنى.
+Choose your exact pickup point on the map before saving.|اختر نقطة الاستلام على الخريطة قبل الحفظ.
+Your account changed. Close this window and open the order again.|تغيّر حسابك. أغلق النافذة وافتح الطلب مجددًا.
+This order is no longer available for pickup.|لم يعد هذا الطلب متاحًا للاستلام.
+Pickup details could not be saved. Please try again.|تعذر حفظ تفاصيل الاستلام. يرجى المحاولة مجددًا.
+Order reference required|يلزم رقم الطلب
+Open a specific order from My Orders to view its tracking details.|افتح الطلب من «طلباتي» لمتابعته.
+Order could not load|تعذر تحميل الطلب
+Order details could not be loaded. Open this order from My Orders and try again.|تعذر تحميل تفاصيل الطلب. افتحه من «طلباتي» وحاول مجددًا.
+Order details could not be loaded.|تعذر تحميل تفاصيل الطلب.
+Cash collected|تم استلام المبلغ
+Pay on delivery|الدفع عند الاستلام
+Cash on delivery · cash collected|الدفع عند الاستلام · تم استلام المبلغ
+Cash on delivery · no cash collected|الدفع عند الاستلام · لم يُستلم أي مبلغ
+Cash on delivery · pay the Courier when your item arrives|الدفع عند الاستلام · ادفع للمندوب عند وصول قطعتك
+Not estimated|غير محدد
+Order status updates appear here.|تظهر تحديثات الطلب هنا.
+The item is on its way to the buyer.|القطعة في طريقها إلى المشتري.
+Your order has been placed.|تم تقديم طلبك.
+The Courier marked the item delivered. Buyer confirmation is still required.|أكد المندوب التوصيل. ما زال تأكيد المشتري مطلوبًا.
+The order was marked delivered. The buyer can confirm receipt.|تم تأكيد التوصيل. يستطيع المشتري تأكيد الاستلام.
+You confirmed that you received your item.|أكدت استلام قطعتك.
+Buyer cancelled before seller preparation.|ألغى المشتري الطلب قبل بدء التجهيز.
+You cancelled your order before the seller started preparing it.|ألغيت طلبك قبل أن يبدأ البائع بتجهيزه.
+We couldn’t confirm receipt of this order. Please try again.|تعذر تأكيد استلام الطلب. يرجى المحاولة مجددًا.
+We couldn’t load this order’s payment details.|تعذر تحميل تفاصيل دفع الطلب.
+This order has no saved delivery address. Please review the order details.|لا يوجد عنوان توصيل محفوظ لهذا الطلب. راجع تفاصيله.
+Secure card entry will open with the payment provider.|سيفتح إدخال البطاقة بأمان عبر مزود الدفع.
+Card payment|الدفع بالبطاقة
+The payment provider did not return a checkout link. No payment was recorded.|تعذر فتح صفحة الدفع. لم تُسجّل أي دفعة.
+We couldn’t start checkout. Please try again.|تعذر بدء الدفع. يرجى المحاولة مجددًا.
+Not added yet|لم يُضف بعد
+Your changes could not be saved. Please try again.|تعذر حفظ تعديلاتك. يرجى المحاولة مجددًا.
+We couldn’t load your profile. Please refresh and try again.|تعذر تحميل ملفك الشخصي. حدّث الصفحة وحاول مجددًا.
+This item could not be removed from your favorites.|تعذرت إزالة القطعة من مفضلتك.
+Add at least one photo|أضف صورة واحدة على الأقل
+Starting bid (JOD)|السعر الافتتاحي (دينار)
+Submit Auction for Review|أرسل المزاد للمراجعة
+Untitled listing|إعلان بلا عنوان
+Starting bid:|السعر الافتتاحي:
+Price not set|السعر غير محدد
+Location not set|الموقع غير محدد
+Auction starts · Jordan time|بداية المزاد · بتوقيت الأردن
+Auction ends · Jordan time|نهاية المزاد · بتوقيت الأردن
+Not set|غير محدد
+Add at least one photo so buyers can see your item.|أضف صورة واحدة على الأقل ليرى المشترون قطعتك.
+Your updated listing has been sent to the admin for review.|أُرسل إعلانك المعدّل إلى المسؤول لمراجعته.
+The server did not confirm that it saved this listing. Please check My Listings before trying again.|لم يتأكد حفظ الإعلان. تحقق من «إعلاناتي» قبل المحاولة مجددًا.
+The listing was submitted, but it could not be confirmed in your saved listings yet. Check My Listings before trying again.|أُرسل الإعلان لكن لم يظهر في إعلاناتك بعد. تحقق من «إعلاناتي» قبل المحاولة مجددًا.
+Your auction has been sent to the admin for review.|أُرسل مزادك إلى المسؤول لمراجعته.
+Your listing has been sent to the admin for review.|أُرسل إعلانك إلى المسؤول لمراجعته.
+We couldn’t submit your listing. Please review it and try again.|تعذر إرسال إعلانك. راجعه وحاول مجددًا.
+The listing form could not load its categories or saved listing.|تعذر تحميل التصنيفات أو الإعلان المحفوظ.
+Listing|الإعلان
+Could not load your preferences.|تعذر تحميل تفضيلاتك.
+Could not update your password. Please try again.|تعذر تحديث كلمة المرور. يرجى المحاولة مجددًا.
+Could not save your preferences.|تعذر حفظ تفضيلاتك.
+Could not load admin data.|تعذر تحميل بيانات الإدارة.
+Suspended accounts|الحسابات الموقوفة
+access suspended|موقوفة عن الدخول
+registered accounts|حسابات مسجّلة
+based on joined date|حسب تاريخ الانضمام
+Member directory|دليل الأعضاء
+Member accounts and marketplace activity|حسابات الأعضاء ونشاطهم في السوق
+Member|العضو
+Joined|تاريخ الانضمام
+Activity|النشاط
+No members match your search.|لا يوجد أعضاء يطابقون بحثك.
+Listing review queue|إعلانات للمراجعة
+Approve a listing to publish it, or return it to the seller with a reason.|وافق على الإعلان لنشره، أو أعده إلى البائع مع السبب.
+No listings match your search.|لا توجد إعلانات تطابق بحثك.
+all listing statuses|بكل الحالات
+Visible|ظاهرة
+available in categories|متاحة في التصنيفات
+Action needed|بحاجة إلى إجراء
+awaiting decision|بانتظار القرار
+Seller edits|تعديلات البائعين
+awaiting resubmission|بانتظار إعادة الإرسال
+All orders|كل الطلبات
+in every status|بكل الحالات
+prepared by sellers|يجهزها البائعون
+Nostalgia delivery stages|مراحل توصيل نوستالجيا
+need follow-up|بحاجة إلى متابعة
+Marketplace orders|طلبات السوق
+Track each order from seller preparation through Nostalgia delivery.|تابع كل طلب من تجهيز البائع حتى التوصيل.
+Confirm pickup|تأكيد الاستلام
+Search auction or seller|ابحث عن مزاد أو بائع
+Search auctions|ابحث في المزادات
+Filter auction status|تصفية حسب حالة المزاد
+Ends in|ينتهي خلال
+Pause|إيقاف مؤقت
+Resume|استئناف
+Paused|متوقف مؤقتًا
+running now|جارية الآن
+across all auctions|في كل المزادات
+current highest|الأعلى حاليًا
+Auction room|غرفة المزادات
+Search auctions and monitor their current status.|ابحث في المزادات وتابع حالتها.
+No auctions match your filters.|لا توجد مزادات تطابق الفلاتر.
+Watching|المتابعون
+Could not load admin settings.|تعذر تحميل الإعدادات.
+Could not save settings.|تعذر حفظ الإعدادات.
+Could not update this member.|تعذر تحديث حساب العضو.
+Could not approve listing.|تعذرت الموافقة على الإعلان.
+Could not block listing.|تعذر حظر الإعلان.
+Could not update order.|تعذر تحديث الطلب.
+Could not update auction.|تعذر تحديث المزاد.
+Could not update feedback.|تعذر تحديث التقييم.
+Review details|مراجعة التفاصيل
+Photo|صورة
+Action|الإجراء
+Submitted|تاريخ الإرسال
+Active|نشط
+Suspended|موقوف
+Suspend|إيقاف
+Restore|استعادة
+pending|قيد المراجعة
+blocked|محظور
+published|منشور
+approved|تمت الموافقة
+rejected|مرفوض
+sold|مباع
+returned|بحاجة إلى تعديل
+active|نشط
+Reason for returning this listing|سبب إعادة هذا الإعلان
+Please enter a reason before returning this listing.|يرجى كتابة السبب قبل إعادة الإعلان.
+Return to seller|إعادة إلى البائع
+Approve listing|الموافقة على الإعلان
+Awaiting Payment|بانتظار الدفع
+Marketplace performance|أداء السوق
+Sales and order activity over time|المبيعات والطلبات مع الوقت
+Export report|تصدير التقرير
+Download the selected report period as CSV|حمّل تقرير الفترة المحددة كملف CSV
+new or follow-up|جديدة أو للمتابعة
+records reviewed|تمت مراجعتها
+Marketplace defaults|إعدادات السوق
+Basic marketplace information|معلومات السوق الأساسية
+Marketplace name|اسم السوق
+Display currency|عملة العرض
+Support email|بريد الدعم
+Admin announcement|إعلان الإدارة
+Workspace preferences|تفضيلات الإدارة
+Notification preferences from the admin API|اختر التنبيهات التي تريدها
+Choose which alerts you want|اختر التنبيهات التي تريدها
+New listing alerts|تنبيهات الإعلانات الجديدة
+Notify when a listing needs review|عند وجود إعلان بحاجة إلى مراجعة
+Order issue alerts|تنبيهات مشاكل الطلبات
+Notify when an order dispute is opened|عند فتح نزاع على طلب
+Auction ending alerts|تنبيهات انتهاء المزادات
+Notify before a live auction closes|قبل انتهاء مزاد مباشر
+Weekly summary|ملخص أسبوعي
+Send the configured summary to administrators|إرسال ملخص إلى المسؤولين
+Reset|إعادة ضبط
+Save settings|حفظ الإعدادات
+Listing review|مراجعة الإعلان
+Seller email|بريد البائع
+Auction starts|بداية المزاد
+Auction ends|نهاية المزاد
+Material|المادة
+Previous return reason:|سبب الإعادة السابق:
+Could not establish a secure request token.|تعذر الاتصال بأمان. حدّث الصفحة وحاول مجددًا.
+The server did not return a secure request token.|تعذر الاتصال بأمان. حدّث الصفحة وحاول مجددًا.
+Could not reach the server. Check your connection and try again.|تعذر الاتصال بالموقع. تحقق من الإنترنت وحاول مجددًا.
+Map location|الموقع على الخريطة
+Pickup time|وقت الاستلام
+Sign in to view your notifications and account updates.|سجّل الدخول لرؤية إشعاراتك وتحديثات حسابك.
+Please sign in again to continue with your account.|يرجى تسجيل الدخول مجددًا للمتابعة.
+Sign in to save items to your favorites.|سجّل الدخول لحفظ القطع في مفضلتك.
+Sign in to place a bid or save an auction reminder.|سجّل الدخول للمزايدة أو حفظ تذكير بالمزاد.
+Sign in to continue with your order.|سجّل الدخول لمتابعة طلبك.
+Sign in to create and manage your listings.|سجّل الدخول لإنشاء إعلاناتك وإدارتها.
+Sign in or create an account to continue with this action.|سجّل الدخول أو أنشئ حسابًا للمتابعة.
+We could not complete that request. Please try again.|تعذر إكمال الطلب. يرجى المحاولة مجددًا.
+Guest favorites could not be saved on this device. Check your browser storage settings.|تعذر حفظ المفضلة على هذا الجهاز. تحقق من إعدادات المتصفح.
+Guest favorites stay on this device for 7 days.|تبقى مفضلة الزائر على هذا الجهاز 7 أيام.
+Sign in to view this page and continue with your account.|سجّل الدخول لفتح هذه الصفحة.
+YOUR NOSTALGIA ACCOUNT|حسابك في نوستالجيا
+Line chart|رسم خطي
+Bar chart|رسم أعمدة
+Donut chart|رسم دائري
+Quiet|هادئ
+Coupon applied ·|تم تطبيق القسيمة ·
+JD off|دينار خصم
+Enter a coupon code.|أدخل رمز القسيمة.
+This coupon could not be applied.|تعذر تطبيق القسيمة.
+Discount coupon|قسيمة خصم
+Have a code? Apply it to your item price.|لديك رمز؟ طبّقه على سعر القطعة.
+Coupon code|رمز القسيمة
+Apply|تطبيق
+Enter coupon code|أدخل رمز القسيمة
+Awaiting review|بانتظار المراجعة
+Auction paused|المزاد متوقف مؤقتًا
+Auction ended|انتهى المزاد
+Scheduled|مجدول
+Reserved|محجوزة
+Live listings|إعلانات منشورة
+Total views|إجمالي المشاهدات
+On all your listings|على كل إعلاناتك
+Saved by others|حفظها الآخرون
+People who saved your items|من حفظوا قطعك
+Sales amount|قيمة المبيعات
+Performance history could not be loaded.|تعذر تحميل سجل الأداء.
+Sold price|سعر البيع
+Not published|غير منشور
+Asking price|السعر المطلوب
+Delete listing|حذف الإعلان
+Keep listing|إبقاء الإعلان
+Listing deleted|تم حذف الإعلان
+Could not update this listing.|تعذر تحديث الإعلان.
+Your updated listing was sent for review.|أُرسل إعلانك المعدّل للمراجعة.
+Could not resubmit this listing.|تعذر إعادة إرسال الإعلان.
+Could not load your listings.|تعذر تحميل إعلاناتك.
+No performance insights are available yet.|لا توجد بيانات أداء بعد.
+Order status:|حالة الطلب:
+Admin feedback:|ملاحظات المسؤول:
+View orders|عرض الطلبات
+Marked sold|مباعة
+Editing unavailable|التعديل غير متاح
+Under admin review|قيد مراجعة المسؤول
+On the way|في الطريق
+In Transit|في الطريق
+Out For Delivery|في الطريق إلى المشتري
+Offer Pending|بانتظار قبول مندوب
+Delivery Confirmed|تم تأكيد الاستلام
+Active orders|طلبات نشطة
+On their way to you|في طريقها إليك
+Total spent|إجمالي ما صرفته
+Items in your hands|قطع أصبحت لديك
+Orders placed|طلبات قدمتها
+All your purchases|كل مشترياتك
+To ship|للتجهيز
+Waiting for you|بانتظارك
+From all your sales|من كل مبيعاتك
+Items sold|قطع مباعة
+Orders for your listings|طلبات على إعلاناتك
+Avg. rating|متوسط التقييم
+Finding an available Courier|جارٍ إيجاد مندوب متاح
+Waiting for admin to assign a Courier|بانتظار أن يعيّن المسؤول مندوبًا
+Courier arrived for pickup|وصل المندوب للاستلام
+Total paid / due|المدفوع / المستحق
+Your net amount|صافي مستحقاتك
+Spent in 6 months|صرفته خلال 6 أشهر
+Earned in 6 months|ربحته خلال 6 أشهر
+Orders from people who bought your items|طلبات من اشتروا قطعك
+Could not load orders.|تعذر تحميل الطلبات.
+Receipt confirmed. Thank you!|تم تأكيد الاستلام. شكرًا لك!
+Could not confirm receipt.|تعذر تأكيد الاستلام.
+The demo payment could not be completed.|تعذر إكمال الدفع التجريبي.
+You can cancel only before the seller starts preparing. Nostalgia will retain 5% of the item price and mark the remaining paid amount, including delivery, for refund.|يمكنك الإلغاء فقط قبل أن يبدأ البائع بالتجهيز. تحتفظ نوستالجيا بنسبة 5% من سعر القطعة، ويُسجَّل باقي المبلغ المدفوع مع التوصيل للاسترداد.
+You can cancel only before the seller starts preparing this order. Would you like to cancel it?|يمكنك الإلغاء فقط قبل أن يبدأ البائع بتجهيز الطلب. هل تريد إلغاءه؟
+Cancel order|إلغاء الطلب
+Keep order|إبقاء الطلب
+This order can no longer be cancelled.|لم يعد ممكنًا إلغاء هذا الطلب.
+Could not update the order.|تعذر تحديث الطلب.
+Give this 6-digit code to the assigned Courier when they collect the item. The code expires on|أعطِ هذا الرمز للمندوب عند استلام القطعة. تنتهي صلاحيته في
+The pickup code is not available yet.|رمز الاستلام غير متاح بعد.
+Feedback submitted|تم إرسال التقييم
+Track order|تتبع الطلب
+View tracking|عرض التتبع
+Confirm received|تأكيد الاستلام
+This order was cancelled.|أُلغي هذا الطلب.
+Start preparing|بدء التجهيز
+Preparing for Courier pickup|يُجهَّز لاستلام المندوب
+Show pickup code|عرض رمز الاستلام
+Nostalgia Marketplace|سوق نوستالجيا
+Nostalgia. All rights reserved.|نوستالجيا. كل الحقوق محفوظة.
+Jan|يناير
+Feb|فبراير
+Mar|مارس
+Apr|أبريل
+May|مايو
+Jun|يونيو
+Jul|يوليو
+Aug|أغسطس
+Sep|سبتمبر
+Oct|أكتوبر
+Nov|نوفمبر
+Dec|ديسمبر
+Good evening|مساء الخير
+Good morning|صباح الخير
+Good afternoon|مساء الخير
+evening|مساء الخير
+afternoon|مساء الخير
+The seller must save pickup details and prepare the order before pickup.|يجب أن يحفظ البائع تفاصيل الاستلام ويجهّز الطلب أولًا.
+Only picked-up orders can go out for delivery.|يمكن توصيل الطلبات التي استُلمت من البائع فقط.
+Only orders out for delivery can be marked delivered.|يمكن تأكيد توصيل الطلبات التي في الطريق فقط.
+An order can only be cancelled before pickup is scheduled and before Nostalgia picks it up.|يمكن إلغاء الطلب فقط قبل تحديد موعد الاستلام.
+This order cannot move to the requested status.|لا يمكن نقل الطلب إلى هذه الحالة.
+Nostalgia picked up the item from the seller.|استلمت نوستالجيا القطعة من البائع.
+The marketplace cancelled the order before pickup.|ألغت الإدارة الطلب قبل الاستلام.
+No marketplace activity|لا يوجد نشاط في السوق
+Pickup details pending|تفاصيل الاستلام غير مكتملة
+Too many incorrect codes. Try again in 15 minutes.|محاولات خاطئة كثيرة. حاول بعد 15 دقيقة.
+A listing's type cannot be changed after it is created.|لا يمكن تغيير نوع البيع بعد إنشاء الإعلان.
+Pickup details updated|تم تحديث تفاصيل الاستلام
+The seller updated the pickup location or contact details.|حدّث البائع موقع الاستلام أو معلومات التواصل.
+Auction not found.|المزاد غير موجود.
+Listing not found.|الإعلان غير موجود.
+This auction has not been closed with a winner.|لم ينتهِ هذا المزاد بفائز بعد.
+Only the winning bidder can check out this auction.|الفائز بالمزاد فقط يمكنه إتمام الشراء.
+This auction already has an active order.|يوجد طلب نشط لهذا المزاد بالفعل.
+You cannot buy your own listing.|لا يمكنك شراء إعلانك.
+Enter a valid coupon code.|أدخل رمز قسيمة صحيحًا.
+Coupons do not apply to auction bids.|لا تُطبّق القسائم على المزادات.
+This coupon is invalid or unavailable.|هذه القسيمة غير صالحة أو غير متاحة.
+This payment method is not connected.|طريقة الدفع هذه غير متاحة.
+The item could not be loaded.|تعذر تحميل القطعة.
+Awaiting payment confirmation.|بانتظار تأكيد الدفع.
+Refund being arranged|جارٍ ترتيب الاسترداد
+Order cancelled. The refund amount is recorded as pending; the payment provider must complete it.|أُلغي الطلب. سُجّل مبلغ الاسترداد وهو بانتظار إتمامه.
+Order cancelled successfully.|تم إلغاء الطلب.
+Arrange and save the pickup location before starting preparation.|احفظ موقع الاستلام قبل بدء التجهيز.
+The pickup code has expired. Request a new code.|انتهت صلاحية رمز الاستلام. اطلب رمزًا جديدًا.
+The pickup code is no longer available. Request a new code.|لم يعد رمز الاستلام متاحًا. اطلب رمزًا جديدًا.
+The current pickup code is still valid.|رمز الاستلام الحالي ما زال صالحًا.
+Pickup details were saved and pickup coordination is underway.|حُفظت تفاصيل الاستلام وبدأ تنسيقه.
+Demo payment completed. The order is ready for seller preparation.|اكتمل الدفع التجريبي. الطلب جاهز للتجهيز.
+Listings created|إعلانات أُنشئت
+Listings approved|إعلانات تمت الموافقة عليها
+Orders completed|طلبات اكتملت
+Sat|السبت
+Sun|الأحد
+Mon|الإثنين
+Tue|الثلاثاء
+Wed|الأربعاء
+Thu|الخميس
+Fri|الجمعة
+Sold|مباع
+Rejected|مرفوض
+Draft|مسودة
+Expired|منتهٍ
+Declined|مرفوض
+Earnings|الأرباح
+→|←
+←|→
+← Back to my orders|→ رجوع إلى طلباتي
+← Back to orders|→ رجوع إلى الطلبات
+BUY|اشترِ
+SELL|بِع
+JD|دينار
+JOD|دينار
+Ma'an|معان
+Dismiss|إزالة
+Mark as unread|تحديد كغير مقروء
+Confirm pickup & update buyer|تأكيد الاستلام وإبلاغ المشتري
+This is your listing|هذا إعلانك
+Already ordered|تم طلبها
+Due|مستحقة
+Your auction has ended|انتهى مزادك
+You can pay in cash when your item arrives. The CliQ option is a demo and does not transfer real money.|يمكنك الدفع نقدًا عند استلام قطعتك. خيار كليك تجريبي ولا يحوّل أموالًا حقيقية.
+Pay in cash when the item arrives, or try the CliQ demo, which does not transfer real money.|ادفع نقدًا عند استلام القطعة، أو جرّب كليك التجريبي الذي لا يحوّل أموالًا حقيقية.
+Continue with Google|المتابعة عبر Google
+This account is suspended or inactive. Contact Nostalgia support.|هذا الحساب موقوف أو غير مفعّل. تواصل مع دعم نوستالجيا.
+Google sign-in is not available right now. Please use your email and password.|الدخول عبر Google غير متاح الآن. استخدم بريدك وكلمة المرور.
+Google sign-in was not completed. Please try again or use your email and password.|لم يكتمل الدخول عبر Google. حاول مجددًا أو استخدم بريدك وكلمة المرور.
+Auction Room|غرفة المزاد
+All auctions|كل المزادات
+watching|يشاهدون الآن
+Sound on|الصوت مفعّل
+Sound off|الصوت مغلق
+Opening the room…|نفتح لك الغرفة…
+Time left|الوقت المتبقي
+Opens in|يفتح بعد
+bidders|مزايدين
+Your own amount|مبلغ من اختيارك
+Place Bid|زايد
+Automatic bid|مزايدة تلقائية
+Set the most you would pay. We bid for you, one step at a time, and never go above it. Nobody else sees this amount.|حدّد أعلى مبلغ تدفعه. نزايد عنك خطوة بخطوة ولا نتجاوزه أبدًا، ولا يراه أحد غيرك.
+Your maximum|أعلى مبلغ لك
+Stop automatic bidding|إيقاف المزايدة التلقائية
+Replay the moment|أعد مشهد البيع
+Bids as they land|المزايدات لحظة بلحظة
+No bids yet. The first one could be yours.|لا مزايدات بعد. قد تكون الأولى لك.
+About this piece|عن هذه القطعة
+Ends|ينتهي
+You|أنت
+A bid in the last two minutes adds two more minutes, so everyone gets a fair chance to answer.|أي مزايدة في آخر دقيقتين تمدّد المزاد دقيقتين، ليأخذ الجميع فرصة عادلة للرد.
+Your certificate|شهادتك
+Save as picture|احفظها كصورة
+SOLD!|تم البيع!
+Continue|متابعة
+See my certificate|شاهد شهادتي
+No bids this time|لا مزايدات هذه المرة
+Congratulations, it is yours!|مبروك، صارت لك!
+This piece will wait for its next story.|ستنتظر هذه القطعة حكايتها القادمة.
+Extra time! Two more minutes|وقت إضافي! دقيقتان جديدتان
+The gavel is rising…|المطرقة ترتفع…
+Going once…|الأولى…
+Going twice…|الثانية…
+Someone answered right away|زايد أحدهم فورًا
+You are in the lead|أنت في المقدمة
+Someone passed you. Bid again?|سبقك أحدهم. تزايد مجددًا؟
+Someone passed you|سبقك أحدهم
+This is your auction. Enjoy the show.|هذا مزادك. استمتع بالمشاهدة.
+You are watching as the administrator.|أنت تشاهد بصفتك مسؤول الموقع.
+You won this piece. It is almost yours.|فزت بهذه القطعة. بقيت خطوة لتصير لك.
+The gavel rested. No bids this time.|انتهى المزاد بدون مزايدات هذه المرة.
+This auction has ended.|انتهى هذا المزاد.
+This auction is not open right now.|هذا المزاد غير مفتوح الآن.
+The room could not be opened. Please try again.|تعذّر فتح الغرفة. حاول مجددًا.
+Choose an auction to enter its room.|اختر مزادًا لتدخل غرفته.
+Sign in to place a bid.|سجّل الدخول لتزايد.
+This account cannot place bids.|لا يمكن لهذا الحساب المزايدة.
+Enter the most you would pay.|أدخل أعلى مبلغ تدفعه.
+Start automatic bidding?|تبدأ المزايدة التلقائية؟
+Start|ابدأ
+Enter the room|ادخل الغرفة
+See the result|شاهد النتيجة
+On stage now|على المسرح الآن
+The stage is quiet for now.|المسرح هادئ الآن.
+New auctions open often. Have something worth competing for?|تُفتح مزادات جديدة باستمرار. عندك قطعة تستحق المنافسة؟
+Put it up for auction|اعرضها في المزاد
+Nothing ends in the next 24 hours.|لا مزادات تنتهي خلال 24 ساعة.
+No auctions are scheduled yet.|لا مزادات مجدولة بعد.
+No auctions have ended yet.|لم ينتهِ أي مزاد بعد.
+An automatic bid answered right away. You can bid again.|ردّت مزايدة تلقائية فورًا. يمكنك المزايدة مجددًا.
+View auction|شاهد المزاد
+Bid again|زايد مجددًا
+Quick bids|مزايدات سريعة
+Item on stage|القطعة على المسرح
+Bidding|المزايدة
+Sellers cannot bid on their own listing.|لا يمكن للبائع المزايدة على قطعته.
+Enter an amount with no more than two decimal places.|أدخل مبلغًا بمنزلتين عشريتين كحد أقصى.
+Enter an amount between 0.01 and 1,000,000 JOD.|أدخل مبلغًا بين 0.01 و1,000,000 دينار.
+Clothing|ملابس
+bidder|مزايد
+Pay in cash when the item arrives, or use the CliQ demo.|ادفع نقدًا عند استلام القطعة، أو استخدم كليك التجريبي.
+in cash when it’s delivered.|نقدًا عند التسليم.
+when it’s delivered.|عند التسليم.
+Overview|نظرة عامة
+Marketplace|السوق
+Management|الإدارة
+Administrator|مسؤول الموقع
+Workspace|العمل
+Account|الحساب
+My account|حسابي
+Open menu|افتح القائمة
+Close menu|إغلاق القائمة
+Courier menu|قائمة المندوب

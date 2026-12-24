@@ -21,6 +21,7 @@
     };
     function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + '</svg>'; }
 
+    var FILTERS = ['Pending', 'Order Confirmed', 'Preparing', 'Offer Pending', 'Unassigned', 'Courier Assigned', 'Pickup In Progress', 'Picked Up', 'Out for Delivery', 'Delivered', 'Completed', 'Cancelled'];
     var STEPS = ['Order Confirmed', 'Preparing', 'Courier Assigned', 'Picked Up', 'Out for Delivery', 'Delivered'];
     var STATUS = { 'Order Confirmed': [0, 'info'], 'Paid': [0, 'info'], 'Preparing': [1, 'warning'], 'Offer Pending': [1, 'warning'], 'Unassigned': [1, 'warning'], 'Courier Assigned': [2, 'gold'], 'Pickup In Progress': [2, 'gold'], 'Picked Up': [3, 'gold'], 'Out for Delivery': [4, 'gold'], 'On the way': [4, 'gold'], 'Delivered Awaiting Buyer': [5, 'success'], 'Delivered': [5, 'success'], 'Completed': [5, 'success'], 'Cancelled': [0, 'muted'], 'Pending': [0, 'muted'] };
     var BUY = [], SELL = [];
@@ -44,7 +45,7 @@
             if (status === 'Awaiting Payment') status = 'Pending';
             if (!STATUS[status]) status = 'Pending';
             var date = o.createdAt || o.date;
-            return { pickupScheduled: o.pickupScheduled === true, pickupNotificationId: o.pickupNotificationId, itemPrice: o.itemPrice == null ? null : Number(o.itemPrice), commission: o.commissionAmount == null ? null : Number(o.commissionAmount), id: String(o.id || o.orderId), number: String(o.orderNumber || o.id || o.orderId), t: o.listingTitle || o.title || 'Marketplace item', who: side === 'buying' ? o.sellerName || 'Seller' : o.buyerName || 'Nostalgia buyer', city: o.city || o.deliveryCity || '', price: Number(side === 'buying' ? (o.totalAmount != null ? o.totalAmount : o.price) : (o.sellerNetAmount != null ? o.sellerNetAmount : o.sellerPayout != null ? o.sellerPayout : o.totalAmount != null ? o.totalAmount : o.price)) || 0, rating: o.sellerRating == null ? null : Number(o.sellerRating), payoutStatus: o.payoutStatus || null, deliveryStatus: deliveryStatus, assignedCourierName: o.assignedCourierName || '', st: status, cancelable: side === 'buying' && o.buyerCanCancel === true, paymentStatus: o.paymentStatus || 'Pending', refundAmount: Number(o.refundAmount) || 0, refundStatus: o.refundStatus || 'None', buyerConfirmedDelivery: o.buyerConfirmedDelivery === true, hasReview: o.hasReview === true, date: date ? window.NostalgiaTime.date(date) : '', ph: '#e8d6c6', icon: 'bag', auction: Boolean(o.auctionId), image: o.imageUrl || '' };
+            return { pickupScheduled: o.pickupScheduled === true, pickupNotificationId: o.pickupNotificationId, itemPrice: o.itemPrice == null ? null : Number(o.itemPrice), commission: o.commissionAmount == null ? null : Number(o.commissionAmount), id: String(o.id || o.orderId), number: String(o.orderNumber || o.id || o.orderId), t: o.listingTitle || o.title || 'Marketplace item', who: side === 'buying' ? o.sellerName || 'Seller' : o.buyerName || 'Nostalgia buyer', city: o.city || o.deliveryCity || '', price: Number(side === 'buying' ? (o.totalAmount != null ? o.totalAmount : o.price) : (o.sellerNetAmount != null ? o.sellerNetAmount : o.sellerPayout != null ? o.sellerPayout : o.totalAmount != null ? o.totalAmount : o.price)) || 0, rating: o.sellerRating == null ? null : Number(o.sellerRating), payoutStatus: o.payoutStatus || null, deliveryStatus: deliveryStatus, assignedCourierName: o.assignedCourierName || '', st: status, payable: side === 'buying' && rawStatus === 'Awaiting Payment' && o.paymentMethod === 'JoPACC Demo', cancelable: side === 'buying' && o.buyerCanCancel === true, paymentStatus: o.paymentStatus || 'Pending', refundAmount: Number(o.refundAmount) || 0, refundStatus: o.refundStatus || 'None', buyerConfirmedDelivery: o.buyerConfirmedDelivery === true, hasReview: o.hasReview === true, date: date ? window.NostalgiaTime.date(date) : '', ph: '#e8d6c6', icon: 'bag', auction: Boolean(o.auctionId), image: o.imageUrl || '' };
         });
     }
     async function loadOrders(side) {
@@ -54,17 +55,18 @@
 
     function renderKpis() {
         var d = data(), buying = state.mode === 'buying';
-        var active = d.filter(function (o) { return o.st !== 'Delivered' && o.st !== 'Cancelled'; }).length;
-        var total = sum(d.map(function (o) { return o.price; }));
-        var done = d.filter(function (o) { return o.st === 'Delivered' && o.buyerConfirmedDelivery; }).length;
+        var active = d.filter(function (o) { return o.st !== 'Completed' && o.st !== 'Cancelled'; }).length;
+        var placed = d.filter(function (o) { return o.st !== 'Cancelled'; });
+        var total = sum(placed.map(function (o) { return o.price; }));
+        var done = d.filter(function (o) { return o.st === 'Delivered' || o.st === 'Completed'; }).length;
         var ratings = d.filter(function (o) { return Number.isFinite(o.rating); });
         var averageRating = ratings.length ? ratings.reduce(function (sum, o) { return sum + o.rating; }, 0) / ratings.length : null;
         var list = buying ? [
-            ['Active orders', active, 'truck', '', 'On their way to you'], ['Total spent', total, 'money', 'JOD ', 'Across ' + d.length + ' orders'],
-            ['Delivered', done, 'check', '', 'Items in your hands'], ['Orders placed', d.length, 'bag', '', 'From the server order history']
+            ['Active orders', active, 'truck', '', 'On their way to you'], ['Total spent', total, 'money', 'JOD ', 'Across ' + placed.length + ' orders'],
+            ['Delivered', done, 'check', '', 'Items in your hands'], ['Orders placed', d.length, 'bag', '', 'All your purchases']
         ] : [
-            ['To ship', d.filter(function (o) { return o.st === 'Order Confirmed' || o.st === 'Preparing'; }).length, 'box', '', 'Waiting for you'], ['Sales amount', total, 'money', 'JOD ', 'Server-reported order amounts'],
-            ['Items sold', d.length, 'bag', '', 'Orders for your listings'], ['Avg. rating', averageRating, 'check', '', ratings.length ? 'From completed orders' : 'No ratings returned', 1]
+            ['To ship', d.filter(function (o) { return o.st === 'Order Confirmed' || o.st === 'Preparing'; }).length, 'box', '', 'Waiting for you'], ['Sales amount', total, 'money', 'JOD ', 'From all your sales'],
+            ['Items sold', placed.length, 'bag', '', 'Orders for your listings'], ['Avg. rating', averageRating, 'check', '', ratings.length ? 'From completed orders' : 'No ratings yet', 1]
         ];
         $('kpi-grid').innerHTML = list.map(function (k, i) {
             return '<article class="kpi span-3" style="animation: dash-rise .7s var(--ease-out) both; animation-delay:' + i * 70 + 'ms"><div class="kpi-top"><span class="kpi-label">' + k[0] + '</span><span class="kpi-icon">' + svg(k[2]) + '</span></div><p class="kpi-value" data-k="' + i + '">0</p><div class="kpi-note">' + k[4] + '</div></article>';
@@ -74,8 +76,8 @@
 
     function renderChips() {
         var d = data(), counts = { all: d.length };
-        STEPS.concat(['Offer Pending', 'Unassigned', 'Cancelled']).forEach(function (s) { counts[s] = d.filter(function (o) { return o.st === s; }).length; });
-        $('status-chips').innerHTML = ['all'].concat(STEPS, ['Offer Pending', 'Unassigned', 'Cancelled']).map(function (s) {
+        FILTERS.forEach(function (s) { counts[s] = d.filter(function (o) { return o.st === s; }).length; });
+        $('status-chips').innerHTML = ['all'].concat(FILTERS).map(function (s) {
             return '<button class="chip" type="button" data-s="' + s + '" aria-pressed="' + (state.status === s) + '">' + (s === 'all' ? 'All' : s) + '<b>' + counts[s] + '</b></button>';
         }).join('');
     }
@@ -87,7 +89,7 @@
             var idx = (STATUS[o.st] || STATUS.Pending)[0];
             var steps = STEPS.map(function (s, n) { return '<div class="step ' + (o.st !== 'Cancelled' && (n < idx || o.st === 'Completed') ? 'is-done' : o.st !== 'Cancelled' && n === idx ? 'is-current' : '') + '" style="--n:' + n + '"><i></i><span>' + s + '</span></div>'; }).join('');
             var actions = buying
-                ? (o.st === 'Completed' ? '<span class="order-cancel-note">Order completed</span>' + (o.hasReview ? '<span class="order-cancel-note">Feedback submitted</span>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../feedback/feedback.html?order=' + encodeURIComponent(o.id) + '">Leave feedback</a>') : o.st === 'Delivered' ? '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a><button class="d-btn d-btn--sm" type="button" data-confirm-received="' + escapeHtml(o.id) + '">Confirm received</button>' : o.st === 'Cancelled' ? '<span class="order-cancel-note">This order was cancelled.</span>' + (o.refundStatus === 'Pending' && o.refundAmount > 0 ? '<span class="order-cancel-note">Refund of ' + fmt.money(o.refundAmount) + ' is pending; the 5% item commission is retained.</span>' : '') : '<a class="d-btn d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a>' + (o.cancelable ? '<button class="d-btn d-btn--ghost d-btn--sm" type="button" data-cancel="' + escapeHtml(o.id) + '">Cancel order</button>' : ''))
+                ? (o.st === 'Completed' ? '<span class="order-cancel-note">Order completed</span>' + (o.hasReview ? '<span class="order-cancel-note">Feedback submitted</span>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../feedback/feedback.html?order=' + encodeURIComponent(o.id) + '">Leave feedback</a>') : o.st === 'Delivered' ? '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a><button class="d-btn d-btn--sm" type="button" data-confirm-received="' + escapeHtml(o.id) + '">Confirm received</button>' : o.st === 'Cancelled' ? '<span class="order-cancel-note">This order was cancelled.</span>' + (o.refundStatus === 'Pending' && o.refundAmount > 0 ? '<span class="order-cancel-note">Refund of ' + fmt.money(o.refundAmount) + ' is pending; the 5% item commission is retained.</span>' : '') : '<a class="d-btn d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a>' + (o.payable ? '<button class="d-btn d-btn--sm" type="button" data-pay="' + escapeHtml(o.id) + '">Complete demo payment</button>' : '') + (o.cancelable ? '<button class="d-btn d-btn--ghost d-btn--sm" type="button" data-cancel="' + escapeHtml(o.id) + '">Cancel order</button>' : ''))
                 : (o.st === 'Order Confirmed' ? (o.pickupScheduled
                     ? '<button class="d-btn d-btn--sm" type="button" data-prepare="' + escapeHtml(o.id) + '">Start preparing</button>'
                     : '<a class="d-btn d-btn--sm" href="../notifications/notifications.html' + (o.pickupNotificationId ? '?pickup=' + encodeURIComponent(o.pickupNotificationId) : '') + '">Arrange pickup</a><button class="d-btn d-btn--ghost d-btn--sm" type="button" disabled title="Save pickup details first">Start preparing</button>') : (o.st === 'Preparing' || o.st === 'Offer Pending' || o.st === 'Unassigned' || o.st === 'Courier Assigned' || o.st === 'Pickup In Progress') ? (o.st === 'Preparing' ? '<span class="order-cancel-note">Preparing for Courier pickup</span>' : '<span class="order-cancel-note">' + escapeHtml(o.st === 'Offer Pending' ? 'Finding an available Courier' : o.st === 'Unassigned' ? 'Waiting for admin to assign a Courier' : o.st === 'Pickup In Progress' ? 'Courier arrived for pickup' : 'Courier assigned') + '</span>') + (o.assignedCourierName && (o.st === 'Courier Assigned' || o.st === 'Pickup In Progress') ? '<span class="order-cancel-note">' + escapeHtml(o.assignedCourierName) + '</span>' : '') + (o.st === 'Courier Assigned' || o.st === 'Pickup In Progress' ? '<button class="d-btn d-btn--ghost d-btn--sm" type="button" data-pickup-code="' + escapeHtml(o.id) + '">Show pickup code</button>' : '') + '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">View tracking</a>');
@@ -142,6 +144,16 @@
             } catch (error) { receivedButton.disabled = false; toast(error.message || 'Could not confirm receipt.'); }
             return;
         }
+        var payButton = e.target.closest('[data-pay]');
+        if (payButton) {
+            payButton.disabled = true;
+            try {
+                await window.NostalgiaAPI.request('/payments/orders/' + encodeURIComponent(payButton.dataset.pay) + '/simulate', { method: 'POST', body: {} });
+                toast('Demo payment complete. Your order is confirmed.');
+                await loadOrders('buying'); renderAll();
+            } catch (error) { payButton.disabled = false; toast(error.message || 'The demo payment could not be completed.'); }
+            return;
+        }
         var cancelButton = e.target.closest('[data-cancel]');
         if (cancelButton) {
             var orderId = cancelButton.dataset.cancel;
@@ -163,7 +175,12 @@
         var pickupCodeButton = e.target.closest('[data-pickup-code]');
         if (pickupCodeButton) {
             try {
-                var pickup = await window.NostalgiaAPI.orders.pickupCode(pickupCodeButton.dataset.pickupCode);
+                var pickup;
+                try { pickup = await window.NostalgiaAPI.orders.pickupCode(pickupCodeButton.dataset.pickupCode); }
+                catch (error) {
+                    if (!error.payload || !error.payload.canRenew) throw error;
+                    pickup = await window.NostalgiaAPI.orders.renewPickupCode(pickupCodeButton.dataset.pickupCode);
+                }
                 await window.NostalgiaDialogs.alert('Give this 6-digit code to the assigned Courier when they collect the item. The code expires on ' + window.NostalgiaTime.dateTime(pickup.expiresAt) + '.', { title: 'Your pickup verification code: ' + pickup.code, tone: 'info' });
             } catch (error) { await window.NostalgiaDialogs.alert(error.message || 'The pickup code is not available yet.', { title: 'Pickup code unavailable', tone: 'warning' }); }
             return;

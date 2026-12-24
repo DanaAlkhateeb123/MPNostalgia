@@ -7,14 +7,16 @@ namespace Nostalgia_MVC.Services;
 
 public sealed class EmailOtpService(IDataProtectionProvider protection)
 {
+    public const string Confirmation = "confirmation";
+    public const string PasswordReset = "password-reset";
     private readonly IDataProtector protector = protection.CreateProtector("Nostalgia.EmailConfirmation.Otp.v1");
 
-    public EmailJob Create(int userId)
+    public EmailJob Create(int userId, string kind = Confirmation)
     {
         var code = RandomNumberGenerator.GetInt32(0, 1_000_000).ToString("D6", System.Globalization.CultureInfo.InvariantCulture);
         return new EmailJob
         {
-            UserId = userId, Kind = "confirmation", ProtectedCode = protector.Protect(code),
+            UserId = userId, Kind = kind, ProtectedCode = protector.Protect(code),
             CodeExpiresAt = DateTime.UtcNow.AddMinutes(10)
         };
     }

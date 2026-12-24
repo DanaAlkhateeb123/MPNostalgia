@@ -203,7 +203,7 @@
                 var rows = '';
                 cfg.series.forEach(function (s, si) {
                     dots[si].setAttribute('cx', X(i)); dots[si].setAttribute('cy', Y(s.values[i])); dots[si].setAttribute('opacity', 1);
-                    rows += '<div class="nc-tip-row"><i style="background:' + (s.color || colors[si]) + '"></i><span>' + s.name + '</span><b>' + (cfg.tipFormat || f)(s.values[i]) + '</b></div>';
+                    rows += '<div class="nc-tip-row"><i style="background:' + (s.color || colors[si]) + '"></i><span>' + s.name + '</span><b>' + (s.tipFormat || cfg.tipFormat || f)(s.values[i]) + '</b></div>';
                 });
                 tip.show('<div class="nc-tip-title">' + (cfg.tipLabels ? cfg.tipLabels[i] : cfg.labels[i]) + '</div>' + rows,
                     ev.touches ? ev.touches[0].clientX : ev.clientX, ev.touches ? ev.touches[0].clientY : ev.clientY);

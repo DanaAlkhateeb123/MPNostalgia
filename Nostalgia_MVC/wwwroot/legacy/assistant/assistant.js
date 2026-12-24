@@ -6,7 +6,7 @@
 
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/legacy/assistant/assistant.css?v=7';
+    style.href = '/legacy/assistant/assistant.css?v=9';
     document.head.appendChild(style);
 
     const root = document.createElement('div');

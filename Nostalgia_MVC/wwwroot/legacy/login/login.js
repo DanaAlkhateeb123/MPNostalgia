@@ -19,10 +19,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var otpCode = document.getElementById('otp-code');
     var otpEmail = '';
     var mode = 'login';
-    var administratorEmail = 'danakhateeb2003@gmail.com';
 
-    function showFeedback(message) {
+    function showFeedback(message, good) {
         feedback.textContent = message || '';
+        feedback.classList.toggle('is-info', good === true);
         feedback.hidden = !message;
     }
 
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
         heading.textContent = 'Check your email';
         subtitle.textContent = 'Enter the 6-digit code sent to ' + email + '.';
         otpCode.value = '';
-        showFeedback(message || 'The code is valid for 10 minutes.');
+        showFeedback(message || 'The code is valid for 10 minutes.', true);
         otpCode.focus();
     }
 
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
             var result = await window.NostalgiaAPI.auth.verifyEmail(otpEmail, otpCode.value);
             closeOtp();
-            showFeedback(result.message);
+            showFeedback(result.message, true);
         } catch (error) { showFeedback(errorMessage(error)); }
         finally { button.disabled = false; }
     });
@@ -62,9 +62,78 @@ document.addEventListener('DOMContentLoaded', function () {
         this.disabled = true;
         try {
             var result = await window.NostalgiaAPI.auth.resendConfirmation(otpEmail);
-            showFeedback(result.message + ' Please allow 2 minutes between requests.');
+            showFeedback(result.message + ' Please allow 2 minutes between requests.', true);
         } catch (error) { showFeedback(errorMessage(error)); }
         finally { this.disabled = false; }
+    });
+
+    var resetForm = document.getElementById('reset-form');
+    var resetEmail = document.getElementById('reset-email');
+    var resetFields = document.getElementById('reset-code-fields');
+    var resetCode = document.getElementById('reset-code');
+    var resetPassword = document.getElementById('reset-password');
+    var resetConfirm = document.getElementById('reset-confirm');
+    var resetSubmit = document.getElementById('reset-submit');
+    var resetResend = document.getElementById('reset-resend');
+    var resetCodeSent = false;
+
+    function setResetStep(codeSent) {
+        resetCodeSent = codeSent;
+        resetFields.hidden = !codeSent;
+        resetResend.hidden = !codeSent;
+        resetEmail.readOnly = codeSent;
+        [resetCode, resetPassword, resetConfirm].forEach(function (input) { input.disabled = !codeSent; input.value = ''; });
+        resetSubmit.textContent = codeSent ? 'Change password' : 'Send reset code';
+        subtitle.textContent = codeSent ? 'Enter the code from your email and choose a new password.' : 'Enter your email and we will send you a 6-digit code.';
+    }
+
+    function closeReset() {
+        resetForm.hidden = true;
+        form.hidden = false;
+        document.body.classList.remove('is-resetting');
+        setMode('login');
+    }
+
+    document.getElementById('forgot-password').addEventListener('click', function () {
+        showFeedback('');
+        form.hidden = true;
+        resetForm.hidden = false;
+        document.body.classList.add('is-resetting');
+        document.getElementById('resend-confirmation').hidden = true;
+        heading.textContent = 'Reset your password';
+        resetEmail.value = document.getElementById('email').value.trim();
+        setResetStep(false);
+        resetEmail.focus();
+    });
+    document.getElementById('reset-back').addEventListener('click', closeReset);
+    resetForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!resetForm.reportValidity()) return;
+        if (resetCodeSent && resetPassword.value !== resetConfirm.value) { showFeedback('Passwords do not match.'); resetConfirm.focus(); return; }
+        resetSubmit.disabled = true;
+        try {
+            var result;
+            if (!resetCodeSent) {
+                result = await window.NostalgiaAPI.auth.forgotPassword(resetEmail.value.trim());
+                setResetStep(true);
+                resetCode.focus();
+            } else {
+                result = await window.NostalgiaAPI.auth.resetPassword({ email: resetEmail.value.trim(), code: resetCode.value, newPassword: resetPassword.value });
+                document.getElementById('email').value = resetEmail.value.trim();
+                password.value = '';
+                closeReset();
+            }
+            showFeedback(result.message, true);
+        } catch (error) { showFeedback(errorMessage(error)); }
+        finally { resetSubmit.disabled = false; }
+    });
+    resetResend.addEventListener('click', async function () {
+        resetResend.disabled = true;
+        try {
+            await window.NostalgiaAPI.auth.forgotPassword(resetEmail.value.trim());
+            showFeedback('If this address has an account, a reset code will be sent shortly. Please allow 2 minutes between requests.', true);
+        } catch (error) { showFeedback(errorMessage(error)); }
+        finally { resetResend.disabled = false; }
     });
 
     function validateConfirmation() {
@@ -78,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
         mode = nextMode === 'register' ? 'register' : 'login';
         showFeedback('');
         var registering = mode === 'register';
-        document.getElementById('resend-confirmation').hidden = registering;
+        document.getElementById('resend-confirmation').hidden = true;
         switches.forEach(function (button) {
             button.dataset.mode = registering ? 'login' : 'register';
             button.textContent = registering ? 'Sign in' : (button.classList.contains('auth-text-switch') ? 'Create now' : 'Register');
@@ -107,11 +176,13 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('confirm-eye-use').setAttribute('href', '../assets/icons/icons.svg#eye');
         }
         validateConfirmation();
+        document.getElementById('password-hint').hidden = !registering;
+        password.minLength = registering ? 10 : 0;
         password.autocomplete = registering ? 'new-password' : 'current-password';
         password.placeholder = registering ? 'Create a password' : 'Enter your password';
         forgotLinks.hidden = registering;
         submit.textContent = registering ? 'Register' : 'Sign in';
-        document.getElementById('auth-terms').innerHTML = (registering ? 'By creating an account' : 'By signing in') + ', you agree to Nostalgia\'s <a href="https://www.etsy.com/legal/terms-of-use?ref=reg" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://www.etsy.com/legal/privacy?ref=reg" target="_blank" rel="noopener">Privacy Policy</a>.';
+        document.getElementById('auth-terms').innerHTML = (registering ? 'By creating an account' : 'By signing in') + ', you agree to Nostalgia\'s <a href="../terms/terms.html">Terms of Use</a> and <a href="../privacy/privacy.html">Privacy Policy</a>.';
     }
 
     function errorMessage(error) {
@@ -129,13 +200,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     switches.forEach(function (button) {
         button.addEventListener('click', function () {
+            otpForm.hidden = true;
+            resetForm.hidden = true;
+            form.hidden = false;
+            document.body.classList.remove('is-resetting');
             setMode(button.dataset.mode);
             (mode === 'register' ? firstName : document.getElementById('email')).focus({ preventScroll: true });
         });
     });
-    document.querySelectorAll('[data-provider]').forEach(function (button) {
-        button.addEventListener('click', function () { showFeedback('Please continue using your email and password.'); });
-    });
+    // Google appears only when the server has its keys.
+    fetch('/api/auth/providers', { cache: 'no-store' }).then(function (response) { return response.json(); }).then(function (providers) {
+        var next = new URLSearchParams(window.location.search).get('returnUrl');
+        document.getElementById('google-button').href = '/api/auth/google' + (next ? '?returnUrl=' + encodeURIComponent(next) : '');
+        document.getElementById('auth-google').hidden = !providers.google;
+    }).catch(function () {});
     document.getElementById('toggle-password').addEventListener('click', function () {
         var show = password.type === 'password';
         password.type = show ? 'text' : 'password';
@@ -151,6 +229,9 @@ document.addEventListener('DOMContentLoaded', function () {
     confirmPassword.addEventListener('input', validateConfirmation);
     password.addEventListener('input', validateConfirmation);
     setMode(new URLSearchParams(window.location.search).get('mode'));
+    var googleResult = new URLSearchParams(window.location.search).get('google');
+    if (googleResult) showFeedback(googleResult === 'inactive' ? 'This account is suspended or inactive. Contact Nostalgia support.'
+        : googleResult === 'unavailable' ? 'Google sign-in is not available right now. Please use your email and password.' : 'Google sign-in was not completed. Please try again or use your email and password.');
     var resend = document.getElementById('resend-confirmation');
     var confirmation = new URLSearchParams(window.location.search).get('confirmation');
     if (confirmation) {
@@ -178,10 +259,6 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!firstName.value.trim() || !lastName.value.trim()) {
                 showFeedback('Enter your first and last name.');
                 (!firstName.value.trim() ? firstName : lastName).focus();
-                return;
-            }
-            if (email.toLowerCase() === administratorEmail) {
-                showFeedback('This email is reserved for the marketplace administrator. Sign in instead.');
                 return;
             }
             validateConfirmation();
@@ -230,3 +307,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+/* Terms and privacy open in a window instead of leaving the page */
+(function () { var script = document.createElement('script'); script.src = '/legacy/shared/legal-dialog.js'; document.head.append(script); }());

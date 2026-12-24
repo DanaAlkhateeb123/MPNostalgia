@@ -35,3 +35,6 @@
         console.error("Could not load the site footer.", error);
     }
 })();
+
+/* Terms and privacy open in a window instead of leaving the page */
+(function () { var script = document.createElement('script'); script.src = '/legacy/shared/legal-dialog.js'; document.head.append(script); }());

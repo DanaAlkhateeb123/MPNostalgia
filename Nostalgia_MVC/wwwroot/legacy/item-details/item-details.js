@@ -28,7 +28,8 @@ document.addEventListener('DOMContentLoaded', async function () {
                 rating: remote.sellerRating != null ? String(remote.sellerRating) + '/5' : '—', reviewCount: Number(remote.sellerRatingCount) || 0, image: remote.imageUrl || remote.image || '',
                 avatarUrl: remote.sellerAvatarUrl || remote.seller && remote.seller.avatarUrl || '', verified: !!(remote.sellerVerified || remote.seller && remote.seller.isVerified),
                 memberSince: remote.sellerMemberSince || '',
-                description: remote.description || '', listingType: remote.listingType || 'Fixed Price', auctionId: remote.auctionId || ''
+                description: remote.description || '', listingType: remote.listingType || 'Fixed Price', auctionId: remote.auctionId || '',
+                isOwner: Boolean(remote.isOwner), isOrdered: Boolean(remote.isOrdered)
             };
         } else throw new Error('This listing is no longer available.');
     } catch (error) {
@@ -55,7 +56,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById('detail-material').textContent = antique.material;
         document.getElementById('detail-material').classList.remove('detail-unprovided');
         document.getElementById('detail-location').textContent = antique.location;
-        document.getElementById('detail-listing-type').textContent = antique.listingType;
+        document.getElementById('detail-listing-type').textContent = /^fixed$/i.test(antique.listingType) ? 'Fixed Price' : /^auction$/i.test(antique.listingType) ? 'Auction' : antique.listingType;
         document.querySelector('.detail-rating').setAttribute('aria-label', antique.rating === '—' ? 'Seller rating unavailable' : antique.rating + ' out of 5 stars');
         document.querySelector('.rating-value').textContent = antique.rating;
         document.getElementById('seller-profile-trigger').textContent = antique.seller;
@@ -64,7 +65,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         var purchaseButton = document.querySelector('.item-buy');
         if (/auction|offer/i.test(antique.listingType)) {
             purchaseButton.textContent = 'View Auction';
-            purchaseButton.href = '../auctions/auctions.html' + (antique.auctionId ? '?auction=' + encodeURIComponent(antique.auctionId) : '');
+            purchaseButton.href = antique.auctionId ? '../auction-room/auction-room.html?auction=' + encodeURIComponent(antique.auctionId) : '../auctions/auctions.html';
         } else {
             var couponPanel = document.querySelector('.coupon-panel');
             var couponId = requestedItem;
@@ -79,6 +80,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             }
             purchaseButton.textContent = 'Purchase Now';
             purchaseButton.href = '../checkout-order-summary/checkout-order-summary.html?item=' + encodeURIComponent(requestedItem);
+            if (antique.isOwner || antique.isOrdered) {
+                purchaseButton.textContent = antique.isOwner ? 'This is your listing' : 'Already ordered';
+                purchaseButton.removeAttribute('href');
+                purchaseButton.setAttribute('aria-disabled', 'true');
+                couponPanel.hidden = true;
+            }
         }
     }
 

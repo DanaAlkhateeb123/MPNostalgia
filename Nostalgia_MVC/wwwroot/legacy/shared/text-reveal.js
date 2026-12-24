@@ -5,6 +5,10 @@
     if (motionPreference.matches || document.documentElement.classList.contains('reduce-motion') ||
         !('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
+    // Translation works on whole sentences, so Arabic text must not be split into words.
+    if (window.NostalgiaLanguage && window.NostalgiaLanguage.get() === 'ar') return;
+
+    var splitTexts = [];
     var revealTargets = document.querySelectorAll('main p:not(.eyebrow), main [data-text-reveal]');
     var animationsByTarget = new Map();
     revealTargets.forEach(function (target) {
@@ -41,6 +45,7 @@
                         animations.push(animation);
                         wordIndex += 1;
                     });
+                    splitTexts.push({ original: node, parts: Array.from(fragment.childNodes) });
                     node.replaceWith(fragment);
                     return;
                 }
@@ -62,5 +67,13 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
     revealTargets.forEach(function (target) {
         if (animationsByTarget.has(target)) observer.observe(target);
+    });
+    window.addEventListener('nostalgia-language-changed', function () {
+        observer.disconnect();
+        splitTexts.splice(0).forEach(function (entry) {
+            entry.parts[0].before(entry.original);
+            entry.parts.forEach(function (part) { part.remove(); });
+        });
+        revealTargets.forEach(function (target) { if (target.dataset.textRevealReady === 'true') target.removeAttribute('aria-label'); });
     });
 })();

@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="settings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js"></script>
+    <script src="/legacy/shared/localization.js?v=20261224-2"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -24,8 +24,8 @@
                 <div class="panel-head"><div><h3 id="password-title">Change password</h3><p>Use your current password to set a new one.</p></div></div>
                 <form id="password-form" class="settings-form settings-password-form">
                     <label>Current password<span class="settings-password-wrap"><input name="currentPassword" type="password" autocomplete="current-password" required><button class="settings-password-toggle" type="button" aria-label="Show current password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
-                    <label>New password<span class="settings-password-wrap"><input name="newPassword" type="password" autocomplete="new-password" minlength="8" required><button class="settings-password-toggle" type="button" aria-label="Show new password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small>Use at least 8 characters.</small></label>
-                    <label>Confirm new password<span class="settings-password-wrap"><input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required><button class="settings-password-toggle" type="button" aria-label="Show confirmation password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+                    <label>New password<span class="settings-password-wrap"><input name="newPassword" type="password" autocomplete="new-password" minlength="10" required><button class="settings-password-toggle" type="button" aria-label="Show new password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small>Use at least 10 characters, with uppercase and lowercase letters and a number.</small></label>
+                    <label>Confirm new password<span class="settings-password-wrap"><input name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required><button class="settings-password-toggle" type="button" aria-label="Show confirmation password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
                     <p class="settings-feedback" id="password-feedback" role="status" aria-live="polite"></p>
                     <button class="d-btn settings-password-submit" type="submit">Update password</button>
                 </form>
@@ -44,6 +44,6 @@
             <section class="panel settings-card settings-shortcuts"><div class="panel-head"><div><h3>Account details</h3><p>Manage your profile and selling activity.</p></div></div><div class="settings-links"><a href="../profile/profile.html">Edit profile <span>›</span></a><a href="../user-listings/user-listings.html">My listings <span>›</span></a><a href="../user-orders/user-orders.html">My orders <span>›</span></a></div></section>
         </div>
     </main>
-    <script src="../shared/auth.js"></script><script src="../shared/api.js"></script><script src="../navbar/navbar.js?v=18"></script><script src="settings.js"></script><script src="../footer/footer.js?v=20261205-1" defer></script>
+    <script src="../shared/auth.js"></script><script src="../shared/api.js?v=20261224-2"></script><script src="../navbar/navbar.js?v=19"></script><script src="settings.js?v=20261224-2"></script><script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>
 </html>

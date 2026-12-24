@@ -70,7 +70,7 @@
                 root.classList.add('is-open');
                 panel.setAttribute('aria-hidden', 'false');
             });
-            document.body.classList.add('account-sidebar-open');
+            document.body.classList.add('side-open');
             trigger.setAttribute('aria-expanded', 'true');
             panel.querySelector('a')?.focus({ preventScroll: true });
         }
@@ -78,7 +78,7 @@
         function closeSidebar() {
             root.classList.remove('is-open');
             panel.setAttribute('aria-hidden', 'true');
-            document.body.classList.remove('account-sidebar-open');
+            document.body.classList.remove('side-open');
             trigger.setAttribute('aria-expanded', 'false');
             window.setTimeout(function () {
                 if (!root.classList.contains('is-open')) {
@@ -89,6 +89,7 @@
         }
 
         function setPinned(pinned, persist) {
+            pinned = pinned && window.matchMedia('(min-width: 901px)').matches;
             if (persist !== false) {
                 try {
                     if (pinned) window.sessionStorage.setItem('nostalgia.sidebarPinned', 'account');
@@ -105,13 +106,13 @@
                 root.classList.add('is-open', 'is-pinned');
                 panel.setAttribute('aria-hidden', 'false');
                 panel.setAttribute('aria-modal', 'false');
-                document.body.classList.remove('account-sidebar-open');
-                document.body.classList.add('account-sidebar-pinned');
+                document.body.classList.remove('side-open');
+                document.body.classList.add('side-pinned');
                 trigger.setAttribute('aria-expanded', 'true');
             } else {
                 panel.setAttribute('aria-modal', 'true');
                 root.classList.remove('is-pinned');
-                document.body.classList.remove('account-sidebar-pinned');
+                document.body.classList.remove('side-pinned');
                 closeSidebar();
             }
         }
@@ -152,13 +153,14 @@
                 link.setAttribute('aria-current', 'page');
             }
         });
-        var profileLink = document.querySelector('.account-sidebar-identity');
+        var profileLink = document.querySelector('.side-user');
         if (profileLink) {
             profileLink.dataset.sidebarPage = 'profile';
             profileLink.addEventListener('click', function () { setPinned(true); });
         }
         window.addEventListener('nostalgia-auth-updated', renderUser);
         window.addEventListener('nostalgia-auth-changed', renderUser);
+        window.matchMedia('(min-width: 901px)').addEventListener('change', function (screen) { if (!screen.matches && root.classList.contains('is-pinned')) setPinned(false); });
         renderUser();
         try {
             if (canPinOnThisPage && window.sessionStorage.getItem('nostalgia.sidebarPinned') === 'account' && !trigger.hidden) setPinned(true, false);

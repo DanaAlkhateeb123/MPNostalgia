@@ -6,13 +6,15 @@ namespace Nostalgia_MVC.Data;
 
 public static class AdminBootstrapper
 {
-    public const string AdminEmail = "danakhateeb2003@gmail.com";
+    // Set with: dotnet user-secrets set "Administrator:Email" "<email>"
+    public static string? AdminEmail { get; private set; }
     public const string AdminRole = "ADMIN";
     public const string UserRole = "USER";
     public const string CourierRole = "COURIER";
 
     public static async Task SeedAsync(IServiceProvider services, IConfiguration configuration, IHostEnvironment environment)
     {
+        AdminEmail = configuration["Administrator:Email"]?.Trim() is { Length: > 0 } email ? email : null;
         using var scope = services.CreateScope();
         var users = scope.ServiceProvider.GetRequiredService<UserManager<NostalgiaUser>>();
         var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<int>>>();
@@ -21,12 +23,15 @@ public static class AdminBootstrapper
         await EnsureRoleAsync(roles, AdminRole);
         await EnsureRoleAsync(roles, CourierRole);
 
-        var administrator = await users.FindByEmailAsync(AdminEmail);
+        var administrator = AdminEmail is null ? null : await users.FindByEmailAsync(AdminEmail);
 
         foreach (var account in await users.Users.ToListAsync())
         {
             var assignedRoles = await users.GetRolesAsync(account);
-            var isAdministrator = administrator is not null && account.Id == administrator.Id;
+            // Without a configured email the current administrators stay as they are.
+            var isAdministrator = AdminEmail is null
+                ? assignedRoles.Contains(AdminRole, StringComparer.OrdinalIgnoreCase)
+                : administrator is not null && account.Id == administrator.Id;
             var isCourier = !isAdministrator && assignedRoles.Contains(CourierRole, StringComparer.OrdinalIgnoreCase);
             var expectedRole = isAdministrator ? AdminRole : isCourier ? CourierRole : UserRole;
 

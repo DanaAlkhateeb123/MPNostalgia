@@ -12,7 +12,7 @@ The application is an ASP.NET Core MVC site using EF Core Code First, SQL Server
 
 - `Controllers/`: API endpoints and page routing.
 - `Models/Entities.cs`: marketplace and Identity domain entities.
-- `Data/ApplicationDbContext.cs` and `Data/Migrations/`: database mappings and schema history.
+- `Data/ApplicationDbContext.cs` and `Migrations/`: database mappings and schema history.
 - `Services/`: auction closing, delivery offers, pickup codes, email OTP, Jordan time, and assistant context/chat.
 - `Views/Pages/`: Razor page shells/routes.
 - `wwwroot/legacy/`: main HTML/CSS/JS page experiences and shared components.
@@ -91,4 +91,4 @@ One display difference was observed: the admin orders list presents a completed 
 
 ## Access note
 
-A GitHub link shows the version available on GitHub. Claude Code can inspect and edit a local repository when started in that project folder; Claude's GitHub integration can read connected repository contents. Confirm the repo has the latest changes before relying on the GitHub copy. The local workspace currently has uncommitted changes in controllers, pages, frontend assets, and documentation, so those edits may not be present at the GitHub link yet.
+A GitHub link shows the version available on GitHub. Claude Code can inspect and edit a local repository when started in that project folder; Claude's GitHub integration can read connected repository contents. Confirm the repo has the latest changes before relying on the GitHub copy. Run `git status` to see whether local edits are still missing from GitHub.

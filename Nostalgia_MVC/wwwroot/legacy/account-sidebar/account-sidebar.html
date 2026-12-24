@@ -1,41 +1,26 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <title>Nostalgia account menu</title>
-</head>
-<body>
-<div class="account-drawer-root" id="account-drawer-root" hidden>
-    <button class="account-sidebar-backdrop" id="account-sidebar-backdrop" type="button" aria-label="Close account menu"></button>
-    <aside class="account-sidebar" id="account-sidebar" role="dialog" aria-modal="true" aria-label="Your account" aria-hidden="true">
-        <button class="account-sidebar-close" id="account-sidebar-close" type="button" aria-label="Close account menu">×</button>
-        <button class="sidebar-pin-toggle" id="account-sidebar-pin" type="button" aria-label="Pin sidebar" title="Pin sidebar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-3 3-2-2 3-3-2-2 5-1 4-4z"/><path d="m5 19-2 2"/></svg></button>
-        <a class="account-sidebar-brand nav-brand" href="../home/home.html" aria-label="Nostalgia — Old Finds. New Stories">
+<div class="side-root" id="account-drawer-root" hidden>
+    <button class="side-backdrop" id="account-sidebar-backdrop" type="button" aria-label="Close account menu"></button>
+    <aside class="side-panel" id="account-sidebar" role="dialog" aria-modal="true" aria-label="Your account" aria-hidden="true">
+        <button class="side-tool side-close" id="account-sidebar-close" type="button" aria-label="Close account menu">&times;</button>
+        <button class="side-tool side-pin" id="account-sidebar-pin" type="button" aria-label="Pin sidebar" title="Pin sidebar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-3 3-2-2 3-3-2-2 5-1 4-4z"/><path d="m5 19-2 2"/></svg></button>
+        <a class="side-brand" href="../home/home.html" aria-label="Nostalgia — Old Finds. New Stories">
             <span class="brand-name"><span class="brand-initial">N</span><span>ostalgia</span></span>
             <span class="brand-tagline">Old Finds. New Stories</span>
         </a>
-        <div class="account-sidebar-heading"><span>My account</span></div>
-        <nav class="account-sidebar-nav" aria-label="Account navigation">
-            <a href="../user-listings/user-listings.html" data-sidebar-page="user-listings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9"/></svg><span class="account-sidebar-label">My Listings</span></a>
-            <a href="../profile/profile.html" data-sidebar-page="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span class="account-sidebar-label">My Profile</span></a>
-            <a href="../user-orders/user-orders.html" data-sidebar-page="user-orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M8 5.2l8 4.5"/></svg><span class="account-sidebar-label">My Orders</span></a>
-            <a href="../saved-favorites/saved-favorites.html" data-sidebar-page="saved-favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg><span class="account-sidebar-label">Favorites</span></a>
-            <a href="../settings/settings.html" data-sidebar-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.62.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7.1 7.1 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L3.25 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.7 7.7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58Z"/><circle cx="12" cy="12" r="3.2"/></svg><span class="account-sidebar-label">Settings</span></a>
+        <a class="side-user" href="../profile/profile.html">
+            <span class="side-avatar"><img id="sidebar-avatar-image" alt="" hidden><span id="sidebar-avatar-initials">N</span></span>
+            <span class="side-user-copy"><strong id="sidebar-user-name">Nostalgia</strong><small>Nostalgia member</small></span>
+        </a>
+        <nav class="side-nav" aria-label="Account navigation">
+            <p class="side-heading">My account</p>
+            <a class="side-link" href="../user-listings/user-listings.html" data-sidebar-page="user-listings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9"/></svg><span>My Listings</span></a>
+            <a class="side-link" href="../profile/profile.html" data-sidebar-page="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>My Profile</span></a>
+            <a class="side-link" href="../user-orders/user-orders.html" data-sidebar-page="user-orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M8 5.2l8 4.5"/></svg><span>My Orders</span></a>
+            <a class="side-link" href="../saved-favorites/saved-favorites.html" data-sidebar-page="saved-favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/></svg><span>Favorites</span></a>
+            <a class="side-link" href="../settings/settings.html" data-sidebar-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.62.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7.1 7.1 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L3.25 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.7 7.7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58Z"/><circle cx="12" cy="12" r="3.2"/></svg><span>Settings</span></a>
         </nav>
-        <div class="account-sidebar-bottom">
-            <a class="account-sidebar-identity" href="../profile/profile.html">
-                <span class="account-sidebar-avatar">
-                    <img class="account-avatar-image" id="sidebar-avatar-image" alt="" hidden>
-                    <span class="account-avatar-initials" id="sidebar-avatar-initials">D</span>
-                </span>
-                <span class="account-sidebar-user-copy"><strong id="sidebar-user-name">Dana</strong></span>
-            </a>
-            <button class="account-logout" id="account-logout" type="button">
-                <span>Log out</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
-            </button>
+        <div class="side-foot">
+            <button class="side-link side-logout" id="account-logout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Log out</span></button>
         </div>
     </aside>
 </div>
-</body>
-</html>

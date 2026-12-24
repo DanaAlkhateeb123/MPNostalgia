@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="auctions.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js"></script>
+    <script src="/legacy/shared/localization.js?v=20261224-2"></script>
 </head>
 <body class="auction-page" data-scroll-progress>
     <div id="site-header"></div>
@@ -39,6 +39,7 @@
         </section>
 
         <div class="auction-main-content">
+            <section class="auction-spotlight" id="auction-spotlight" aria-label="On stage now" hidden></section>
             <nav class="auction-filter-bar" aria-label="Filter auction sections" data-reveal="up">
                 <button type="button" class="auction-filter is-active" data-auction-filter="all" aria-pressed="true">All auctions</button>
                 <button type="button" class="auction-filter" data-auction-filter="live" aria-pressed="false">Live now</button>
@@ -49,30 +50,34 @@
 
             <section class="auction-section" id="auction-live" aria-labelledby="auction-live-title" data-auction-section="live">
                 <header class="auction-section-header" data-reveal="up">
-                    <div><p class="auction-eyebrow">Open for bids</p><h2 id="auction-live-title">Live Auctions <span class="auction-count-badge">4 active auctions</span></h2></div>
+                    <div><p class="auction-eyebrow">Open for bids</p><h2 id="auction-live-title">Live Auctions <span class="auction-count-badge"></span></h2></div>
                 </header>
                 <div class="auction-live-grid" id="auction-live-grid"></div>
+                <div class="auction-empty" data-auction-empty="live" hidden><strong>The stage is quiet for now.</strong><p>New auctions open often. Have something worth competing for?</p><a class="auction-button auction-button-secondary" href="../selling/selling.html">Put it up for auction</a></div>
             </section>
 
             <section class="auction-section auction-section-tinted" id="auction-ending" aria-labelledby="auction-ending-title" data-auction-section="ending">
                 <header class="auction-section-header" data-reveal="up">
-                    <div><p class="auction-eyebrow">The final stretch</p><h2 id="auction-ending-title">Ending Soon <span class="auction-count-badge">Auctions ending within 24 hours</span></h2></div>
+                    <div><p class="auction-eyebrow">The final stretch</p><h2 id="auction-ending-title">Ending Soon <span class="auction-count-badge"></span></h2></div>
                 </header>
                 <div class="auction-compact-list" id="auction-ending-list"></div>
+                <div class="auction-empty" data-auction-empty="ending" hidden><strong>Nothing ends in the next 24 hours.</strong></div>
             </section>
 
             <section class="auction-section" id="auction-upcoming" aria-labelledby="auction-upcoming-title" data-auction-section="upcoming">
                 <header class="auction-section-header" data-reveal="up">
-                    <div><p class="auction-eyebrow">Coming to the rostrum</p><h2 id="auction-upcoming-title">Upcoming Auctions <span class="auction-count-badge">5 upcoming auctions</span></h2></div>
+                    <div><p class="auction-eyebrow">Coming to the rostrum</p><h2 id="auction-upcoming-title">Upcoming Auctions <span class="auction-count-badge"></span></h2></div>
                 </header>
                 <div class="auction-upcoming-grid" id="auction-upcoming-grid"></div>
+                <div class="auction-empty" data-auction-empty="upcoming" hidden><strong>No auctions are scheduled yet.</strong></div>
             </section>
 
             <section class="auction-section auction-section-completed" id="auction-completed" aria-labelledby="auction-completed-title" data-auction-section="completed">
                 <header class="auction-section-header" data-reveal="up">
-                    <div><p class="auction-eyebrow">A look back</p><h2 id="auction-completed-title">Completed Auctions <span class="auction-count-badge">10 recently completed</span></h2></div>
+                    <div><p class="auction-eyebrow">A look back</p><h2 id="auction-completed-title">Completed Auctions <span class="auction-count-badge"></span></h2></div>
                 </header>
                 <div class="auction-completed-grid" id="auction-completed-grid"></div>
+                <div class="auction-empty" data-auction-empty="completed" hidden><strong>No auctions have ended yet.</strong></div>
             </section>
 
             <section class="auction-how" aria-labelledby="auction-how-title" data-reveal="soft">
@@ -94,6 +99,7 @@
             <h2 id="auction-dialog-title">Place your bid</h2>
             <p class="auction-dialog-item" id="auction-dialog-item"></p>
             <div class="auction-dialog-prices"><div><span>Current bid</span><strong id="auction-dialog-current">&mdash;</strong></div><div><span>Minimum next bid</span><strong id="auction-dialog-minimum">&mdash;</strong></div></div>
+            <div class="auction-quick" id="auction-quick" role="group" aria-label="Quick bids"></div>
             <label class="auction-bid-label" for="auction-bid-amount">Enter your bid <span>(JD)</span></label>
             <div class="auction-bid-input-wrap"><input id="auction-bid-amount" name="bid" type="number" inputmode="decimal" step="1" required placeholder="195" autocomplete="off"><span>JD</span></div>
             <p class="auction-bid-hint">Your bid must be higher than the current minimum bid.</p>
@@ -102,26 +108,9 @@
             <div class="auction-dialog-actions"><button class="auction-button auction-button-primary" type="submit" id="auction-submit-bid">Place Bid</button><button class="auction-button auction-button-secondary" type="button" data-close-bid id="auction-cancel-bid">Cancel</button></div>
         </form>
     </dialog>
-    <dialog class="auction-bid-dialog auction-details-dialog" id="auction-details-dialog" aria-labelledby="auction-details-title">
-        <div class="auction-bid-form">
-            <button class="auction-dialog-close" type="button" data-close-details aria-label="Close details">&times;</button>
-            <div class="auction-details-layout">
-                <div class="auction-details-gallery" data-details-gallery></div>
-                <div class="auction-details-content">
-                    <p class="auction-eyebrow"><span class="auction-eyebrow-line"></span> Auction details</p>
-                    <h2 id="auction-details-title" data-details-title></h2>
-                    <p class="auction-dialog-item" data-details-meta></p>
-                    <p class="auction-details-copy" data-details-copy></p>
-                    <h3 class="auction-details-section-title">Auction information</h3>
-                    <dl class="auction-details-list"><div class="auction-detail-price"><dt>Starting bid</dt><dd data-details-starting></dd></div><div class="auction-detail-price auction-detail-current"><dt>Current bid</dt><dd data-details-current></dd></div><div><dt>Seller</dt><dd data-details-seller></dd></div><div><dt>Condition</dt><dd data-details-condition></dd></div><div><dt>Material / Composition</dt><dd data-details-material></dd></div><div><dt>Item location</dt><dd data-details-location></dd></div><div><dt>Starts</dt><dd data-details-start></dd></div><div><dt>Ends</dt><dd data-details-end></dd></div><div><dt>Participants</dt><dd data-details-participants></dd></div><div><dt>Total bids</dt><dd data-details-bids></dd></div></dl>
-                </div>
-            </div>
-            <div class="auction-dialog-actions"><button class="auction-button auction-button-primary" type="button" data-details-bid>Place a Bid</button><button class="auction-button auction-button-secondary" type="button" data-close-details>Close</button></div>
-        </div>
-    </dialog>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/api.js"></script>
-    <script src="../navbar/navbar.js?v=18"></script>
+    <script src="../shared/api.js?v=20261224-2"></script>
+    <script src="../navbar/navbar.js?v=19"></script>
     <script src="auctions.js?v=20261221-1" defer></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>

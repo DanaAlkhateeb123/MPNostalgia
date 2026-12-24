@@ -21,3 +21,6 @@
 # Tool and package caches
 **/node_modules/
 *.log
+
+# Office lock files
+~$*

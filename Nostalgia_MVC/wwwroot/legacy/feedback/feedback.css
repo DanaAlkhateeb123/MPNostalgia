@@ -12,7 +12,7 @@
 .feedback-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start; width: 100%; }
 
 .feedback-intro { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; padding-top: 8px; }
-.feedback-intro .eyebrow { margin-bottom: 20px; color: var(--color-accent-dark); }
+.feedback-intro .eyebrow { margin-bottom: 20px; color: var(--color-accent-text); }
 
 :root body .feedback-intro h1 {
     margin: 0 0 22px;
@@ -84,7 +84,7 @@
 .seller-rating-set { min-width: 0; margin: 0; padding: 0; border: 0; }
 .seller-rating-set legend { padding: 0; font-size: 1.125rem; }
 .seller-star-rating { display: flex; align-items: center; gap: 7px; margin-top: 16px; }
-.seller-star { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-white); color: #b9afa4; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease; }
+.seller-star { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-white); color: #726b65; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease; }
 .seller-star:hover, .seller-star.is-filled { border-color: color-mix(in srgb, var(--color-accent) 72%, var(--color-white)); background: #fbf7ef; color: var(--color-accent); }
 .seller-star:hover { transform: translateY(-2px); }
 .seller-star.is-filled { color: #b28d45; }

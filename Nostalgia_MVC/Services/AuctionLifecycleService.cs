@@ -5,13 +5,12 @@ using Nostalgia_MVC.Models;
 
 namespace Nostalgia_MVC.Services;
 
-public sealed class AuctionLifecycleService(ApplicationDbContext db)
+public sealed class AuctionLifecycleService(ApplicationDbContext db, IConfiguration config, AuctionLiveFeed feed)
 {
-    public const decimal MinimumIncrement = 10m;
-
     public async Task<bool> CloseAsync(int id, bool administrator = false, CancellationToken cancellationToken = default)
     {
-        await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken);
+        await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await AuctionBiddingService.LockAsync(db, id, cancellationToken);
         var auction = await db.Auctions.Include(a => a.Listing)
             .SingleOrDefaultAsync(a => a.AuctionId == id, cancellationToken);
         if (auction is null || (auction.Status != "active" && auction.Status != "live" &&
@@ -29,7 +28,7 @@ public sealed class AuctionLifecycleService(ApplicationDbContext db)
             auction.CurrentBid = winningBid.BidAmount;
             db.Notifications.Add(new Notification {
                 UserId = winningBid.BidderId, Category = "auctions", NotificationType = "AuctionWon",
-                Title = "You won the auction", Body = $"You won ‘{auction.Listing.Title}’ for {winningBid.BidAmount:0.00} JOD. Continue to checkout.",
+                Title = "You won the auction", Body = $"You won ‘{auction.Listing.Title}’ for {winningBid.BidAmount:0.00} JOD. Complete checkout within {PaymentDeadlineService.AuctionWinnerHours(config)} hours.",
                 ActionText = "Continue to checkout", Href = $"/legacy/checkout-order-summary/checkout-order-summary.html?auction={id}",
                 AuctionId = id, ListingId = auction.ListingId
             });
@@ -39,10 +38,11 @@ public sealed class AuctionLifecycleService(ApplicationDbContext db)
             Title = "Your auction has ended", Body = winningBid is null
                 ? $"‘{auction.Listing.Title}’ ended without bids."
                 : $"‘{auction.Listing.Title}’ ended at {winningBid.BidAmount:0.00} JOD.",
-            ActionText = "View auctions", Href = "/legacy/auctions/auctions.html", AuctionId = id, ListingId = auction.ListingId
+            ActionText = "View auction", Href = $"/legacy/auction-room/auction-room.html?auction={id}", AuctionId = id, ListingId = auction.ListingId
         });
         await db.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+        feed.AuctionChanged(id);
         return true;
     }
 }
@@ -73,7 +73,7 @@ public sealed class AuctionClosingWorker(IServiceScopeFactory scopes, ILogger<Au
             }
             catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
             { logger.LogWarning(ex, "Could not scan for expired auctions"); }
-            await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
+            await Task.Delay(TimeSpan.FromSeconds(2), stoppingToken);
         }
     }
 }

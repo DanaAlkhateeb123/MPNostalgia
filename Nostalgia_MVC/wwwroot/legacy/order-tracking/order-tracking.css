@@ -139,7 +139,7 @@
     border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
     border-radius: 4px;
     color: var(--color-primary);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
 }
 
@@ -275,7 +275,7 @@
 .delivery-dialog-visual { display: grid; justify-items: center; gap: 12px; margin-bottom: 22px; }
 .delivery-dialog-visual .status-circle { width: 64px; height: 64px; box-shadow: 0 4px 10px color-mix(in srgb, var(--color-text) 15%, transparent); }
 .delivery-dialog-visual .icon { width: 30px; height: 30px; }
-.delivery-dialog-order { color: var(--color-accent); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.delivery-dialog-order { color: var(--color-accent-text); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .delivery-dialog h2 { margin: 0 0 12px; font-size: 1.5rem; }
 .delivery-dialog .gold-rule { width: 36px; margin-bottom: 18px; }
 .delivery-dialog > p { max-width: 34rem; margin: 0 auto; color: var(--color-muted); font-size: 14px; line-height: 1.6; }
@@ -312,18 +312,18 @@
 /* Refined order journey */
 .track-main { max-width: 1320px; padding: 30px 28px 56px; }
 .track-head { margin-bottom: 30px; padding-bottom: 0; border: 0; }
-.track-back { display: block; width: fit-content; margin-bottom: 26px; color: #8c807b; font-size: 12px; }
-.track-eyebrow { margin-bottom: 12px; color: #a18455; font-size: 10px; letter-spacing: .2em; }
+.track-back { display: block; width: fit-content; margin-bottom: 26px; color: #756b66; font-size: 12px; }
+.track-eyebrow { margin-bottom: 12px; color: #826b45; font-size: 11px; letter-spacing: .2em; }
 .track-heading { color: #302b29; font: 400 clamp(30px, 4vw, 46px)/1.13 var(--font-heading); letter-spacing: -.035em; }
 .track-heading::after { display: none; }
-.track-subtitle { margin: 12px 0 0; color: #8c807b; font-size: 13px; line-height: 1.7; }
-.track-ref span { color: #a09182; font-size: 10px; }
+.track-subtitle { margin: 12px 0 0; color: #756b66; font-size: 13px; line-height: 1.7; }
+.track-ref span { color: #766b60; font-size: 11px; }
 .track-ref strong { padding: 0; border: 0; background: none; color: #665247; font-size: 13px; }
 .track-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
 .journey-panel, .track-aside { display: flex; flex-direction: column; min-width: 0; min-height: 640px; padding: 34px; border: 1px solid #eee7e1; border-radius: 22px; background: #fff; box-shadow: 0 8px 28px #302b2904; animation: journey-enter .6s .1s both; }
 .journey-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 30px; }
 .journey-heading h2, .summary-heading { margin: 0; color: #302b29; font: 400 24px var(--font-heading); }
-.journey-heading > span { color: #a09182; font-size: 10px; }
+.journey-heading > span { color: #766b60; font-size: 11px; }
 .track-list { flex: 1; padding: 0 0 28px; }
 .track-step::before { width: 1px; background: #e9e1d6; }
 .track-step.is-done::before { background: #c9b28a; }
@@ -335,10 +335,10 @@
 .is-pending .track-step-icon { background: #faf8f5; color: #b7ab9d; }
 .track-body { flex: 1; padding-bottom: 28px; }
 .track-title h3 { color: #4b3c34; font: 500 14px var(--font-heading); }
-.step-time { color: #aa9888; font-size: 10px; }
-.track-body p { margin-top: 7px; color: #94867c; font-size: 11px; line-height: 1.7; }
+.step-time { color: #aa9888; font-size: 11px; }
+.track-body p { margin-top: 7px; color: #786c64; font-size: 11px; line-height: 1.7; }
 .is-current .track-title h3 { color: var(--color-primary); font-weight: 600; }
-.current-badge { padding: 4px 7px; border: 0; border-radius: 6px; background: #f0e7e6; color: #79555b; font-size: 8px; }
+.current-badge { padding: 4px 7px; border: 0; border-radius: 6px; background: #f0e7e6; color: #79555b; font-size: 10.5px; }
 .is-pending .track-title h3 { color: #9e9287; }
 .confirm-link { width: 100%; margin: auto 0 0; padding: 13px 16px; border-color: #dacbb7; border-radius: 11px; color: #795f43; font-size: 11px; letter-spacing: .04em; text-transform: none; }
 .summary-heading { margin-bottom: 24px; }
@@ -346,14 +346,14 @@
 .aside-product .thumb { flex-shrink: 0; overflow: hidden; border-radius: 11px; }
 .aside-product h4 { color: #423630; font: 500 13px/1.5 var(--font-heading); }
 .aside-price { margin-top: 7px; color: #654a36; font-size: 15px; font-weight: 600; }
-.aside-price-note { color: #a09182; font-size: 10px; }
+.aside-price-note { color: #766b60; font-size: 11px; }
 .aside-seller { padding-top: 0; border-top: 0; }
-.aside-seller-info span:not(.avatar) { color: #4b8864; font-size: 10px; }
+.aside-seller-info span:not(.avatar) { color: #4b8864; font-size: 11px; }
 .aside-delivery { gap: 24px; padding-bottom: 28px; }
-.aside-delivery h5 { color: #9c8a77; font-size: 10px; font-weight: 500; letter-spacing: .1em; }
-.aside-delivery .label { margin-bottom: 6px; color: #a09182; font-size: 11px; }
+.aside-delivery h5 { color: #7a6c5d; font-size: 11px; font-weight: 500; letter-spacing: .1em; }
+.aside-delivery .label { margin-bottom: 6px; color: #766b60; font-size: 11px; }
 .aside-delivery .strong { color: #4c3d35; font-size: 13px; }
-.tracking-chip { padding: 0; border: 0; background: none; color: #9b8b79; font-size: 11px; }
+.tracking-chip { padding: 0; border: 0; background: none; color: #796d5f; font-size: 11px; }
 .help-button { margin-top: auto; border-color: #e8ddd0; border-radius: 11px; background: #faf6f0; color: #80654a; font-size: 11px; }
 .track-main :is(a, button):focus-visible { outline: 2px solid #b89a62; outline-offset: 4px; }
 @keyframes journey-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -401,6 +401,6 @@
 .payment-status-line .label { margin: 0; color: #715c4c; font-size: 12px; }
 .payment-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
 .payment-status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.payment-status.is-pending { background: #f5e7c9; color: #956b26; }
+.payment-status.is-pending { background: #f5e7c9; color: #845f22; }
 .payment-status.is-paid { background: #e0ecdf; color: #48714e; }
-.aside-delivery .payment-method { margin-top: 10px; color: #9a8470; font-size: 11px; line-height: 1.6; }
+.aside-delivery .payment-method { margin-top: 10px; color: #7c6b5a; font-size: 11px; line-height: 1.6; }

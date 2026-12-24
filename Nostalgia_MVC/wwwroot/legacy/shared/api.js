@@ -229,6 +229,8 @@
         auth: {
             verifyEmail: function (email, code) { return request('/auth/verify-email', json('POST', { email: email, code: code })); },
             resendConfirmation: function (email) { return request('/auth/resend-confirmation', json('POST', { email: email })); },
+            forgotPassword: function (email) { return request('/auth/forgot-password', json('POST', { email: email })); },
+            resetPassword: function (data) { return request('/auth/reset-password', json('POST', data)); },
             login: function (data) { return request('/auth/login', json('POST', data)).then(function (result) { resetCsrfToken(); return result; }); },
             register: function (data) { return request('/auth/register', json('POST', data)).then(function (result) { resetCsrfToken(); return result; }); },
             logout: function () { return request('/auth/logout', json('POST', {})).then(function (result) { resetCsrfToken(); return result; }); },
@@ -281,6 +283,23 @@
             list: function (filters) { return request('/auctions' + query(filters)); },
             get: function (id) { return request('/auctions/' + encodeURIComponent(id)); },
             bid: function (id, amount) { return request('/auctions/' + encodeURIComponent(id) + '/bids', json('POST', { amount: amount })); },
+            setAutoBid: function (id, maximum) { return request('/auctions/' + encodeURIComponent(id) + '/auto-bid', json('PUT', { amount: maximum })); },
+            stopAutoBid: function (id) { return request('/auctions/' + encodeURIComponent(id) + '/auto-bid', json('DELETE')); },
+            // Calls back the moment something changes. Hidden tabs disconnect and catch up when they return.
+            live: function (id, onChange, onViewers) {
+                var stream = null;
+                function open() {
+                    if (stream || document.hidden || !window.EventSource) return;
+                    stream = new EventSource('/api/auctions/live?auction=' + encodeURIComponent(id || 0));
+                    stream.addEventListener('changed', function () { onChange(); });
+                    stream.addEventListener('viewers', function (event) { if (onViewers) onViewers(JSON.parse(event.data).viewers); });
+                }
+                function close() { if (stream) stream.close(); stream = null; }
+                document.addEventListener('visibilitychange', function () { if (document.hidden) close(); else { open(); onChange(); } });
+                window.addEventListener('pagehide', close);
+                window.addEventListener('pageshow', open);
+                open();
+            },
             setReminder: function (id, enabled) { return request('/auctions/' + encodeURIComponent(id) + '/reminder', json(enabled ? 'PUT' : 'DELETE', enabled ? {} : undefined)); }
         },
         orders: {
@@ -295,6 +314,7 @@
             cancel: function (id) { return request('/orders/' + encodeURIComponent(id) + '/cancellation', json('POST', {})); },
             startPreparing: function (id) { return request('/orders/' + encodeURIComponent(id) + '/preparation', json('POST', {})); },
             confirmDelivery: function (id) { return request('/orders/' + encodeURIComponent(id) + '/delivery-confirmation', json('POST', {})); },
+            renewPickupCode: function (id) { return request('/orders/' + encodeURIComponent(id) + '/pickup-code/renew', json('POST', {})); },
             pickupCode: function (id) { return request('/orders/' + encodeURIComponent(id) + '/pickup-code'); },
             tracking: function (id) { return request('/orders/' + encodeURIComponent(id) + '/tracking'); },
             createPaymentIntent: function (id, data) { return request('/orders/' + encodeURIComponent(id) + '/payment-intent', json('POST', data)); }

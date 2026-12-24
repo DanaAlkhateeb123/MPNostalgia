@@ -1,0 +1,140 @@
+@{ Layout = null; }
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/legacy/auction-room/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Step into the live auction room: watch every bid as it lands and place your own.">
+    <title>Auction Room | Nostalgia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3">
+    <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="auction-room.css">
+    <link rel="prefetch" href="gavel.webp" as="image">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js?v=20261224-2"></script>
+</head>
+<body class="room-page">
+    <div id="site-header"></div>
+    <main class="room" id="room" data-state="loading">
+        <div class="room-air" aria-hidden="true">
+            <i class="room-beam room-beam-one"></i><i class="room-beam room-beam-two"></i>
+            <div class="room-dust" id="room-dust"></div>
+        </div>
+        <div class="room-curtain" aria-hidden="true"><i></i><i></i></div>
+
+        <div class="room-bar">
+            <a class="room-back" href="../auctions/auctions.html"><span aria-hidden="true" class="room-back-arrow">&larr;</span> <span>All auctions</span></a>
+            <div class="room-bar-tools">
+                <span class="room-chip room-chip-live" id="room-live" hidden><i></i><span id="room-live-text">Live</span></span>
+                <span class="room-chip" id="room-viewers" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#eye"/></svg><b data-no-translate>1</b> <span>watching</span></span>
+                <button class="room-chip room-sound" id="room-sound" type="button" aria-pressed="false"><span id="room-sound-text">Sound off</span></button>
+            </div>
+        </div>
+
+        <p class="room-message" id="room-message" role="status">Opening the room…</p>
+
+        <div class="room-layout" id="room-layout" hidden>
+            <section class="room-stage" aria-label="Item on stage">
+                <div class="room-frame"><img id="room-photo" src="data:," alt=""></div>
+                <div class="room-pedestal" aria-hidden="true"><i></i></div>
+                <div class="room-thumbs" id="room-thumbs"></div>
+                <div class="room-call" id="room-call" role="status" aria-live="assertive"></div>
+            </section>
+
+            <section class="room-desk" aria-label="Bidding">
+                <p class="room-kicker"><span id="room-category"></span><span aria-hidden="true">·</span><span id="room-condition"></span></p>
+                <h1 id="room-title" data-no-translate></h1>
+
+                <div class="room-numbers">
+                    <div class="room-clock" id="room-clock" role="timer">
+                        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="room-ring" cx="60" cy="60" r="54" pathLength="100"/></svg>
+                        <div><small id="room-clock-label">Time left</small><strong id="room-time" data-no-translate>--:--</strong><small id="room-clock-days"></small></div>
+                    </div>
+                    <div class="room-price">
+                        <small id="room-price-label">Current bid</small>
+                        <strong><span id="room-price" data-no-translate>0</span> <em>JD</em></strong>
+                        <p><b id="room-bid-count" data-no-translate>0</b> <span id="room-bids-word">bids</span> <span aria-hidden="true">·</span> <b id="room-people" data-no-translate>0</b> <span id="room-people-word">bidders</span></p>
+                    </div>
+                </div>
+
+                <p class="room-standing" id="room-standing" role="status" aria-live="polite" hidden></p>
+
+                <div class="room-bidding" id="room-bidding" hidden>
+                    <div class="room-quick" id="room-quick" role="group" aria-label="Quick bids"></div>
+                    <form class="room-custom" id="room-custom" novalidate>
+                        <label for="room-amount">Your own amount</label>
+                        <div><input id="room-amount" type="number" inputmode="decimal" step="any" autocomplete="off"><span>JD</span><button class="room-button" type="submit">Place Bid</button></div>
+                    </form>
+                    <details class="room-auto" id="room-auto">
+                        <summary><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#sparkles"/></svg><span id="room-auto-title">Automatic bid</span></summary>
+                        <p>Set the most you would pay. We bid for you, one step at a time, and never go above it. Nobody else sees this amount.</p>
+                        <form id="room-auto-form" novalidate>
+                            <label class="visually-hidden" for="room-auto-amount">Your maximum</label>
+                            <div><input id="room-auto-amount" type="number" inputmode="decimal" step="any" autocomplete="off" placeholder="Your maximum"><span>JD</span><button class="room-button room-button-quiet" type="submit">Save</button></div>
+                            <button class="room-link" id="room-auto-stop" type="button" hidden>Stop automatic bidding</button>
+                        </form>
+                    </details>
+                    <p class="room-error" id="room-error" role="alert" hidden></p>
+                </div>
+
+                <div class="room-result" id="room-result" hidden>
+                    <p id="room-result-text"></p>
+                    <div class="room-result-actions">
+                        <a class="room-button" id="room-checkout" href="#" hidden>Continue to checkout</a>
+                        <button class="room-button room-button-quiet" id="room-replay" type="button">Replay the moment</button>
+                    </div>
+                </div>
+                <button class="room-button room-button-quiet" id="room-reminder" type="button" hidden>Remind Me</button>
+            </section>
+
+            <section class="room-feed" aria-labelledby="room-feed-title">
+                <h2 id="room-feed-title">Bids as they land</h2>
+                <ol id="room-bids"></ol>
+                <p id="room-no-bids">No bids yet. The first one could be yours.</p>
+            </section>
+
+            <section class="room-about" aria-labelledby="room-about-title">
+                <h2 id="room-about-title">About this piece</h2>
+                <p id="room-description" data-no-translate></p>
+                <dl>
+                    <div><dt>Seller</dt><dd id="room-seller" data-no-translate></dd></div>
+                    <div><dt>Material</dt><dd id="room-material" data-no-translate></dd></div>
+                    <div><dt>Location</dt><dd id="room-location"></dd></div>
+                    <div><dt>Starting bid</dt><dd><span id="room-starting" data-no-translate></span> <span>JD</span></dd></div>
+                    <div><dt>Ends</dt><dd id="room-ends"></dd></div>
+                </dl>
+                <p class="room-rule">A bid in the last two minutes adds two more minutes, so everyone gets a fair chance to answer.</p>
+            </section>
+        </div>
+
+        <section class="room-certificate" id="room-certificate" aria-labelledby="room-certificate-title" hidden>
+            <h2 id="room-certificate-title">Your certificate</h2>
+            <canvas id="room-certificate-canvas" width="1600" height="1130" role="img" aria-label="Certificate for the winning bid"></canvas>
+            <button class="room-button" id="room-certificate-save" type="button">Save as picture</button>
+        </section>
+
+        <div class="room-finale" id="room-finale" role="dialog" aria-modal="true" aria-labelledby="room-finale-title" hidden>
+            <canvas id="room-confetti" aria-hidden="true"></canvas>
+            <div class="room-finale-inner">
+                <canvas class="room-gavel" id="room-gavel" width="560" height="420" aria-hidden="true"></canvas>
+                <h2 id="room-finale-title">SOLD!</h2>
+                <p class="room-finale-item" id="room-finale-item" data-no-translate></p>
+                <p class="room-finale-price"><span id="room-finale-price" data-no-translate></span> <span>JD</span></p>
+                <p class="room-finale-who" id="room-finale-who"></p>
+                <button class="room-button" id="room-finale-close" type="button">Continue</button>
+            </div>
+        </div>
+    </main>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/api.js?v=20261224-2"></script>
+    <script src="../navbar/navbar.js?v=19"></script>
+    <script src="auction-room.js" defer></script>
+    <script src="../footer/footer.js?v=20261205-1" defer></script>
+</body>
+</html>

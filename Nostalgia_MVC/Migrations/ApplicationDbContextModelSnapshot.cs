@@ -269,6 +269,31 @@ namespace Nostalgia_MVC.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Nostalgia_MVC.Models.AuctionAutoBid", b =>
+                {
+                    b.Property<int>("AuctionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("MaxAmount")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("AuctionId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AuctionAutoBids", t =>
+                        {
+                            t.HasCheckConstraint("CK_AuctionAutoBids_Positive", "[MaxAmount] > 0");
+                        });
+                });
+
             modelBuilder.Entity("Nostalgia_MVC.Models.AuctionReminder", b =>
                 {
                     b.Property<int>("UserId")
@@ -1581,6 +1606,25 @@ namespace Nostalgia_MVC.Migrations
                     b.Navigation("Listing");
 
                     b.Navigation("Winner");
+                });
+
+            modelBuilder.Entity("Nostalgia_MVC.Models.AuctionAutoBid", b =>
+                {
+                    b.HasOne("Nostalgia_MVC.Models.Auction", "Auction")
+                        .WithMany()
+                        .HasForeignKey("AuctionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Nostalgia_MVC.Models.NostalgiaUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auction");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Nostalgia_MVC.Models.AuctionReminder", b =>

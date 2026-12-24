@@ -1,0 +1,80 @@
+/* One soft burgundy glass sidebar for the member, administrator and courier areas.
+   .side-panel is the panel itself; .side-root turns it into a drawer that can be pinned. */
+.side-panel { --side-gold: #e5c68e; --side-gap: 14px; position: relative; z-index: 1; isolation: isolate; box-sizing: border-box; display: flex; flex-direction: column; width: 264px; height: calc(100vh - 28px); height: calc(100dvh - 28px); margin: var(--side-gap); padding: 26px 16px 14px; overflow: hidden; border: 1px solid rgb(255 236 220 / 26%); border-radius: 28px; background: radial-gradient(ellipse at 10% 0, rgb(96 54 44 / 62%), transparent 65%), linear-gradient(155deg, rgb(47 22 17 / 92%), rgb(33 13 10 / 93%)); backdrop-filter: blur(24px) saturate(1.25); -webkit-backdrop-filter: blur(24px) saturate(1.25); box-shadow: 0 18px 50px rgb(48 25 22 / 24%), inset 0 1px rgb(255 240 226 / 16%); color: #fff4e8; font-family: var(--font-body), 'Segoe UI', sans-serif; }
+.side-panel *, .side-panel *::before, .side-panel *::after { box-sizing: border-box; }
+
+.side-brand { display: grid; direction: ltr; flex: none; justify-items: center; margin: 0 0 20px; color: #fff6ec; text-align: center; text-decoration: none; }
+.side-brand .brand-name { display: flex; align-items: baseline; color: #fff6ec; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 33px; font-weight: 600; letter-spacing: -.025em; line-height: 1; white-space: nowrap; }
+.side-brand .brand-initial { position: relative; top: 3px; margin-right: -2px; color: #e5c68e; font-family: 'My Soul', cursive; font-size: 45px; font-weight: 400; line-height: .75; }
+.side-brand .brand-tagline { margin-top: 8px; color: #e6cdbf; font-family: var(--font-body), sans-serif; font-size: 8px; font-weight: 600; letter-spacing: .17em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+
+.side-user { display: flex; flex: none; align-items: center; gap: 11px; margin: 0 0 14px; padding: 9px 10px; border: 1px solid rgb(255 236 220 / 18%); border-radius: 18px; background: rgb(255 240 228 / 10%); color: #fff6ec; text-decoration: none; transition: background-color .2s; }
+a.side-user:hover { background: rgb(255 240 228 / 18%); }
+.side-avatar { position: relative; display: grid; flex: none; width: 40px; height: 40px; place-items: center; overflow: hidden; border-radius: 50%; background: #f3dfcd; color: #4a2320; font-size: 13px; font-weight: 700; }
+.side-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.side-user-copy { display: grid; min-width: 0; gap: 1px; text-align: start; }
+.side-user-copy strong { overflow: hidden; color: #fff6ec; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.side-user-copy small { color: var(--side-gold); font-size: 12px; line-height: 1.35; }
+
+.side-nav { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; margin-inline: -4px; padding: 0 4px 6px; gap: 2px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.side-nav::-webkit-scrollbar { display: none; }
+.side-heading { flex: none; margin: 11px 12px 3px; color: var(--side-gold); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; line-height: 1.4; }
+.side-heading:first-child { margin-top: 0; }
+
+.side-link { display: flex; flex: none; align-items: center; gap: 12px; width: 100%; min-height: 41px; padding: 6px 13px; border: 1px solid transparent; border-radius: 15px; background: transparent; color: #f6e4d8; font: 500 14.5px/1.35 var(--font-body), 'Segoe UI', sans-serif; text-align: start; text-decoration: none; cursor: pointer; transition: background-color .22s, color .22s, border-color .22s, box-shadow .22s; }
+.side-link svg { flex: none; width: 20px; height: 20px; fill: none; stroke: #e5c68e; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .22s; }
+.side-link span { min-width: 0; overflow-wrap: anywhere; }
+.side-link:hover { background: rgb(255 240 228 / 10%); color: #fff6ec; }
+.side-link.active { border-color: rgb(229 198 142 / 34%); background: rgb(229 198 142 / 24%); box-shadow: 0 6px 18px rgb(20 8 6 / 18%); color: #fff6ec; font-weight: 650; }
+.side-link.active svg { stroke: #fbe6bd; }
+
+.side-foot { flex: none; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgb(255 236 220 / 16%); }
+[dir="rtl"] .side-logout svg { scale: -1 1; }
+.side-panel :is(a, button):focus-visible { outline: 2px solid #e5c68e; outline-offset: -2px; }
+
+.side-tool { position: absolute; z-index: 3; top: 12px; display: grid; width: 34px; height: 34px; padding: 0; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--side-gold); font: 300 24px/1 sans-serif; cursor: pointer; transition: background-color .2s; }
+.side-tool:hover, .side-tool[aria-pressed="true"] { background: rgb(255 240 228 / 16%); }
+.side-tool[hidden] { display: none; }
+.side-tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.side-close { inset-inline-end: 12px; }
+.side-pin { inset-inline-start: 12px; }
+
+/* Drawer: the page stays visible through the glass, so the shade behind it is light. */
+.side-root { position: fixed; z-index: 2000; inset: 0; }
+.side-root[hidden] { display: none; }
+.side-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgb(62 36 29 / 24%); opacity: 0; cursor: default; transition: opacity .3s; }
+.side-root .side-panel { position: absolute; top: 0; inset-inline-start: 0; max-width: calc(100vw - 28px); transform: translateX(calc(-100% - 60px)); transition: transform .42s cubic-bezier(.2, .8, .25, 1); }
+[dir="rtl"] .side-root .side-panel { transform: translateX(calc(100% + 60px)); }
+.side-root.is-open .side-backdrop { opacity: 1; }
+.side-root.is-open .side-panel, [dir="rtl"] .side-root.is-open .side-panel { transform: none; }
+body.side-open { overflow: hidden; }
+
+/* Pinned beside the page (wide screens only) */
+.side-root.is-pinned { z-index: 2100; inset: 0 auto; inset-inline-start: 0; width: 292px; pointer-events: none; }
+.side-root.is-pinned .side-backdrop, .side-root.is-pinned .side-close { display: none; }
+.side-root.is-pinned .side-panel { pointer-events: auto; }
+body.side-pinned { padding-inline-start: 292px; overflow-x: hidden; }
+body.side-pinned :is(#site-header, #site-footer) { display: none !important; }
+
+/* Keep the page width stable when a drawer opens. */
+html { scrollbar-gutter: stable; }
+html, body { overflow-x: clip; }
+
+@media (max-height: 830px) {
+    .side-panel { --side-gap: 10px; height: calc(100vh - 20px); height: calc(100dvh - 20px); padding-block: 20px 9px; }
+    .side-brand { margin-bottom: 12px; }
+    .side-brand .brand-name { font-size: 29px; }
+    .side-brand .brand-initial { font-size: 40px; }
+    .side-brand .brand-tagline { margin-top: 6px; }
+    .side-user { margin-bottom: 9px; padding-block: 6px; }
+    .side-avatar { width: 36px; height: 36px; }
+    .side-heading { margin-block: 5px 1px; }
+    .side-nav { gap: 1px; }
+    .side-link { min-height: 36px; padding-block: 4px; }
+    .side-foot { margin-top: 3px; padding-top: 5px; }
+}
+@media (max-width: 900px) { .side-pin { display: none; } }
+/* Browsers without blur, and people who ask for less transparency, get a solid panel. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .side-panel { background-color: #39201c; } }
+@media (prefers-reduced-transparency: reduce) { .side-panel { background-color: #39201c; } }
+@media (prefers-reduced-motion: reduce) { .side-panel, .side-backdrop, .side-link { transition: none !important; } }

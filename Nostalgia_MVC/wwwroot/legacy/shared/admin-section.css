@@ -23,7 +23,7 @@
 .admin-listing-photo img { display: block; width: 100%; max-height: 280px; object-fit: contain; }
 .admin-listing-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
 .admin-listing-facts p { display: grid; gap: 4px; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--color-card-border); overflow-wrap: anywhere; }
-.admin-listing-facts span { color: var(--color-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
+.admin-listing-facts span { color: var(--color-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; }
 .admin-listing-facts strong { font-size: 12px; font-weight: 600; }
 .admin-listing-description { margin-top: 17px; padding: 15px; border-radius: 12px; background: var(--color-primary-tint); }
 .admin-listing-description h3 { margin: 0 0 7px; font-size: 13px; }
@@ -44,7 +44,7 @@
 .admin-auction-top h3 { margin: 0; font-size: 16px; }
 .admin-auction-top p { margin: 5px 0 0; color: var(--color-muted); font-size: 12px; }
 .admin-auction-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; padding: 13px 0; border-block: 1px solid var(--color-card-border); }
-.admin-auction-stats span { display: grid; gap: 4px; color: var(--color-muted); font-size: 10px; }
+.admin-auction-stats span { display: grid; gap: 4px; color: var(--color-muted); font-size: 11px; }
 .admin-auction-stats strong { color: var(--color-text); font: 500 17px var(--font-heading); }
 .admin-auction-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .admin-progress-label { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 6px; color: var(--color-muted); font-size: 11px; }
@@ -60,7 +60,7 @@
 .admin-feedback-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .admin-feedback-card--contact { border-left: 3px solid var(--color-accent); }
 .admin-feedback-card--contact .admin-feedback-person > div { min-width: 0; }
-.admin-contact-tag { flex: none; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--color-accent) 36%, transparent); border-radius: var(--radius-pill); background: var(--color-accent-tint); color: var(--color-primary); font-size: 10px; font-weight: 600; }
+.admin-contact-tag { flex: none; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--color-accent) 36%, transparent); border-radius: var(--radius-pill); background: var(--color-accent-tint); color: var(--color-primary); font-size: 11px; font-weight: 600; }
 .admin-contact-email { display: block; width: fit-content; max-width: 100%; margin-top: 5px; overflow-wrap: anywhere; color: var(--color-secondary); font-size: 11px; text-decoration: none; }
 .admin-contact-email:hover { color: var(--color-primary); text-decoration: underline; }
 .admin-settings-grid { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }

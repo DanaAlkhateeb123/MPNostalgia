@@ -29,7 +29,7 @@ public sealed class ProfileApiController(ApplicationDbContext db, UserManager<No
         user.FirstName = input.FirstName.Trim(); user.LastName = input.LastName.Trim(); user.PhoneNumber = input.PhoneNumber?.Trim(); user.Gender = input.Gender?.Trim(); user.City = input.City?.Trim(); user.ProfilePhoto = input.ProfilePhoto;
         var result = await users.UpdateAsync(user); return result.Succeeded ? NoContent() : BadRequest(new { errors = result.Errors.Select(e => e.Description) });
     }
-    public sealed record PasswordInput([Required] string CurrentPassword, [Required, MinLength(8)] string NewPassword);
+    public sealed record PasswordInput([Required] string CurrentPassword, [Required, MinLength(10)] string NewPassword);
     [HttpPost("password")]
     public async Task<IActionResult> ChangePassword(PasswordInput input)
     {

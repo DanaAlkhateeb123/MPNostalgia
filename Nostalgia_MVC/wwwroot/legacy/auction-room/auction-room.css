@@ -1,0 +1,177 @@
+/* The live auction room: a dark hall, one lit piece and the bids around it. */
+.room-page { --gold: #e6c98c; --gold-deep: #c39a4e; --hall: #1c0f0d; --cream: #f8eee2; --soft: #d9c4b4; --line: rgb(230 201 140 / 24%); background: var(--hall); }
+.room { position: relative; isolation: isolate; min-height: 100vh; padding: 22px 0 70px; overflow: clip; color: var(--cream);
+    background: radial-gradient(90% 60% at 30% 8%, #5b2e27 0, transparent 70%), radial-gradient(70% 50% at 90% 100%, #40201b 0, transparent 75%), linear-gradient(#2a1512, var(--hall) 70%); }
+.room > :not(.room-air, .room-curtain, .room-finale) { position: relative; z-index: 2; width: min(1240px, 92%); margin-inline: auto; }
+.room [hidden] { display: none !important; }
+.room h1, .room h2 { color: var(--cream); font-family: var(--font-display); font-weight: 500; }
+
+/* Atmosphere */
+.room-air { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.room-beam { position: absolute; top: -140px; width: 620px; height: 980px; background: conic-gradient(from 166deg at 50% 0, transparent, rgb(255 232 184 / 38%) 14deg, transparent 28deg); -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent); transform-origin: 50% 0; mix-blend-mode: screen; }
+.room-beam-one { left: 2%; animation: beam 11s ease-in-out infinite alternate; --from: -20deg; --to: -7deg; }
+.room-beam-two { left: 26%; animation: beam 14s ease-in-out infinite alternate-reverse; --from: 7deg; --to: 22deg; }
+[dir="rtl"] .room-beam-one { left: auto; right: 2%; }
+[dir="rtl"] .room-beam-two { left: auto; right: 26%; }
+@keyframes beam { from { transform: rotate(var(--from)); } to { transform: rotate(var(--to)); } }
+.room-dust i { position: absolute; bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #ffe9b8; opacity: 0; animation: dust var(--t) linear var(--d) infinite; }
+@keyframes dust { 15% { opacity: .6; } 80% { opacity: .35; } to { opacity: 0; transform: translate(var(--x), -900px); } }
+.room-curtain { position: absolute; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
+.room-curtain i { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #4a1518 0 16px, #7b2329 34px, #5b191e 52px, #350d10 70px); box-shadow: 0 0 60px #000; transition: transform 1.5s cubic-bezier(.7, 0, .2, 1); }
+.room-curtain i:first-child { left: 0; }
+.room-curtain i:last-child { right: 0; }
+.room:not([data-state="loading"]) .room-curtain i:first-child { transform: translateX(-102%); }
+.room:not([data-state="loading"]) .room-curtain i:last-child { transform: translateX(102%); }
+
+/* Top bar */
+.room-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.room-back { display: inline-flex; min-height: 40px; align-items: center; gap: 8px; color: var(--soft); font-size: 13px; font-weight: 600; }
+.room-back:hover { color: var(--gold); }
+.room-bar-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.room-chip { display: inline-flex; min-height: 34px; align-items: center; gap: 7px; padding: 0 13px; border: 1px solid var(--line); border-radius: 99px; background: rgb(255 255 255 / 6%); color: var(--cream); font: 600 12px var(--font-body); }
+.room-chip .icon { width: 15px; height: 15px; color: var(--gold); }
+.room-chip-live { border-color: #d9534f; background: rgb(200 50 45 / 26%); }
+.room-chip-live i { width: 8px; height: 8px; border-radius: 50%; background: #ff6b61; animation: live-dot 1.4s infinite; }
+@keyframes live-dot { 50% { opacity: .35; transform: scale(.7); } }
+.room-sound { cursor: pointer; }
+.room-sound[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.room-message { padding: 90px 0; color: var(--soft); font-size: 17px; text-align: center; }
+.room-message a { color: var(--gold); text-decoration: underline; }
+
+/* Stage */
+.room-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 26px clamp(24px, 4vw, 60px); align-items: start; margin-top: 18px; }
+.room-stage { position: relative; display: grid; justify-items: center; }
+.room-stage::before { position: absolute; z-index: -1; top: 4%; width: 100%; height: 82%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 226 160 / 42%), transparent); content: ""; animation: glow 5s ease-in-out infinite alternate; }
+@keyframes glow { to { opacity: .6; transform: scale(1.06); } }
+.room-frame { width: min(100%, 540px); aspect-ratio: 1.08; padding: 13px; border-radius: 6px; background: linear-gradient(135deg, #f7e3b0, #b3853c 28%, #f1d898 50%, #96692b 76%, #e8c982); box-shadow: 0 34px 70px rgb(0 0 0 / 60%), inset 0 0 0 2px rgb(80 45 15 / 45%); animation: arrive 1.2s .55s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(40px) scale(.94); } }
+.room-frame img { display: block; width: 100%; height: 100%; border-radius: 2px; background: #38201b; box-shadow: 0 0 0 5px #38201b; object-fit: cover; }
+.room-pedestal { width: min(86%, 440px); height: 46px; margin-top: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 226 160 / 45%), rgb(0 0 0 / 0)); }
+.room-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.room-thumbs button { width: 62px; height: 62px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: rgb(255 255 255 / 6%); cursor: pointer; transition: transform .2s, border-color .2s; }
+.room-thumbs button:hover { transform: translateY(-3px); }
+.room-thumbs button[aria-current="true"] { border-color: var(--gold); }
+.room-thumbs img { width: 100%; height: 100%; border-radius: 6px; object-fit: cover; }
+.room-call { position: absolute; top: 40%; left: 50%; padding: 14px 30px; border: 1px solid var(--gold); border-radius: 99px; background: rgb(40 15 13 / 92%); box-shadow: 0 0 60px rgb(230 180 90 / 45%); color: var(--gold); font: 600 clamp(22px, 3vw, 34px) var(--font-display); white-space: nowrap; opacity: 0; transform: translate(-50%, -50%) scale(.7); transition: opacity .3s, transform .45s cubic-bezier(.2, 1.6, .4, 1); pointer-events: none; }
+.room-call.is-on { opacity: 1; transform: translate(-50%, -50%); }
+
+/* Desk */
+.room-desk { padding: clamp(18px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(160deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%)); box-shadow: 0 30px 70px rgb(0 0 0 / 35%); animation: arrive 1s .8s cubic-bezier(.16, 1, .3, 1) both; }
+.room-kicker { display: flex; gap: 8px; margin: 0 0 6px; color: var(--gold); font-size: 12px; font-weight: 600; }
+.room-desk h1 { margin: 0 0 18px; font-size: clamp(28px, 3vw, 42px); line-height: 1.12; overflow-wrap: anywhere; }
+.room-numbers { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+.room-clock { position: relative; width: clamp(136px, 13vw, 172px); flex: 0 0 auto; aspect-ratio: 1; }
+.room-clock svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.room-clock circle { fill: none; stroke: rgb(255 255 255 / 12%); stroke-width: 6; }
+#room-ring { stroke: var(--gold); stroke-dasharray: 100; stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke .6s; }
+.room-clock > div { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 2px; }
+.room-clock small { color: var(--soft); font-size: 11px; }
+.room-clock strong { direction: ltr; font: 600 clamp(22px, 2.1vw, 29px) var(--font-body); font-variant-numeric: tabular-nums; }
+.room[data-heat="warm"] #room-ring { stroke: #f0a04b; }
+.room[data-heat="hot"] #room-ring { stroke: #ff6b61; }
+.room[data-heat="hot"] .room-clock { animation: heartbeat 1s infinite; }
+.room[data-heat="hot"] .room-clock strong { color: #ffb0a8; }
+@keyframes heartbeat { 12% { transform: scale(1.045); } 30% { transform: none; } }
+.room-price small { color: var(--soft); font-size: 13px; }
+.room-price strong { display: block; color: var(--gold); font: 600 clamp(42px, 5vw, 68px)/1.05 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.room-price strong em { font-size: .4em; font-style: normal; }
+.room-price p { margin: 6px 0 0; color: var(--soft); font-size: 13px; }
+.room-price p b { color: var(--cream); }
+.room-price.is-bumped strong { animation: bump .7s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes bump { 30% { color: #fff6dc; text-shadow: 0 0 34px #f0c569; transform: scale(1.12); } }
+.room-standing { margin: 18px 0 0; padding: 11px 15px; border-radius: 13px; background: rgb(255 255 255 / 8%); font-size: 14px; font-weight: 600; }
+.room-standing[data-tone="lead"] { background: linear-gradient(90deg, #2e6a49, #245439); color: #eafff2; }
+.room-standing[data-tone="behind"] { background: linear-gradient(90deg, #9a3b2f, #7c2d25); color: #fff0ec; animation: nudge .5s; }
+@keyframes nudge { 25% { transform: translateX(-6px); } 60% { transform: translateX(5px); } }
+.room-bidding { margin-top: 16px; }
+.room-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.room-quick button { min-height: 62px; border: 1px solid var(--gold-deep); border-radius: 15px; background: rgb(230 201 140 / 10%); color: var(--cream); cursor: pointer; transition: transform .2s, background .2s, box-shadow .2s, color .2s; }
+.room-quick button b { display: block; direction: ltr; color: var(--gold); font: 700 19px var(--font-body); }
+.room-quick button span { font-size: 12px; }
+.room-quick button:hover:not(:disabled) { background: linear-gradient(135deg, #f1dcab, #cfa557); box-shadow: 0 10px 26px rgb(230 180 90 / 32%); color: #38201b; transform: translateY(-3px); }
+.room-quick button:hover:not(:disabled) b { color: #38201b; }
+.room-custom { margin-top: 14px; }
+.room-custom label { display: block; margin-bottom: 6px; color: var(--soft); font-size: 12px; }
+.room-custom > div, .room-auto form > div { display: flex; align-items: center; padding: 5px; border: 1px solid var(--line); border-radius: 99px; background: rgb(0 0 0 / 28%); }
+.room-custom > div:focus-within, .room-auto form > div:focus-within { border-color: var(--gold); }
+.room input { width: 100%; min-width: 0; height: 40px; padding: 0 15px; border: 0; outline: 0; background: transparent; box-shadow: none; color: var(--cream); font: 600 16px var(--font-body); }
+.room input::placeholder { color: #bca89b; font-weight: 400; }
+.room-custom > div > span, .room-auto form > div > span { padding-inline: 8px; color: var(--soft); font-size: 12px; }
+.room-button { display: inline-flex; min-height: 42px; flex: 0 0 auto; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid transparent; border-radius: 99px; background: linear-gradient(135deg, #f4e2b6, #cfa557); color: #38201b; font: 700 13px var(--font-body); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.room-button:hover:not(:disabled) { box-shadow: 0 10px 28px rgb(230 180 90 / 34%); transform: translateY(-2px); }
+.room-button-quiet { border-color: var(--gold-deep); background: transparent; color: var(--gold); }
+.room button:disabled { cursor: progress; opacity: .55; }
+.room :is(button, a, summary):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.room-auto { margin-top: 14px; border: 1px dashed var(--line); border-radius: 15px; }
+.room-auto summary { display: flex; min-height: 46px; align-items: center; gap: 9px; padding: 0 15px; color: var(--gold); font-size: 14px; font-weight: 600; cursor: pointer; }
+.room-auto summary .icon { width: 17px; height: 17px; }
+.room-auto.is-on { border-style: solid; border-color: #5fa57f; }
+.room-auto > p { margin: 0 15px 12px; color: var(--soft); font-size: 13px; line-height: 1.7; }
+.room-auto form { padding: 0 11px 13px; }
+.room-link { margin: 9px 6px 0; padding: 4px 0; border: 0; background: none; color: #ffb9ae; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.room-error { margin: 12px 0 0; color: #ffb9ae; font-size: 13px; }
+.room-result { margin-top: 18px; }
+.room-result > p { margin: 0 0 14px; font-size: 16px; line-height: 1.7; }
+.room-result-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#room-reminder { margin-top: 16px; }
+
+/* Bids and details */
+.room-feed, .room-about { padding: clamp(18px, 2vw, 26px); border: 1px solid var(--line); border-radius: 22px; background: rgb(0 0 0 / 20%); }
+.room-feed { order: 4; }
+.room-feed h2, .room-about h2 { margin: 0 0 14px; font-size: 25px; }
+.room-feed ol { display: grid; max-height: 330px; gap: 8px; margin: 0; padding: 0; overflow-y: auto; list-style: none; scrollbar-color: var(--gold-deep) transparent; }
+.room-feed li { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 11px; padding: 9px 13px; border-radius: 13px; background: rgb(255 255 255 / 5%); font-size: 14px; }
+.room-feed li:first-child { background: linear-gradient(90deg, rgb(230 201 140 / 26%), rgb(230 201 140 / 8%)); }
+.room-feed li.is-new { animation: land .8s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes land { from { opacity: 0; transform: translateY(-34px) scale(1.05); } 40% { box-shadow: 0 0 34px rgb(240 197 105 / 55%); } }
+.room-feed li > i { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #6d372e; color: var(--gold); font-style: normal; font-weight: 700; }
+.room-feed li.is-mine > i { background: var(--gold); color: #38201b; }
+.room-feed li small { display: block; color: var(--soft); font-size: 11px; }
+.room-feed li > strong { color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#room-no-bids { margin: 0; color: var(--soft); font-size: 14px; }
+.room-about > p { margin: 0 0 14px; color: var(--soft); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; white-space: pre-line; }
+.room-about dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 0 0 14px; }
+.room-about dt { color: var(--gold); font-size: 12px; }
+.room-about dd { margin: 2px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.room-about .room-rule { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; }
+
+/* Certificate */
+.room-certificate { margin-top: 44px !important; text-align: center; }
+.room-certificate h2 { margin: 0 0 16px; font-size: 32px; }
+.room-certificate canvas { display: block; width: min(100%, 820px); height: auto; margin: 0 auto 18px; border-radius: 8px; box-shadow: 0 30px 80px rgb(0 0 0 / 55%); }
+
+/* The winning moment */
+.room-finale { position: fixed; z-index: 1150; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 38%, rgb(104 52 41 / 96%), rgb(18 8 7 / 97%) 68%); animation: fade .35s; }
+body:has(.room-finale:not([hidden])) :is(#site-header, .nostalgia-assistant) { visibility: hidden; }
+@keyframes fade { from { opacity: 0; } }
+#room-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.room-finale-inner { position: relative; display: grid; max-width: 92vw; justify-items: center; text-align: center; animation: shake .45s 1.42s; }
+@keyframes shake { 20% { transform: translate(-2px, 5px); } 45% { transform: translate(1px, -3px); } 70% { transform: translate(0, 1px); } }
+.room-gavel { width: min(520px, 92vw, 62vh); height: auto; margin-bottom: -26px; }
+#room-finale #room-finale-title { padding: 0 .12em; margin: 6px 0 0; background: linear-gradient(100deg, #cfa557 20%, #fff6dc 45%, #e6c98c 60%, #b3853c); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: clamp(62px, 12vw, 130px); font-weight: 700; line-height: 1.35; animation: stamp .55s 1.4s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(2.3); } }
+.room-finale p, .room-finale .room-button { animation: arrive .7s 1.95s both; }
+.room-finale-item { margin: 4px 0 0; color: var(--cream); font: 500 clamp(20px, 3vw, 30px) var(--font-display); }
+.room-finale-price { margin: 4px 0; color: var(--gold); font: 600 clamp(28px, 4vw, 42px) var(--font-display); }
+.room-finale-who { margin: 0 0 22px; color: var(--soft); font-size: 17px; }
+.room-finale.is-quiet .room-finale-inner { animation: none; }
+#room-finale.is-quiet #room-finale-title { font-size: clamp(38px, 6vw, 66px); }
+
+@media (max-width: 900px) {
+    .room { padding-top: 12px; }
+    .room-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .room-frame { width: min(100%, 420px); }
+    .room-pedestal { height: 24px; margin-top: 8px; }
+    .room-feed { order: 0; }
+    .room-beam { width: 300px; }
+}
+@media (max-width: 440px) {
+    .room-desk { padding: 17px 15px; }
+    .room-clock { width: 124px; }
+    .room-clock strong { font-size: 20px; }
+    .room-price strong { font-size: 42px; }
+    .room-button { padding-inline: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .room *, .room *::before { animation: none !important; transition: none !important; } .room-dust { display: none; } }
+.reduce-motion .room *, .reduce-motion .room *::before { animation: none !important; transition: none !important; }
+.reduce-motion .room-dust { display: none; }

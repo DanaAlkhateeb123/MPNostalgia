@@ -3,13 +3,14 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Nostalgia_MVC.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Nostalgia_MVC.Models;
 
 namespace Nostalgia_MVC.Controllers;
 
 [Route("legacy")]
 [Route("legacy/{**page}")]
-public sealed class LegacyPagesController(ApplicationDbContext db) : Controller
+public sealed class LegacyPagesController(ApplicationDbContext db, ICompositeViewEngine viewEngine) : Controller
 {
     [HttpGet]
     public async Task<IActionResult> Render(string? page)
@@ -25,6 +26,7 @@ public sealed class LegacyPagesController(ApplicationDbContext db) : Controller
         if (relative.Split('/').Any(part => part is "" or "." or "..")) return NotFound();
 
         var viewPath = $"~/Views/Pages/{relative}.cshtml";
+        if (!viewEngine.GetView(null, viewPath, isMainPage: true).Success) return NotFound();
         if (relative.Equals("item-details/item-details", StringComparison.OrdinalIgnoreCase))
         {
             ViewData["InitialListingJson"] = await LoadInitialListingAsync();
@@ -88,6 +90,7 @@ public sealed class LegacyPagesController(ApplicationDbContext db) : Controller
             category = listing.Category.CategoryName,
             sellerName = $"{listing.Seller.FirstName} {listing.Seller.LastName}".Trim(),
             seller = $"{listing.Seller.FirstName} {listing.Seller.LastName}".Trim(),
+            isOwner = isSeller, isOrdered = hasActiveOrder,
             sellerRating = rating,
             sellerRatingCount = ratingCount,
             sellerMemberSince = listing.Seller.CreatedAt,

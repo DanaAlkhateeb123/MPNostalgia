@@ -27,7 +27,7 @@
         passwordForm.addEventListener('submit', async function (event) {
             event.preventDefault(); passwordFeedback.className = 'settings-feedback'; passwordFeedback.textContent = '';
             var current = passwordForm.elements.currentPassword.value, next = passwordForm.elements.newPassword.value, confirm = passwordForm.elements.confirmPassword.value;
-            if (next.length < 8) { passwordFeedback.textContent = 'Your new password must be at least 8 characters.'; passwordFeedback.classList.add('is-error'); return; }
+            if (next.length < 10) { passwordFeedback.textContent = 'Your new password must be at least 10 characters.'; passwordFeedback.classList.add('is-error'); return; }
             if (next !== confirm) { passwordFeedback.textContent = 'The new passwords do not match.'; passwordFeedback.classList.add('is-error'); return; }
             if (current === next) { passwordFeedback.textContent = 'Choose a new password different from your current one.'; passwordFeedback.classList.add('is-error'); return; }
             try {

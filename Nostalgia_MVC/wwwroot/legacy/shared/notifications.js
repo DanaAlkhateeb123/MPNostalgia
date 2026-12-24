@@ -8,7 +8,8 @@
             createdAt: row.createdAt || row.created || new Date().toISOString()
         });
     }
-    function read() { return cache.slice(); }
+    // Callers get copies, so save() can tell what they changed.
+    function read() { return cache.map(function (item) { return Object.assign({}, item); }); }
     function load() {
         return window.NostalgiaAPI.notifications.list().then(function (rows) {
             cache = (Array.isArray(rows) ? rows : rows && rows.items || []).map(normalize).filter(function (n) { return n.id; });
@@ -26,7 +27,7 @@
                 await window.NostalgiaAPI.notifications.update(item.id, { isRead: Boolean(item.read), pickup: item.pickup || null, pickupStatus: item.pickupStatus || null });
             }
         }
-        cache = (next || []).map(normalize);
+        cache = (next || []).map(function (item) { return normalize(Object.assign({}, item, { isRead: Boolean(item.read) })); });
         window.dispatchEvent(new Event('nostalgia-notifications-changed'));
         return true;
     }

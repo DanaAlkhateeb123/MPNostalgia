@@ -38,7 +38,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         object BuildPeriod(string key)
         {
             var monthly = key == "12m"; var count = key == "7d" ? 7 : monthly ? 12 : 10;
-            var periodStart = PeriodStart(key); var periodEnd = jordanNow.AddTicks(1); var span = periodEnd - periodStart; var previousStart = monthly ? periodStart.AddMonths(-12) : periodStart - span;
+            var periodStart = PeriodStart(key); var periodEnd = monthly ? jordanNow.AddTicks(1) : jordanNow.Date.AddDays(1); var span = periodEnd - periodStart; var previousStart = monthly ? periodStart.AddMonths(-12) : periodStart - span;
             var labels = Enumerable.Range(0, count).Select(i => monthly ? periodStart.AddMonths(i) : periodStart.AddDays((int)Math.Floor((periodEnd - periodStart).TotalDays * i / count))).ToArray();
             int Index(DateTime date, DateTime from, DateTime to)
             {
@@ -57,7 +57,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         var categoryMix = completed.GroupBy(x => x.Listing).Select(g => new { name = g.Key, value = g.Sum(x => x.TotalAmount) }).ToArray();
         var cityRows = completed.GroupBy(x => x.City).Select(g => new { name = g.Key, orders = g.Count() }).ToArray();
         var allListings = await db.Listings.AsNoTracking().CountAsync(l => l.CreatedAt >= start);
-        var approvedListings = await db.Listings.AsNoTracking().CountAsync(l => l.CreatedAt >= start && l.Status == "approved");
+        var approvedListings = await db.Listings.AsNoTracking().CountAsync(l => l.CreatedAt >= start && (l.Status == "approved" || l.Status == "active" || l.Status == "published"));
         var pending = await db.Listings.AsNoTracking().Where(l => l.Status == "pending").OrderBy(l => l.SubmittedAt).Select(l => new { id = l.ListingId, l.Title, sellerName = l.Seller.FirstName + " " + l.Seller.LastName, sellerEmail = l.Seller.Email, categoryName = l.Category.CategoryName, condition = l.ItemCondition, l.Material, location = l.ItemLocation, type = l.ListingType, price = l.Price, status = l.Status, l.ReviewReason, image = l.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), submittedAt = l.SubmittedAt, endAt = l.Auction == null ? (DateTime?)null : l.Auction.EndsAt }).ToListAsync();
         var liveAuctions = await db.Auctions.AsNoTracking().Where(a => (a.Status == "active" || a.Status == "live") && a.StartsAt <= now && a.EndsAt > now).CountAsync();
         var auctionRows = await db.Auctions.AsNoTracking().Where(a => a.Status == "active" || a.Status == "live").OrderBy(a => a.EndsAt).Take(8).Select(a => new { id = a.AuctionId, title = a.Listing.Title, sellerName = a.Listing.Seller.FirstName + " " + a.Listing.Seller.LastName, currentBid = a.CurrentBid, a.StartingPrice, a.CurrencyCode, a.EndsAt, bidCount = a.Bids.Count(), watcherCount = db.AuctionReminders.Count(r => r.AuctionId == a.AuctionId) }).ToListAsync();
@@ -79,7 +79,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
     }
 
     [HttpGet("listings")]
-    public async Task<IActionResult> Listings([FromQuery] string? status = null) => Ok(await db.Listings.AsNoTracking().Where(l => status == null || status == "all" || l.Status.ToLower() == status.ToLower()).OrderByDescending(l => l.SubmittedAt).Select(l => new { id = l.ListingId, listingId = l.ListingId, l.Title, l.Description, status = l.Status == "approved" || l.Status == "active" ? "published" : l.Status, price = l.Price, l.CurrencyCode, submittedAt = l.SubmittedAt, l.CreatedAt, l.ReviewReason, previousReviewReason = l.PreviousReviewReason, sellerName = l.Seller.FirstName + " " + l.Seller.LastName, seller = l.Seller.Email, sellerEmail = l.Seller.Email, categoryName = l.Category.CategoryName, category = l.Category.CategoryName, condition = l.ItemCondition, itemCondition = l.ItemCondition, material = l.Material, location = l.ItemLocation, type = l.ListingType, listingType = l.ListingType, image = l.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), endAt = l.Auction == null ? (DateTime?)null : l.Auction.EndsAt }).ToListAsync());
+    public async Task<IActionResult> Listings([FromQuery] string? status = null) => Ok(await db.Listings.AsNoTracking().Where(l => status == null || status == "all" || l.Status.ToLower() == status.ToLower()).OrderByDescending(l => l.SubmittedAt).Select(l => new { id = l.ListingId, listingId = l.ListingId, l.Title, l.Description, status = l.Status == "approved" || l.Status == "active" ? "published" : l.Status, price = l.Price, l.CurrencyCode, submittedAt = l.SubmittedAt, l.CreatedAt, l.ReviewReason, previousReviewReason = l.PreviousReviewReason, sellerName = l.Seller.FirstName + " " + l.Seller.LastName, seller = l.Seller.Email, sellerEmail = l.Seller.Email, categoryName = l.Category.CategoryName, category = l.Category.CategoryName, condition = l.ItemCondition, itemCondition = l.ItemCondition, material = l.Material, location = l.ItemLocation, type = l.ListingType, listingType = l.ListingType, image = l.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), startsAt = l.Auction == null ? (DateTime?)null : l.Auction.StartsAt, endAt = l.Auction == null ? (DateTime?)null : l.Auction.EndsAt }).ToListAsync());
 
     public sealed record ReviewListingRequest(string Decision, string? Reason);
     [HttpPatch("listings/{id:int}"), HttpPost("listings/{id:int}/review")]
@@ -148,7 +148,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
 
     public sealed record AdminSettingsInput(string MarketplaceName, string DisplayCurrency, string? SupportEmail, string? Announcement, bool ListingAlerts, bool OrderAlerts, bool AuctionAlerts, bool WeeklySummary);
     [HttpGet("orders")]
-    public async Task<IActionResult> Orders() => Ok(await db.Orders.AsNoTracking().OrderByDescending(o => o.CreatedAt).Select(o => new { id=o.OrderId, orderId=o.OrderId,o.OrderNumber,status=o.Status == "Completed" ? "Delivered" : o.Status,totalAmount=o.TotalAmount,o.CurrencyCode,createdAt=o.CreatedAt,listingTitle=o.Listing.Title,categoryName=o.Listing.Category.CategoryName,buyerName=o.Buyer.FirstName+" "+o.Buyer.LastName,sellerName=o.Seller.FirstName+" "+o.Seller.LastName,Listing=o.Listing.Title,Buyer=o.Buyer.Email,Seller=o.Seller.Email }).ToListAsync());
+    public async Task<IActionResult> Orders() => Ok(await db.Orders.AsNoTracking().OrderByDescending(o => o.CreatedAt).Select(o => new { id=o.OrderId, orderId=o.OrderId,o.OrderNumber,status=o.Status,totalAmount=o.TotalAmount,o.CurrencyCode,createdAt=o.CreatedAt,listingTitle=o.Listing.Title,categoryName=o.Listing.Category.CategoryName,buyerName=o.Buyer.FirstName+" "+o.Buyer.LastName,sellerName=o.Seller.FirstName+" "+o.Seller.LastName,Listing=o.Listing.Title,Buyer=o.Buyer.Email,Seller=o.Seller.Email }).ToListAsync());
     [HttpGet("orders/{id:int}/details")]
     public async Task<IActionResult> OrderDetails(int id)
     {
@@ -251,7 +251,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         }
         auction.Status = status; auction.Listing.Status = status == "cancelled" ? "blocked" : status == "active" ? "approved" : auction.Listing.Status;
         auction.ClosedAt = status is "ended" or "cancelled" ? DateTime.UtcNow : null;
-        await db.SaveChangesAsync(); return NoContent();
+        await db.SaveChangesAsync(); HttpContext.RequestServices.GetRequiredService<AuctionLiveFeed>().AuctionChanged(id); return NoContent();
     }
     public sealed record AuctionStatusRequest(string Status);
     [HttpGet("users")]

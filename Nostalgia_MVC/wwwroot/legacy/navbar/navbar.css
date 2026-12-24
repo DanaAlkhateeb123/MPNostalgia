@@ -253,7 +253,7 @@
 /* Notification bell beside Favorites. */
 .nav-notifications { position: relative; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--color-white); transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
 .nav-notifications svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.nav-notifications-count { position: absolute; top: -3px; right: -5px; display: grid; min-width: 19px; height: 19px; padding: 0 4px; place-items: center; border: 2px solid var(--color-primary); border-radius: 999px; background: var(--color-accent-light); color: var(--color-primary); font: 700 10px/1 var(--font-body); white-space: nowrap; }
+.nav-notifications-count { position: absolute; top: -3px; right: -5px; display: grid; min-width: 19px; height: 19px; padding: 0 4px; place-items: center; border: 2px solid var(--color-primary); border-radius: 999px; background: var(--color-accent-light); color: var(--color-primary); font: 700 11px/1 var(--font-body); white-space: nowrap; }
 .nav-notifications-count[hidden] { display: none; }
 .nav-notifications:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--color-accent-light) 42%, transparent); background: color-mix(in srgb, var(--color-white) 12%, transparent); color: var(--color-accent-light); }
 .nav-notifications:active, .nav-notifications.active, .nav-notifications.active:hover { transform: none; border-color: transparent; background: transparent; color: var(--color-accent-light); }
@@ -345,7 +345,7 @@
     display: block;
     margin-top: 5px;
     color: #d6ba91;
-    font: 600 10px/1.3 var(--font-body, Arial, sans-serif);
+    font: 600 11px/1.3 var(--font-body, Arial, sans-serif);
     letter-spacing: .12em;
     text-transform: uppercase;
 }
@@ -430,3 +430,11 @@
 }
 .nav-notification-head, .nav-notification-all { flex-shrink: 0; }
 @media (prefers-reduced-motion: reduce) { .nav-notification-row { transition: none; } }
+
+/* Small laptops: tighten the row so the language button is never cut off. */
+@media (min-width: 1001px) and (max-width: 1200px) {
+    .nav-container { gap: 14px; }
+    .nav-links { gap: 13px; }
+    .nav-actions { gap: 8px; }
+    .nav-search { min-width: 120px; }
+}

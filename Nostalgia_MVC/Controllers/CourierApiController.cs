@@ -162,7 +162,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         if (!pickupCodes.Verify(delivery.PickupDetails, input.Code, now))
         {
             await db.SaveChangesAsync();
-            return BadRequest(new { message = delivery.PickupDetails.VerificationCodeLockedUntil > now ? "Too many incorrect codes. Try again in 15 minutes." : "That pickup code is incorrect or expired." });
+            return BadRequest(new { message = delivery.PickupDetails.VerificationCodeLockedUntil > now ? "Too many incorrect codes. Try again in 15 minutes." : "That pickup code is incorrect or expired. The seller can get a new code from My Orders if it expired." });
         }
         delivery.PickedUpAt = now; delivery.Status = "Picked Up"; delivery.Order.Status = "Picked Up";
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Picked Up", Description = "The item was handed to the Courier after pickup code verification.", EventAt = now, Location = delivery.PickupDetails.City + ", " + delivery.PickupDetails.Governorate, RecordedByUserId = UserId });

@@ -171,7 +171,7 @@ html[dir="rtl"] .nh .nh-eyebrow, html[dir="rtl"] .nh .nh-cats { letter-spacing: 
 @media (max-width: 600px) {
   .home-page .home > .nh-stats { padding: 8px; gap: 0; }
   .home-page .home > .nh-stats > div { padding-inline: 6px; flex-wrap: wrap; justify-content: center; }
-  .home-page .home > .nh-stats dt { font-size: 10px; }
+  .home-page .home > .nh-stats dt { font-size: 11px; }
   .home-page .home > .nh-stats dd { font-size: 13px; }
 }
 
@@ -377,3 +377,10 @@ html[dir="rtl"] .nh .nh-eyebrow, html[dir="rtl"] .nh .nh-cats { letter-spacing: 
 .nh-video-sound .sound-muted, .nh-video-sound.is-muted .sound-waves { display: none; }
 .nh-video-sound.is-muted .sound-muted { display: inline; }
 .nh-video-sound:focus-visible { outline: 3px solid var(--color-accent-dark); outline-offset: 3px; }
+
+/* Arabic: caption and buttons share the same edge. */
+html[dir="rtl"] .nh .nh-hero-content, html[dir="rtl"] .nh .nh-hero-titles { text-align: right; }
+html[dir="rtl"] .nh .nh-hero-content { right: clamp(24px, 7vw, 140px); left: auto; }
+html[dir="rtl"] .home-page .home > .nh .nh-video-stage::after { background: linear-gradient(270deg, rgba(35, 22, 17, .72), rgba(35, 22, 17, .45) 45%, rgba(35, 22, 17, .06)); }
+/* Keep the sound button on the side the assistant does not use. */
+.home-page .nh .nh-video-sound { right: auto; left: 16px; }

@@ -7,35 +7,43 @@
     <base href="/legacy/courier/">
     <title>Nostalgia Courier</title>
     <link rel="stylesheet" href="../shared/global.css">
-    <link rel="stylesheet" href="courier.css?v=5">
+    <link rel="stylesheet" href="courier.css?v=6">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js"></script>
+    <script src="/legacy/shared/localization.js?v=20261224-2"></script>
 </head>
 <body data-page="@ViewData["CourierPage"]">
     <div class="courier-layout">
-        <aside class="courier-side">
-            <a class="brand" href="dashboard" aria-label="Nostalgia — Old Finds. New Stories">
-                <span class="brand-name"><span class="brand-initial">N</span><span>ostalgia</span></span>
-                <span class="brand-tagline">Old Finds. New Stories</span>
-            </a>
-            <p class="side-label">WORKSPACE</p>
-            <nav aria-label="Courier navigation">
-                <a href="dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
-                <a href="deliveries" data-nav="deliveries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.7 9-4.7M12 12.2V21"/></svg><span>My Deliveries</span></a>
-                <a href="history" data-nav="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5m4-1v5l3 2"/></svg><span>History</span></a>
-                <a href="notifications" data-nav="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg><span>Notifications</span></a>
-            </nav>
-            <p class="side-label side-label-account">ACCOUNT</p>
-            <nav aria-label="Account navigation">
-                <a href="profile" data-nav="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My Profile</span></a>
-                <a href="help" data-nav="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.5-2 3m0 3h.01"/></svg><span>Help &amp; Support</span></a>
-            </nav>
-            <div class="side-footer">
-                <span class="side-footer-mark" id="courier-sidebar-initials">C</span>
-                <span><strong id="courier-sidebar-name">Courier</strong><small>Courier account</small></span>
-            </div>
-            <button id="courier-logout" class="logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg><span>Log out</span></button>
-        </aside>
+        <div class="courier-topbar">
+            <button class="courier-menu" id="courier-menu" type="button" aria-label="Open menu" aria-controls="courier-sidebar" aria-expanded="false">&#9776;</button>
+            <a class="side-brand" href="dashboard" aria-label="Nostalgia — Old Finds. New Stories"><span class="brand-name"><span class="brand-initial">N</span><span>ostalgia</span></span></a>
+        </div>
+        <div class="side-root courier-root" id="courier-drawer">
+            <button class="side-backdrop" type="button" tabindex="-1" aria-label="Close menu"></button>
+            <aside class="side-panel" id="courier-sidebar" aria-label="Courier menu">
+                <button class="side-tool side-close" type="button" aria-label="Close menu">&times;</button>
+                <a class="side-brand" href="dashboard" aria-label="Nostalgia — Old Finds. New Stories">
+                    <span class="brand-name"><span class="brand-initial">N</span><span>ostalgia</span></span>
+                    <span class="brand-tagline">Old Finds. New Stories</span>
+                </a>
+                <a class="side-user" href="profile">
+                    <span class="side-avatar" id="courier-sidebar-initials">C</span>
+                    <span class="side-user-copy"><strong id="courier-sidebar-name">Courier</strong><small>Courier account</small></span>
+                </a>
+                <nav class="side-nav" aria-label="Courier navigation">
+                    <p class="side-heading">Workspace</p>
+                    <a class="side-link" href="dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
+                    <a class="side-link" href="deliveries" data-nav="deliveries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.7 9-4.7M12 12.2V21"/></svg><span>My Deliveries</span></a>
+                    <a class="side-link" href="history" data-nav="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5m4-1v5l3 2"/></svg><span>History</span></a>
+                    <a class="side-link" href="notifications" data-nav="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg><span>Notifications</span></a>
+                    <p class="side-heading">Account</p>
+                    <a class="side-link" href="profile" data-nav="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My Profile</span></a>
+                    <a class="side-link" href="help" data-nav="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.2-2 1.5-2 3m0 3h.01"/></svg><span>Help &amp; Support</span></a>
+                </nav>
+                <div class="side-foot">
+                    <button id="courier-logout" class="side-link side-logout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Log out</span></button>
+                </div>
+            </aside>
+        </div>
         <main class="courier-main">
             <header class="courier-header">
                 <div class="courier-heading-copy">
@@ -54,7 +62,7 @@
         </main>
     </div>
     <script src="../shared/auth.js"></script>
-    <script src="../shared/api.js"></script>
-    <script src="courier.js?v=4"></script>
+    <script src="../shared/api.js?v=20261224-2"></script>
+    <script src="courier.js?v=6"></script>
 </body>
 </html>

@@ -55,6 +55,14 @@ public sealed class EmailDeliveryService(IServiceScopeFactory scopes, IConfigura
                             subject = "Confirm your Nostalgia account";
                             body = $"Hi {user.FirstName},\n\nYour Nostalgia verification code is {code}.\nEnter it on the verification screen within 10 minutes.\n\nIf you did not create this account, you can ignore this email.";
                         }
+                        else if (user?.Email is not null && job.Kind == EmailOtpService.PasswordReset
+                            && job.ProtectedCode is not null && job.CodeExpiresAt > DateTime.UtcNow
+                            && job.CodeConsumedAt is null
+                            && !await db.EmailJobs.AnyAsync(j => j.UserId == job.UserId && j.Kind == EmailOtpService.PasswordReset && j.Id > job.Id, stoppingToken))
+                        {
+                            subject = "Reset your Nostalgia password";
+                            body = $"Hi {user.FirstName},\n\nYour password reset code is {otp.Read(job)}.\nEnter it on the reset screen within 10 minutes.\n\nIf you did not ask to reset your password, you can ignore this email. Do not share this code with anyone.";
+                        }
                         else if (user?.Email is not null && user.EmailConfirmed && job.Kind == "notification" && job.Notification is not null)
                         {
                             var preferences = await db.UserSettings.AsNoTracking().SingleOrDefaultAsync(s => s.UserId == user.Id, stoppingToken);

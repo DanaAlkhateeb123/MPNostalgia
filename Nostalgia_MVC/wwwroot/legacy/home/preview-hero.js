@@ -55,13 +55,19 @@
       word.dataset.fullText = full;
       var visible = document.createElement('span');
       visible.setAttribute('aria-hidden', 'true');
+      visible.setAttribute('data-no-translate', '');
       visible.textContent = full;
       word.replaceChildren(visible);
-      return { visible: visible, letters: Array.from(full) };
+      return { element: word, visible: visible, source: full, letters: Array.from(full) };
     });
     function typeWord(index) {
       clearInterval(typingTimer);
       if (!words.length) return;
+      words.forEach(function (word) {
+        var text = window.NostalgiaLanguage ? window.NostalgiaLanguage.translate(word.source) : word.source;
+        word.letters = Array.from(text);
+        word.element.dataset.fullText = text;
+      });
       words.forEach(function (word, i) {
         word.visible.textContent = word.letters.join('');
       });
@@ -75,6 +81,8 @@
       }, 75);
     }
     typeWord(active);
+    window.addEventListener('nostalgia-language-changed', function () { typeWord(active); });
+    if (window.NostalgiaLanguage && window.NostalgiaLanguage.get() === 'ar') window.NostalgiaLanguage.ready.then(function () { typeWord(active); });
     function syncSlide() {
       if (!slides.length) return;
       var duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 10;
