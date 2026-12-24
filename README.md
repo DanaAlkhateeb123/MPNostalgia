@@ -88,17 +88,6 @@ Eight slides that cover the idea, the goal, what makes Nostalgia different, the 
 
 **[Open the presentation (PDF)](Nostalgia_MVC/docs/Nostalgia_Presentation_EN.pdf)**
 
-<table>
-<tr>
-<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/slide-1.jpg" alt="Slide 1: Nostalgia cover"></td>
-<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/slide-5.jpg" alt="Slide 5: What makes it different"></td>
-</tr>
-<tr>
-<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/slide-6.jpg" alt="Slide 6: Live auctions"></td>
-<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/slide-8.jpg" alt="Slide 8: Business Model Canvas"></td>
-</tr>
-</table>
-
 ## Documentation
 
 **[Download the full project documentation (Word)](Nostalgia_MVC/docs/Nostalgia_Documentation_Dana_Complete.docx)**
