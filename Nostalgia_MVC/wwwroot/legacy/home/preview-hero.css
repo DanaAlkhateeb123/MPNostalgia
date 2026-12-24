@@ -357,3 +357,23 @@ html[dir="rtl"] .nh .nh-eyebrow, html[dir="rtl"] .nh .nh-cats { letter-spacing: 
 @media (prefers-reduced-motion: reduce) {
   .nh .nh-hero-slide { transition: none; transform: none; }
 }
+
+.nh-video-sound {
+  position: absolute;
+  right: 68px;
+  bottom: 16px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-accent-light);
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-background);
+  cursor: pointer;
+}
+.nh-video-sound svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nh-video-sound .sound-muted, .nh-video-sound.is-muted .sound-waves { display: none; }
+.nh-video-sound.is-muted .sound-muted { display: inline; }
+.nh-video-sound:focus-visible { outline: 3px solid var(--color-accent-dark); outline-offset: 3px; }

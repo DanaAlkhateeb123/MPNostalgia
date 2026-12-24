@@ -118,3 +118,9 @@
     outline: 2px solid #b89a62;
     outline-offset: 2px;
 }
+
+.admin-auction-tools { margin: 0 0 18px; }
+.admin-auction-tools .admin-muted { margin-inline-start: auto; }
+
+.courier-list-tools { margin: 0 0 16px; }
+.courier-account-card[hidden] { display: none !important; }

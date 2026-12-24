@@ -50,7 +50,8 @@
 
             link.appendChild(icon);
             link.appendChild(label);
-            nav.appendChild(link);
+            if (isLogout) panel.querySelector(".admin-sidebar-bottom").appendChild(link);
+            else nav.appendChild(link);
         });
     }
 
@@ -169,6 +170,7 @@
             else closeSidebar();
         });
         backdrop.addEventListener('click', closeSidebar);
+        document.getElementById('admin-sidebar-close')?.addEventListener('click', function () { if (root.classList.contains('is-pinned')) setPinned(false); else closeSidebar(); });
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && !root.hidden && !root.classList.contains('is-pinned')) closeSidebar();
         });

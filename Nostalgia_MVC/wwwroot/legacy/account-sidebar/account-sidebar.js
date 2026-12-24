@@ -121,6 +121,10 @@
             else closeSidebar();
         });
         backdrop.addEventListener('click', closeSidebar);
+        document.getElementById('account-sidebar-close')?.addEventListener('click', function () {
+            if (root.classList.contains('is-pinned')) setPinned(false);
+            else closeSidebar();
+        });
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && !root.hidden && !root.classList.contains('is-pinned')) closeSidebar();
         });

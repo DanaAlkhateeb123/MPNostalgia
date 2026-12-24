@@ -94,7 +94,7 @@
                 api.admin.couriers.deliveries({ status: filter.value }),
                 api.admin.couriers.list()
             ]);
-            deliveries = rows;
+            deliveries = rows.slice().sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0) || b.id - a.id);
             couriers = courierRows;
             renderSummary(summary);
             render();

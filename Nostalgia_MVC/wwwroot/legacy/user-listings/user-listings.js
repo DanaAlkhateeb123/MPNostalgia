@@ -33,7 +33,12 @@
             var created = item.createdAt ? window.NostalgiaTime.parse(item.createdAt) : NaN;
             var publishedStatus = status === 'published';
             var auctionType = String(item.listingType || item.type || '').toLowerCase() === 'auction';
-            return { hasOrder: item.hasOrder === true, canEdit: item.canEdit === true, canDelete: item.canDelete === true, id: item.id || item.listingId, t: item.title || 'Untitled listing', cat: item.categoryName || item.category || 'Other', st: publishedStatus ? (auctionType ? 'auction' : 'active') : status, price: Number(item.currentBid || item.price) || 0, salePrice: item.saleAmount != null ? Number(item.saleAmount) : item.finalSaleAmount != null ? Number(item.finalSaleAmount) : null, currencyCode: item.currencyCode || 'JOD', createdAt: item.createdAt || '', age: Number.isFinite(created) ? Math.max(0, Math.floor((Date.now() - created) / 86400000)) : null, bids: Number(item.bidCount || item.bids) || 0, endsAt: item.endsAt ? window.NostalgiaTime.parse(item.endsAt) : 0, views: Number(item.viewCount) || 0, saves: Number(item.favoriteCount || item.saveCount) || 0, msgs: Number(item.messageCount) || 0, ph: '#eee7df', icon: auctionType ? 'gavel' : 'box', image: item.imageUrl || item.image || '', reason: item.reviewReason || '', insight: item.performanceInsight || '', description: item.description || '', images: item.images || [], trend: Array.isArray(item.viewTrend) ? item.viewTrend : [] };
+            var auctionStatus = String(item.auctionStatus || '').toLowerCase();
+            var endsAt = item.endsAt ? window.NostalgiaTime.parse(item.endsAt) : 0;
+            var startsAt = item.startsAt ? window.NostalgiaTime.parse(item.startsAt) : 0;
+            var cardStatus = publishedStatus ? (auctionType ? (auctionStatus === 'ended' || (endsAt && endsAt <= Date.now()) ? 'ended' : auctionStatus === 'paused' ? 'paused' : startsAt > Date.now() ? 'upcoming' : 'auction') : 'active') : status;
+            if (publishedStatus && !auctionType && item.orderStatus) cardStatus = item.orderStatus === 'Completed' ? 'sold' : 'reserved';
+            return { orderStatus: item.orderStatus || "", hasOrder: item.hasOrder === true, canEdit: item.canEdit === true, canDelete: item.canDelete === true, id: item.id || item.listingId, t: item.title || 'Untitled listing', cat: item.categoryName || item.category || 'Other', st: cardStatus, price: Number(item.currentBid || item.price) || 0, salePrice: item.saleAmount != null ? Number(item.saleAmount) : item.finalSaleAmount != null ? Number(item.finalSaleAmount) : null, currencyCode: item.currencyCode || 'JOD', createdAt: item.createdAt || '', age: Number.isFinite(created) ? Math.max(0, Math.floor((Date.now() - created) / 86400000)) : null, bids: Number(item.bidCount || item.bids) || 0, endsAt: item.endsAt ? window.NostalgiaTime.parse(item.endsAt) : 0, views: Number(item.viewCount) || 0, saves: Number(item.favoriteCount || item.saveCount) || 0, msgs: Number(item.messageCount) || 0, ph: '#eee7df', icon: auctionType ? 'gavel' : 'box', image: item.imageUrl || item.image || '', reason: item.reviewReason || '', insight: item.performanceInsight || '', description: item.description || '', images: item.images || [], trend: Array.isArray(item.viewTrend) ? item.viewTrend : [] };
         });
     }
     function escapeHtml(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]; }); }
@@ -43,8 +48,8 @@
         if (!source) { host.textContent = 'No photo selected'; return; }
         var image = document.createElement('img'); image.src = source; image.alt = 'Listing photo preview'; host.appendChild(image);
     }
-    var NAMES = { active: 'Published', auction: 'Auction', sold: 'Sold', draft: 'Draft', pending: 'Awaiting review', blocked: 'Blocked', paused: 'Auction paused' };
-    var PILL = { active: 'success', auction: 'gold', sold: 'info', draft: 'muted', pending: 'gold', blocked: 'error', paused: 'muted' };
+    var NAMES = { active: 'Published', auction: 'Auction', sold: 'Sold', draft: 'Draft', pending: 'Awaiting review', blocked: 'Blocked', paused: 'Auction paused', ended: 'Auction ended', upcoming: 'Scheduled', reserved: 'Reserved', rejected: 'Rejected' };
+    var PILL = { active: 'success', auction: 'gold', sold: 'info', draft: 'muted', pending: 'gold', blocked: 'error', paused: 'muted', ended: 'muted', upcoming: 'gold', reserved: 'gold', rejected: 'error' };
     var state = { filter: 'all', q: '', sort: 'recent', metric: 'views' };
     function renderKpis() {
         var live = LIST.filter(function (l) { return l.st === 'active' || l.st === 'auction'; }).length, sold = LIST.filter(function (l) { return l.st === 'sold'; });
@@ -78,7 +83,7 @@
 
     function renderChips() {
         var counts = { all: LIST.length }; Object.keys(NAMES).forEach(function (k) { counts[k] = LIST.filter(function (l) { return l.st === k; }).length; });
-        $('l-chips').innerHTML = ['all', 'active', 'pending', 'blocked', 'paused', 'auction', 'sold', 'draft'].map(function (k) {
+        $('l-chips').innerHTML = ['all', 'active', 'pending', 'blocked', 'paused', 'auction', 'ended', 'upcoming', 'reserved', 'sold', 'rejected', 'draft'].map(function (k) {
             return '<button class="chip" type="button" data-f="' + k + '" aria-pressed="' + (state.filter === k) + '">' + (k === 'all' ? 'All' : NAMES[k]) + '<b>' + counts[k] + '</b></button>';
         }).join('');
     }
@@ -97,8 +102,9 @@
         $('l-grid').innerHTML = rows.map(function (l, i) {
             return '<article class="lcard" data-id="' + escapeHtml(l.id) + '" style="--d:' + i * 55 + 'ms"><div class="lcard-img" style="--ph:' + l.ph + '">' + (l.image ? '<img src="' + escapeHtml(l.image) + '" alt="' + escapeHtml(l.t) + '">' : svg(l.icon)) + '<div class="lcard-badges"><span class="pill pill--' + (PILL[l.st] || 'muted') + '">' + (NAMES[l.st] || escapeHtml(l.st)) + '</span></div></div>' +
                 '<div class="lcard-body"><div><h4 class="lcard-title">' + escapeHtml(l.t) + '</h4><small style="color:var(--color-muted)">' + escapeHtml(l.cat) + (l.age == null ? '' : ' · listed ' + l.age + 'd ago') + '</small></div>' +
-                '<div class="lcard-price"><strong>' + fmt.money(l.price) + '</strong><small>' + (l.st === 'auction' ? 'Current bid' : l.st === 'sold' ? 'Sold price' : l.st === 'draft' ? 'Not published' : 'Asking price') + '</small></div>' +
+                '<div class="lcard-price"><strong>' + fmt.money(l.price) + '</strong><small>' + (['auction', 'ended', 'upcoming', 'paused'].includes(l.st) ? 'Current bid' : l.st === 'sold' ? 'Sold price' : l.st === 'draft' ? 'Not published' : 'Asking price') + '</small></div>' +
                 (l.st === 'auction' ? '<div class="lcard-auction"><span>' + svg('gavel').replace('<svg', '<svg width="14" height="14" style="vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7"') + ' <b>' + l.bids + '</b> bids</span><span class="timer" data-end="' + l.id + '">--</span></div>' : '') +
+                (l.st === 'reserved' && l.orderStatus ? '<div class="lcard-ai"><strong>Order status:</strong> ' + escapeHtml(l.orderStatus) + '</div>' : '') +
                 (l.reason ? '<div class="lcard-ai"><strong>Admin feedback:</strong> ' + escapeHtml(l.reason) + '</div>' : '') +
                 (l.ai ? '<div class="lcard-ai">✦ ' + l.ai + '</div>' : '') +
                 '<div class="lcard-stats"><span title="Views">' + svg('eye') + fmt.num(l.views) + '</span><span title="Saves">' + svg('heart') + l.saves + '</span><span title="Messages">' + svg('chat') + l.msgs + '</span><div class="lcard-spark" data-sp="' + l.id + '"></div></div>' +
@@ -109,7 +115,7 @@
         rows.forEach(function (l) { var c = document.querySelector('[data-sp="' + l.id + '"]'); if (c && l.trend.length) NC.spark(c, l.trend, l.st === 'sold' ? C[2] : C[0]); });
         tick();
     }
-    function tick() { LIST.forEach(function (l) { var t = document.querySelector('[data-end="' + l.id + '"]'); if (!t) return; var left = l.endsAt - Date.now(); t.textContent = timeLeft(left); t.classList.toggle('is-soon', left < 3600000); }); }
+    function tick() { LIST.forEach(function (l) { var t = document.querySelector('[data-end="' + l.id + '"]'); if (!t) return; var left = l.endsAt - Date.now(); t.textContent = l.st === 'ended' ? 'Ended' : l.st === 'paused' ? 'Paused' : l.st === 'upcoming' ? 'Scheduled' : timeLeft(left); t.classList.toggle('is-soon', l.st === 'auction' && left > 0 && left < 3600000); }); }
     setInterval(tick, 1000);
 
     $('l-chips').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; state.filter = b.dataset.f; renderChips(); renderGrid(); });

@@ -20,6 +20,7 @@
     function statusClass(status) {
         var key = String(status).toLowerCase();
         if (/active|approved|delivered|live|reviewed|resolved/.test(key)) return 'success';
+        if (/unverified/.test(key)) return 'warning';
         if (/pending|preparing|new|follow-up|paused|paid/.test(key)) return 'warning';
         if (/reject|suspend|disput|block/.test(key)) return 'error';
         if (/shipped|auction/.test(key)) return 'gold';
@@ -50,6 +51,13 @@
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(function () { toast.remove(); }, 2600);
     }
+    function newestFirst(a, b) {
+        var dateA = a.createdAt || a.submittedAt || a.joinedAt || a.date;
+        var dateB = b.createdAt || b.submittedAt || b.joinedAt || b.date;
+        var timeA = dateA ? window.NostalgiaTime.parse(dateA) : 0;
+        var timeB = dateB ? window.NostalgiaTime.parse(dateB) : 0;
+        return (Number.isFinite(timeB) ? timeB : 0) - (Number.isFinite(timeA) ? timeA : 0) || Number(b.id || 0) - Number(a.id || 0);
+    }
     function listify(value) { return Array.isArray(value) ? value : value && (value.items || value.results) || []; }
     async function loadPageData() {
         var resource = page;
@@ -57,12 +65,12 @@
         try {
             if (page === 'reports') { window.adminReportData = await window.NostalgiaAPI.admin.dashboard(); renderReports(); return; }
             if (page === 'settings') { renderSettings(); await loadSettings(); return; }
-            var rows = listify(await window.NostalgiaAPI.admin.resource(resource));
+            var rows = listify(await window.NostalgiaAPI.admin.resource(resource)).slice().sort(newestFirst);
             if (page === 'users') data.users = rows.map(function (x) { var joinedAt = x.createdAt || x.joinedAt || ''; return { id: x.id || x.userId, name: x.name || [x.firstName, x.lastName].filter(Boolean).join(' '), email: x.email, location: x.city || x.location || '', joinedAt: joinedAt, joined: window.NostalgiaTime.date(joinedAt), activity: x.activitySummary || '', status: x.status || 'Active' }; });
-            if (page === 'listings') data.listings = rows.map(function (x) { var date = x.submittedAt || x.createdAt; return Object.assign({}, x, { id: x.id || x.listingId, title: x.title, seller: x.sellerName || x.seller && x.seller.name || '', category: x.categoryName || x.category || '', price: Number(x.price) || 0, status: String(x.status || 'pending').toLowerCase(), image: x.imageUrl || x.image || '', type: x.listingType || x.type, condition: x.itemCondition || x.condition, location: x.itemLocation || x.location, date: window.NostalgiaTime.dateTime(date) }); });
-            if (page === 'orders') data.orders = rows.map(function (x) { return { id: x.id || x.orderId, number: x.orderNumber || x.id || x.orderId, item: x.listingTitle || x.title || '', buyer: x.buyerName || '', seller: x.sellerName || '', amount: Number(x.totalAmount) || 0, status: x.status || 'Pending', date: window.NostalgiaTime.dateTime(x.createdAt) }; });
-            if (page === 'auctions') data.auctions = rows.map(function (x) { var end = window.NostalgiaTime.parse(x.endsAt || x.endTime || Date.now()), status = String(x.status || 'active').toLowerCase(); return { id: x.id || x.auctionId, title: x.title || x.listing && x.listing.title, seller: x.sellerName || '', bid: Number(x.currentBid || x.price) || 0, bids: Number(x.bidCount || x.bids) || 0, watchers: Number(x.watcherCount || x.participants) || 0, remaining: Math.max(0, Math.floor((end - Date.now()) / 1000)), endsAt: x.endsAt || x.endTime, status: status === 'active' || status === 'live' ? 'Live' : status === 'paused' ? 'Paused' : status.charAt(0).toUpperCase() + status.slice(1) }; });
-            if (page === 'feedback') data.feedback = rows.map(function (x) { return { id: x.id || x.feedbackId, name: x.name || x.reviewerName || 'Member', email: x.email || '', type: x.type || 'Buyer', rating: x.satisfactionRating || x.rating, subject: x.subject || x.topic || 'Review', message: x.message || x.messageText || x.reviewText || '', date: window.NostalgiaTime.dateTime(x.date || x.submittedAt || x.createdAt), status: x.status === 'In progress' ? 'Follow-up' : x.status === 'Resolved' || x.status === 'Closed' ? 'Reviewed' : x.status || 'New', contactId: x.contactId || null }; });
+            if (page === 'listings') data.listings = rows.map(function (x) { var date = x.submittedAt || x.createdAt; return Object.assign({}, x, { id: x.id || x.listingId, createdAt: date, title: x.title, seller: x.sellerName || x.seller && x.seller.name || '', category: x.categoryName || x.category || '', price: Number(x.price) || 0, status: String(x.status || 'pending').toLowerCase(), image: x.imageUrl || x.image || '', type: x.listingType || x.type, condition: x.itemCondition || x.condition, location: x.itemLocation || x.location, date: window.NostalgiaTime.dateTime(date) }); });
+            if (page === 'orders') data.orders = rows.map(function (x) { return { createdAt: x.createdAt, id: x.id || x.orderId, number: x.orderNumber || x.id || x.orderId, item: x.listingTitle || x.title || '', buyer: x.buyerName || '', seller: x.sellerName || '', amount: Number(x.totalAmount) || 0, status: x.status || 'Pending', date: window.NostalgiaTime.dateTime(x.createdAt) }; });
+            if (page === 'auctions') data.auctions = rows.map(function (x) { var end = window.NostalgiaTime.parse(x.endsAt || x.endTime || Date.now()), status = String(x.status || 'active').toLowerCase(); return { createdAt: x.createdAt || x.startsAt, id: x.id || x.auctionId, title: x.title || x.listing && x.listing.title, seller: x.sellerName || '', bid: Number(x.currentBid || x.price) || 0, bids: Number(x.bidCount || x.bids) || 0, watchers: Number(x.watcherCount || x.participants) || 0, remaining: Math.max(0, Math.floor((end - Date.now()) / 1000)), endsAt: x.endsAt || x.endTime, status: status === 'active' || status === 'live' ? 'Live' : status === 'paused' ? 'Paused' : status.charAt(0).toUpperCase() + status.slice(1) }; });
+            if (page === 'feedback') data.feedback = rows.map(function (x) { return { createdAt: x.submittedAt || x.createdAt || x.date, id: x.id || x.feedbackId, name: x.name || x.reviewerName || 'Member', email: x.email || '', type: x.type || 'Buyer', rating: x.satisfactionRating || x.rating, subject: x.subject || x.topic || 'Review', message: x.message || x.messageText || x.reviewText || '', date: window.NostalgiaTime.dateTime(x.date || x.submittedAt || x.createdAt), status: x.status === 'In progress' ? 'Follow-up' : x.status === 'Resolved' || x.status === 'Closed' ? 'Reviewed' : x.status || 'New', contactId: x.contactId || null }; });
             ({ users: renderUsers, listings: renderListings, orders: renderOrders, auctions: renderAuctions, feedback: renderFeedback })[page]();
         } catch (error) {
             data[page] = [];
@@ -105,9 +113,9 @@
     }
     function renderUsers() {
         var active = data.users.filter(function (u) { return String(u.status).toLowerCase() === 'active'; }).length;
-        var review = data.users.filter(function (u) { return String(u.status).toLowerCase() === 'review'; }).length;
-        renderKpis([{ label: 'Members', value: String(data.users.length), delta: 'API data', note: 'all returned members', icon: 'users' }, { label: 'Active accounts', value: String(active), delta: 'API data', note: 'currently active', icon: 'check' }, { label: 'New this week', value: String(data.users.filter(function (u) { return Date.now() - window.NostalgiaTime.parse(u.joinedAt) < 7 * 86400000; }).length), delta: 'API data', note: 'based on joined date', icon: 'trend' }, { label: 'Needs review', value: String(review), delta: 'API data', note: 'awaiting attention', icon: 'flag' }]);
-        contentHost.innerHTML = tablePanel('Member directory', 'Member accounts and marketplace activity', '<label class="search">' + icon('users') + '<input type="search" data-admin-search placeholder="Search name, email or city" aria-label="Search users"></label><select class="select" data-admin-filter aria-label="Filter users by status"><option value="all">All statuses</option><option>Active</option><option>Review</option><option>Suspended</option></select>', ['Member', 'Location', 'Joined', 'Activity', 'Status', 'Action'], userRows(data.users), 'No members match your search.');
+        var review = data.users.filter(function (u) { return String(u.status).toLowerCase() === 'suspended'; }).length;
+        renderKpis([{ label: 'Members', value: String(data.users.length), delta: 'API data', note: 'all returned members', icon: 'users' }, { label: 'Active accounts', value: String(active), delta: 'API data', note: 'currently active', icon: 'check' }, { label: 'New this week', value: String(data.users.filter(function (u) { return Date.now() - window.NostalgiaTime.parse(u.joinedAt) < 7 * 86400000; }).length), delta: 'API data', note: 'based on joined date', icon: 'trend' }, { label: 'Suspended accounts', value: String(review), delta: 'API data', note: 'access suspended', icon: 'flag' }]);
+        contentHost.innerHTML = tablePanel('Member directory', 'Member accounts and marketplace activity', '<label class="search">' + icon('users') + '<input type="search" data-admin-search placeholder="Search name, email or city" aria-label="Search users"></label><select class="select" data-admin-filter aria-label="Filter users by status"><option value="all">All statuses</option><option>Active</option><option>Suspended</option></select>', ['Member', 'Location', 'Joined', 'Activity', 'Status', 'Action'], userRows(data.users), 'No members match your search.');
         bindFilteredTable(data.users, userRows);
     }
     function renderListings() {
@@ -125,22 +133,42 @@
         contentHost.innerHTML = tablePanel('Marketplace orders', 'Track each order from seller preparation through Nostalgia delivery.', '<label class="search">' + icon('order') + '<input type="search" data-admin-search placeholder="Search order, item or buyer" aria-label="Search orders"></label><select class="select" data-admin-filter aria-label="Filter orders by status"><option value="all">All statuses</option><option>Order Confirmed</option><option>Preparing</option><option>Picked Up</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option></select>', ['Order', 'Item', 'Buyer', 'Seller', 'Amount', 'Status', 'Date', 'Action'], orderRows(data.orders), 'No orders match your search.');
         bindFilteredTable(data.orders, orderRows);
     }
+    var auctionFilters = { query: '', status: 'all' };
     function renderAuctions() {
         var live = data.auctions.filter(function (item) { return String(item.status).toLowerCase() === 'live'; });
         var bidderCount = data.auctions.reduce(function (total, item) { return total + (Number(item.watchers) || 0); }, 0);
         var bidCount = data.auctions.reduce(function (total, item) { return total + (Number(item.bids) || 0); }, 0);
         var highest = data.auctions.reduce(function (top, item) { return Math.max(top, Number(item.bid) || 0); }, 0);
         renderKpis([{ label: 'Live auctions', value: String(live.length), delta: 'API data', note: 'running now', icon: 'gavel' }, { label: 'Auction watchers', value: String(bidderCount), delta: 'API data', note: 'across returned auctions', icon: 'users' }, { label: 'Bids', value: String(bidCount), delta: 'API data', note: 'across returned auctions', icon: 'trend' }, { label: 'Highest bid', value: money(highest), delta: 'API data', note: 'current highest', icon: 'coin' }]);
-        contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Live auction room</h3><p>Auctions and remaining time from the admin API</p></div><span class="pill pill--gold">' + data.auctions.length + ' returned</span></div><div class="admin-auction-grid">' + data.auctions.map(function (item, i) {
-            return '<article class="admin-auction-card"><div class="admin-auction-top"><div><h3>' + esc(item.title) + '</h3><p>Seller: ' + esc(item.seller) + '</p></div>' + pill(item.status) + '</div><div class="admin-auction-stats"><span>Current bid<strong>' + money(item.bid) + '</strong></span><span>Bids<strong>' + item.bids + '</strong></span><span>Watching<strong>' + item.watchers + '</strong></span></div><div class="admin-auction-actions"><span class="live-pill">Ends in <strong data-auction-time="' + i + '">' + formatRemaining(item.remaining) + '</strong></span><button class="admin-action" data-admin-action="auction-toggle" data-index="' + i + '">' + (item.status === 'Paused' ? 'Resume' : 'Pause') + '</button></div></article>';
-        }).join('') + '</div></article>';
+        contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Auction room</h3><p>Search auctions and monitor their current status.</p></div><span class="pill pill--gold" data-auction-count></span></div><div class="admin-table-tools admin-auction-tools"><label class="search">' + icon('gavel') + '<input type="search" data-auction-search placeholder="Search auction or seller" aria-label="Search auctions"></label><select class="select" data-auction-status aria-label="Filter auction status"><option value="all">All statuses</option><option>Live</option><option>Paused</option><option>Ended</option><option>Pending_approval</option><option>Cancelled</option></select><span class="admin-muted">Newest first</span></div><div class="admin-auction-grid" data-auction-grid></div><p class="empty" data-auction-empty hidden>No auctions match your filters.</p></article>';
+        var search = contentHost.querySelector('[data-auction-search]');
+        var status = contentHost.querySelector('[data-auction-status]');
+        search.value = auctionFilters.query;
+        status.value = auctionFilters.status;
+        function drawAuctions() {
+            var query = auctionFilters.query.trim().toLowerCase();
+            var records = data.auctions.filter(function (item) {
+                return (auctionFilters.status === 'all' || item.status.toLowerCase() === auctionFilters.status.toLowerCase()) &&
+                    (!query || (item.title + ' ' + item.seller + ' ' + item.id).toLowerCase().indexOf(query) >= 0);
+            }).sort(newestFirst);
+            contentHost.querySelector('[data-auction-count]').textContent = records.length + ' of ' + data.auctions.length;
+            contentHost.querySelector('[data-auction-empty]').hidden = records.length > 0;
+            contentHost.querySelector('[data-auction-grid]').innerHTML = records.map(function (item) {
+                var i = data.auctions.indexOf(item);
+                var canToggle = item.status === 'Live' || item.status === 'Paused';
+                return '<article class="admin-auction-card"><div class="admin-auction-top"><div><h3>' + esc(item.title) + '</h3><p>Seller: ' + esc(item.seller) + '</p></div>' + pill(item.status) + '</div><div class="admin-auction-stats"><span>Current bid<strong>' + money(item.bid) + '</strong></span><span>Bids<strong>' + item.bids + '</strong></span><span>Watching<strong>' + item.watchers + '</strong></span></div><div class="admin-auction-actions"><span class="live-pill">' + (item.status === 'Live' ? 'Ends in' : 'Status') + ' <strong data-auction-time="' + i + '">' + (item.status === 'Live' ? formatRemaining(item.remaining) : esc(item.status)) + '</strong></span>' + (canToggle ? '<button class="admin-action" data-admin-action="auction-toggle" data-index="' + i + '">' + (item.status === 'Paused' ? 'Resume' : 'Pause') + '</button>' : '') + '</div></article>';
+            }).join('');
+        }
+        search.addEventListener('input', function () { auctionFilters.query = search.value; drawAuctions(); });
+        status.addEventListener('change', function () { auctionFilters.status = status.value; drawAuctions(); });
+        drawAuctions();
         if (!section.dataset.auctionTimer) {
             section.dataset.auctionTimer = 'running';
             window.setInterval(function () {
                 data.auctions.forEach(function (item, i) {
                     if (item.status === 'Live' && item.remaining > 0) item.remaining -= 1;
                     var timer = section.querySelector('[data-auction-time="' + i + '"]');
-                    if (timer) timer.textContent = formatRemaining(item.remaining);
+                    if (timer && item.status === 'Live') timer.textContent = formatRemaining(item.remaining);
                 });
             }, 1000);
         }
@@ -243,7 +271,7 @@
         function update() {
             var query = (contentHost.querySelector('[data-admin-search]').value || '').trim().toLowerCase();
             var statusFilter = contentHost.querySelector('[data-admin-filter]').value;
-            var results = records.filter(function (item) { return (statusFilter === 'all' || item.status === statusFilter) && (!query || JSON.stringify(item).toLowerCase().indexOf(query) > -1); });
+            var results = records.filter(function (item) { return (statusFilter === 'all' || String(item.status).toLowerCase() === statusFilter.toLowerCase()) && (!query || JSON.stringify(item).toLowerCase().indexOf(query) > -1); });
             contentHost.querySelector('[data-admin-rows]').innerHTML = renderRows(results);
             contentHost.querySelector('[data-admin-empty]').hidden = results.length > 0;
         }
@@ -256,7 +284,7 @@
         var index = Number(button.dataset.index), action = button.dataset.adminAction;
         if (action === 'user-toggle') {
             var member = data.users[index], newStatus = member.status === 'Suspended' ? 'Active' : 'Suspended';
-            try { await window.NostalgiaAPI.admin.update('users', member.id, { status: newStatus }); member.status = newStatus; renderUsers(); showToast(member.name + ' account updated.'); } catch (error) { showToast(error.message || 'Could not update this member.'); }
+            try { await window.NostalgiaAPI.admin.update('users', member.id, { status: newStatus }); await loadPageData(); renderUsers(); showToast(member.name + ' account updated.'); } catch (error) { showToast(error.message || 'Could not update this member.'); }
         } else if (action === 'listing-approve') {
             var target = data.listings[index];
             try { await window.NostalgiaAPI.listings.review(target.id, { decision: 'Approve' }); target.status = 'published'; }

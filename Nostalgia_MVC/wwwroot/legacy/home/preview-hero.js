@@ -10,8 +10,36 @@
     else window.addEventListener('resize', syncHeaderHeight);
   }
   document.querySelectorAll('.nh-video-stage').forEach(function (stage) {
-    var video = stage.querySelector('video'), button = stage.querySelector('button');
+    var video = stage.querySelector('video'), button = stage.querySelector('.nh-video-toggle');
     var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    var sound = stage.querySelector('.nh-video-sound');
+    function syncSound() {
+      if (!sound) return;
+      var enabled = !video.muted && video.volume > 0;
+      sound.classList.toggle('is-muted', !enabled);
+      sound.setAttribute('aria-pressed', String(enabled));
+      sound.setAttribute('aria-label', enabled ? 'Mute video sound' : 'Enable video sound');
+      sound.title = enabled ? 'Mute video sound' : 'Enable video sound';
+    }
+    function startPlayback() {
+      if (reduced.matches) { video.pause(); syncSound(); return; }
+      video.muted = false;
+      var attempt = video.play();
+      if (attempt) attempt.catch(function () {
+        video.muted = true;
+        syncSound();
+        var fallback = video.play();
+        if (fallback) fallback.catch(function () {});
+      });
+      syncSound();
+    }
+    if (sound) sound.addEventListener('click', function () {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) video.play().catch(function () {});
+      syncSound();
+    });
+    video.addEventListener('volumechange', syncSound);
+    startPlayback();
     function sync() {
       button.textContent = video.paused ? '▶' : 'Ⅱ';
       button.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');

@@ -161,7 +161,7 @@
         const sidebarStyles = document.createElement("link");
         sidebarStyles.rel = "stylesheet";
         const sidebarCssUrl = new URL(sidebarCssPath, document.baseURI);
-        sidebarCssUrl.searchParams.set("v", "10");
+        sidebarCssUrl.searchParams.set("v", "18");
         sidebarStyles.href = sidebarCssUrl.href;
         document.head.appendChild(sidebarStyles);
 
@@ -185,14 +185,151 @@
             navActions.appendChild(notificationLink);
         }
 
+        // The bell opens a compact preview. The full page retains pickup and other actions.
+        const oldBell = mount.querySelector('.nav-notifications');
+        if (oldBell) {
+            const bell = document.createElement('button');
+            bell.type = 'button';
+            bell.className = 'nav-notifications';
+            bell.innerHTML = oldBell.innerHTML;
+            bell.setAttribute('aria-label', 'Notifications');
+            bell.setAttribute('aria-expanded', 'false');
+            bell.setAttribute('aria-controls', 'nav-notification-panel');
+            oldBell.replaceWith(bell);
+
+            const panel = document.createElement('section');
+            panel.id = 'nav-notification-panel';
+            panel.className = 'nav-notification-panel';
+            panel.setAttribute('aria-label', 'Notifications');
+            panel.hidden = true;
+            panel.innerHTML = '<div class="nav-notification-head"><div><strong>Notifications</strong><small class="nav-notification-summary"></small></div><button type="button" class="nav-notification-close" aria-label="Close notifications">×</button></div><div class="nav-notification-list" aria-live="polite"></div><a class="nav-notification-all" href="/legacy/notifications/notifications.html">View all notifications →</a>';
+            document.body.appendChild(panel);
+            const list = panel.querySelector('.nav-notification-list');
+            const position = () => {
+                const rect = bell.getBoundingClientRect();
+                const width = Math.min(390, window.innerWidth - 24);
+                panel.style.width = width + 'px';
+                panel.style.left = Math.max(12, Math.min(rect.right - width, window.innerWidth - width - 12)) + 'px';
+                const top = Math.max(12, Math.min(rect.bottom + 10, window.innerHeight - 150));
+                panel.style.top = top + 'px';
+                panel.style.maxHeight = Math.max(100, Math.min(480, window.innerHeight - top - 12)) + 'px';
+            };
+            const close = (restoreFocus) => {
+                panel.hidden = true;
+                bell.setAttribute('aria-expanded', 'false');
+                if (restoreFocus) bell.focus();
+            };
+            const destination = (n) => {
+                const id = Number(n.orderId);
+                const type = String(n.type || '').toLowerCase();
+                let supplied;
+                try { supplied = new URL(n.href || '', location.origin + '/legacy/notifications/notifications.html'); } catch (_) {}
+                const safe = supplied && supplied.origin === location.origin && /^\/legacy\/(admin-[a-z-]+|courier|user-listings|user-orders|order-tracking|auctions|checkout-order-summary|saved-favorites)\//.test(supplied.pathname);
+                if (safe && (/\/admin-/.test(supplied.pathname) || /\/courier\//.test(supplied.pathname) || n.category === 'listings' || n.category === 'auctions')) return supplied.pathname + supplied.search;
+                if (type === 'seller_order_received' || type === 'pickup_details_updated') return '/legacy/notifications/notifications.html?pickup=' + encodeURIComponent(n.id);
+                if (type === 'delivered_confirm_receipt') return '/legacy/user-orders/user-orders.html?view=buying';
+                if (Number.isSafeInteger(id) && id > 0) {
+                    if (window.NostalgiaAuth && window.NostalgiaAuth.isCourier()) return '/legacy/courier/deliveries';
+                    return '/legacy/order-tracking/order-tracking.html?order=' + encodeURIComponent(id);
+                }
+                if (safe) return supplied.pathname + supplied.search;
+                if (n.category === 'auctions') return '/legacy/auctions/auctions.html';
+                if (n.category === 'listings' || n.category === 'selling') return '/legacy/user-listings/user-listings.html';
+                return '/legacy/notifications/notifications.html';
+            };
+            const symbols = {
+                orders: '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
+                selling: '<path d="M4 9h16l-2 12H6zM8 9V6a4 4 0 0 1 8 0v3"/>',
+                auctions: '<path d="m5 15 8-8 4 4-8 8zM11 5l2-2 8 8-2 2zM3 21h13"/>',
+                listings: '<path d="M3 4h9l9 9-8 8-10-9z"/><circle cx="8" cy="8" r="1.5"/>',
+                payments: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/>'
+            };
+            let previewLoadedAt = 0;
+            let previewRequest = null;
+            const load = () => {
+                if (previewLoadedAt && Date.now() - previewLoadedAt < 30000) return Promise.resolve();
+                if (previewRequest) return previewRequest;
+                previewRequest = fetchPreview().finally(() => { previewRequest = null; });
+                return previewRequest;
+            };
+            const fetchPreview = async () => {
+                if (!previewLoadedAt) list.textContent = 'Loading notifications…';
+                try {
+                    if (!(window.NostalgiaAuth && window.NostalgiaAuth.getUser())) {
+                        list.textContent = 'Sign in to view your notifications.';
+                        return;
+                    }
+                    const response = await fetch('/api/users/me/notifications/preview', { credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } });
+                    if (!response.ok) throw new Error('Could not load notifications.');
+                    const payload = await response.json();
+                    const items = (Array.isArray(payload) ? payload : payload.items || []).filter(n => n.category !== 'messages');
+                    panel.querySelector('.nav-notification-summary').textContent = items.filter(n => !n.isRead).length + ' unread';
+                    previewLoadedAt = Date.now();
+                    list.replaceChildren();
+                    if (!items.length) { list.textContent = 'No notifications yet.'; return; }
+                    items.forEach(n => {
+                        const row = document.createElement('button');
+                        row.type = 'button';
+                        row.className = 'nav-notification-row' + (n.isRead ? '' : ' is-unread');
+                        const dot = document.createElement('span');
+                        dot.className = 'nav-notification-icon';
+                        dot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (symbols[n.category] || symbols.orders) + '</svg>';
+                        dot.setAttribute('aria-hidden', 'true');
+                        const copy = document.createElement('span');
+                        const title = document.createElement('strong'); title.textContent = n.title || 'Notification';
+                        const body = document.createElement('span'); body.textContent = n.body || '';
+                        copy.append(title, body);
+                        if (n.createdAt) {
+                            const stamp = document.createElement('time');
+                            const date = new Date(n.createdAt);
+                            if (!Number.isNaN(date.getTime())) {
+                                stamp.dateTime = date.toISOString();
+                                stamp.textContent = new Intl.DateTimeFormat(document.documentElement.lang || 'en', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+                                copy.append(stamp);
+                            }
+                        }
+                        const arrow = document.createElement('span');
+                        arrow.className = 'nav-notification-arrow'; arrow.textContent = '›'; arrow.setAttribute('aria-hidden', 'true');
+                        row.append(dot, copy, arrow);
+                        row.addEventListener('click', async () => {
+                            if (!n.isRead) {
+                                try {
+                                    const tokenResponse = await fetch('/api/auth/csrf', { credentials: 'include', cache: 'no-store' });
+                                    if (tokenResponse.ok) {
+                                        const token = await tokenResponse.json();
+                                        await fetch('/api/users/me/notifications/' + encodeURIComponent(n.id) + '/read', { method: 'PATCH', credentials: 'include', headers: { RequestVerificationToken: token.requestToken } });
+                                    }
+                                } catch (_) { /* The full page remains available. */ }
+                            }
+                            window.location.href = destination(n);
+                        });
+                        list.appendChild(row);
+                    });
+                } catch (_) { if (!previewLoadedAt) list.textContent = 'Could not load notifications. Please try again.'; }
+            };
+            window.addEventListener('nostalgia-auth-changed', () => { previewLoadedAt = 0; list.replaceChildren(); });
+            window.addEventListener('nostalgia-notifications-changed', () => { previewLoadedAt = 0; });
+            if (window.NostalgiaAuth && window.NostalgiaAuth.getUser()) load();
+            bell.addEventListener('click', () => {
+                if (!panel.hidden) { close(false); return; }
+                panel.hidden = false;
+                bell.setAttribute('aria-expanded', 'true');
+                position(); load();
+            });
+            panel.querySelector('.nav-notification-close').addEventListener('click', () => close(true));
+            document.addEventListener('click', e => { if (!panel.hidden && !panel.contains(e.target) && !bell.contains(e.target)) close(false); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) close(true); });
+            window.addEventListener('resize', () => { if (!panel.hidden) position(); });
+            window.addEventListener('scroll', () => { if (!panel.hidden) position(); }, { passive: true });
+        }
+
         const renderNotificationCount = async () => {
             let unreadCount = 0;
             try {
-                const response = await fetch('/api/users/me/notifications?unreadOnly=true', { credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } });
+                const response = await fetch('/api/users/me/notifications/unread-count', { credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } });
                 if (response.ok) {
                     const payload = await response.json();
-                    const items = Array.isArray(payload) ? payload : payload.items || [];
-                    unreadCount = items.filter((item) => !item.isRead && item.category !== 'messages').length;
+                    unreadCount = Number(payload.count) || 0;
                 }
             } catch (_) { /* The badge remains hidden until the API is reachable. */ }
             mount.querySelectorAll(".nav-notifications").forEach((link) => {
@@ -306,7 +443,7 @@
         document.body.insertAdjacentHTML("beforeend", sidebarDocument.body.innerHTML);
         const sidebarScript = document.createElement("script");
         const sidebarScriptUrl = new URL(sidebarScriptPath, document.baseURI);
-        sidebarScriptUrl.searchParams.set("v", "6");
+        sidebarScriptUrl.searchParams.set("v", "8");
         sidebarScript.src = sidebarScriptUrl.href;
         sidebarScript.onload = () => isAdmin ? window.initAdminSidebar?.() : window.initAccountSidebar?.();
         document.body.appendChild(sidebarScript);

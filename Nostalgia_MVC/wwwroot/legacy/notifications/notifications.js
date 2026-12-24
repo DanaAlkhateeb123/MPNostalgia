@@ -62,8 +62,14 @@ document.addEventListener('DOMContentLoaded', function () {
             menu.append(read,remove);trigger.addEventListener('click',function(){var open=menu.hidden;document.querySelectorAll('.row-menu').forEach(function(m){m.hidden=true;});document.querySelectorAll('.options-trigger').forEach(function(t){t.setAttribute('aria-expanded','false');});menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));});options.append(trigger,menu);row.append(dot,symbol,copy,thumb,time,options);list.append(row);
         });
     }
+    var requestedPickup = new URLSearchParams(location.search).get('pickup');
     function load() {
-        store.load().then(function (remoteItems) { items = remoteItems.filter(function (item) { return item.category !== 'messages'; }); render(); })
+        store.load().then(function (remoteItems) { items = remoteItems.filter(function (item) { return item.category !== 'messages'; }); render();
+            if (requestedPickup) {
+                var id = requestedPickup; requestedPickup = null;
+                var notice = items.find(function (item) { return item.id === id; });
+                if (window.NostalgiaPickup.eligible(notice)) window.NostalgiaPickup.open(id);
+            } })
             .catch(function (error) { items = []; render(); document.getElementById('notification-status').textContent = error.message || 'Notifications could not be loaded.'; });
     }
     document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.filter;render();});});

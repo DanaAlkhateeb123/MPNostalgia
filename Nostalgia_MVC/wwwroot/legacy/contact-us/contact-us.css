@@ -101,8 +101,11 @@ html[dir="rtl"] .contact-introduction h1 { letter-spacing: normal; line-height: 
 /* Open editorial layout, with the form separated by a fine brass rule. */
 .contact-page .contact-main { padding-inline: clamp(22px, 7vw, 120px); }
 .contact-page .contact-main { padding-block-start: clamp(20px, 2.2vw, 36px); }
-.contact-page .contact-main { min-height: 0; padding-block-end: 0; }
+.contact-page .contact-main { min-height: calc(100svh - 84px); padding-block-end: 24px; }
 .contact-page .site-footer { margin-top: 0; }
+@media (max-width: 1000px) {
+    .contact-page .contact-main { min-height: calc(100svh - 148px); }
+}
 .contact-page-heading, .contact-page .contact-layout { max-width: 1180px; }
 .contact-page-heading { margin-bottom: clamp(30px, 5vw, 76px); border-bottom-color: #d6c4b3; }
 .contact-page .contact-layout {

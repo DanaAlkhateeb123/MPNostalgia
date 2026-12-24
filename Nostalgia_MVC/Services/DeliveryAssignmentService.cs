@@ -43,7 +43,12 @@ public sealed class DeliveryAssignmentService(ApplicationDbContext db, UserManag
 
         var courierUsers = await users.GetUsersInRoleAsync(AdminBootstrapper.CourierRole);
         var courierIds = courierUsers.Select(x => x.Id).ToArray();
-        var triedIds = await db.DeliveryAssignmentOffers.Where(x => x.DeliveryId == deliveryId).Select(x => x.CourierId).Distinct().ToListAsync(cancellationToken);
+        // Allow an expired offer to be retried after a cooldown. Declines remain excluded.
+        var retryAfter = now.Subtract(OfferLifetime);
+        var triedIds = await db.DeliveryAssignmentOffers
+            .Where(x => x.DeliveryId == deliveryId &&
+                (x.Status != "Expired" || (x.ExpiredAt ?? x.ExpiresAt) > retryAfter))
+            .Select(x => x.CourierId).Distinct().ToListAsync(cancellationToken);
         var candidates = await db.CourierProfiles.Where(x => courierIds.Contains(x.UserId) && x.IsActive && !triedIds.Contains(x.UserId))
             .ToListAsync(cancellationToken);
 
@@ -113,7 +118,7 @@ public sealed class DeliveryOfferExpirationService(IServiceScopeFactory scopes, 
                     await db.SaveChangesAsync(stoppingToken);
                     await assignment.OfferNextAsync(item.DeliveryId, stoppingToken);
                 }
-                if (due.Count > 0) await assignment.OfferWaitingAsync(stoppingToken);
+                await assignment.OfferWaitingAsync(stoppingToken);
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
             catch (Exception error) { logger.LogError(error, "Courier offer expiration processing failed."); }

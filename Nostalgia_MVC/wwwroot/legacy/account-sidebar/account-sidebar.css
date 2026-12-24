@@ -76,3 +76,132 @@ body.account-sidebar-pinned .account-sidebar { box-shadow: 5px 0 24px rgba(41, 2
 @media (prefers-reduced-motion: reduce) {
     .account-sidebar-backdrop, .account-sidebar { transition: none; }
 }
+
+/* Account drawer */
+.account-sidebar {
+    width: min(360px, 90vw);
+    padding: 28px 22px 24px;
+    border: 1px solid #c6a46e;
+    border-left: 0;
+    border-radius: 0 24px 24px 0;
+    background: radial-gradient(ellipse at 10% 0%, #4b2b24 0%, transparent 65%), linear-gradient(155deg, #39201c, #2b1715);
+    color: #fff7ed;
+    box-shadow: 14px 0 42px #21100d55;
+}
+.account-sidebar-close {
+    position: absolute;
+    top: 23px;
+    right: 19px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: transparent;
+    color: #e5c68e;
+    font: 300 29px/1 sans-serif;
+    cursor: pointer;
+}
+.account-sidebar .sidebar-pin-toggle { top: 61px; right: 17px; width: 29px; height: 29px; opacity: .65; }
+.account-sidebar .account-sidebar-brand { margin: 0 34px 34px 5px; }
+.account-sidebar .account-sidebar-brand .brand-name { font-size: 37px; }
+.account-sidebar .account-sidebar-brand .brand-initial { font-size: 49px; color: #e5c68e; }
+.account-sidebar .account-sidebar-brand .brand-tagline { font-size: 9px; letter-spacing: .16em; }
+.account-sidebar-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 6px 17px;
+    color: #e5c68e;
+    font: 600 12px/1.4 var(--font-body, sans-serif);
+    letter-spacing: .19em;
+    text-transform: uppercase;
+}
+.account-sidebar-heading::after { content: ''; height: 1px; flex: 1; background: #b59665; opacity: .7; }
+.account-sidebar .account-sidebar-nav { flex: 1 1 auto; gap: 5px; }
+.account-sidebar .account-sidebar-nav a {
+    min-height: 47px;
+    flex-basis: 47px;
+    margin: 0;
+    padding: 8px 14px;
+    gap: 17px;
+    border-radius: 24px;
+}
+.account-sidebar .account-sidebar-nav a svg { width: 23px; height: 23px; flex-basis: 23px; color: #e5c68e; }
+.account-sidebar .account-sidebar-nav a .account-sidebar-label { font-size: 15px !important; font-weight: 400; }
+.account-sidebar .account-sidebar-nav a.active {
+    background: #674333;
+    border-color: transparent;
+    box-shadow: inset 4px 0 #e5c68e;
+}
+.account-sidebar .account-sidebar-bottom {
+    margin-top: auto;
+    padding: 13px 15px 9px;
+    gap: 8px;
+    border: 1px solid #aa8a5c;
+    border-radius: 17px;
+    background: #ffffff06;
+}
+.account-sidebar .account-sidebar-user-copy strong { font-size: 14px; color: #fff7ed; }
+.account-sidebar .account-sidebar-avatar { width: 42px; height: 42px; flex-basis: 42px; background: #efd0c2; }
+.account-sidebar .account-logout { border-top: 1px solid #a88a6155; border-radius: 0; padding-inline: 2px; color: #fff7ed; font-size: 14px; }
+.account-sidebar .account-logout svg { width: 20px; height: 20px; flex-basis: 20px; color: #e5c68e; }
+.account-sidebar-close:focus-visible { outline: 2px solid #e5c68e; border-radius: 6px; }
+.account-drawer-root.is-pinned .account-sidebar-heading { margin-inline: 3px; }
+@media (max-width: 700px) {
+    .account-drawer-root.is-pinned .account-sidebar-heading { display: none; }
+    .account-drawer-root.is-pinned .account-sidebar-close { display: none; }
+}
+@media (max-height: 620px) {
+    .account-sidebar { padding-block: 12px; }
+    .account-sidebar .account-sidebar-brand { margin-bottom: 12px; }
+    .account-sidebar-heading { margin-bottom: 6px; }
+    .account-sidebar .account-sidebar-nav { gap: 1px; }
+    .account-sidebar .account-sidebar-nav a { min-height: 34px; flex-basis: 34px; }
+}
+
+/* Reference proportions */
+.account-drawer-root:not(.is-pinned) .account-sidebar {
+    width: min(280px, 88vw);
+    padding: 26px 18px 18px;
+}
+.account-drawer-root:not(.is-pinned) .account-sidebar-brand { margin: 0 34px 43px 6px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-brand .brand-name { font-size: 43px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-brand .brand-initial { font-size: 58px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-brand .brand-tagline { font-size: 10px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-heading { margin-bottom: 20px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-nav { gap: 7px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-nav a { min-height: 51px; flex-basis: 51px; gap: 20px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-nav a .account-sidebar-label { font-size: 16px !important; font-weight: 400 !important; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-nav a svg { width: 25px; height: 25px; flex-basis: 25px; }
+.account-sidebar .account-sidebar-nav a:hover { transform: none; background: #624033; border-color: transparent; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-user-copy strong,
+.account-drawer-root:not(.is-pinned) .account-logout { font-size: 16px; }
+.account-drawer-root:not(.is-pinned) .account-sidebar-bottom { padding: 16px 15px 10px; gap: 10px; }
+.account-drawer-root.is-pinned .account-sidebar-close { display: none; }
+@media (max-height: 620px) {
+    .account-drawer-root:not(.is-pinned) .account-sidebar { padding-block: 12px; }
+    .account-drawer-root:not(.is-pinned) .account-sidebar-brand { margin-bottom: 14px; }
+    .account-drawer-root:not(.is-pinned) .account-sidebar-nav a { min-height: 36px; flex-basis: 36px; }
+    .account-drawer-root:not(.is-pinned) .account-sidebar-nav a .account-sidebar-label { font-size: 15px !important; }
+}
+
+.account-drawer-root .account-sidebar .account-sidebar-nav a .account-sidebar-label {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: #e9ddd3 !important;
+    letter-spacing: .01em;
+}
+
+/* Keep the page width stable when a drawer opens. */
+html { scrollbar-gutter: stable; }
+html, body { overflow-x: clip; }
+.account-sidebar-nav, .admin-sidebar-nav { overflow-x: hidden; scrollbar-width: none; }
+.account-sidebar-nav::-webkit-scrollbar, .admin-sidebar-nav::-webkit-scrollbar { display: none; }
+@media (min-width:701px) {
+    body.account-sidebar-pinned { padding-left: 280px; }
+    .account-drawer-root.is-pinned, .account-drawer-root.is-pinned .account-sidebar { width: 280px; }
+}
+
+.account-sidebar-nav a:hover, .admin-sidebar-nav a:hover { transform: none; }

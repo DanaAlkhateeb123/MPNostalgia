@@ -66,3 +66,44 @@ body.admin-sidebar-pinned .admin-sidebar { box-shadow: 5px 0 24px rgba(41, 24, 2
 @media (prefers-reduced-motion: reduce) {
     .admin-sidebar-backdrop, .admin-sidebar { transition: none; }
 }
+
+
+.admin-sidebar { width:min(280px,88vw); padding:26px 18px 18px; border:1px solid #c6a46e; border-left:0; border-radius:0 24px 24px 0; background:radial-gradient(ellipse at 10% 0%,#4b2b24 0%,transparent 65%),linear-gradient(155deg,#39201c,#2b1715); box-shadow:14px 0 42px #21100d55; }
+.admin-sidebar-close { position:absolute; top:23px; right:19px; width:32px; height:32px; display:grid; place-items:center; border:0; background:transparent; color:#e5c68e; font:300 29px/1 sans-serif; cursor:pointer; }
+.admin-sidebar .sidebar-pin-toggle { top:61px; right:17px; width:29px; height:29px; opacity:.65; }
+.admin-sidebar .admin-sidebar-brand { margin:0 34px 34px 5px; }
+.admin-sidebar .admin-sidebar-brand .brand-name { font-size:37px; }
+.admin-sidebar .admin-sidebar-brand .brand-initial { font-size:49px; color:#e5c68e; }
+.admin-sidebar .admin-sidebar-brand .brand-tagline { font-size:9px; letter-spacing:.16em; }
+.admin-sidebar-heading { display:flex; align-items:center; gap:12px; margin:0 5px 16px; color:#e5c68e; font:600 11px/1.4 'Segoe UI',sans-serif; letter-spacing:.17em; text-transform:uppercase; }
+.admin-sidebar-heading::after { content:''; flex:1; height:1px; background:#b59665; opacity:.7; }
+#admin-sidebar .admin-sidebar-nav { gap:4px; padding:0; }
+#admin-sidebar .admin-sidebar-nav > .admin-sidebar-link { grid-template-columns:23px minmax(0,1fr); gap:16px; margin:0; width:100%; min-height:38px!important; height:38px; flex-basis:38px!important; padding:6px 12px; border-radius:22px; }
+#admin-sidebar .admin-sidebar-nav > .admin-sidebar-link > svg { width:23px; height:23px; color:#e5c68e; }
+#admin-sidebar .admin-sidebar-nav > .admin-sidebar-link > .admin-sidebar-label { font:400 15px/1.4 'Segoe UI',Arial,sans-serif!important; color:#e9ddd3!important; }
+.admin-sidebar-nav a.active { background:#674333; border-color:transparent; box-shadow:inset 4px 0 #e5c68e; }
+.admin-sidebar-bottom { margin-top:auto; padding:12px 13px 8px; border:1px solid #aa8a5c; border-radius:17px; background:#ffffff06; }
+.admin-sidebar-identity { display:flex; align-items:center; gap:10px; color:#fff7ed; font:400 15px 'Segoe UI',sans-serif; }
+.admin-sidebar-identity strong { font-weight:400; }
+.admin-sidebar-avatar { position:relative; display:grid; place-items:center; width:38px; height:38px; flex:none; border-radius:50%; overflow:hidden; background:#efd0c2; color:#40241e; }
+.admin-sidebar-avatar img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.admin-sidebar-bottom .admin-sidebar-logout { display:flex; align-items:center; justify-content:space-between; flex-direction:row-reverse; width:100%; margin-top:10px; padding:9px 0 2px; border:0; border-top:1px solid #a88a6155; background:transparent; color:#e9ddd3; font:400 15px 'Segoe UI',sans-serif; cursor:pointer; }
+.admin-sidebar-bottom .admin-sidebar-logout svg { width:20px; height:20px; fill:none; stroke:#e5c68e; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+body.admin-sidebar-pinned { padding-left:280px; }
+.admin-drawer-root.is-pinned, .admin-drawer-root.is-pinned .admin-sidebar { width:280px; }
+.admin-drawer-root.is-pinned .admin-sidebar-close { display:none; }
+@media(max-width:700px) {
+ body.admin-sidebar-pinned { padding-left:76px; }
+ .admin-drawer-root.is-pinned, .admin-drawer-root.is-pinned .admin-sidebar { width:76px; }
+ .admin-drawer-root.is-pinned .admin-sidebar-heading, .admin-drawer-root.is-pinned .admin-sidebar-identity strong, .admin-drawer-root.is-pinned .admin-sidebar-logout span { display:none; }
+ .admin-drawer-root.is-pinned .admin-sidebar-bottom { padding:5px; }
+ .admin-drawer-root.is-pinned .admin-sidebar-identity, .admin-drawer-root.is-pinned .admin-sidebar-logout { justify-content:center; }
+}
+
+
+html { scrollbar-gutter: stable; }
+html, body { overflow-x: clip; }
+.admin-sidebar-nav { overflow-x: hidden; scrollbar-width: none; }
+.admin-sidebar-nav::-webkit-scrollbar { display: none; }
+
+.account-sidebar-nav a:hover, .admin-sidebar-nav a:hover { transform: none; }

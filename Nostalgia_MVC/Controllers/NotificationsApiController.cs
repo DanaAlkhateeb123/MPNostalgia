@@ -16,6 +16,29 @@ public sealed class NotificationsApiController(ApplicationDbContext db, Delivery
 {
     private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
+    [HttpGet("unread-count")]
+    public async Task<IActionResult> UnreadCount()
+    {
+        var count = await db.Notifications.CountAsync(n => n.UserId == UserId && !n.IsRead && n.Category != "messages");
+        return Ok(new { count });
+    }
+
+    [HttpGet("preview")]
+    public async Task<IActionResult> Preview()
+    {
+        var rows = await db.Notifications.AsNoTracking()
+            .Where(n => n.UserId == UserId && n.Category != "messages")
+            .OrderByDescending(n => n.CreatedAt).ThenByDescending(n => n.NotificationId)
+            .Take(20)
+            .Select(n => new
+            {
+                id = n.NotificationId, n.Category, type = n.NotificationType, n.Title, n.Body,
+                actionText = n.ActionText, href = n.Href, isRead = n.IsRead,
+                n.OrderId, n.ListingId, n.AuctionId, n.CreatedAt
+            }).ToListAsync();
+        return Ok(rows);
+    }
+
     [HttpGet]
     public async Task<IActionResult> Get([FromQuery] bool unreadOnly = false)
     {

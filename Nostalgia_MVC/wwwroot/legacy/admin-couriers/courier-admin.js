@@ -52,10 +52,32 @@
         phone.setCustomValidity(valid ? '' : 'Enter a valid Jordanian mobile number, e.g. 079 123 4567 or +962 79 123 4567.');
         return valid;
     }
+    const search = document.getElementById('courier-search');
+    const filter = document.getElementById('courier-filter');
+    const count = document.getElementById('courier-count');
+    function filterAccounts() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        const cards = [...list.querySelectorAll('[data-id]')];
+        cards.forEach(card => {
+            const status = card.dataset.active === 'true' ? 'active' : 'inactive';
+            const match = (filter.value === 'all' || filter.value === status) &&
+                (!query || (card.textContent + ' ' + [...card.querySelectorAll('input')].map(input => input.value).join(' ')).toLowerCase().includes(query));
+            card.hidden = !match;
+            if (match) visible++;
+        });
+        count.textContent = visible + ' of ' + cards.length + ' accounts';
+        let empty = document.getElementById('courier-filter-empty');
+        if (!empty) { empty = document.createElement('p'); empty.id = 'courier-filter-empty'; empty.textContent = 'No accounts match your filters.'; list.after(empty); }
+        empty.hidden = visible > 0 || cards.length === 0;
+    }
+    search.addEventListener('input', filterAccounts);
+    filter.addEventListener('change', filterAccounts);
     async function load() {
         try {
-            const rows = await api.admin.couriers.list();
+            const rows = (await api.admin.couriers.list()).slice().sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0) || b.id - a.id);
             list.innerHTML = rows.length ? rows.map(c => `<article class="courier-row courier-account-card" data-id="${c.id}" data-active="${c.isActive}"><div class="courier-account-top"><div><span class="courier-account-label">COURIER ACCOUNT</span><h3>${esc(c.firstName)} ${esc(c.lastName)}</h3></div><span class="account-state ${c.isActive ? 'is-active' : 'is-disabled'}"><i></i>${c.isActive ? 'Account active' : 'Account deactivated'}</span></div><div class="courier-account-fields"><label>First name<input data-first placeholder="First name" value="${esc(c.firstName)}"></label><label>Last name<input data-last placeholder="Last name" value="${esc(c.lastName)}"></label><label>Mobile number<input data-phone placeholder="Jordanian mobile number" value="${esc(c.phone || '')}"></label></div><div class="courier-account-meta"><span class="account-email"><small>Email</small><strong>${esc(c.email)}</strong></span><span class="account-metric"><small>Active deliveries</small><strong>${c.activeDeliveries}</strong></span><span class="account-metric"><small>Completed deliveries</small><strong>${c.completedDeliveries}</strong></span></div><div class="courier-account-actions"><button class="btn-admin btn-save-courier" data-save="${c.id}">Save changes</button><button class="btn-account-toggle ${c.isActive ? 'deactivate' : 'activate'}" data-toggle="${c.id}" data-next="${!c.isActive}">${c.isActive ? 'Deactivate account' : 'Activate account'}</button><button class="btn-reset-password" data-reset-open="${c.id}" data-name="${esc(c.firstName)} ${esc(c.lastName)}">Reset password</button></div></article>`).join('') : '<div class="courier-empty"><span>✦</span><strong>No Courier accounts yet</strong><p>Create the first delivery team account using the form above.</p></div>';
+            filterAccounts();
         } catch (error) {
             list.textContent = error.message || 'Could not load couriers.';
         }

@@ -289,3 +289,7 @@ textarea.sell-input { resize: none; }
     .preview-photo { min-height: 190px; }
     .preview-actions { flex-direction: column-reverse; }
 }
+
+.auction-schedule .sell-two > .sell-field { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
+.auction-schedule .sell-two label { align-self: start; }
+.auction-schedule .sell-input { width: 100%; min-width: 0; box-sizing: border-box; }

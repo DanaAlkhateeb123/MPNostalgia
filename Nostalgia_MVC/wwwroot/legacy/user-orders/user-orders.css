@@ -34,3 +34,10 @@
 .tips li { position: relative; padding-left: 22px; }
 .tips li::before { position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); content: ""; }
 .order-payout-status{display:block;margin-top:5px;color:var(--color-muted,#82756e);font-size:11px}
+
+/* Step markers */
+.step i { position: relative; overflow: visible; }
+.step i::before { content: ''; position: absolute; z-index: 2; right: -4px; top: 50%; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--color-card-border); border-radius: 50%; background: var(--color-card); transform: translateY(-50%); }
+.step.is-done i::before { border-color: var(--color-accent); background: var(--color-accent); }
+.step.is-current i::before { border-color: var(--color-primary); background: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 15%, transparent); }
+.step.is-current span::after { content: none; }

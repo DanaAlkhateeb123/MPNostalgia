@@ -185,7 +185,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         var isPaid = order.Payment?.PaymentStatus == "Paid";
         var canTransition = input.Status switch
         {
-            "Preparing" => order.Status == "Order Confirmed" && (isCash || isPaid),
+            "Preparing" => order.Status == "Order Confirmed" && (isCash || isPaid) && order.Delivery?.PickupDetails?.Status == "scheduled",
             "Picked Up" => order.Status == "Preparing" && order.Delivery?.PickupDetails is not null,
             "Out for Delivery" => order.Status == "Picked Up",
             "Delivered" => order.Status == "Out for Delivery",
@@ -234,7 +234,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
     }
     public sealed record OrderStatusRequest(string Status);
     [HttpGet("auctions")]
-    public async Task<IActionResult> Auctions() => Ok(await db.Auctions.AsNoTracking().OrderByDescending(a => a.EndsAt).Select(a => new { id=a.AuctionId,auctionId=a.AuctionId,title=a.Listing.Title,sellerName=a.Listing.Seller.FirstName+" "+a.Listing.Seller.LastName,a.Status,a.StartingPrice,a.CurrentBid,a.CurrencyCode,a.StartsAt,a.EndsAt,bidCount=a.Bids.Count(),watcherCount=db.AuctionReminders.Count(r=>r.AuctionId==a.AuctionId) }).ToListAsync());
+    public async Task<IActionResult> Auctions() => Ok(await db.Auctions.AsNoTracking().OrderByDescending(a => a.Listing.CreatedAt).ThenByDescending(a => a.AuctionId).Select(a => new { createdAt=a.Listing.CreatedAt, id=a.AuctionId,auctionId=a.AuctionId,title=a.Listing.Title,sellerName=a.Listing.Seller.FirstName+" "+a.Listing.Seller.LastName,a.Status,a.StartingPrice,a.CurrentBid,a.CurrencyCode,a.StartsAt,a.EndsAt,bidCount=a.Bids.Count(),watcherCount=db.AuctionReminders.Count(r=>r.AuctionId==a.AuctionId) }).ToListAsync());
     [HttpPatch("auctions/{id:int}")]
     public async Task<IActionResult> UpdateAuction(int id, AuctionStatusRequest input)
     {
@@ -281,7 +281,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
             {
                 u.Id, u.FirstName, u.LastName, u.Email, u.City, u.CreatedAt,
                 IsAdministrator = adminIds.Contains(u.Id),
-                Status = u.LockoutEnabled && u.LockoutEnd > DateTimeOffset.UtcNow ? "Suspended" : !u.EmailConfirmed ? "Review" : "Active",
+                Status = u.LockoutEnabled && u.LockoutEnd > DateTimeOffset.UtcNow ? "Suspended" : "Active",
                 Activity = activity.Count == 0 ? "No marketplace activity" : string.Join(" · ", activity)
             };
         }));
@@ -301,7 +301,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         if (!enabled.Succeeded) return BadRequest(new { message = string.Join(" ", enabled.Errors.Select(e => e.Description)) });
         var result = await users.SetLockoutEndDateAsync(user, input.Status == "Suspended" ? DateTimeOffset.MaxValue : null);
         if (!result.Succeeded) return BadRequest(new { message = string.Join(" ", result.Errors.Select(e => e.Description)) });
-        return NoContent();
+        return Ok(new { status = input.Status == "Suspended" ? "Suspended" : "Active", emailConfirmed = user.EmailConfirmed });
     }
 }
 
