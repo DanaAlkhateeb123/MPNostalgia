@@ -17,17 +17,26 @@ A Jordanian marketplace for pre-loved items, vintage finds and live auctions.
 
 <div align="center">
 
-**[Presentation](#presentation)** · **[Documentation](#documentation)** · **[Features](#features)** · **[Run it locally](#run-it-locally)**
+**[Project files](#-project-files)** · **[Features](#-features)** · **[Run it locally](#-run-it-locally)**
 
 </div>
 
-## The idea
+## 📄 Project files
+
+| File | What is inside | Download |
+|---|---|---|
+| **Documentation** (Word) | Requirements, system design, database diagrams, testing and user guides | [Nostalgia_Documentation.docx](Nostalgia_MVC/docs/Nostalgia_Documentation_Dana_Complete.docx) |
+| **Presentation** (PDF) | 8 slides that explain the idea, the main features and the business model | [Nostalgia_Presentation.pdf](Nostalgia_MVC/docs/Nostalgia_Presentation_EN.pdf) |
+
+For developers: [API routes](Nostalgia_MVC/docs/API.md) · [Developer guide](Nostalgia_MVC/README.md)
+
+## 💡 The idea
 
 A piece does not lose its value when its first owner lets it go. That is where its next story begins.
 
 Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what they no longer use. A courier then carries the item from the seller to the buyer, and everyone can follow the order.
 
-## Live auctions
+## 🔨 Live auctions
 
 <img src="Nostalgia_MVC/docs/screenshots/auction-room.jpg" alt="Live auction room with a countdown, the current bid and bid buttons" width="100%">
 
@@ -36,7 +45,7 @@ Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what t
 - **Fair ending:** a late bid adds two more minutes.
 - **A real finish:** the gavel falls with sound, and the winner has 72 hours to check out.
 
-## Features
+## ✨ Features
 
 | Role | What they can do |
 |---|---|
@@ -65,7 +74,7 @@ Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what t
 
 <sub>Screenshots use sample data.</sub>
 
-## How an order moves
+## 📦 How an order moves
 
 ```mermaid
 flowchart LR
@@ -76,34 +85,13 @@ flowchart LR
     E --> F[Buyer confirms and rates]
 ```
 
-## Business model
+## 💰 Business model
 
 - Listing an item is free.
 - Nostalgia keeps **5%** of the item price from each sale.
 - The buyer pays a delivery fee of **2 to 5 JOD**, based on distance and shown before ordering.
 
-## Presentation
-
-Eight slides that cover the idea, the goal, what makes Nostalgia different, the main features and the business model.
-
-**[Open the presentation (PDF)](Nostalgia_MVC/docs/Nostalgia_Presentation_EN.pdf)**
-
-## Documentation
-
-**[Download the full project documentation (Word)](Nostalgia_MVC/docs/Nostalgia_Documentation_Dana_Complete.docx)**
-
-| Part | What it covers |
-|---|---|
-| Overview | The problem, the solution, scope and objectives |
-| Requirements | Roles, functional requirements and user stories |
-| Design | System architecture, data model and relationships |
-| Features | Accounts, listings, auctions, checkout, delivery and the assistant |
-| Testing | How the project was checked, and the results |
-| Guides | Local setup, and a user guide for each role |
-
-For developers: [API routes](Nostalgia_MVC/docs/API.md) · [Developer guide](Nostalgia_MVC/README.md)
-
-## Built with
+## 🧰 Built with
 
 | Part | Technology |
 |---|---|
@@ -113,7 +101,7 @@ For developers: [API routes](Nostalgia_MVC/docs/API.md) · [Developer guide](Nos
 | Live updates | Server-Sent Events |
 | Assistant | A local model through [Ollama](https://ollama.com) |
 
-## Run it locally
+## 🚀 Run it locally
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), SQL Server and the EF Core tool (`dotnet tool install --global dotnet-ef`).
 
@@ -143,7 +131,7 @@ ollama pull qwen3.5:9b
 
 The administrator account, Google sign-in and other settings are explained in the [developer guide](Nostalgia_MVC/README.md).
 
-## Project structure
+## 📁 Project structure
 
 ```text
 Nostalgia_MVC/
