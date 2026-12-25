@@ -1,25 +1,25 @@
 <div align="center">
 
-# Nostalgia
+<img src="Nostalgia_MVC/docs/screenshots/banner.svg" alt="Nostalgia. Old finds. New stories. A Jordanian marketplace for pre-loved items, vintage finds and live auctions." width="100%">
 
-### *Old finds. New stories.*
+<br><br>
 
-A Jordanian marketplace for pre-loved items, vintage finds and live auctions.
+<img src="https://img.shields.io/badge/.NET-10-8A5A4A?style=for-the-badge&labelColor=2C1715" alt=".NET 10">
+<img src="https://img.shields.io/badge/Database-SQL_Server-8A5A4A?style=for-the-badge&labelColor=2C1715" alt="SQL Server">
+<img src="https://img.shields.io/badge/Auctions-Live-B89A62?style=for-the-badge&labelColor=2C1715" alt="Live auctions">
+<img src="https://img.shields.io/badge/Languages-Arabic_%2B_English-B89A62?style=for-the-badge&labelColor=2C1715" alt="Arabic and English">
 
-![.NET 10](https://img.shields.io/badge/.NET-10-432421?style=flat-square&logo=dotnet&logoColor=EAD7AD)
-![SQL Server](https://img.shields.io/badge/SQL_Server-EF_Core_10-8A5A4A?style=flat-square)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-B89A62?style=flat-square&logo=javascript&logoColor=2C1715)
-![Languages](https://img.shields.io/badge/Languages-English_%7C_العربية-432421?style=flat-square)
+<br>
+
+**[Project files](#-project-files)** · **[Live auctions](#-live-auctions)** · **[Features](#-features)** · **[Run it locally](#-run-it-locally)**
+
+<br>
 
 <img src="Nostalgia_MVC/docs/screenshots/hero.webp" alt="The moving Nostalgia home page: discover, buy, sell, vintage, antiques and auctions" width="100%">
 
 </div>
 
-<div align="center">
-
-**[Project files](#-project-files)** · **[Features](#-features)** · **[Run it locally](#-run-it-locally)**
-
-</div>
+<div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
 
 ## 📄 Project files
 
@@ -45,7 +45,9 @@ Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what t
 - **Fair ending:** a late bid adds two more minutes.
 - **A real finish:** the gavel falls with sound, and the winner has 72 hours to check out.
 
-<img src="Nostalgia_MVC/docs/screenshots/gavel-sold.webp" alt="The gavel falls and the word SOLD appears" width="100%">
+<img src="Nostalgia_MVC/docs/screenshots/live-auctions.jpg" alt="The auctions page with a featured gramophone and four live auctions" width="100%">
+
+<div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
 
 ## ✨ Features
 
@@ -94,23 +96,22 @@ Click a role to see what it can do.
 - Email confirmation and optional Google sign-in
 - Cash on delivery, plus a CliQ demo that never moves real money
 
-<details>
-<summary><b>🖼️ See more screenshots</b></summary>
+## 🖼️ A look inside
 
 <table>
 <tr>
 <td width="50%"><img src="Nostalgia_MVC/docs/screenshots/explore.jpg" alt="Ten categories to explore"></td>
-<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/live-auctions.jpg" alt="List of live auctions"></td>
+<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/listing-create.png" alt="The form for selling an item"></td>
 </tr>
 <tr>
 <td align="center"><em>Explore ten categories</em></td>
-<td align="center"><em>Browse live auctions</em></td>
+<td align="center"><em>Sell your own item</em></td>
 </tr>
 </table>
 
-</details>
+<sub>Auction screenshots use sample data.</sub>
 
-<sub>Screenshots use sample data.</sub>
+<div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
 
 ## 📦 How an order moves
 
