@@ -15,7 +15,7 @@
 
 <br>
 
-<img src="Nostalgia_MVC/docs/screenshots/hero.webp" alt="The moving Nostalgia home page: discover, buy, sell, vintage, antiques and auctions" width="100%">
+<img src="Nostalgia_MVC/docs/screenshots/home-page.jpg" alt="The Nostalgia home page" width="100%">
 
 </div>
 
