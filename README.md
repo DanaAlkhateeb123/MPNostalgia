@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Nostalgia_MVC/docs/screenshots/banner.svg" alt="Nostalgia" width="100%">
+<img src="Nostalgia_MVC/docs/screenshots/logo-banner.svg" alt="Nostalgia" width="100%">
 
 <br><br>
 
