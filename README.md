@@ -15,7 +15,7 @@
 
 <br>
 
-<img src="Nostalgia_MVC/docs/screenshots/home-page.jpg" alt="The Nostalgia home page" width="100%">
+<img src="Nostalgia_MVC/docs/screenshots/home-page.webp" alt="The Nostalgia home page" width="100%">
 
 </div>
 
@@ -111,7 +111,7 @@ Click a role to see what it can do.
 
 <table>
 <tr>
-<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/explore.jpg" alt="Ten categories to explore"></td>
+<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/explore.webp" alt="Ten categories to explore"></td>
 <td width="50%"><img src="Nostalgia_MVC/docs/screenshots/listing-create.jpg" alt="The form for selling an item"></td>
 </tr>
 <tr>
@@ -119,7 +119,7 @@ Click a role to see what it can do.
 <td align="center"><em>Sell your own item</em></td>
 </tr>
 <tr>
-<td colspan="2"><img src="Nostalgia_MVC/docs/screenshots/admin-dashboard.jpg" alt="The administrator's dashboard with today's summary and the key figures"></td>
+<td colspan="2"><img src="Nostalgia_MVC/docs/screenshots/admin-dashboard.webp" alt="The administrator's dashboard with the key figures, sales over time and sales by category"></td>
 </tr>
 <tr>
 <td align="center" colspan="2"><em>The administrator's day at a glance</em></td>
