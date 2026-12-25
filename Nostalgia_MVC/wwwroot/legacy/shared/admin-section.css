@@ -13,6 +13,10 @@
 .admin-action--danger { color: var(--color-error); }
 .admin-action--danger:hover { border-color: var(--color-error); background: var(--color-error-bg); }
 .admin-actions-cell { display: flex; flex-wrap: wrap; gap: 6px; }
+.admin-action:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.admin-verify-note { order: 3; flex-basis: 100%; color: var(--color-muted); font-size: 11px; line-height: 1.4; }
+.admin-verified { display: inline-block; margin-top: 3px; color: var(--color-success); font-size: 11px; font-weight: 600; }
+.admin-verified::before { content: "\2713\00a0"; }
 .admin-muted { color: var(--color-muted); }
 .admin-listing-dialog { width: min(760px, calc(100% - 28px)); max-height: min(88vh, 900px); padding: 0; border: 1px solid var(--color-card-border); border-radius: 18px; background: var(--color-card); color: var(--color-text); box-shadow: var(--shadow-lg); }
 .admin-listing-dialog::backdrop { background: rgba(34, 24, 20, .58); backdrop-filter: blur(3px); }
@@ -124,3 +128,13 @@
 
 .courier-list-tools { margin: 0 0 16px; }
 .courier-account-card[hidden] { display: none !important; }
+
+.admin-auction-top > .ph { width: 52px; height: 52px; flex: none; overflow: hidden; border-radius: 12px; background: var(--color-tint); }
+.admin-auction-top > .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.admin-auction-top > div { min-width: 0; margin-inline-end: auto; }
+.admin-fact { display: inline-block; margin-inline-end: 14px; color: var(--color-muted); white-space: nowrap; }
+.admin-fact b { color: var(--color-text); font-weight: 600; }
+label.admin-setting-toggle { cursor: pointer; }
+.admin-setting-panel .admin-setting-toggle strong { font-size: 14px; }
+.admin-setting-panel .admin-setting-toggle small, .admin-setting-field small { font-size: 12.5px; }
+html[dir="rtl"] .admin-feedback-card p[dir="auto"] { text-align: right; }

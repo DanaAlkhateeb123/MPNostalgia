@@ -12,11 +12,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="selling.css?v=20261222-align1">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3">
+    <link rel="stylesheet" href="selling.css?v=20261225-4">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-1"></script>
+    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -29,6 +29,15 @@
         </section>
 
         <form class="sell-form" id="listing-form" action="#" method="POST">
+            <section class="photo-helper" id="photo-helper" aria-labelledby="photo-helper-title" hidden>
+                <span class="photo-helper-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#camera"/></svg></span>
+                <div class="photo-helper-text">
+                    <h2 id="photo-helper-title">Start with a photo</h2>
+                    <p>AI suggests the title, description, category and material. You check them and add the condition yourself.</p>
+                    <p id="photo-helper-status" role="status"></p>
+                </div>
+                <button class="btn-primary btn--pill" id="photo-helper-button" type="button"><span>Choose a photo</span></button>
+            </section>
             <div class="sell-grid">
 
                 <div class="sell-column">
@@ -87,7 +96,7 @@
 
                         <div class="sell-two">
                             <div class="sell-field">
-                                <label for="price">Price (JOD)</label>
+                                <div class="price-label-row"><label for="price">Price (JOD)</label><button class="price-advisor-button" id="price-advisor-button" type="button">Compare prices</button></div>
                                 <div class="input-prefix">
                                     <span>JD</span>
                                     <input class="sell-input" id="price" name="price" type="number" min="0.01" step="0.01" placeholder="0.00" required>
@@ -98,6 +107,8 @@
                                 <input class="sell-input" id="material" name="material" type="text" placeholder="e.g. Cotton, leather, wood" required>
                             </div>
                         </div>
+
+                        <div class="price-advisor" id="price-advisor" role="status" hidden></div>
 
                         <div class="curator-note">
                             <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#info"/></svg>
@@ -169,8 +180,11 @@
     </dialog>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="selling.js?v=20261224-2" defer></script>
-    <script src="../navbar/navbar.js?v=20"></script>
+    <script src="../shared/photo-tools.js?v=1"></script>
+    <script src="selling.js?v=20261225-1" defer></script>
+    <script src="photo-helper.js?v=2" defer></script>
+    <script src="price-advisor.js?v=1" defer></script>
+    <script src="../navbar/navbar.js?v=28"></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>

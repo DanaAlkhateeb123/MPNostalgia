@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
         placeholder.value = '';
         placeholder.textContent = 'Choose a category';
         placeholder.disabled = true;
+        placeholder.selected = true;
         locations.category.replaceChildren(placeholder);
         (Array.isArray(rows) ? rows : []).forEach(function (category) {
             var option = document.createElement('option');

@@ -22,7 +22,8 @@ Keep the order organized|تابع تفاصيل الطلب
 Support when needed|الدعم عند الحاجة
 Cash on delivery is available now. Online card payments and seller payout processing are planned for a later update.|الدفع عند الاستلام متاح حاليًا. من المخطط إضافة الدفع بالبطاقة وتحويل مستحقات البائع لاحقًا.
 AI-Assisted Discovery|الاكتشاف بمساعدة الذكاء الاصطناعي
-Product classification, price suggestions and antique identification are planned for a later update.|تصنيف المنتجات واقتراح الأسعار والتعرف على التحف ميزات مخطط لها لاحقًا.
+Search in your own words or with a photo, and get help with the details and price when you list a piece.|ابحث بكلماتك أو بصورة، واحصل على مساعدة في التفاصيل والسعر عند عرض قطعتك.
+For antiques and vintage pieces, Nostalgia brings discovery and timed auctions together. AI-assisted tools help you find pieces and describe your own.|في التحف والقطع القديمة، تجمع نوستالجيا بين الاكتشاف والمزادات المحددة بوقت. وتساعدك أدوات الذكاء الاصطناعي في إيجاد القطع ووصف قطعك.
 From listing to payment|من الإعلان إلى الدفع
 Show antique gold necklace|عرض قلادة ذهبية أثرية
 Show engraved antique pocket watch|عرض ساعة جيب أثرية منقوشة
@@ -1070,3 +1071,397 @@ You receive the item price minus the 5% commission.|تستلم سعر القطع
 Save the pickup details first, then start preparing the item.|احفظ تفاصيل الاستلام أولًا، ثم ابدأ بتجهيز القطعة.
 Give the pickup code only to the Courier who collects the item.|أعطِ رمز الاستلام فقط للمندوب الذي يستلم القطعة.
 Your payment is due after the buyer confirms receipt.|يُستحق مبلغك بعد أن يؤكد المشتري الاستلام.
+What needs you, and what changed.|ما ينتظر منك خطوة، وما الجديد عندك.
+Today|اليوم
+Yesterday|أمس
+More options|خيارات أخرى
+Add pickup address|أضف عنوان الاستلام
+Edit pickup address|تعديل عنوان الاستلام
+Review listing|راجع الإعلان
+From an auction|من مزاد
+You sold an item!|بيعت قطعتك!
+This order was cancelled later.|أُلغي هذا الطلب لاحقًا.
+The buyer will pay in cash on delivery. Add your pickup address so a courier can collect it.|سيدفع المشتري نقدًا عند الاستلام. أضف عنوان الاستلام ليأخذها المندوب.
+The buyer has paid. Add your pickup address so a courier can collect it.|دفع المشتري ثمنها. أضف عنوان الاستلام ليأخذها المندوب.
+Your pickup address is saved. Start preparing the item from Selling.|عنوان الاستلام محفوظ. ابدأ تجهيز القطعة من صفحة مبيعاتي.
+You are preparing it. A courier will collect it soon.|القطعة قيد التجهيز، وسيأخذها المندوب قريبًا.
+This sale is complete.|اكتملت عملية البيع.
+The item is with the courier.|القطعة مع المندوب.
+Your order is waiting for payment|طلبك بانتظار الدفع
+Complete the payment to confirm it.|أكمل الدفع لتأكيد الطلب.
+A courier is coming to collect your item|المندوب قادم لاستلام قطعتك
+Give the courier your pickup code. You will find it in Selling.|أعطِ المندوب رمز الاستلام. تجده في صفحة مبيعاتي.
+Your item is on its way to you|قطعتك في الطريق إليك
+Keep your phone close, the courier may call.|أبقِ هاتفك قريبًا، فقد يتصل بك المندوب.
+Your item has arrived|وصلت قطعتك
+Did you receive it? Confirm to complete the order.|هل استلمتها؟ أكّد الاستلام لإكمال الطلب.
+You confirmed that you received it.|أكدت استلامها.
+Your sale is complete|اكتملت عملية البيع
+The buyer received the item. Your payout is due.|استلم المشتري القطعة، ومستحقاتك جاهزة للدفع.
+An order for your item was cancelled|أُلغي طلب على قطعتك
+It was cancelled before pickup.|أُلغي قبل أن يستلمها المندوب.
+Your order was cancelled|أُلغي طلبك
+It was not paid in time.|لم يُدفع في الوقت المحدد.
+You will not receive this item.|لن تصلك هذه القطعة.
+People are bidding on your auction|هناك مزايدات على مزادك
+The auction is still open.|المزاد ما زال مفتوحًا.
+The auction has ended.|انتهى المزاد.
+Someone outbid you|هناك من زايد عليك
+Bid again before the auction ends.|زايد مجددًا قبل انتهاء المزاد.
+You won the auction!|فزت بالمزاد!
+You ordered this item.|طلبت هذه القطعة.
+This win has expired.|انتهت مهلة هذا الفوز.
+Your auction ended without bids|انتهى مزادك بدون مزايدات
+You can list the item again anytime.|يمكنك عرض القطعة مجددًا في أي وقت.
+Your auction ended with a winner|انتهى مزادك وله فائز
+The winner placed the order.|أتمّ الفائز الطلب.
+We will tell you when the winner orders it.|سنخبرك عندما يطلبها الفائز.
+The payment was not completed in time.|لم يكتمل الدفع في الوقت المحدد.
+The auction winner did not pay|لم يدفع الفائز بالمزاد
+You can create a new listing for this item.|يمكنك إنشاء إعلان جديد لهذه القطعة.
+Your listing is live|إعلانك منشور الآن
+It was approved and buyers can see it now.|تمت الموافقة عليه ويراه المشترون الآن.
+New listing to review|إعلان جديد للمراجعة
+It is waiting for your decision.|بانتظار قرارك.
+A seller updated a listing|عدّل بائع إعلانه
+You did not win this auction|لم تفز بهذا المزاد
+Someone else had the highest bid.|كانت أعلى مزايدة لشخص آخر.
+Account · Notifications|الحساب · الإشعارات
+Live Bidding|مزايدة مباشرة
+Automatic Bids|مزايدة تلقائية
+Winner’s Certificate|شهادة للفائز
+Your next step|خطوتك التالية
+A new delivery is waiting for you|عندك عرض توصيل جديد
+You are all caught up|أنجزت كل ما عندك
+Accept it before the offer expires.|اقبله قبل انتهاء العرض.
+New delivery offers will appear here as soon as they arrive.|ستظهر عروض التوصيل الجديدة هنا فور وصولها.
+At pickup|عند البائع
+Picked up|تم الاستلام
+Already paid|مدفوع مسبقًا
+Cash to collect|كاش مطلوب تحصيله
+Continue delivery →|أكمل التوصيل ←
+Your numbers|أرقامك
+Delivered in 7 days|توصيلات آخر 7 أيام
+Same as the week before|نفس الأسبوع السابق
+From your active deliveries|من توصيلاتك النشطة
+Average delivery time|متوسط وقت التوصيل
+Shown after your first delivery|يظهر بعد أول توصيلة
+Offers accepted|العروض المقبولة
+Shown after your first offer|يظهر بعد أول عرض
+Your last 14 days|آخر 14 يومًا
+1 delivery|توصيلة واحدة
+Your deliveries will be drawn here, day by day.|ستظهر توصيلاتك هنا يومًا بيوم.
+Show as a table|عرض كجدول
+Day|اليوم
+Your workload|حجم شغلك
+You are full. Finish one delivery to get new offers.|وصلت الحد الأقصى. أنهِ توصيلة لتصلك عروض جديدة.
+Where you deliver most|أكثر المناطق التي توصل إليها
+Your areas appear after your first delivery.|تظهر مناطقك بعد أول توصيلة.
+This month|هذا الشهر
+All time|الإجمالي
+Cash you recorded from buyers on delivery.|الكاش الذي سجّلت استلامه من المشترين.
+Other active deliveries|توصيلات نشطة أخرى
+YOUR SALE|بيعتك
+ORDER|الطلب
+Follow your sale from your door to the buyer.|تابع بيعتك من عندك حتى تصل المشتري.
+Every step of this order.|كل خطوة في هذا الطلب.
+Payout pending|لم تُستحق بعد
+Payout due|مستحقة لك
+Payout cancelled|أُلغيت
+The buyer paid. Your money is due after they confirm receipt.|دفع المشتري. يستحق مبلغك بعد أن يؤكد الاستلام.
+The buyer confirmed receipt. Nostalgia owes you this amount.|أكد المشتري الاستلام. هذا المبلغ مستحق لك من نوستالجيا.
+The buyer has not paid yet.|المشتري لم يدفع بعد.
+The buyer pays on delivery. Your money is due after they confirm receipt.|يدفع المشتري عند التسليم. يستحق مبلغك بعد أن يؤكد الاستلام.
+No money is due for this sale.|لا يوجد مبلغ مستحق لهذا البيع.
+Pickup from you|الاستلام من عندك
+Not arranged yet|لم يُرتّب بعد
+Not assigned yet|لم يُعيّن بعد
+What happens now|ماذا يحدث الآن
+Wait for the buyer to pay. We will tell you when they do.|انتظر دفع المشتري. سنخبرك عندما يدفع.
+Arrange the pickup, then start preparing the item.|رتّب الاستلام ثم ابدأ بتجهيز القطعة.
+Start preparing the item from My sales.|ابدأ بتجهيز القطعة من صفحة مبيعاتي.
+Pack the item. We are finding a courier.|غلّف القطعة. نبحث لك عن مندوب.
+Pack the item. The courier is coming to you.|غلّف القطعة. المندوب في طريقه إليك.
+Give the courier the item and your pickup code from My sales.|سلّم المندوب القطعة ورمز الاستلام من صفحة مبيعاتي.
+Nothing to do. The courier has the item.|لا يلزمك شيء. القطعة مع المندوب.
+Nothing to do. The buyer needs to confirm receipt.|لا يلزمك شيء. على المشتري تأكيد الاستلام.
+Nothing to do. This sale was cancelled.|لا يلزمك شيء. أُلغي هذا البيع.
+Open My sales|افتح مبيعاتي
+Waiting for the buyer to pay.|بانتظار دفع المشتري.
+A buyer placed this order.|طلب مشترٍ هذه القطعة.
+The buyer paid. You can prepare the item now.|دفع المشتري. يمكنك تجهيز القطعة الآن.
+You saved the pickup details.|حفظت تفاصيل الاستلام.
+You updated the pickup details.|حدّثت تفاصيل الاستلام.
+You started preparing the item.|بدأت بتجهيز القطعة.
+A courier accepted the delivery.|قبل مندوب التوصيلة.
+The courier arrived at your address.|وصل المندوب إلى عنوانك.
+You gave the item to the courier.|سلّمت القطعة للمندوب.
+The item reached the buyer. They still need to confirm it.|وصلت القطعة إلى المشتري. بقي أن يؤكد الاستلام.
+The buyer confirmed receipt. This sale is complete.|أكد المشتري الاستلام. اكتمل البيع.
+The buyer cancelled before you started preparing.|ألغى المشتري قبل أن تبدأ بالتجهيز.
+Cancelled because the buyer did not pay in time.|أُلغي لأن المشتري لم يدفع في الوقت المحدد.
+Reached the buyer|وصلت إلى المشتري
+Download invoice|تنزيل الفاتورة
+Download sale statement|تنزيل كشف البيع
+The invoice is ready once the order is completed.|تجهز الفاتورة بعد اكتمال الطلب.
+Order history|الطلبات السابقة
+Account · History|الحساب · السجل
+Everything you bought and sold that is now finished, with its invoice.|كل ما اشتريته وبعته وانتهى طلبه، مع فاتورته.
+Your past orders live here. Sign in to see them.|طلباتك السابقة هنا. سجّل الدخول لرؤيتها.
+Search past orders|ابحث في الطلبات السابقة
+Order history could not be loaded.|تعذر تحميل الطلبات السابقة.
+Purchase|شراء
+Sale|بيع
+You paid|دفعت
+Refund pending|مبلغ مسترد قيد المعالجة
+Refunded|تم رد المبلغ
+No past orders match.|لا توجد طلبات سابقة مطابقة.
+Nothing here yet. Orders move here once they are completed or cancelled.|لا يوجد شيء بعد. تظهر الطلبات هنا بعد اكتمالها أو إلغائها.
+Go to the seller|توجّه إلى البائع
+Collect the item|استلم القطعة
+Head to the buyer|توجّه إلى المشتري
+Hand over the item|سلّم القطعة
+Your part is done|أنجزت مهمتك
+The buyer confirmed receipt. Thank you for delivering it.|أكد المشتري الاستلام. شكرًا لتوصيلها.
+There is nothing left to do for this order.|لم يبقَ شيء لهذا الطلب.
+Your route|مسارك
+Pick up from the seller|الاستلام من البائع
+Deliver to the buyer|التسليم إلى المشتري
+You are here now|أنت هنا الآن
+Done|تم
+Call|اتصل
+Directions|الاتجاهات
+No phone provided|لا يوجد رقم هاتف
+Collect from the buyer|حصّل من المشتري
+Nothing to collect|لا يوجد مبلغ للتحصيل
+In cash, when you hand over the item.|نقدًا عند تسليم القطعة.
+Do not take any money from the buyer.|لا تأخذ أي مبلغ من المشتري.
+You recorded this amount at hand-over.|سجّلت هذا المبلغ عند التسليم.
+The item|القطعة
+Ordered on|تاريخ الطلب
+The buyer placed the order.|قدّم المشتري الطلب.
+The buyer paid online.|دفع المشتري إلكترونيًا.
+The seller saved the pickup details.|حفظ البائع تفاصيل الاستلام.
+You accepted this delivery.|قبلت هذه التوصيلة.
+You arrived at the seller.|وصلت إلى البائع.
+You collected the item.|استلمت القطعة.
+You set off to the buyer.|انطلقت إلى المشتري.
+You delivered the item. The buyer still needs to confirm it.|سلّمت القطعة. بقي أن يؤكد المشتري الاستلام.
+The buyer confirmed receipt.|أكد المشتري الاستلام.
+From accepting to delivering|من القبول حتى التسليم
+Before you joined|قبل انضمامك
+You delivered the item.|سلّمت القطعة.
+Start with a photo|ابدأ بصورة
+AI suggests the title, description, category and material. You check them and add the condition yourself.|يقترح الذكاء الاصطناعي العنوان والوصف والفئة والخامة. راجعها ثم أضف الحالة بنفسك.
+Choose a photo|اختر صورة
+Fill in from my photo|املأ التفاصيل من صورتي
+Looking at your photo. This takes a few seconds…|ننظر إلى صورتك. يحتاج هذا بضع ثوانٍ…
+The photo changed. Press the button to read the new one.|تغيّرت الصورة. اضغط الزر لقراءة الصورة الجديدة.
+Done. Check the marked fields, then add the condition, any flaws, the price and the location.|تم. راجع الحقول المميّزة، ثم أضف الحالة وأي عيوب والسعر والموقع.
+Your details are already filled in, so nothing was changed.|التفاصيل معبأة مسبقًا، فلم نغيّر شيئًا.
+The photo helper is not available right now. You can fill in the details yourself.|مساعد الصور غير متاح الآن. يمكنك تعبئة التفاصيل بنفسك.
+This photo could not be read. Please try another one.|تعذّرت قراءة هذه الصورة. جرّب صورة أخرى.
+You have tried several photos. Please wait a minute and try again.|جرّبت عدة صور. انتظر دقيقة ثم حاول مجددًا.
+We could not find an item in this photo. Try a clear photo of the item on its own.|لم نجد قطعة في هذه الصورة. جرّب صورة واضحة للقطعة وحدها.
+Reading the photo took too long. Please try again.|استغرقت قراءة الصورة وقتًا طويلًا. حاول مجددًا.
+1 photo selected|تم اختيار صورة واحدة
+2 photos selected|عدد الصور المختارة: 2
+3 photos selected|عدد الصور المختارة: 3
+4 photos selected|عدد الصور المختارة: 4
+5 photos selected|عدد الصور المختارة: 5
+6 photos selected|عدد الصور المختارة: 6
+7 photos selected|عدد الصور المختارة: 7
+8 photos selected|عدد الصور المختارة: 8
+9 photos selected|عدد الصور المختارة: 9
+10 photos selected|عدد الصور المختارة: 10
+Search by photo|البحث بصورة
+Pieces like the one in your photo.|قطع تشبه ما في صورتك.
+Looking for pieces that fit your search…|نبحث عن قطع تناسب طلبك…
+We looked for:|بحثنا عن:
+Excellent condition|حالة ممتازة
+Very good condition or better|حالة جيدة جدًا أو أفضل
+Good condition or better|حالة جيدة أو أفضل
+Cheapest first|الأرخص أولًا
+Smart search is not available right now. Showing matching titles only.|البحث الذكي غير متاح الآن. نعرض العناوين المطابقة فقط.
+Your photo|صورتك
+In your photo we see:|نرى في صورتك:
+We have nothing like this right now. Try another photo or search in your own words.|لا يوجد لدينا ما يشبهها الآن. جرّب صورة أخرى أو ابحث بكلماتك.
+No items to show for this photo.|لا توجد قطع لعرضها لهذه الصورة.
+Choose a photo with the camera button in the search box.|اختر صورة من زر الكاميرا في خانة البحث.
+Photo search is not available right now.|البحث بالصور غير متاح الآن.
+Nothing fits your search right now. Try other words or a different price.|لا توجد قطعة تناسب بحثك الآن. جرّب كلمات أخرى أو سعرًا مختلفًا.
+Compare prices|قارن الأسعار
+Comparing with similar items…|نقارن مع قطع مشابهة…
+Suggested price|السعر المقترح
+Use this price|استخدم هذا السعر
+Similar items range:|نطاق أسعار القطع المشابهة:
+This is the middle price of the items below. Adjust it for your item’s condition.|هذا السعر الأوسط للقطع أدناه. عدّله حسب حالة قطعتك.
+This is a selling price. A starting bid is usually lower.|هذا سعر بيع، وعادةً ما تكون المزايدة الافتتاحية أقل منه.
+There are too few similar items to suggest a price. Here is what we found:|القطع المشابهة قليلة فلا يمكننا اقتراح سعر. هذا ما وجدناه:
+There are no similar items to compare with yet. Set the price you think is fair.|لا توجد قطع مشابهة للمقارنة بعد. ضع السعر الذي تراه مناسبًا.
+Write the item title first, so we can find similar items.|اكتب عنوان القطعة أولًا لنجد القطع المشابهة.
+Price comparison is not available right now.|مقارنة الأسعار غير متاحة الآن.
+For sale|معروضة للبيع
+See all matches|عرض كل النتائج
+Search tips|نصائح البحث
+Search in your own words|ابحث بكلماتك
+Describe what you want and your budget, like this:|اكتب ما تريده وميزانيتك، مثل:
+Camera under 80 JD|كاميرا تحت 80 دينار
+Or search with a photo|أو ابحث بصورة
+Saw something you like? Press the camera, choose a photo, and we will show you similar items.|أعجبتك قطعة؟ اضغط على الكاميرا واختر صورة، وسنعرض لك قطعًا مشابهة.
+OK|حسنًا
+Irbid, Jordan|إربد، الأردن
+Zarqa, Jordan|الزرقاء، الأردن
+Balqa, Jordan|البلقاء، الأردن
+Mafraq, Jordan|المفرق، الأردن
+Ajloun, Jordan|عجلون، الأردن
+Jerash, Jordan|جرش، الأردن
+Madaba, Jordan|مادبا، الأردن
+Karak, Jordan|الكرك، الأردن
+Tafilah, Jordan|الطفيلة، الأردن
+Ma'an, Jordan|معان، الأردن
+Aqaba, Jordan|العقبة، الأردن
+Salt, Jordan|السلط، الأردن
+Verify|توثيق
+Verified|موثّق
+Remove verification|إلغاء التوثيق
+Needs a confirmed email and a phone number|يحتاج إلى بريد مؤكد ورقم هاتف
+Member verified.|تم توثيق العضو.
+Verification removed.|تم إلغاء التوثيق.
+This member needs a confirmed email and a phone number first.|يحتاج هذا العضو إلى بريد مؤكد ورقم هاتف أولًا.
+Only buyer and seller accounts can be verified.|يمكن توثيق حسابات المشترين والبائعين فقط.
+Where is my order?|أين طلبي؟
+Close search|إغلاق البحث
+Antique gold clock and porcelain figure|ساعة ذهبية قديمة وتمثال من البورسلان
+Cream armchair beside a wooden table|كنبة كريمية بجانب طاولة خشبية
+Camera and headphones on a wooden desk|كاميرا وسماعات على مكتب خشبي
+Folded shirts and a blouse on a hanger|قمصان مطوية وبلوزة على علّاقة
+Row of old books on a shelf|صف من الكتب القديمة على رف
+Brown leather handbag|حقيبة يد جلدية بنية
+old finds, new homes, one more story|قطع قديمة، بيوت جديدة، وحكاية تستمر
+A piece does not lose its value when its first owner lets it go. The camera, the chair or the vase you no longer use can find someone here who will love it next.|القطعة لا تفقد قيمتها حين يتخلى عنها صاحبها الأول. الكاميرا أو الكرسي أو المزهرية التي لم تعد تستخدمها ستجد هنا من يحبها من بعدك.
+Pieces to discover|قطعة بانتظارك
+Buyers and sellers|مشترٍ وبائع
+Next letter|الرسالة التالية
+Previous letter|الرسالة السابقة
+This letter is still blank. Yours could be the first.|هذه الرسالة ما زالت بيضاء، وقد تكون رسالتك هي الأولى.
+Audit log|سجل النشاط
+Every change made by an administrator. Entries cannot be edited or deleted.|كل تغيير يقوم به المسؤول. لا يمكن تعديل السجلات أو حذفها.
+Search by name, action or item|ابحث بالاسم أو الإجراء أو العنصر
+Search the audit log|البحث في سجل النشاط
+All sections|كل الأقسام
+Section|القسم
+Security|الأمان
+Period|الفترة
+Last 7 days|آخر 7 أيام
+Last 30 days|آخر 30 يومًا
+Time|الوقت
+Change|التغيير
+IP address|عنوان IP
+All entries|كل السجلات
+Since the log was started|منذ بدء السجل
+Since midnight|منذ منتصف الليل
+Entries this week|سجلات هذا الأسبوع
+Failed sign-ins|محاولات دخول فاشلة
+To administrator accounts, last 7 days|لحسابات المسؤولين، آخر 7 أيام
+Nothing has been recorded yet.|لم يُسجَّل أي نشاط بعد.
+No entries match your filters.|لا توجد سجلات تطابق بحثك.
+The audit log could not be loaded. Please try again.|تعذر تحميل سجل النشاط. يرجى المحاولة مرة أخرى.
+Listing returned|إعادة إعلان للبائع
+Message status changed|تغيير حالة رسالة
+Settings changed|تغيير الإعدادات
+Order status changed|تغيير حالة طلب
+Auction resumed|استئناف مزاد
+Auction cancelled|إلغاء مزاد
+Member verified|توثيق عضو
+Verification removed|إزالة توثيق
+Account suspended|إيقاف حساب
+Account reactivated|إعادة تفعيل حساب
+Courier added|إضافة مندوب
+Courier details changed|تعديل بيانات مندوب
+Courier activated|تفعيل مندوب
+Courier deactivated|إيقاف مندوب
+Courier password reset|إعادة تعيين كلمة مرور مندوب
+Courier changed|تغيير المندوب
+Signed in|تسجيل دخول
+Signed out|تسجيل خروج
+Sign-in failed|محاولة دخول فاشلة
+Password changed|تغيير كلمة المرور
+Wrong password|كلمة مرور خاطئة
+Account locked|الحساب مقفل مؤقتًا
+Email code|رمز البريد الإلكتروني
+Returned|معاد للبائع
+Inactive|غير نشط
+Resolved|تم الحل
+Closed|مغلق
+Announcement|الإعلان العام
+Listing alerts|تنبيهات الإعلانات
+Order alerts|تنبيهات الطلبات
+Auction alerts|تنبيهات المزادات
+Any time|كل الأوقات
+Related to|يخص
+Today's summary|ملخص اليوم
+What is waiting for you now|ما ينتظرك الآن
+Where to start|من أين تبدأ
+Failed sign-ins to your account|محاولات دخول فاشلة إلى حسابك
+New complaints|شكاوى جديدة
+Orders waiting for a courier|طلبات تنتظر مندوبًا
+Listings waiting for approval|إعلانات تنتظر الموافقة
+Auctions ending today|مزادات تنتهي اليوم
+Unread messages|رسائل جديدة
+Oldest from|أقدمها منذ
+First one ends at|ينتهي أولها عند
+Nothing is waiting for you right now.|لا يوجد ما ينتظرك حاليًا.
+The summary could not be loaded.|تعذر تحميل الملخص.
+New listings waiting for your approval|إعلانات جديدة تنتظر موافقتك
+Dismiss message|إغلاق الرسالة
+Best category in this period:|أفضل تصنيف في هذه الفترة:
+Other categories|تصنيفات أخرى
+From listing to sale|من الإعلان إلى البيع
+Where orders stand|حالة الطلبات
+Orders placed in the selected period|الطلبات في الفترة المحددة
+Ending soonest first|الأقرب انتهاءً أولًا
+Latest auction results|آخر نتائج المزادات
+No auction is live right now|لا يوجد مزاد مباشر الآن
+Bids placed per hour today|عدد المزايدات في كل ساعة اليوم
+View all orders|عرض كل الطلبات
+Latest activity|آخر النشاطات
+The newest steps on every order|أحدث خطوات الطلبات
+New order placed|طلب جديد
+Waiting for the payment|بانتظار الدفع
+The seller is preparing the item|البائع يجهّز القطعة
+The seller added a pickup address|أضاف البائع عنوان الاستلام
+A courier took the delivery|استلم مندوب مهمة التوصيل
+The courier reached the seller|وصل المندوب إلى البائع
+The courier collected the item|استلم المندوب القطعة
+The item is on its way to the buyer|القطعة في الطريق إلى المشتري
+The item was delivered|تم توصيل القطعة
+The buyer confirmed receiving it|أكد المشتري الاستلام
+The order was cancelled|أُلغي الطلب
+Completion rate|نسبة الإكمال
+No sales in this period yet.|لا توجد مبيعات في هذه الفترة بعد.
+No orders in this period yet.|لا توجد طلبات في هذه الفترة بعد.
+No completed deliveries in this period yet.|لا توجد توصيلات مكتملة في هذه الفترة بعد.
+Results will show here after the first auction.|ستظهر النتائج هنا بعد أول مزاد.
+No reviews yet|لا توجد تقييمات بعد
+Nothing has happened yet.|لا يوجد نشاط بعد.
+Average seller rating|متوسط تقييم البائعين
+Orders not cancelled|طلبات لم تُلغَ
+Messages you reviewed|رسائل راجعتها
+Verified members|أعضاء موثّقون
+Ended on|انتهى في
+Choose what the assistant tells you, and how customers reach you.|اختر ما ينبهك إليه المساعد، وكيف يتواصل معك الزبائن.
+What the assistant tells you|ما ينبهك إليه المساعد
+The robot speaks up when one of these is waiting|يخبرك الروبوت عندما يكون أحد هذه الأمور بانتظارك
+A listing is waiting for your approval|إعلان بانتظار موافقتك
+Orders and messages|الطلبات والرسائل
+An order needs a courier, or a customer wrote to you|طلب يحتاج إلى مندوب، أو رسالة وصلتك من زبون
+A live auction closes before midnight|مزاد مباشر ينتهي قبل منتصف الليل
+Customers see it on the Contact Us page|يظهر للزبائن في صفحة تواصل معنا
+Leave it empty to keep support@nostalgia.com.|اتركه فارغًا ليبقى support@nostalgia.com.
+Undo changes|تراجع عن التغييرات
+Was due to end|كان سينتهي في
+Starting price|السعر الابتدائي
+Delivered without a courier on the site|سُلّم دون مندوب مسجّل في الموقع
+Enter a valid email address.|أدخل بريدًا إلكترونيًا صحيحًا.
+Suggestion|اقتراح

@@ -12,7 +12,7 @@ using Nostalgia_MVC.Services;
 namespace Nostalgia_MVC.Controllers;
 
 [ApiController, Authorize(Roles = AdminBootstrapper.AdminRole), Route("api/admin/couriers")]
-public sealed class AdminCourierApiController(ApplicationDbContext db, UserManager<NostalgiaUser> users, PickupCodeService pickupCodes, DeliveryAssignmentService assignments) : ControllerBase
+public sealed class AdminCourierApiController(ApplicationDbContext db, UserManager<NostalgiaUser> users, PickupCodeService pickupCodes, DeliveryAssignmentService assignments, AuditTrail audit) : ControllerBase
 {
     public sealed record CreateCourierInput([Required, EmailAddress, MaxLength(255)] string Email, [Required, MinLength(10)] string Password,
         [Required, MaxLength(80)] string FirstName, [Required, MaxLength(80)] string LastName, [Required, JordanianMobile, MaxLength(30)] string Phone);
@@ -48,6 +48,7 @@ public sealed class AdminCourierApiController(ApplicationDbContext db, UserManag
         var roleResult = await users.AddToRoleAsync(user, AdminBootstrapper.CourierRole);
         if (!roleResult.Succeeded) { await users.DeleteAsync(user); return StatusCode(500, new { message = string.Join(" ", roleResult.Errors.Select(x => x.Description)), errors = roleResult.Errors.Select(x => x.Description) }); }
         db.CourierProfiles.Add(new CourierProfile { UserId = user.Id, IsActive = true, Availability = "Available" });
+        await audit.AddAsync("Couriers", "Courier added", user.Id, user.FirstName + " " + user.LastName);
         try { await db.SaveChangesAsync(); }
         catch { await users.DeleteAsync(user); throw; }
         return CreatedAtAction(nameof(Couriers), new { id = user.Id }, new { id = user.Id, user.Email, user.FirstName, user.LastName, availability = "Available", active = true });
@@ -62,9 +63,13 @@ public sealed class AdminCourierApiController(ApplicationDbContext db, UserManag
         if (profile is null) return NotFound();
         if (!input.IsActive && profile.IsActive && await db.Deliveries.AnyAsync(x => x.CourierId == courierId && x.Status != "Completed" && x.Status != "Cancelled" && x.Status != "Delivered Awaiting Buyer" && x.Order.Status != "Completed" && x.Order.Status != "Cancelled" && x.Order.Status != "Delivered Awaiting Buyer"))
             return Conflict(new { message = "Reassign or complete this Courier’s active delivery before deactivating the account." });
+        var edited = courier.FirstName != input.FirstName.Trim() || courier.LastName != input.LastName.Trim() || courier.PhoneNumber != input.Phone.Trim();
         courier.FirstName = input.FirstName.Trim(); courier.LastName = input.LastName.Trim(); courier.PhoneNumber = input.Phone.Trim();
         var update = await users.UpdateAsync(courier);
         if (!update.Succeeded) return BadRequest(new { message = string.Join(" ", update.Errors.Select(x => x.Description)), errors = update.Errors.Select(x => x.Description) });
+        var courierName = courier.FirstName + " " + courier.LastName;
+        if (edited) await audit.AddAsync("Couriers", "Courier details changed", courierId, courierName);
+        if (profile.IsActive != input.IsActive) await audit.AddAsync("Couriers", input.IsActive ? "Courier activated" : "Courier deactivated", courierId, courierName, input.IsActive ? "Inactive" : "Active", input.IsActive ? "Active" : "Inactive");
         profile.IsActive = input.IsActive; profile.UpdatedAt = DateTime.UtcNow;
         var expiredOfferDeliveryIds = new List<int>();
         if (!input.IsActive)
@@ -88,6 +93,7 @@ public sealed class AdminCourierApiController(ApplicationDbContext db, UserManag
         if (!await db.CourierProfiles.AnyAsync(x => x.UserId == courierId)) return NotFound();
 
         var token = await users.GeneratePasswordResetTokenAsync(courier);
+        await audit.AddAsync("Couriers", "Courier password reset", courierId, courier.FirstName + " " + courier.LastName);
         var result = await users.ResetPasswordAsync(courier, token, input.NewPassword);
         if (!result.Succeeded)
             return BadRequest(new { message = string.Join(" ", result.Errors.Select(x => x.Description)), errors = result.Errors.Select(x => x.Description) });
@@ -143,6 +149,8 @@ public sealed class AdminCourierApiController(ApplicationDbContext db, UserManag
             var previous = await users.FindByIdAsync(previousCourierId.Value.ToString());
             if (previous is not null) db.Notifications.Add(new Notification { UserId = previousCourierId.Value, Category = "orders", NotificationType = "delivery_reassigned", Title = "Delivery reassigned", Body = $"Order #{delivery.Order.OrderNumber} was reassigned by Nostalgia Admin.", OrderId = delivery.OrderId });
         }
+        var previousName = previousCourierId is null ? null : await db.Users.Where(u => u.Id == previousCourierId).Select(u => u.FirstName + " " + u.LastName).SingleOrDefaultAsync();
+        await audit.AddAsync("Deliveries", previousCourierId is null ? "Courier assigned" : "Courier changed", deliveryId, "#" + delivery.Order.OrderNumber, previousName, courier.FirstName + " " + courier.LastName);
         foreach (var pending in delivery.Offers.Where(x => x.Status == "Pending")) { pending.Status = "Expired"; pending.ExpiredAt = now; pending.RespondedAt = now; }
         delivery.Offers.Add(new DeliveryAssignmentOffer { CourierId = courier.Id, Status = "Accepted", OfferedAt = now, RespondedAt = now, ExpiresAt = now });
         delivery.CourierId = courier.Id; delivery.AssignedAt = now; delivery.AcceptedAt = now; delivery.Status = "Courier Assigned"; delivery.Order.Status = "Courier Assigned";
@@ -151,7 +159,6 @@ public sealed class AdminCourierApiController(ApplicationDbContext db, UserManag
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Courier Assigned", Description = "An administrator assigned a Courier to the delivery.", EventAt = now, RecordedByUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!) });
         db.Notifications.AddRange(
             new Notification { UserId = courier.Id, Category = "orders", NotificationType = "delivery_assigned", Title = "Delivery assigned to you", Body = $"You were assigned order #{delivery.Order.OrderNumber}. Review the pickup and drop-off details.", OrderId = delivery.OrderId, Href = "/legacy/courier/deliveries" },
-            new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier has been assigned to order #{delivery.Order.OrderNumber}.", OrderId = delivery.OrderId },
             new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier accepted pickup for order #{delivery.Order.OrderNumber}. Your pickup code is available in Selling.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); await transaction.CommitAsync();
         await assignments.OfferWaitingAsync();

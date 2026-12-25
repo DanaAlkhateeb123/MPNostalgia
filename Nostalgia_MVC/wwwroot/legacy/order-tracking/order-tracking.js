@@ -28,6 +28,9 @@ document.addEventListener('DOMContentLoaded', async function () {
         try { return new Intl.DateTimeFormat((window.NostalgiaLanguage && window.NostalgiaLanguage.get() === 'ar' ? 'ar-JO' : 'en-GB'), Object.assign({ timeZone: 'Asia/Amman' }, options)).format(new Date(stamp)); }
         catch (_) { return new Date(stamp).toLocaleDateString((window.NostalgiaLanguage && window.NostalgiaLanguage.get() === 'ar' ? 'ar-JO' : 'en-GB')); }
     }
+    // The words depend on who opened the order, so they wait until that is known.
+    var page = document.querySelector('.track-main');
+    page.classList.add('is-loading');
     document.querySelector('.track-ref strong').textContent = 'Loading order…';
     status.textContent = 'Loading…';
     journey.replaceChildren();
@@ -37,6 +40,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     journey.appendChild(loadingStep);
 
     function showUnavailable(title, description) {
+        page.classList.remove('is-loading');
         document.querySelector('.track-ref strong').textContent = title;
         status.textContent = 'Unavailable';
         status.classList.remove('is-paid');
@@ -76,10 +80,9 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.querySelectorAll('#confirm-delivery-dialog .delivery-dialog-actions, #order-completed-dialog .completion-actions').forEach(function (actions) { actions.hidden = true; });
     }
 
-    if (!order.adminView && order.isBuyer === false) {
-        var salesLink = document.querySelector('.track-back');
-        if (salesLink) { salesLink.href = '../user-selling/user-selling.html'; salesLink.textContent = '← Back to Selling'; }
-    }
+    var selling = !order.adminView && order.isBuyer === false;
+    var wording = window.NostalgiaTrackingView;
+    if (order.adminView) wording.admin();
 
     var item = order.listing || {};
     var address = order.delivery || order.deliveryAddress || {};
@@ -101,7 +104,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.querySelector('.track-ref strong').textContent = 'Order #' + (order.orderNumber || order.id || orderId);
     document.querySelectorAll('.delivery-dialog-order').forEach(function (element) { element.textContent = 'Order #' + (order.orderNumber || order.id || orderId); });
     document.querySelector('.aside-product h4').textContent = item.title || order.listingTitle || 'Marketplace item';
-    document.querySelector('.aside-product .aside-price').textContent = Number.isFinite(amount) ? currency === '$' ? '$' + amount.toFixed(2) + ' total' : amount + currency + ' total' : 'Order total unavailable';
+    document.querySelector('.aside-product .aside-price').textContent = Number.isFinite(amount) ? currency === '$' ? '$' + amount.toFixed(2) + ' total' : amount.toFixed(2) + currency + ' total' : 'Order total unavailable';
     var itemImage = document.querySelector('.aside-product img');
     var itemImageUrl = item.imageUrl || item.image || order.imageUrl || '';
     if (itemImageUrl) { itemImage.src = itemImageUrl; itemImage.hidden = false; } else itemImage.hidden = true;
@@ -126,7 +129,10 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (sellerVerification) sellerVerification.textContent = order.sellerVerified ? 'Verified Seller' : '';
     var sellerPhoto = document.querySelector('.seller-track-avatar img');
     var sellerPhotoUrl = order.sellerAvatarUrl || item.sellerAvatarUrl || '';
-    if (sellerPhoto && sellerPhotoUrl) { sellerPhoto.src = sellerPhotoUrl; sellerPhoto.alt = order.sellerName || item.sellerName || 'Seller'; } else if (sellerPhoto) sellerPhoto.hidden = true;
+    if (sellerPhoto && sellerPhotoUrl) { sellerPhoto.src = sellerPhotoUrl; sellerPhoto.alt = order.sellerName || item.sellerName || 'Seller'; } else if (sellerPhoto) {
+        sellerPhoto.hidden = true;
+        sellerPhoto.parentElement.append((order.sellerName || 'N').trim().charAt(0).toUpperCase());
+    }
     var paymentSummary = document.querySelector('.aside-delivery .payment-summary');
     var destination = paymentSummary && paymentSummary.nextElementSibling;
     if (destination) {
@@ -136,6 +142,15 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.getElementById('estimated-delivery').textContent = order.estimatedDelivery ? formatJordanTime(order.estimatedDelivery, 'date') : 'Not estimated';
     var tracking = order.trackingNumber || order.delivery && order.delivery.trackingNumber;
     document.querySelector('.tracking-chip').textContent = tracking || 'Order status updates appear here.';
+    if (selling) wording.sale(order);
+    if (order.status === 'Completed' && !order.adminView) {
+        var invoice = document.createElement('a');
+        invoice.className = 'help-button invoice-button'; invoice.download = ''; invoice.dataset.invoice = '';
+        invoice.href = '/api/orders/' + encodeURIComponent(orderId) + '/invoice?lang=' + (document.documentElement.lang === 'ar' ? 'ar' : 'en');
+        invoice.textContent = selling ? 'Download sale statement' : 'Download invoice';
+        document.querySelector('.help-button').before(invoice);
+    }
+    page.classList.remove('is-loading');
     var events = Array.isArray(order.trackingEvents) ? order.trackingEvents : [];
     // Older saves may already have recorded the same pickup event several times.
     // Collapse only adjacent identical pickup events for display, keeping the newest timestamp.
@@ -160,9 +175,10 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (eventStatus.indexOf('pickup') !== -1) row.classList.add('track-step--pickup');
         var marker = document.createElement('span'); marker.className = 'track-marker'; marker.textContent = index === events.length - 1 ? '•' : '✓';
         var body = document.createElement('div'); body.className = 'track-body';
-        var title = document.createElement('h3'); title.textContent = entry.status || 'Order update';
+        var title = document.createElement('h3'); title.textContent = (selling ? wording.saleStatus(entry.status) : entry.status) || 'Order update';
         var description = eventStatus === 'out for delivery' && entry.description === 'The item is on its way to the buyer.'
             ? 'Your item is on its way to you! ❤️' : entry.description;
+        if (selling) description = wording.saleEvent(entry.description);
         if (order.isBuyer) {
             var buyerCopy = {
                 'The order was placed.': 'Your order has been placed.',
@@ -173,7 +189,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             };
             description = buyerCopy[description] || description;
         }
-        var copy = document.createElement('p'); copy.textContent = [description, entry.location].filter(Boolean).join(' · ');
+        var copy = document.createElement('p'); copy.textContent = description || '';
+        // Each place name on its own, so it can be translated; "Irbid, Irbid" is one place.
+        String(entry.location || '').split(', ').filter(function (place, i, all) { return place && all.findIndex(function (other) { return other.toLowerCase() === place.toLowerCase(); }) === i; }).forEach(function (place, i) {
+            var name = document.createElement('span'); name.textContent = place;
+            copy.append(i ? ', ' : description ? ' · ' : '', name);
+        });
         var time = document.createElement('time');
         var eventStamp = parseJordanTime(entry.eventAt || entry.createdAt || '');
         if (Number.isFinite(eventStamp)) { time.dateTime = new Date(eventStamp).toISOString(); time.textContent = formatJordanTime(eventStamp, 'dateTime') + ' · Jordan'; }
@@ -219,3 +240,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     completionDialog.querySelectorAll('[data-close-completion-dialog]').forEach(function (button) { button.addEventListener('click', function () { completionDialog.close(); }); });
     [deliveryDialog, completionDialog].forEach(function (dialog) { dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); }); });
 });
+
+// The PDF follows the language chosen at the moment of the click.
+document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-invoice]');
+    if (link) link.href = link.getAttribute('href').replace(/lang=\w+/, 'lang=' + (document.documentElement.lang === 'ar' ? 'ar' : 'en'));
+}, true);

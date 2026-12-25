@@ -2,13 +2,40 @@
 @removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!doctype html>
 <html lang="en"><head>
-    <base href="/legacy/notifications/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notifications | Nostalgia</title><link rel="stylesheet" href="../shared/global.css"><link rel="stylesheet" href="../shared/components.css"><link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3"><link rel="stylesheet" href="../shared/account-pages.css"><link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="notifications.css">    <link rel="stylesheet" href="../shared/headings.css">
+    <base href="/legacy/notifications/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notifications | Nostalgia</title><link rel="stylesheet" href="../shared/global.css"><link rel="stylesheet" href="../shared/components.css"><link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11"><link rel="stylesheet" href="../shared/account-pages.css"><link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="../shared/dashboard.css"><link rel="stylesheet" href="notifications.css?v=20261225-2">    <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-1"></script>
+    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
 </head>
-<body class="notifications-page" data-require-auth="true"><div id="site-header"></div><main class="account-page">
-<header class="page-heading"><div><span class="page-eyebrow">Notifications</span><h1>Notifications</h1><p>Stay updated with your orders, sales, and latest activity.</p></div><div class="heading-actions"><button class="soft-button" id="mark-all" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Mark all as read</button></div></header>
-<section aria-label="Notifications"><div class="feed-toolbar"><nav class="filters" aria-label="Filter notifications"><button class="filter active" data-filter="all" aria-pressed="true" type="button">All <b>0</b></button><button class="filter" data-filter="orders" aria-pressed="false" type="button">Orders <b>0</b></button><button class="filter" data-filter="selling" aria-pressed="false" type="button">My sales <b>0</b></button><button class="filter" data-filter="auctions" aria-pressed="false" type="button">Auctions <b>0</b></button><button class="filter" data-filter="listings" aria-pressed="false" type="button">Listings <b>0</b></button><button class="filter" data-filter="payments" aria-pressed="false" type="button">Payments <b>0</b></button><button class="filter" data-filter="unread" aria-pressed="false" type="button">Unread <b>0</b></button></nav><select class="sort-control" id="notification-sort" aria-label="Sort notifications"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div><div class="notification-list" id="notification-list"></div><div class="empty-state" id="empty-state" hidden><h2>You are all caught <span class="heading-accent">up.</span></h2><p>New activity will appear here.</p></div><p class="page-status" id="notification-status" role="status"></p></section>
+<body class="notifications-page" data-require-auth="true"><div id="site-header"></div><main class="dash">
+<header class="dash-head">
+    <div>
+        <p class="dash-eyebrow">Account &middot; Notifications</p>
+        <h1 class="dash-title">My <em>notifications</em></h1>
+        <p class="dash-sub">What needs you, and what changed.</p>
+    </div>
+    <button class="soft-button" id="mark-all" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Mark all as read</span></button>
+</header>
+<section class="waiting" id="waiting" aria-labelledby="waiting-title" hidden>
+    <header class="note-day"><h2 id="waiting-title">Waiting for you</h2><span class="waiting-count" id="waiting-count">0</span></header>
+    <div class="waiting-list" id="waiting-list"></div>
+</section>
+<section aria-label="Notifications">
+    <div class="notes-bar">
+        <nav class="notes-tabs" aria-label="Filter notifications">
+            <button class="notes-tab" data-filter="all" aria-pressed="true" type="button"><span>All</span> <b>0</b></button>
+            <button class="notes-tab" data-filter="unread" aria-pressed="false" type="button"><span>Unread</span> <b>0</b></button>
+            <button class="notes-tab" data-filter="selling" aria-pressed="false" type="button"><span>Selling</span> <b>0</b></button>
+            <button class="notes-tab" data-filter="buying" aria-pressed="false" type="button"><span>Buying</span> <b>0</b></button>
+            <button class="notes-tab" data-filter="auctions" aria-pressed="false" type="button"><span>Auctions</span> <b>0</b></button>
+            <button class="notes-tab" data-filter="listings" aria-pressed="false" type="button"><span>Listings</span> <b>0</b></button>
+            <button class="notes-tab" data-filter="orders" aria-pressed="false" type="button"><span>Orders</span> <b>0</b></button>
+        </nav>
+        <select class="notes-sort" id="notification-sort" aria-label="Sort notifications"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+    </div>
+    <div id="notification-list"></div>
+    <div class="notes-empty" id="empty-state" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg><h2>You are all caught <span class="heading-accent">up.</span></h2><p>New activity will appear here.</p></div>
+    <p class="page-status" id="notification-status" role="status"></p>
+</section>
 </main><dialog class="address-dialog" id="pickup-dialog" aria-labelledby="pickup-title">
         <form id="pickup-form" class="address-editor" novalidate>
             <div class="address-dialog-head">
@@ -37,5 +64,5 @@
             <label class="pickup-saved"><input type="checkbox" id="pickup-save-address" checked>Save this address for future pickups</label>
             <div class="address-dialog-actions"><button class="btn-secondary btn--pill" id="pickup-cancel" type="button">Cancel</button><button class="btn-primary btn--pill" type="submit">Save pickup details</button></div>
         </form>
-    </dialog><script src="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.js"></script><script src="../shared/auth.js"></script><script src="../shared/api.js?v=20261224-2"></script><script src="../shared/jordan-phone.js"></script><script src="../shared/notifications.js?v=20261205-1"></script><script src="pickup.js?v=20261208-1"></script><script src="notifications.js?v=20261225-1"></script><script src="../navbar/navbar.js?v=20"></script>    <script src="../footer/footer.js?v=20261205-1" defer></script>
+    </dialog><script src="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.js"></script><script src="../shared/auth.js"></script><script src="../shared/api.js?v=20261224-2"></script><script src="../shared/jordan-phone.js"></script><script src="../shared/notifications.js?v=20261205-1"></script><script src="pickup.js?v=20261225-1"></script><script src="notifications.js?v=20261225-3"></script><script src="../navbar/navbar.js?v=28"></script>    <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body></html>

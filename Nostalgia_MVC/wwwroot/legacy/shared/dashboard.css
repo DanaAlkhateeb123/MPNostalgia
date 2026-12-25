@@ -283,3 +283,9 @@
     .rise, .feed li.is-new, .d-toast, .gate-icon, .live-dot::after { animation: none !important; }
     .bar-fill { transform: none; animation: none; }
 }
+
+/* Charts are drawn from left to right; without this, Arabic pages push their labels outside the panel */
+html[dir="rtl"] .dash svg { direction: ltr; }
+.nc-legend b { white-space: nowrap; }
+.cell-item .ph { overflow: hidden; }
+.cell-item .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }

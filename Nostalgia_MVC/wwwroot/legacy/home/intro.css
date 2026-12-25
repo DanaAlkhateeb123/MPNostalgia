@@ -1,0 +1,32 @@
+/* Opening screen: the logo writes itself on cream, burgundy rises, then opens in the middle like wardrobe doors. Once per visit. */
+.intro { display: none; }
+.intro.is-on { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; background: #f8f3ec; direction: ltr; cursor: pointer; }
+.intro-logo { position: relative; z-index: 2; color: #432421; text-align: center; }
+.intro-name { display: flex; align-items: baseline; justify-content: center; font-family: 'Cormorant Garamond', var(--font-heading); font-size: clamp(50px, 8.6vw, 124px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.intro-name span { display: inline-block; opacity: 0; animation: intro-letter .75s cubic-bezier(.2, .8, .2, 1) calc(.45s + var(--i) * 55ms) forwards; }
+.intro-name .intro-n { margin-inline-end: -.05em; color: #a3752f; font-family: var(--font-logo); font-size: 1.36em; font-weight: 400; text-shadow: none; animation: intro-first 1s cubic-bezier(.2, .8, .2, 1) .1s forwards; }
+.intro-line { display: block; width: min(240px, 46vw); height: 2px; margin: clamp(24px, 3.6vw, 52px) auto clamp(12px, 1.4vw, 18px); overflow: hidden; border-radius: 2px; background: #e6d8c6; }
+.intro-line::after { display: block; height: 100%; background: #b98a45; transform: scaleX(0); transform-origin: left; animation: intro-fill 1.35s cubic-bezier(.6, 0, .3, 1) .4s forwards; content: ""; }
+.intro-tagline { margin: 0; color: #76574d; font: 600 clamp(10px, 1vw, 14px)/1.4 var(--font-body); letter-spacing: .24em; text-transform: uppercase; opacity: 0; animation: intro-show .7s ease 1.05s forwards; }
+.intro-door { position: absolute; inset-block: 0; width: 50.1%; background: #432421; transform: translateY(101%); }
+.intro-door--left { left: 0; }
+.intro-door--right { right: 0; }
+.intro-gold { position: absolute; inset: 0; background: #dcc193; transform: translateY(101%); }
+
+/* The burgundy rises behind a thin gold wave, then the doors part. */
+.intro.is-closing .intro-logo { opacity: 0; translate: 0 -16px; transition: opacity .35s, translate .35s; }
+.intro.is-closing .intro-gold { animation: intro-rise .8s cubic-bezier(.7, 0, .2, 1) forwards; }
+.intro.is-closing .intro-door { animation: intro-rise .8s cubic-bezier(.7, 0, .2, 1) .12s forwards; }
+.intro.is-open { background: none; pointer-events: none; }
+.intro.is-open :is(.intro-logo, .intro-gold) { display: none; }
+.intro.is-open .intro-door { transform: none; animation: none; transition: transform .95s cubic-bezier(.7, 0, .2, 1); }
+.intro.is-open .intro-door--left { box-shadow: inset -2px 0 #dcc193; }
+.intro.is-open .intro-door--right { box-shadow: inset 2px 0 #dcc193; }
+.intro.is-parted .intro-door--left { transform: translateX(-101%); }
+.intro.is-parted .intro-door--right { transform: translateX(101%); }
+
+@keyframes intro-letter { from { opacity: 0; transform: translateY(55%); } to { opacity: 1; transform: none; } }
+@keyframes intro-first { from { opacity: 0; transform: translateY(24%) rotate(-9deg) scale(.86); } to { opacity: 1; transform: none; } }
+@keyframes intro-fill { to { transform: none; } }
+@keyframes intro-show { to { opacity: 1; } }
+@keyframes intro-rise { to { transform: none; } }

@@ -165,10 +165,14 @@
         document.head.appendChild(sidebarStyles);
 
         const navbarUrl = new URL("../navbar/navbar.html", document.baseURI);
-        navbarUrl.searchParams.set("v", "6");
+        navbarUrl.searchParams.set("v", "9");
         const response = await fetch(navbarUrl, { cache: "no-store" });
         if (!response.ok) throw new Error(`Navbar request failed: ${response.status}`);
         mount.innerHTML = await response.text();
+        const tone = document.createElement("script"); // the bar takes the colour of the section beneath it
+        tone.src = new URL("../shared/nav-tone.js?v=2", document.baseURI).href;
+        tone.onerror = () => mount.querySelector(".site-header").classList.add("is-toned"); // stays burgundy
+        document.head.appendChild(tone);
 
         // Keep the notifications entry available even when an older cached
         // navbar template is returned by the browser or live server.
@@ -218,26 +222,10 @@
                 bell.setAttribute('aria-expanded', 'false');
                 if (restoreFocus) bell.focus();
             };
-            const destination = (n) => {
-                const id = Number(n.orderId);
-                const type = String(n.type || '').toLowerCase();
-                let supplied;
-                try { supplied = new URL(n.href || '', location.origin + '/legacy/notifications/notifications.html'); } catch (_) {}
-                const safe = supplied && supplied.origin === location.origin && /^\/legacy\/(admin-[a-z-]+|courier|user-listings|user-orders|user-buying|user-selling|order-tracking|auctions|checkout-order-summary|saved-favorites)\//.test(supplied.pathname);
-                if (safe && (/\/admin-/.test(supplied.pathname) || /\/courier\//.test(supplied.pathname) || n.category === 'listings' || n.category === 'auctions')) return supplied.pathname + supplied.search;
-                if (type === 'seller_order_received' || type === 'pickup_details_updated') return '/legacy/notifications/notifications.html?pickup=' + encodeURIComponent(n.id);
-                if (type === 'delivered_confirm_receipt') return '/legacy/user-buying/user-buying.html';
-                // The seller's pickup code is shown on the Selling page.
-                if (type === 'courier_assigned' && n.orderSide === 'selling') return '/legacy/user-selling/user-selling.html';
-                if (Number.isSafeInteger(id) && id > 0) {
-                    if (window.NostalgiaAuth && window.NostalgiaAuth.isCourier()) return '/legacy/courier/deliveries';
-                    return '/legacy/order-tracking/order-tracking.html?order=' + encodeURIComponent(id);
-                }
-                if (safe) return supplied.pathname + supplied.search;
-                if (n.category === 'auctions') return '/legacy/auctions/auctions.html';
-                if (n.category === 'listings' || n.category === 'selling') return '/legacy/user-listings/user-listings.html';
-                return '/legacy/notifications/notifications.html';
-            };
+            const destination = (n) => n.needs === 'pickup'
+                ? '/legacy/notifications/notifications.html?pickup=' + encodeURIComponent(n.id)
+                : n.link || '/legacy/notifications/notifications.html';
+            const nextStep = { pickup: 'Add pickup address', pay: 'Continue to payment', confirm: 'Confirm received', review: 'Review listing' };
             const symbols = {
                 orders: '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
                 selling: '<path d="M4 9h16l-2 12H6zM8 9V6a4 4 0 0 1 8 0v3"/>',
@@ -263,7 +251,16 @@
                     const response = await fetch('/api/users/me/notifications/preview', { credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } });
                     if (!response.ok) throw new Error('Could not load notifications.');
                     const payload = await response.json();
-                    const items = (Array.isArray(payload) ? payload : payload.items || []).filter(n => n.category !== 'messages');
+                    // Many bids on one auction are one row, and what waits for the user comes first.
+                    const stacks = {};
+                    const rows = (Array.isArray(payload) ? payload : payload.items || []).filter(n => {
+                        n.members = [n];
+                        const first = n.stackKey && stacks[n.stackKey];
+                        if (first) { first.members.push(n); if (!n.isRead) first.isRead = false; return false; }
+                        if (n.stackKey) stacks[n.stackKey] = n;
+                        return true;
+                    });
+                    const items = rows.filter(n => nextStep[n.needs]).concat(rows.filter(n => !nextStep[n.needs]));
                     panel.querySelector('.nav-notification-summary').textContent = items.filter(n => !n.isRead).length + ' unread';
                     previewLoadedAt = Date.now();
                     list.replaceChildren();
@@ -274,12 +271,27 @@
                         row.className = 'nav-notification-row' + (n.isRead ? '' : ' is-unread');
                         const dot = document.createElement('span');
                         dot.className = 'nav-notification-icon';
-                        dot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (symbols[n.category] || symbols.orders) + '</svg>';
+                        dot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (symbols[n.group] || symbols.orders) + '</svg>';
+                        if (n.item && n.item.image) {
+                            const photo = document.createElement('img');
+                            photo.alt = ''; photo.loading = 'lazy'; photo.src = n.item.image;
+                            photo.addEventListener('error', () => photo.remove(), { once: true });
+                            dot.append(photo);
+                        }
                         dot.setAttribute('aria-hidden', 'true');
                         const copy = document.createElement('span');
                         const title = document.createElement('strong'); title.textContent = n.title || 'Notification';
                         const body = document.createElement('span'); body.textContent = n.body || '';
-                        copy.append(title, body);
+                        copy.append(title);
+                        if (n.item) {
+                            const item = document.createElement('span'); item.className = 'nav-notification-item';
+                            const name = document.createElement('b'); name.textContent = n.item.title; name.dir = 'auto'; name.setAttribute('data-no-translate', '');
+                            item.append(name);
+                            if (n.item.price != null) { const price = document.createElement('i'); price.textContent = Number(n.item.price).toFixed(2).replace(/\.00$/, '') + ' JD'; item.append(price); }
+                            copy.append(item);
+                        }
+                        copy.append(body);
+                        if (nextStep[n.needs]) { const step = document.createElement('em'); step.textContent = nextStep[n.needs]; copy.append(step); }
                         if (n.createdAt) {
                             const stamp = document.createElement('time');
                             const date = new Date(window.NostalgiaTime.parse(n.createdAt));
@@ -298,7 +310,7 @@
                                     const tokenResponse = await fetch('/api/auth/csrf', { credentials: 'include', cache: 'no-store' });
                                     if (tokenResponse.ok) {
                                         const token = await tokenResponse.json();
-                                        await fetch('/api/users/me/notifications/' + encodeURIComponent(n.id) + '/read', { method: 'PATCH', credentials: 'include', headers: { RequestVerificationToken: token.requestToken } });
+                                        await Promise.all(n.members.map(m => fetch('/api/users/me/notifications/' + encodeURIComponent(m.id) + '/read', { method: 'PATCH', credentials: 'include', keepalive: true, headers: { RequestVerificationToken: token.requestToken } })));
                                     }
                                 } catch (_) { /* The full page remains available. */ }
                             }
@@ -405,7 +417,7 @@
         renderNavUser();
         if (signedInUser && !document.querySelector('script[data-nostalgia-assistant]')) {
             const assistantScript = document.createElement('script');
-            assistantScript.src = '/legacy/assistant/assistant.js?v=6';
+            assistantScript.src = '/legacy/assistant/assistant.js?v=10';
             assistantScript.dataset.nostalgiaAssistant = 'true';
             document.body.appendChild(assistantScript);
         }
@@ -414,7 +426,7 @@
 
         const currentPage = window.location.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "home";
         mount.querySelectorAll("[data-page]").forEach((link) => {
-            if (link.dataset.page === currentPage) {
+            if (link.dataset.page === currentPage || (link.dataset.page === "auctions" && currentPage === "auction-room")) {
                 link.classList.add("active");
                 link.setAttribute("aria-current", "page");
             }
@@ -426,6 +438,63 @@
         const query = new URLSearchParams(window.location.search).get("search");
         const searchInput = mount.querySelector("#site-search");
         if (query && searchInput) searchInput.value = query;
+
+        // On wide screens the search is an icon; opened, it takes the place of the links.
+        const bar = mount.querySelector(".nav-container");
+        const searchForm = mount.querySelector(".nav-search");
+        const searchButton = searchForm.querySelector('button[type="submit"]');
+        const wide = window.matchMedia("(min-width: 1001px)");
+        const openSearch = () => {
+            if (!wide.matches || bar.classList.contains("search-open")) return;
+            bar.classList.add("search-open");
+            searchButton.setAttribute("aria-expanded", "true");
+        };
+        const closeSearch = () => {
+            bar.classList.remove("search-open");
+            if (wide.matches) searchButton.setAttribute("aria-expanded", "false"); else searchButton.removeAttribute("aria-expanded");
+        };
+        closeSearch();
+        wide.addEventListener("change", closeSearch);
+        window.addEventListener("resize", () => { if (wide.matches && document.activeElement !== searchInput) closeSearch(); });
+        searchButton.addEventListener("click", (event) => {
+            if (!wide.matches || bar.classList.contains("search-open")) return;
+            event.preventDefault();
+            openSearch();
+            searchInput.focus({ preventScroll: true });
+            searchInput.select();
+        });
+        searchForm.querySelector(".nav-search-close").addEventListener("click", () => { closeSearch(); searchButton.focus({ preventScroll: true }); });
+        searchForm.addEventListener("keydown", (event) => { if (event.key === "Escape" && bar.classList.contains("search-open")) { closeSearch(); searchButton.focus({ preventScroll: true }); } });
+        document.addEventListener("pointerdown", (event) => { if (!event.target.closest(".nav-search, .search-tip")) closeSearch(); });
+        document.addEventListener("nostalgia:open-search", openSearch);
+
+        // Search by photo: the small photo is carried to the results page inside this tab only.
+        const photoButton = mount.querySelector(".nav-photo");
+        const photoInput = mount.querySelector(".nav-photo-input");
+        photoButton?.addEventListener("click", () => photoInput.click());
+        photoInput?.addEventListener("change", async () => {
+            const file = photoInput.files[0];
+            photoInput.value = "";
+            if (!file) return;
+            photoButton.disabled = true;
+            try {
+                if (!window.NostalgiaPhoto) await new Promise((resolve, reject) => {
+                    const script = document.createElement("script");
+                    script.src = "/legacy/shared/photo-tools.js?v=1";
+                    script.onload = resolve;
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                });
+                const small = await window.NostalgiaPhoto.small(file);
+                const image = await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(small); });
+                sessionStorage.setItem("nostalgia-photo-search", JSON.stringify({ image }));
+                window.location.href = "/legacy/categories/categories.html?photo=" + Date.now();
+            } catch (error) {
+                const text = "This photo could not be read. Please try another one.";
+                if (window.NostalgiaDialogs) window.NostalgiaDialogs.alert(text, { title: "Search by photo", tone: "error" }); else window.alert(text);
+                photoButton.disabled = false;
+            }
+        });
 
         const toggle = mount.querySelector(".nav-toggle");
         const links = mount.querySelector(".nav-links");

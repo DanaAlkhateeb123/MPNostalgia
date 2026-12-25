@@ -12,6 +12,12 @@
         'Bid on unique pieces': ['زايد على قطع', 'فريدة'],
         'Complete your profile': ['أكمل', 'ملفك الشخصي'],
         'A little closer to yours.': ['اقتربت', 'قطعتك منك.'],
+        'On its way to a new home.': ['قطعتك في طريقها إلى', 'بيت جديد.'],
+        'Sold and home safely.': ['بيعت ووصلت', 'بالسلامة.'],
+        'This sale was cancelled.': ['هذا البيع', 'أُلغي.'],
+        'Your sale': ['بيعتك', 'بالتفصيل'],
+        'Order progress': ['سير', 'الطلب'],
+        'The order': ['تفاصيل', 'الطلب'],
         'The journey': ['الرحلة', 'خطوة بخطوة'],
         'Your order': ['طلبك', 'بالتفصيل'],
         'Favorite items': ['القطع', 'المفضلة'],
@@ -33,7 +39,9 @@
         'Contact Us': ['تواصل', 'معنا'],
         "Let's start a real conversation": ['لنبدأ', 'حوارًا حقيقيًا'],
         'My purchases': ['القطع التي', 'اشتريتها'],
+        'Order history': ['طلباتي', 'السابقة'],
         'My sales': ['القطع التي', 'بعتها'],
+        'My notifications': ['كل', 'إشعاراتي'],
         'My listings': ['الإعلانات', 'الخاصة بي'],
         'Your settings': ['إعدادات', 'حسابك']
     };
@@ -82,6 +90,19 @@
         .catch(function (error) { console.warn('Language resources could not be loaded.', error); refresh(); });
     function key(value) { return value.trim().replace(/\s+/g, ' '); }
     var messagePatterns = [
+        [/^Sold for (\S+) JD · Commission: (\S+) JD$/, 'بيعت بـ {1} دينار · العمولة: {2} دينار'],
+        [/^I collected (\S+) JD from the buyer\.$/, 'استلمت {1} دينار من المشتري.'],
+        [/^You receive (\S+) JD$/, 'لك {1} دينار'],
+        [/^(\d+) deliveries$/, 'التوصيلات: {1}'],
+        [/^(\d+) min$/, '{1} دقيقة'],
+        [/^(\d+) h (\d+) min$/, '{1} س {2} د'],
+        [/^(\d+) d (\d+) h$/, '{1} يوم {2} س'],
+        [/^Fastest: (.+)$/, 'الأسرع: {t1}'],
+        [/^(\d+) accepted, (\d+) missed$/, '{1} مقبولة، {2} فائتة'],
+        [/^(\d+) more than the week before$/, 'أكثر بـ {1} من الأسبوع السابق'],
+        [/^(\d+) fewer than the week before$/, 'أقل بـ {1} من الأسبوع السابق'],
+        [/^You have room for (\d+) more\.$/, 'عندك مكان لـ {1} بعد.'],
+        [/^Hi (.+)! This needs you:$/, 'مرحبًا {1}! هذا ينتظرك:'],
         [/^Hi (.+)! Welcome to Nostalgia! I'm your personal assistant. How can I help you today\?$/, 'مرحبًا {1}! أهلًا بك في نوستالجيا! أنا مساعدك الشخصي. كيف يمكنني مساعدتك اليوم؟'],
         [/^Hi (.+)! I can help with buying, selling, listings, and how Nostalgia works. What would you like to know\?$/, 'مرحبًا {1}! أستطيع مساعدتك في الشراء والبيع والإعلانات وكيفية عمل نوستالجيا. ماذا تود أن تعرف؟'],
         [/^Your order #(\S+) has been placed\.$/, 'تم تقديم طلبك رقم #{1}.'],
@@ -123,9 +144,9 @@
         [/^Buyer · (\d+) orders · (\d+) bids$/, 'مشترٍ · الطلبات: {1} · المزايدات: {2}'],
         [/^Buyer · (\d+) orders$/, 'مشترٍ · الطلبات: {1}'],
         [/^‘(.+)’ ended without bids\.$/, 'انتهى مزاد «{1}» دون مزايدات.'],
-        [/^Assigned (.+\d.*)$/, 'عُيّن في {1}'],
-        [/^Delivered (.*\d.*)$/, 'سُلّم في {1}'],
-        [/^Completed (.*\d.*)$/, 'اكتمل في {1}'],
+        [/^Assigned (.*[\d٠-٩].*)$/, 'عُيّن في {1}'],
+        [/^Delivered (.*[\d٠-٩].*)$/, 'سُلّم في {1}'],
+        [/^Completed (.*[\d٠-٩].*)$/, 'اكتمل في {1}'],
         [/^(.+) · (Pending|Accepted|Declined|Expired|Cancelled) · Current$/, '{1} · {t2} · الحالي'],
         [/^- (Buyer review|Contact|Marketplace review)$/, '- {t1}'],
         [/^(Marketplace review|Buyer review) - (.+)$/, '{t1} - {2}'],
@@ -141,6 +162,8 @@
         [/^(\d+) sold listings?$/, 'المباع: {1}'],
         [/^Across (\d+) orders?$/, 'الطلبات: {1}'],
         [/^(\d+) saved pieces?$/, 'القطع المحفوظة: {1}'],
+        [/^Page (\d+) of (\d+)$/, 'صفحة {1} من {2}'],
+        [/^(\d+) of (\d+)$/, '{1} من {2}'],
         [/^(\d+) of (\d+) accounts?$/, '{1} من {2} حساب'],
         [/^(\d+) rated responses?$/, 'التقييمات بالنجوم: {1}'],
         [/^(\d+) new$/, 'جديد: {1}'],
@@ -149,6 +172,9 @@
         [/^Starts in (.+)$/, 'يبدأ خلال {1}'],
         [/^(\S+) JD • (.+)$/, '{1} دينار • {t2}'],
         [/^(\S+) JD total$/, 'الإجمالي {1} دينار'],
+        [/^Items matching “(.+)”\.$/, 'القطع المطابقة لـ «{1}».'],
+        [/^Up to (\S+) JD$/, 'حتى {1} دينار'],
+        [/^From (\S+) JD$/, 'من {1} دينار'],
         [/^(\S+) JD$/, '{1} دينار'],
         [/^JOD (\S+)$/, '{1} دينار'],
         [/^(\S+) JOD$/, '{1} دينار'],
@@ -207,7 +233,10 @@
         [/^Enter the 6-digit code sent to (\S+)\.$/, 'أدخل الرمز المكون من 6 أرقام المرسل إلى {1}'],
         [/^(\d+) days ago$/, 'قبل {1} يوم'],
         [/^(\d+) hour ago$/, 'قبل ساعة'],
-        [/^(\d+) day ago$/, 'قبل يوم']
+        [/^(\d+) day ago$/, 'قبل يوم'],
+        [/^1 minute ago$/, 'قبل دقيقة'],
+        [/^(\d+) unread$/, 'غير مقروء: {1}'],
+        [/^Complete your payment within (\d+) hours of winning\.$/, 'أكمل الدفع خلال {1} ساعة من الفوز.']
     ];
     function translate(value) {
         if (language !== 'ar') return value;
@@ -232,7 +261,7 @@
         originals.set(node, original);
     }
     function walk(root) {
-        var excluded = 'script,style,pre,code,[data-no-translate],.brand-name,.brand-tagline,.admin-feedback-card p,.listing-description,.review-text,.chat-message,.piece-title,#nav-user-name';
+        var excluded = 'script,style,pre,code,[data-no-translate],.brand-name,.brand-tagline,.admin-feedback-card p,.listing-description,.review-text,.chat-message,.piece-title,#nav-user-name,.nav-user-avatar,.side-avatar,.side-user-copy strong';
         if (!root || (root.nodeType === 1 && root.closest(excluded))) return;
         if (root.nodeType === 3) {
             if (!root.parentElement || !root.parentElement.closest(excluded)) applyText(root);
@@ -291,6 +320,8 @@
     document.addEventListener('DOMContentLoaded', function () {
         refresh();
         var observer = new MutationObserver(function (records) {
+            // Two-part headings first: afterwards their halves would already be translated word by word.
+            if (records.some(function (record) { return Array.from(record.addedNodes).some(function (node) { return node.nodeType === 1 && (node.matches('h1, h2, h3') || node.querySelector('h1, h2, h3')); }); })) renderHeadings();
             records.forEach(function (record) {
                 if (record.type === 'characterData') walk(record.target);
                 else if (record.type === 'attributes') walk(record.target);

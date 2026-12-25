@@ -6,7 +6,7 @@ using Nostalgia_MVC.Services;
 namespace Nostalgia_MVC.Controllers;
 
 [ApiController, Authorize, Route("api/assistant")]
-public sealed class AssistantApiController(AssistantChatService assistant) : ControllerBase
+public sealed class AssistantApiController(AssistantChatService assistant, AssistantShoppingService shopping, AssistantOrdersService orders) : ControllerBase
 {
     public sealed record AskRequest(string? Message, List<AssistantChatService.ChatTurn>? History);
 
@@ -14,6 +14,11 @@ public sealed class AssistantApiController(AssistantChatService assistant) : Con
     public async Task<IActionResult> Chat([FromBody] AskRequest request, CancellationToken cancellationToken)
     {
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId)) return Unauthorized();
+        // "Where is my order?" and "open my purchases" come from the database, with a link to the page.
+        var role = User.IsInRole("ADMIN") ? "ADMIN" : User.IsInRole("COURIER") ? "COURIER" : "USER";
+        if (request.Message is { Length: > 0 and <= 1000 } && await orders.TryAnswerAsync(userId, role, request.Message, cancellationToken) is { } answer) return Ok(answer);
+        // "A camera under 80 JD" is answered from the database, with the items themselves.
+        if (request.Message is { Length: > 0 and <= 1000 } && await shopping.TryAnswerAsync(userId, request.Message, cancellationToken) is { } found) return Ok(found);
         var result = await assistant.AskAsync(userId, request.Message, request.History, cancellationToken);
         return result.Error is null ? Ok(new { reply = result.Reply }) : StatusCode(result.Status, new { message = result.Error });
     }

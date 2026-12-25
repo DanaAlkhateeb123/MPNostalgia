@@ -6,7 +6,7 @@
 .side-brand { display: grid; direction: ltr; flex: none; justify-items: center; margin: 0 0 20px; color: #fff6ec; text-align: center; text-decoration: none; }
 .side-brand .brand-name { display: flex; align-items: baseline; color: #fff6ec; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 33px; font-weight: 600; letter-spacing: -.025em; line-height: 1; white-space: nowrap; }
 .side-brand .brand-initial { position: relative; top: 3px; margin-right: -2px; color: #e5c68e; font-family: 'My Soul', cursive; font-size: 45px; font-weight: 400; line-height: .75; }
-.side-brand .brand-tagline { margin-top: 8px; color: #e6cdbf; font-family: var(--font-body), sans-serif; font-size: 8px; font-weight: 600; letter-spacing: .17em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.side-brand .brand-tagline { margin-top: 8px; color: #e6cdbf; font-family: 'Inter', sans-serif; font-size: 8px; font-weight: 600; letter-spacing: .17em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
 
 .side-user { display: flex; flex: none; align-items: center; gap: 11px; margin: 0 0 14px; padding: 9px 10px; border: 1px solid rgb(255 236 220 / 18%); border-radius: 18px; background: rgb(255 240 228 / 10%); color: #fff6ec; text-decoration: none; transition: background-color .2s; }
 a.side-user:hover { background: rgb(255 240 228 / 18%); }
@@ -53,7 +53,7 @@ body.side-open { overflow: hidden; }
 .side-root.is-pinned { z-index: 2100; inset: 0 auto; inset-inline-start: 0; width: 292px; pointer-events: none; }
 .side-root.is-pinned .side-backdrop, .side-root.is-pinned .side-close { display: none; }
 .side-root.is-pinned .side-panel { pointer-events: auto; }
-body.side-pinned { padding-inline-start: 292px; overflow-x: hidden; }
+body.side-pinned { padding-inline-start: 292px; overflow-x: clip; }
 body.side-pinned :is(#site-header, #site-footer) { display: none !important; }
 
 /* Keep the page width stable when a drawer opens. */

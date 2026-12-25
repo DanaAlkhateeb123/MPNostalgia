@@ -12,57 +12,43 @@ using Nostalgia_MVC.Services;
 namespace Nostalgia_MVC.Controllers;
 
 [ApiController, Authorize, Route("api/notifications"), Route("api/users/me/notifications")]
-public sealed class NotificationsApiController(ApplicationDbContext db, DeliveryAssignmentService assignments) : ControllerBase
+public sealed class NotificationsApiController(ApplicationDbContext db, DeliveryAssignmentService assignments, NotificationViewService views) : ControllerBase
 {
     private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
     [HttpGet("unread-count")]
     public async Task<IActionResult> UnreadCount()
     {
-        var count = await db.Notifications.CountAsync(n => n.UserId == UserId && !n.IsRead && n.Category != "messages");
+        var unread = db.Notifications.Where(views.WorthShowing(UserId))
+            .Where(n => n.UserId == UserId && !n.IsRead && n.Category != "messages");
+        // Many bids on one auction are shown as one notice, so they are counted as one.
+        var bids = unread.Where(n => n.AuctionId != null && (n.NotificationType == "AuctionNewBid" || n.NotificationType == "AuctionOutbid"));
+        var count = await unread.CountAsync() - await bids.CountAsync()
+            + await bids.Select(n => new { n.AuctionId, n.NotificationType }).Distinct().CountAsync();
         return Ok(new { count });
     }
 
     [HttpGet("preview")]
-    public async Task<IActionResult> Preview()
-    {
-        var rows = await db.Notifications.AsNoTracking()
-            .Where(n => n.UserId == UserId && n.Category != "messages")
-            .OrderByDescending(n => n.CreatedAt).ThenByDescending(n => n.NotificationId)
-            .Take(20)
-            .Select(n => new
-            {
-                id = n.NotificationId, n.Category, type = n.NotificationType, n.Title, n.Body,
-                actionText = n.ActionText, href = n.Href, isRead = n.IsRead,
-                n.OrderId, n.ListingId, n.AuctionId, n.CreatedAt,
-                orderSide = n.Order == null ? null : n.Order.SellerId == UserId ? "selling" : n.Order.BuyerId == UserId ? "buying" : null
-            }).ToListAsync();
-        return Ok(rows);
-    }
+    public async Task<IActionResult> Preview() =>
+        Ok(await views.GetAsync(UserId, User.IsInRole(AdminBootstrapper.CourierRole), n => n.Category != "messages", 40));
 
     [HttpGet]
-    public async Task<IActionResult> Get([FromQuery] bool unreadOnly = false)
+    public async Task<IActionResult> Get([FromQuery] bool unreadOnly = false) =>
+        Ok(await views.GetAsync(UserId, User.IsInRole(AdminBootstrapper.CourierRole), n => !unreadOnly || !n.IsRead));
+
+    /// <summary>The picture of an item this person was notified about, kept by the browser after the first download.</summary>
+    [HttpGet("images/{imageId:int}")]
+    public async Task<IActionResult> Image(int imageId)
     {
-        var rows = await db.Notifications.AsNoTracking().Where(n => n.UserId == UserId && (!unreadOnly || !n.IsRead))
-            .OrderByDescending(n => n.CreatedAt)
-            .Select(n => new
-            {
-                id = n.NotificationId, n.Category, type = n.NotificationType, n.Title, n.Body,
-                actionText = n.ActionText, href = n.Href, isRead = n.IsRead, n.OrderId, n.ListingId, n.AuctionId, n.CreatedAt,
-                image = n.Listing == null ? null : n.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(),
-                orderStatus = n.Order == null ? null : n.Order.Status, orderSide = n.Order == null ? null : n.Order.SellerId == UserId ? "selling" : n.Order.BuyerId == UserId ? "buying" : null,
-                pickup = n.Order == null || n.Order.SellerId != UserId || n.Order.Delivery == null || n.Order.Delivery.PickupDetails == null ? null : new
-                {
-                    name = n.Order.Delivery.PickupDetails.ContactName, phone = n.Order.Delivery.PickupDetails.PhoneNumber,
-                    n.Order.Delivery.PickupDetails.Governorate, n.Order.Delivery.PickupDetails.City,
-                    address = n.Order.Delivery.PickupDetails.Street, n.Order.Delivery.PickupDetails.Building,
-                    n.Order.Delivery.PickupDetails.Unit,
-                    notes = n.Order.Delivery.PickupDetails.PickupNotes, n.Order.Delivery.PickupDetails.Latitude,
-                    n.Order.Delivery.PickupDetails.Longitude
-                },
-                pickupStatus = n.Order == null || n.Order.SellerId != UserId || n.Order.Delivery == null || n.Order.Delivery.PickupDetails == null ? null : n.Order.Delivery.PickupDetails.Status
-            }).ToListAsync();
-        return Ok(rows);
+        var source = await db.ListingImages.AsNoTracking()
+            .Where(i => i.ListingImageId == imageId && db.Notifications.Any(n => n.UserId == UserId
+                && (n.ListingId == i.ListingId || (n.Order != null && n.Order.ListingId == i.ListingId)
+                    || db.Auctions.Any(a => a.AuctionId == n.AuctionId && a.ListingId == i.ListingId))))
+            .Select(i => i.ImageSource).SingleOrDefaultAsync();
+        if (!StoredPicture.TryRead(source, out var bytes, out var type)) return NotFound();
+        Response.Headers.CacheControl = "private, max-age=604800, immutable";
+        Response.Headers.XContentTypeOptions = "nosniff";
+        return File(bytes, type);
     }
 
     [HttpPatch("{id:int}/read")]

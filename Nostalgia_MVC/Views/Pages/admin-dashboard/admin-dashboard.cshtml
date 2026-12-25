@@ -11,11 +11,11 @@
     <title>Admin Dashboard | Nostalgia</title>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
     <link rel="stylesheet" href="../shared/dashboard.css">
     <link rel="stylesheet" href="admin-dashboard.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-1"></script>
+    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
 </head>
 <body>
     <div id="site-header"></div>
@@ -50,6 +50,17 @@
             </div>
         </header>
 
+        <!-- What needs the administrator comes before everything else -->
+        <section class="grid">
+            <article class="panel panel--dark span-12" id="today-panel">
+                <div class="panel-head"><div><h3>Today's summary</h3><p>What is waiting for you now</p></div></div>
+                <div class="today-body">
+                    <div class="today-advice" id="today-advice" aria-live="polite" hidden><p class="today-advice-title">Where to start</p><p data-no-translate></p></div>
+                    <ul class="today-list" id="today-list"></ul>
+                </div>
+            </article>
+        </section>
+
         <!-- KPIs -->
         <section class="grid" id="kpi-grid" aria-label="Key figures"></section>
 
@@ -73,21 +84,21 @@
             </article>
 
             <article class="panel span-4">
-                <div class="panel-head"><div><h3>Sales by channel</h3><p>Where the money comes from</p></div></div>
+                <div class="panel-head"><div><h3>Sales by category</h3><p>Where the money comes from</p></div></div>
                 <div id="channel-donut"></div>
-                <div class="insight" id="channel-insight"></div>
+                <p class="insight" id="channel-insight" hidden></p>
             </article>
         </section>
 
         <!-- Funnel / categories / cities -->
         <section class="grid">
             <article class="panel span-4">
-                <div class="panel-head"><div><h3>Buying journey</h3><p>From first visit to paid order</p></div></div>
+                <div class="panel-head"><div><h3>From listing to sale</h3><p>Selected period</p></div></div>
                 <div class="funnel" id="funnel"></div>
             </article>
             <article class="panel span-4">
-                <div class="panel-head"><div><h3>Top categories</h3><p>Sales in the selected period</p></div></div>
-                <div id="category-bars"></div>
+                <div class="panel-head"><div><h3>Where orders stand</h3><p>Orders placed in the selected period</p></div></div>
+                <div id="status-bars"></div>
             </article>
             <article class="panel span-4">
                 <div class="panel-head"><div><h3>Orders by city</h3><p>Delivery destinations in Jordan</p></div></div>
@@ -99,13 +110,13 @@
         <section class="grid">
             <article class="panel span-7">
                 <div class="panel-head">
-                    <div><h3>Live auctions</h3><p>Antique &amp; Vintage — ending soonest first</p></div>
-                    <span class="pill pill--gold" id="auction-count">6 live</span>
+                    <div><h3 id="auctions-title">Live auctions</h3><p id="auctions-sub">Ending soonest first</p></div>
+                    <span class="pill pill--gold" id="auction-count"></span>
                 </div>
                 <ul class="auction-list" id="auction-list"></ul>
             </article>
             <article class="panel span-5">
-                <div class="panel-head"><div><h3>Bidding activity</h3><p>Bids placed per hour · last 24 hours</p></div></div>
+                <div class="panel-head"><div><h3>Bidding activity</h3><p>Bids placed per hour today</p></div></div>
                 <div id="bids-chart"></div>
                 <div class="mini-stats">
                     <div><strong id="ms-bids">0</strong><span>Bids today</span></div>
@@ -115,16 +126,11 @@
             </article>
         </section>
 
-        <!-- Heatmap + AI -->
+        <!-- Heatmap -->
         <section class="grid">
-            <article class="panel span-7">
+            <article class="panel span-12">
                 <div class="panel-head"><div><h3>When people shop</h3><p>Visits by day and hour (Amman time) — plan promotions and auction endings around the peaks</p></div></div>
                 <div id="heatmap"></div>
-            </article>
-            <article class="panel panel--dark span-5" id="ai-panel">
-                <div class="panel-head"><div><h3>Nostalgia AI assistant</h3><p>Classification, price suggestions and antique identification</p></div><span class="pill pill--gold">Beta</span></div>
-                <div class="ai-stats" id="ai-stats"></div>
-                <div class="ai-find"><p class="ai-find-title">AI insights</p><p>AI services are not connected yet. Marketplace reports above are loaded from the database.</p></div>
             </article>
         </section>
 
@@ -136,7 +142,7 @@
                     <div class="toolbar">
                         <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="order-search" type="search" placeholder="Search order, item or buyer" aria-label="Search orders"></label>
                         <select class="select" id="order-status" aria-label="Filter by status">
-                            <option value="all">All statuses</option><option>Paid</option><option>Preparing</option><option>Shipped</option><option>Delivered</option><option>Disputed</option>
+                            <option value="all">All statuses</option>
                         </select>
                     </div>
                 </div>
@@ -147,9 +153,10 @@
                     </table>
                 </div>
                 <p class="empty" id="orders-empty" hidden>No orders match your search.</p>
+                <a class="dash-more" href="../admin-orders/admin-orders.html">View all orders</a>
             </article>
             <article class="panel span-4">
-                <div class="panel-head"><div><h3>Live activity</h3><p>What's happening right now</p></div><span class="live-dot"></span></div>
+                <div class="panel-head"><div><h3>Latest activity</h3><p>The newest steps on every order</p></div></div>
                 <ul class="feed" id="feed"></ul>
             </article>
         </section>
@@ -157,7 +164,7 @@
         <!-- Moderation / sellers / health -->
         <section class="grid">
             <article class="panel span-5">
-                <div class="panel-head"><div><h3>Needs review</h3><p>Listings the AI flagged for a human look</p></div><span class="pill pill--warning" id="queue-count">5 pending</span></div>
+                <div class="panel-head"><div><h3>Needs review</h3><p>New listings waiting for your approval</p></div><span class="pill pill--warning" id="queue-count"></span></div>
                 <ul class="queue" id="queue"></ul>
             </article>
             <article class="panel span-4">
@@ -173,7 +180,7 @@
 
     <div class="toast-stack" id="toasts" aria-live="polite"></div>
 
-    <script src="../navbar/navbar.js?v=20"></script>
+    <script src="../navbar/navbar.js?v=28"></script>
     <script src="../shared/charts.js?v=20261224-2"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
     <script src="admin-dashboard.js?v=4"></script>

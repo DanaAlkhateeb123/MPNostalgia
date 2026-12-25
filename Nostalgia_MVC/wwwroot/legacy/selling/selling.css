@@ -118,7 +118,7 @@ textarea.sell-input { resize: none; }
     color: var(--color-muted);
 }
 
-.input-prefix .sell-input { padding-left: 32px; font-weight: 500; }
+.input-prefix .sell-input { padding-left: 42px; font-weight: 500; }
 
 .input-icon .icon {
     position: absolute;
@@ -293,3 +293,44 @@ textarea.sell-input { resize: none; }
 .auction-schedule .sell-two > .sell-field { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
 .auction-schedule .sell-two label { align-self: start; }
 .auction-schedule .sell-input { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* Start with a photo */
+.photo-helper { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-bottom: 36px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--color-accent) 38%, transparent); border-radius: 16px; background: #fbf8f4; }
+.photo-helper[hidden] { display: none; }
+.photo-helper-icon { display: grid; flex: 0 0 44px; height: 44px; place-items: center; border-radius: 50%; background: #f3e8d6; color: #7d5a24; }
+.photo-helper-icon .icon { width: 21px; height: 21px; }
+.photo-helper-text { flex: 1 1 260px; min-width: 0; }
+.photo-helper .photo-helper-text h2 { margin: 0; color: var(--color-primary); font-size: 1.6rem; line-height: 1.25; }
+.photo-helper-text p { margin: 4px 0 0; color: var(--color-muted); font-size: 14px; line-height: 1.5; }
+.photo-helper-text #photo-helper-status { color: var(--color-primary); font-weight: 600; }
+.photo-helper-text #photo-helper-status:empty { display: none; }
+.photo-helper-text #photo-helper-status[data-tone="good"] { color: #2f6646; }
+.photo-helper-text #photo-helper-status[data-tone="bad"] { color: #9a3b2f; }
+.photo-helper button { min-height: 44px; padding-inline: 22px; }
+.photo-helper button:disabled { cursor: wait; opacity: .65; }
+.photo-helper.is-reading .photo-helper-icon { animation: photo-reading 1.4s ease-in-out infinite; }
+@keyframes photo-reading { 50% { background: #e6cfa6; } }
+.is-suggested .sell-input { border-color: var(--color-accent); background: #fdf9f1; }
+@media (max-width: 560px) { .photo-helper button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .photo-helper.is-reading .photo-helper-icon { animation: none; } }
+
+/* The Arabic word for the currency is wider than "JD" */
+[dir="rtl"] .input-prefix .sell-input { padding-left: 56px; }
+
+/* Compare prices */
+.price-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.price-advisor-button { padding: 0; border: 0; background: none; color: #7d5a24; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.price-advisor-button:hover { color: var(--color-primary); }
+.price-advisor-button:disabled { opacity: .6; cursor: wait; }
+.price-advisor { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--color-accent) 38%, transparent); border-radius: 14px; background: #fbf8f4; }
+.price-advisor[hidden] { display: none; }
+.price-advisor-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.price-advisor-label { display: block; color: var(--color-muted); font-size: 13px; }
+.price-advisor-amount { color: var(--color-primary); font-size: 1.6rem; line-height: 1.2; }
+.price-advisor-note { margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.5; }
+.price-advisor-list { margin: 0; padding: 0; list-style: none; }
+.price-advisor-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid #eee4da; font-size: 14px; }
+.price-advisor-list li > div { min-width: 0; }
+.price-advisor-item { display: block; overflow-wrap: anywhere; }
+.price-advisor-list small { color: var(--color-muted); }
+.price-advisor-list b { flex: none; color: var(--color-primary); }

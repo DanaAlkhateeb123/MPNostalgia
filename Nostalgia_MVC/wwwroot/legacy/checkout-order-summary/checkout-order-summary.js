@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById('summary-total').textContent = auctionTotal == null ? 'Choose a delivery location' : auctionTotal + ' JD';
         var auctionImage = document.getElementById('summary-product-image');
         auctionImage.hidden = false;
-        auctionImage.src = /^(data:image\/|https?:\/\/)/i.test(String(auctionOrder.image || '')) ? auctionOrder.image : '../assets/images/' + String(auctionOrder.image || '').replace(/\.png$/i, '.jpg');
+        auctionImage.src = /^(data:image\/|https?:\/\/|\/api\/)/i.test(String(auctionOrder.image || '')) ? auctionOrder.image : '../assets/images/' + String(auctionOrder.image || '').replace(/\.png$/i, '.jpg');
         auctionImage.alt = auctionOrder.title;
         auctionImage.addEventListener('error', function () { auctionImage.hidden = true; }, { once: true });
         document.querySelector('#cash-confirm-dialog p strong').textContent = auctionOrder.title;

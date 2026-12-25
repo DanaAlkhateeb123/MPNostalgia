@@ -44,7 +44,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
             x.Material, x.ItemLocation, location = x.ItemLocation, x.ListingType, x.Price, x.CurrencyCode,
             status = x.Status == "approved" || x.Status == "active" || x.Status == "published" ? "Published" : x.Status == "pending" || x.Status == "pending_approval" ? "Pending" : x.Status == "sold" ? "Sold" : x.Status == "rejected" ? "Rejected" : x.Status == "blocked" ? "Blocked" : x.Status, categoryKey = x.Category.CategoryKey, categoryName = x.Category.CategoryName, category = x.Category.CategoryName,
             sellerName = x.Seller.FirstName + " " + x.Seller.LastName, seller = x.Seller.FirstName + " " + x.Seller.LastName,
-            sellerAvatarUrl = x.Seller.ProfilePhoto, sellerVerified = false,
+            sellerAvatarUrl = x.Seller.ProfilePhoto, sellerVerified = db.VerifiedMemberIds().Contains(x.SellerId),
             sellerRating = db.Reviews.Where(r => r.Order.SellerId == x.SellerId && r.Order.Status == "Completed").Select(r => (double?)r.SellerRating).Average(),
             sellerRatingCount = db.Reviews.Count(r => r.Order.SellerId == x.SellerId && r.Order.Status == "Completed"),
             sellerMemberSince = x.Seller.CreatedAt,
@@ -60,11 +60,16 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
 
     public sealed record RecentListing(int Id, string Title, decimal? Price, string CurrencyCode, string? ImageUrl);
 
+    /// <summary>A member gets the history of their own account, on any device. A visitor has none, so the browser sends the ids it remembers.</summary>
     [HttpGet("recently-viewed")]
-    public async Task<IActionResult> RecentlyViewed([FromQuery] string? ids)
+    public async Task<IActionResult> RecentlyViewed([FromQuery] string? ids, [FromQuery] int current = 0)
     {
-        var keys = (ids ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Take(12)
-            .Select(s => int.TryParse(s, out var id) ? id : 0).Where(id => id > 0).Distinct().ToArray();
+        Response.Headers.CacheControl = "no-store";
+        var keys = CurrentUserId is int memberId
+            ? await db.ListingViews.AsNoTracking().Where(v => v.ViewerUserId == memberId && v.ListingId != current && v.Listing.SellerId != memberId)
+                .GroupBy(v => v.ListingId).OrderByDescending(g => g.Max(v => v.ViewedAt)).Select(g => g.Key).Take(30).ToArrayAsync()
+            : (ids ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Take(12)
+            .Select(s => int.TryParse(s, out var id) ? id : 0).Where(id => id > 0 && id != current).Distinct().ToArray();
         var rows = await db.Listings.AsNoTracking()
             .Where(x => keys.Contains(x.ListingId) && (x.Status == "approved" || x.Status == "active" || x.Status == "published")
                 && !db.Orders.Any(o => o.ListingId == x.ListingId && o.Status != "Cancelled"))
@@ -93,7 +98,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
             x.Material, x.ItemLocation, location = x.ItemLocation, x.ListingType, x.Price, x.CurrencyCode, status = x.Status == "approved" || x.Status == "active" || x.Status == "published" ? "Published" : x.Status == "pending" || x.Status == "pending_approval" ? "Pending" : x.Status == "sold" ? "Sold" : x.Status == "rejected" ? "Rejected" : x.Status == "blocked" ? "Blocked" : x.Status,
             x.CategoryId, categoryKey = x.Category.CategoryKey, categoryName = x.Category.CategoryName, category = x.Category.CategoryName,
             sellerName = x.Seller.FirstName + " " + x.Seller.LastName, seller = x.Seller.FirstName + " " + x.Seller.LastName,
-            sellerAvatarUrl = x.Seller.ProfilePhoto, sellerVerified = false, isOwner = viewerId == x.SellerId, isOrdered = hasActiveOrder,
+            sellerAvatarUrl = x.Seller.ProfilePhoto, sellerVerified = db.VerifiedMemberIds().Contains(x.SellerId), sellerCity = x.Seller.City, isOwner = viewerId == x.SellerId, isOrdered = hasActiveOrder,
             sellerRating = db.Reviews.Where(r => r.Order.SellerId == x.SellerId && r.Order.Status == "Completed").Select(r => (double?)r.SellerRating).Average(),
             sellerRatingCount = db.Reviews.Count(r => r.Order.SellerId == x.SellerId && r.Order.Status == "Completed"),
             sellerMemberSince = x.Seller.CreatedAt,
@@ -137,6 +142,15 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
             output.Add(new ListingImage { ImageSource = $"data:{list[i].ContentType};base64,{Convert.ToBase64String(stream.ToArray())}", AltText = Path.GetFileNameWithoutExtension(list[i].FileName)[..Math.Min(200, Path.GetFileNameWithoutExtension(list[i].FileName).Length)], SortOrder = i + 1 });
         }
         return output;
+    }
+
+    [Authorize(Roles = AdminBootstrapper.UserRole), HttpPost("photo-suggestion"), RequestSizeLimit(Nostalgia_MVC.Services.ListingPhotoService.MaxPhotoBytes + 20_000)]
+    public async Task<IActionResult> PhotoSuggestion(IFormFile? photo, [FromForm] string? language, [FromServices] Nostalgia_MVC.Services.ListingPhotoService photos, CancellationToken cancellationToken)
+    {
+        if (photo is null || photo.Length == 0 || photo.Length > Nostalgia_MVC.Services.ListingPhotoService.MaxPhotoBytes) return BadRequest(new { message = "This photo could not be read. Please try another one." });
+        await using var stream = new MemoryStream(); await photo.CopyToAsync(stream, cancellationToken);
+        var (result, error, status) = await photos.SuggestAsync(CurrentUserId!.Value, stream.ToArray(), language == "ar", cancellationToken);
+        return error is null ? Ok(result) : StatusCode(status, new { message = error });
     }
 
     [Authorize(Roles = AdminBootstrapper.UserRole), HttpPost]

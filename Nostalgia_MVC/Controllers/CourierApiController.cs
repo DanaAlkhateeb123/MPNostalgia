@@ -32,7 +32,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         var profile = await db.CourierProfiles.AsNoTracking().SingleAsync(x => x.UserId == id);
         var assigned = db.Deliveries.AsNoTracking().Where(x => x.CourierId == id);
         var active = await assigned.Where(x => x.Status != "Completed" && x.Status != "Cancelled" && x.Order.Status != "Completed" && x.Order.Status != "Cancelled" && x.Status != "Delivered Awaiting Buyer" && x.Order.Status != "Delivered Awaiting Buyer")
-            .OrderByDescending(x => x.AssignedAt).Select(x => new { id = x.DeliveryId, orderId = x.OrderId, x.Order.OrderNumber, title = x.Order.Listing.Title, image = x.Order.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), status = x.Status, pickupArea = x.PickupDetails == null ? "Pickup details pending" : x.PickupDetails.City + ", " + x.PickupDetails.Governorate, deliveryArea = x.City + ", " + x.Governorate, assignedAt = x.AssignedAt }).ToListAsync();
+            .OrderByDescending(x => x.AssignedAt).Select(x => new { id = x.DeliveryId, orderId = x.OrderId, x.Order.OrderNumber, title = x.Order.Listing.Title, image = x.Order.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), status = x.Status, pickupArea = x.PickupDetails == null ? "Pickup details pending" : x.PickupDetails.City + ", " + x.PickupDetails.Governorate, deliveryArea = x.City + ", " + x.Governorate, assignedAt = x.AssignedAt, paymentMethod = x.Order.Payment == null ? null : x.Order.Payment.PaymentMethod, totalAmount = x.Order.TotalAmount }).ToListAsync();
         var awaitingBuyer = await assigned.Where(x => x.Status == "Delivered Awaiting Buyer" || x.Order.Status == "Delivered Awaiting Buyer")
             .OrderByDescending(x => x.DeliveredAt).Select(x => new { id = x.DeliveryId, orderId = x.OrderId, x.Order.OrderNumber, title = x.Order.Listing.Title, image = x.Order.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), status = x.Status, pickupArea = x.PickupDetails == null ? "Pickup details pending" : x.PickupDetails.City + ", " + x.PickupDetails.Governorate, deliveryArea = x.City + ", " + x.Governorate, deliveredAt = x.DeliveredAt }).ToListAsync();
         var offers = await db.DeliveryAssignmentOffers.AsNoTracking().Where(x => x.CourierId == id && x.Status == "Pending" && x.ExpiresAt > now)
@@ -40,7 +40,51 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         var recentActivity = await db.OrderTrackingEvents.AsNoTracking().Where(x => x.RecordedByUserId == id)
             .OrderByDescending(x => x.EventAt).Take(8).Select(x => new { status = x.Status, description = x.Description, eventAt = x.EventAt, location = x.Location, orderNumber = x.Order.OrderNumber }).ToListAsync();
         var openSlots = active.Count + awaitingBuyer.Count + offers.Count;
-        return Ok(new { availability = DeliveryAssignmentService.EffectiveAvailability(profile.Availability, openSlots), capacityUsed = openSlots, capacityLimit = DeliveryAssignmentService.MaxOpenDeliveriesPerCourier, profile.TransportMethod, totalAssigned = await assigned.CountAsync(), activeCount = active.Count, awaitingBuyerCount = awaitingBuyer.Count, completedCount = await assigned.CountAsync(x => x.Status == "Completed" || x.Order.Status == "Completed"), pendingOfferCount = offers.Count, activeDeliveries = active, awaitingBuyerConfirmations = awaitingBuyer, offers, recentActivity });
+        var stats = await StatsAsync(id, active.Where(x => x.paymentMethod == "Cash on Delivery").Sum(x => x.totalAmount));
+        return Ok(new { stats, availability = DeliveryAssignmentService.EffectiveAvailability(profile.Availability, openSlots), capacityUsed = openSlots, capacityLimit = DeliveryAssignmentService.MaxOpenDeliveriesPerCourier, profile.TransportMethod, totalAssigned = await assigned.CountAsync(), activeCount = active.Count, awaitingBuyerCount = awaitingBuyer.Count, completedCount = await assigned.CountAsync(x => x.Status == "Completed" || x.Order.Status == "Completed"), pendingOfferCount = offers.Count, activeDeliveries = active, awaitingBuyerConfirmations = awaitingBuyer, offers, recentActivity });
+    }
+
+    /// <summary>The courier's own numbers. Days follow the Jordan calendar.</summary>
+    private async Task<object> StatsAsync(int courierId, decimal cashToCollect)
+    {
+        var delivered = (await db.Deliveries.AsNoTracking()
+            .Where(x => x.CourierId == courierId && x.DeliveredAt != null && x.Status != "Cancelled" && x.Order.Status != "Cancelled")
+            .Select(x => new { x.AcceptedAt, x.AssignedAt, x.DeliveredAt, x.CashCollectedAt, x.CashCollectedAmount, x.City }).ToListAsync())
+            .Select(x => new
+            {
+                Day = JordanTime.ToJordan(x.DeliveredAt!.Value).Date,
+                Minutes = (x.DeliveredAt.Value - (x.AcceptedAt ?? x.AssignedAt ?? x.DeliveredAt.Value)).TotalMinutes,
+                CashDay = x.CashCollectedAt is null ? (DateTime?)null : JordanTime.ToJordan(x.CashCollectedAt.Value).Date,
+                Cash = x.CashCollectedAt is null ? 0 : x.CashCollectedAmount ?? 0,
+                City = x.City.Trim()
+            }).ToList();
+        var answers = await db.DeliveryAssignmentOffers.AsNoTracking().Where(x => x.CourierId == courierId && x.Status != "Pending")
+            .GroupBy(x => x.Status).Select(x => new { Status = x.Key, Count = x.Count() }).ToDictionaryAsync(x => x.Status, x => x.Count);
+        var accepted = answers.GetValueOrDefault("Accepted"); var declined = answers.GetValueOrDefault("Declined"); var expired = answers.GetValueOrDefault("Expired");
+        var answered = accepted + declined + expired;
+        var today = JordanTime.Now.Date; var weekStart = today.AddDays(-6); var monthStart = new DateTime(today.Year, today.Month, 1);
+        var timed = delivered.Where(x => x.Minutes > 0).Select(x => x.Minutes).ToList();
+        return new
+        {
+            deliveredTotal = delivered.Count,
+            deliveredToday = delivered.Count(x => x.Day == today),
+            deliveredThisWeek = delivered.Count(x => x.Day >= weekStart),
+            deliveredLastWeek = delivered.Count(x => x.Day >= weekStart.AddDays(-7) && x.Day < weekStart),
+            averageMinutes = timed.Count == 0 ? (int?)null : (int)Math.Round(timed.Average()),
+            fastestMinutes = timed.Count == 0 ? (int?)null : (int)Math.Round(timed.Min()),
+            offersAccepted = accepted, offersDeclined = declined, offersExpired = expired,
+            acceptanceRate = answered == 0 ? (int?)null : (int)Math.Round(100m * accepted / answered),
+            cashToCollect,
+            cashToday = delivered.Where(x => x.CashDay == today).Sum(x => x.Cash),
+            cashThisMonth = delivered.Where(x => x.CashDay >= monthStart).Sum(x => x.Cash),
+            cashTotal = delivered.Sum(x => x.Cash),
+            days = Enumerable.Range(-13, 14).Select(offset => today.AddDays(offset)).Select(day => new
+            {
+                date = day.ToString("yyyy-MM-dd"), count = delivered.Count(x => x.Day == day), cash = delivered.Where(x => x.CashDay == day).Sum(x => x.Cash)
+            }).ToList(),
+            areas = delivered.Where(x => x.City != "").GroupBy(x => x.City, StringComparer.OrdinalIgnoreCase)
+                .Select(x => new { name = x.Key, count = x.Count() }).OrderByDescending(x => x.count).ThenBy(x => x.name).Take(5).ToList()
+        };
     }
 
     [HttpPut("availability")]
@@ -115,9 +159,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         var pickupCode = pickupCodes.Issue(delivery.PickupDetails, now);
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Courier Assigned", Description = "A Courier accepted the delivery assignment.", EventAt = now, Location = delivery.PickupDetails.City + ", " + delivery.PickupDetails.Governorate, RecordedByUserId = courierId });
         db.Notifications.AddRange(
-            new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier has been assigned to order #{delivery.Order.OrderNumber}.", OrderId = delivery.OrderId },
-            new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier accepted pickup for order #{delivery.Order.OrderNumber}. Use the pickup verification code in Selling.", OrderId = delivery.OrderId },
-            new Notification { UserId = courierId, Category = "orders", NotificationType = "delivery_assignment_confirmed", Title = "Delivery accepted", Body = $"You are assigned to order #{delivery.Order.OrderNumber}. View the delivery details and seller pickup code before heading out.", OrderId = delivery.OrderId, Href = "/legacy/courier/deliveries" });
+            new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier accepted pickup for order #{delivery.Order.OrderNumber}. Use the pickup verification code in Selling.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); await tx.CommitAsync();
         return Ok(new { deliveryId = delivery.DeliveryId, status = delivery.Status, pickupCodeExpiresAt = delivery.PickupDetails.VerificationCodeExpiresAt });
     }
@@ -166,7 +208,6 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         }
         delivery.PickedUpAt = now; delivery.Status = "Picked Up"; delivery.Order.Status = "Picked Up";
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Picked Up", Description = "The item was handed to the Courier after pickup code verification.", EventAt = now, Location = delivery.PickupDetails.City + ", " + delivery.PickupDetails.Governorate, RecordedByUserId = UserId });
-        db.Notifications.AddRange(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "item_picked_up", Title = "Your item has been picked up", Body = $"Order #{delivery.Order.OrderNumber} is on its way to Nostalgia's delivery network.", OrderId = delivery.OrderId }, new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "pickup_verified", Title = "Pickup verified", Body = $"The Courier collected order #{delivery.Order.OrderNumber}.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); return NoContent();
     }
 
@@ -179,7 +220,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         if (delivery.Status != "Picked Up" || delivery.PickupDetails?.VerifiedAt is null) return Conflict(new { message = "The pickup must be verified before starting delivery." });
         var now = DateTime.UtcNow; delivery.Status = "Out for Delivery"; delivery.OutForDeliveryAt = now; delivery.Order.Status = "Out for Delivery";
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Out for Delivery", Description = "Your item is on its way to you! ❤️", EventAt = now, Location = delivery.City + ", " + delivery.Governorate, RecordedByUserId = UserId });
-        db.Notifications.AddRange(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "out_for_delivery", Title = "Your item is on its way", Body = $"Order #{delivery.Order.OrderNumber} is out for delivery.", OrderId = delivery.OrderId }, new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "out_for_delivery", Title = "Order out for delivery", Body = $"Order #{delivery.Order.OrderNumber} is on its way to the buyer.", OrderId = delivery.OrderId });
+        db.Notifications.Add(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "out_for_delivery", Title = "Your item is on its way", Body = $"Order #{delivery.Order.OrderNumber} is out for delivery.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); return NoContent();
     }
 
@@ -200,7 +241,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         }
         var now = DateTime.UtcNow; delivery.Status = "Delivered Awaiting Buyer"; delivery.DeliveredAt = now; delivery.Order.Status = "Delivered Awaiting Buyer";
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Delivered Awaiting Buyer", Description = "Your item has been delivered! Please confirm that you received it. ❤️", EventAt = now, Location = delivery.City + ", " + delivery.Governorate, RecordedByUserId = UserId });
-        db.Notifications.AddRange(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "delivered_confirm_receipt", Title = "Confirm your delivery", Body = $"Order #{delivery.Order.OrderNumber} was delivered. Confirm receipt in Buying to complete the order.", ActionText = "Confirm received", Href = "/legacy/user-buying/user-buying.html", OrderId = delivery.OrderId }, new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "delivered_awaiting_buyer", Title = "Delivery completed", Body = $"The Courier delivered order #{delivery.Order.OrderNumber}. It is waiting for the buyer to confirm receipt.", OrderId = delivery.OrderId });
+        db.Notifications.Add(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "delivered_confirm_receipt", Title = "Confirm your delivery", Body = $"Order #{delivery.Order.OrderNumber} was delivered. Confirm receipt in Buying to complete the order.", ActionText = "Confirm received", Href = "/legacy/user-buying/user-buying.html", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); return NoContent();
     }
 

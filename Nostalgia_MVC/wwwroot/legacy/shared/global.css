@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=My+Soul&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 
+/* The menu's serif as the reading face of the whole site. Its small letters are low, so it is drawn larger, and never thinner than in the menu. */
+@font-face { font-family: 'Nostalgia Text'; font-style: normal; font-weight: 500 700; font-display: swap; size-adjust: 117%; src: url('https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Nostalgia Text'; font-style: normal; font-weight: 500 700; font-display: swap; size-adjust: 117%; src: url('https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYp3tKgS4.woff2') format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: 'Nostalgia Text'; font-style: italic; font-weight: 500 700; font-display: swap; size-adjust: 117%; src: url('https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
 /* ==========================================================================
    NOSTALGIA DESIGN SYSTEM  -  the single source of truth for the site's look.
    Every page reads these tokens. Change a value here and it changes everywhere.
@@ -59,7 +64,7 @@
     /* ---------- 5. Typography ---------- */
     --font-heading: var(--font-display);
     --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    --font-body: 'Nostalgia Text', 'Cormorant Garamond', Georgia, serif;
     --font-logo: 'My Soul', cursive;
 
     --text-xs: .75rem;
@@ -362,3 +367,5 @@ main {
 }
 
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+/* Figures all of one height; the short font property would otherwise reset them. */
+body, body * { font-feature-settings: "lnum" !important; }

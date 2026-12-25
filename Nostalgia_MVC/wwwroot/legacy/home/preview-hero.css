@@ -384,3 +384,34 @@ html[dir="rtl"] .nh .nh-hero-content { right: clamp(24px, 7vw, 140px); left: aut
 html[dir="rtl"] .home-page .home > .nh .nh-video-stage::after { background: linear-gradient(270deg, rgba(35, 22, 17, .72), rgba(35, 22, 17, .45) 45%, rgba(35, 22, 17, .06)); }
 /* Keep the sound button on the side the assistant does not use. */
 .home-page .nh .nh-video-sound { right: auto; left: 16px; }
+
+/* The story behind the site, and its real numbers */
+.home-page .home > .nh .nh-video-stage::after { background: linear-gradient(90deg, rgba(35, 22, 17, .68), rgba(35, 22, 17, .44) 42%, rgba(35, 22, 17, .06) 72%); }
+.nh .nh-hero-kicker { width: fit-content; margin-bottom: 10px; color: #f0d59c; font: 500 clamp(21px, 1.9vw, 30px)/1.2 'Caveat', cursive; rotate: -2deg; text-shadow: 0 1px 8px rgba(35, 22, 17, .6); }
+.nh .nh-hero-story { max-width: 520px; margin-top: 16px; color: #fbf1e3; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.7; text-shadow: 0 1px 8px rgba(35, 22, 17, .6); }
+.nh .nh-hero-story + .nh-hero-actions { margin-top: clamp(18px, 1.8vw, 28px); }
+/* Large figures across the foot of the video, each under its own line */
+.nh .nh-hero-stats { position: absolute; z-index: 2; inset-inline: clamp(76px, 7vw, 140px); max-width: 760px; margin-inline: auto; text-align: center; bottom: clamp(26px, 4.4svh, 46px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 44px); }
+.nh .nh-hero-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: clamp(4px, .8svh, 10px); padding-top: clamp(9px, 1.4svh, 14px); border-top: 1px solid #f0d59c80; }
+.nh .nh-hero-stats dd { color: #fff9ef; font: 400 clamp(27px, 2.4vw, 40px)/1 'Nostalgia Cormorant', Georgia, serif; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.02em; text-shadow: 0 2px 14px rgba(35, 22, 17, .5); }
+.nh .nh-hero-stats dt { color: #f3e3c8; font-size: clamp(10px, .74vw, 12px); font-weight: 500; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; text-shadow: 0 1px 8px rgba(35, 22, 17, .7); }
+.home-page .home > .nh .nh-video-stage::before { position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgba(35, 22, 17, .72), transparent 150px), linear-gradient(transparent 52%, rgba(35, 22, 17, .74)); content: ""; pointer-events: none; }
+html[dir="rtl"] body .nh .nh-hero-kicker { font-family: 'Aref Ruqaa', serif !important; font-size: clamp(18px, 1.6vw, 25px); rotate: 2deg; }
+html[dir="rtl"] body .nh .nh-hero-stats dd { font-family: 'Nostalgia Cormorant', Georgia, serif !important; }
+html[dir="rtl"] body .nh .nh-hero-stats dt { font-size: clamp(12px, .9vw, 14px); }
+@media (max-width: 767px) {
+  /* Tall enough for every line, with room for the two round buttons below */
+  .home-page .home > .nh { height: clamp(560px, calc(100svh - var(--home-header-height, 180px)), 680px); aspect-ratio: auto; }
+  .nh .nh-hero-content { top: calc(50% - 84px); width: 88%; }
+  .nh .nh-hero-stats { inset-inline: 6%; bottom: 74px; gap: 12px; }
+  .nh .nh-hero-stats dt { font-size: 10.5px; letter-spacing: .05em; }
+  .nh .nh-hero-story { margin-top: 10px; font-size: 15px; line-height: 1.6; }
+}
+/* The floating menu covers the top of the video, so the middle sits a little lower */
+@media (min-width: 1001px) {
+  .nh .nh-hero-content { top: calc(50% - 14px); }
+}
+/* On a phone the words cross the whole picture, so the shade does too */
+@media (max-width: 767px) {
+  html:is([dir], :not([dir])) .home-page .home > .nh .nh-video-stage::after { background: linear-gradient(180deg, rgba(35, 22, 17, .42), rgba(35, 22, 17, .62) 45%, rgba(35, 22, 17, .4)); }
+}

@@ -150,6 +150,18 @@ document.addEventListener('DOMContentLoaded', async function () {
         });
     }).catch(function () {});
 
+    if (window.location.hash === '#all-listings') {
+        var listings = document.getElementById('all-listings');
+        listings.scrollIntoView({ block: 'start', behavior: 'instant' });
+        // The menu and photos arrive a little later and push the page down; hold the place until they settle or the visitor moves.
+        var hold = new ResizeObserver(function () { listings.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+        var release = function () { hold.disconnect(); };
+        hold.observe(document.body);
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (name) { window.addEventListener(name, release, { once: true, passive: true }); });
+        // Two frames later, so a tab opened in the background still settles when it is first shown.
+        window.setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(release); }); }, 3000);
+    }
+
     var auctionBanner = document.querySelector('.auction-banner');
     if (auctionBanner) {
         auctionBanner.hidden = true;

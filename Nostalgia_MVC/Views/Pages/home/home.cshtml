@@ -12,15 +12,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3">
-    <link rel="stylesheet" href="home.css?v=20261222-shopby">
-    <link rel="stylesheet" href="/legacy/home/preview-hero.css?v=20">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
+    <link rel="stylesheet" href="home.css?v=20261225-2">
+    <link rel="stylesheet" href="memories.css?v=4">
+    <link rel="stylesheet" href="/legacy/home/preview-hero.css?v=25">
+    <link rel="stylesheet" href="/legacy/home/home-motion.css?v=3">
+    <link rel="stylesheet" href="/legacy/home/letters.css?v=3">
+    <link rel="stylesheet" href="/legacy/home/intro.css?v=1">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="../shared/text-reveal.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-1"></script>
+    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
 </head>
 <body class="home-page" data-scroll-progress>
+
+    <!-- Opening screen, once per visit -->
+    <div class="intro" id="intro" aria-hidden="true" data-no-translate>
+        <div class="intro-logo">
+            <div class="brand-name intro-name"><span class="brand-initial intro-n">N</span><span style="--i:0">o</span><span style="--i:1">s</span><span style="--i:2">t</span><span style="--i:3">a</span><span style="--i:4">l</span><span style="--i:5">g</span><span style="--i:6">i</span><span style="--i:7">a</span></div>
+            <span class="intro-line"></span>
+            <p class="brand-tagline intro-tagline">Old Finds. New Stories</p>
+        </div>
+        <span class="intro-gold"></span><span class="intro-door intro-door--left"></span><span class="intro-door intro-door--right"></span>
+    </div>
+    <script src="/legacy/home/intro.js?v=2"></script>
 
     <div id="site-header"></div>
 
@@ -36,6 +51,7 @@
       </video>
       <h1 class="visually-hidden">Nostalgia Marketplace</h1>
       <div class="nh-hero-content">
+      <p class="nh-hero-kicker">old finds, new homes, one more story</p>
       <div class="nh-hero-titles">
         <div class="nh-hero-slide is-active" aria-hidden="false"><p class="nh-hero-word">DISCOVER</p><p class="nh-hero-subtitle">Discover unique finds with stories to tell.</p></div>
         <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">BUY</p><p class="nh-hero-subtitle">Find your next favorite piece.</p></div>
@@ -44,73 +60,39 @@
         <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">ANTIQUES</p><p class="nh-hero-subtitle">Timeless treasures from the past.</p></div>
         <div class="nh-hero-slide" aria-hidden="true"><p class="nh-hero-word">AUCTIONS</p><p class="nh-hero-subtitle">Bid on remarkable pieces. Make them yours.</p></div>
       </div>
+      <p class="nh-hero-story">A piece does not lose its value when its first owner lets it go. The camera, the chair or the vase you no longer use can find someone here who will love it next.</p>
       <div class="nh-hero-actions">
         <a class="nh-hero-action nh-hero-action-primary" href="../categories/categories.html">Explore Collection <span aria-hidden="true">→</span></a>
         <a class="nh-hero-action nh-hero-action-secondary" href="../selling/selling.html">Start Selling</a>
       </div>
       </div>
+      <dl class="nh-hero-stats">
+        <div><dt>Pieces to discover</dt><dd data-no-translate data-public-stat="piecesAvailable">—</dd></div>
+        <div><dt>Buyers and sellers</dt><dd data-no-translate data-public-stat="membersCount">—</dd></div>
+        <div><dt>Categories</dt><dd data-no-translate data-public-stat="categoriesCount">—</dd></div>
+      </dl>
       <button type="button" class="nh-video-sound" aria-label="Enable video sound" aria-pressed="false" title="Enable video sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/></svg></button>
       <button type="button" class="nh-video-toggle" aria-label="Pause background video" aria-pressed="false">Ⅱ</button>
     </div>
   </div>
 </section>
 
-        <!-- ===== 2. Shop by category (light) ===== -->
-        <section class="home-section home-light" id="categories" aria-labelledby="categories-title">
-            <div class="container">
-                <header class="home-head" data-reveal="up">
+        <!-- ===== 2. Shop by category, as snapshots (light) ===== -->
+        <section class="memories" id="categories" aria-labelledby="categories-title">
+            <div class="container memories-inner">
+                <div class="memories-copy" data-reveal="up">
                     <p class="eyebrow">Explore</p>
-                    <h2 id="categories-title">Shop by <span>Category</span></h2>
+                    <h2 id="categories-title">Shop by <em>Category</em></h2>
                     <p>From timeless antiques to everyday finds, discover pieces with a story, chosen for every space and style.</p>
-                </header>
-                <div class="tile-grid">
-                <a class="tile" href="../antiqes/antiqes.html" data-reveal="zoom">
-                    <span class="tile-frame">
-                        <img src="https://img.freepik.com/premium-photo/images-antique-decor_1057389-22964.jpg" alt="Antique oil painting in a gilded frame" loading="lazy">
-                        <span class="tile-shade"></span>
-                        <span class="tile-copy">
-                            <small>01 &middot; Objects with a past</small>
-                            <strong>Antiques</strong>
-                            <span class="tile-more">Explore <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></span>
-                        </span>
-                    </span>
-                </a>
-                <a class="tile" href="../categories/categories.html?category=furniture" data-reveal="zoom">
-                    <span class="tile-frame">
-                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=700&q=85" alt="Warm living room with vintage furniture" loading="lazy">
-                        <span class="tile-shade"></span>
-                        <span class="tile-copy">
-                            <small>02 &middot; Rooms with history</small>
-                            <strong>Furniture</strong>
-                            <span class="tile-more">Explore <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></span>
-                        </span>
-                    </span>
-                </a>
-                <a class="tile" href="../categories/categories.html?category=electronics" data-reveal="zoom">
-                    <span class="tile-frame">
-                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=85" alt="Laptops and devices on a desk" loading="lazy">
-                        <span class="tile-shade"></span>
-                        <span class="tile-copy">
-                            <small>03 &middot; The modern edit</small>
-                            <strong>Electronics</strong>
-                            <span class="tile-more">Explore <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></span>
-                        </span>
-                    </span>
-                </a>
-                <a class="tile" href="../categories/categories.html?category=clothes" data-reveal="zoom">
-                    <span class="tile-frame">
-                        <img src="https://th.bing.com/th/id/OIP.uxGPwZWeu1UDZopA23BeUgHaE8?w=277&h=185&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Clothes on a rail in a boutique" loading="lazy">
-                        <span class="tile-shade"></span>
-                        <span class="tile-copy">
-                            <small>04 &middot; Dressed in stories</small>
-                            <strong>Clothes</strong>
-                            <span class="tile-more">Explore <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></span>
-                        </span>
-                    </span>
-                </a>
-                </div>
-                <div class="home-cta" data-reveal="up">
                     <a class="btn-secondary btn--pill home-outline" href="../categories/categories.html">View All Categories <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></a>
+                </div>
+                <div class="memories-board">
+                    <a class="memory" href="../antiqes/antiqes.html#all-listings"><span class="memory-print"><img src="category-tiles/vintage-light.jpg" alt="Antique gold clock and porcelain figure" width="900" height="600" loading="lazy"><span class="memory-note">Antiques</span></span></a>
+                    <a class="memory" href="../categories/categories.html?category=furniture"><span class="memory-print"><img src="category-tiles/home-decor-light.jpg" alt="Cream armchair beside a wooden table" width="900" height="600" loading="lazy"><span class="memory-note">Furniture</span></span></a>
+                    <a class="memory" href="../categories/categories.html?category=electronics"><span class="memory-print"><img src="category-tiles/electronics-light.jpg" alt="Camera and headphones on a wooden desk" width="900" height="600" loading="lazy"><span class="memory-note">Electronics</span></span></a>
+                    <a class="memory" href="../categories/categories.html?category=clothes"><span class="memory-print"><img src="category-tiles/fashion-light.jpg" alt="Folded shirts and a blouse on a hanger" width="900" height="600" loading="lazy"><span class="memory-note">Clothes</span></span></a>
+                    <a class="memory" href="../categories/categories.html?category=books"><span class="memory-print"><img src="category-tiles/books-light.jpg" alt="Row of old books on a shelf" width="900" height="600" loading="lazy"><span class="memory-note">Books</span></span></a>
+                    <a class="memory" href="../categories/categories.html?category=bags"><span class="memory-print"><img src="category-tiles/bags-light.jpg" alt="Brown leather handbag" width="900" height="600" loading="lazy"><span class="memory-note">Bags</span></span></a>
                 </div>
             </div>
         </section>
@@ -172,23 +154,27 @@
             </div>
         </section>
 
-        <!-- ===== 5. Feedback marquee (dark) ===== -->
-        <section class="home-dark home-section home-feedback" aria-labelledby="feedback-title">
-            <div class="container">
-                <header class="home-head home-head--row" data-reveal="up">
-                    <div>
-                        <p class="eyebrow">Community feedback</p>
-                        <h2 id="feedback-title">Words from our <span class="heading-accent">members</span></h2>
-                    </div>
+        <!-- ===== 5. Members' letters (dark) ===== -->
+        <section class="home-dark home-section letters" aria-labelledby="feedback-title">
+            <div class="letters-table" aria-hidden="true"><img src="/legacy/contact-us/contact-still-life.jpg" alt="" width="1672" height="941" loading="lazy"></div>
+            <div class="container letters-inner">
+                <div class="letters-copy">
+                    <p class="eyebrow">Community feedback</p>
+                    <h2 id="feedback-title">Words from our <span class="heading-accent">members</span></h2>
                     <div class="fb-summary">
-                        <span class="fb-score" data-public-stat="averageRating" data-decimals="1">—</span>
-                        <span class="fb-rating-meta"><span class="fb-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><small>Average rating from our members</small></span>
-                        <a class="view-all" href="../feedback/feedback.html">Share your experience <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></a>
+                        <span class="fb-score" data-public-stat="averageRating" data-decimals="1" data-no-translate>—</span>
+                        <span><span class="fb-stars" role="img" aria-label="">&#9734;&#9734;&#9734;&#9734;&#9734;</span><small>Average rating from our members</small></span>
                     </div>
-                </header>
-            </div>
-            <div class="fb-marquee" data-reveal="soft" aria-label="Member testimonials, moving slowly. Hover to pause.">
-                <div class="fb-track" id="member-reviews"></div>
+                    <a class="btn-letter" href="../feedback/feedback.html">Share your experience <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"/></svg></a>
+                </div>
+                <div>
+                    <div class="letters-desk" id="member-reviews"></div>
+                    <div class="letters-turn" hidden>
+                        <button class="letters-back" type="button" aria-label="Previous letter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+                        <span dir="ltr" aria-live="polite" data-no-translate></span>
+                        <button class="letters-next" type="button" aria-label="Next letter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -206,9 +192,9 @@
                     <blockquote>Good things deserve to stay in use.</blockquote>
                     <p class="story-sign">The Nostalgia promise</p>
                     <dl class="story-stats">
-                        <div><dd data-public-stat="piecesRehomed" data-suffix="+">—</dd><dt>Pieces re-homed</dt></div>
-                        <div><dd data-public-stat="averageRating" data-decimals="1">—</dd><dt>Average rating</dt></div>
-                        <div><dd data-public-stat="citiesCount">—</dd><dt>Cities across Jordan</dt></div>
+                        <div><dd data-no-translate data-public-stat="piecesRehomed" data-suffix="+">—</dd><dt>Pieces re-homed</dt></div>
+                        <div><dd data-no-translate data-public-stat="averageRating" data-decimals="1">—</dd><dt>Average rating</dt></div>
+                        <div><dd data-no-translate data-public-stat="citiesCount">—</dd><dt>Cities across Jordan</dt></div>
                     </dl>
                 </aside>
             </div>
@@ -405,16 +391,18 @@
 
     </main>
 
-    <script src="../navbar/navbar.js?v=20"></script>
+    <script src="../navbar/navbar.js?v=28"></script>
     <script src="../shared/auth.js"></script>
     <script src="../shared/jordan-phone.js"></script>
     <script src="../complete-profile/complete-profile.js?v=20261205-1" defer></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="home.js?v=20261221-1" defer></script>
+    <script src="home.js?v=20261225-3" defer></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../shared/text-reveal.js?v=20261224-2" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
     <script src="/legacy/home/preview-hero.js?v=6" defer></script>
+    <script src="/legacy/home/home-motion.js?v=1" defer></script>
+    <script src="/legacy/home/letters.js?v=2" defer></script>
 </body>
 </html>
 

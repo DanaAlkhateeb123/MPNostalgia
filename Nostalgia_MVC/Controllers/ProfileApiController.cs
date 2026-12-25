@@ -35,6 +35,7 @@ public sealed class ProfileApiController(ApplicationDbContext db, UserManager<No
     {
         var user = await users.FindByIdAsync(UserId.ToString()); if (user is null) return NotFound();
         var result = await users.ChangePasswordAsync(user, input.CurrentPassword, input.NewPassword);
+        if (result.Succeeded && User.IsInRole("ADMIN")) await HttpContext.RequestServices.GetRequiredService<Nostalgia_MVC.Services.AuditTrail>().SecurityAsync(user, "Password changed");
         return result.Succeeded ? NoContent() : BadRequest(new { errors = result.Errors.Select(e => e.Description) });
     }
     [HttpGet("settings")]

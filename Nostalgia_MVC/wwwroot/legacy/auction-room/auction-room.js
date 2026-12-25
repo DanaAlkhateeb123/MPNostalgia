@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var $ = function (id) { return document.getElementById(id); };
     var id = new URLSearchParams(window.location.search).get('auction');
     var room = $('room');
-    var auction = null, clockOffset = 0, viewers = 0, seenBids = null, loading = null, again = false, closingPoll = null, soundOn = false, audio = null, lastCall = '', callTimer = null, finaleShown = false, lastTickSound = -1;
+    var auction = null, clockOffset = 0, viewers = 0, seenBids = null, loading = null, again = false, closingPoll = null, soundOn = true, audio = null, lastCall = '', callTimer = null, finaleShown = false, lastTickSound = -1;
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
 
     function arabic() { return document.documentElement.lang === 'ar'; }
@@ -15,51 +15,74 @@ document.addEventListener('DOMContentLoaded', function () {
     function currentUser() { return window.NostalgiaAuth && window.NostalgiaAuth.getUser(); }
     function setText(node, value) { if (node.textContent !== value) node.textContent = value; }
 
-    /* Sound is made on the spot, so there are no files to load. It stays off until the visitor asks. */
+    /* Sound is made on the spot, so there are no files to load. It is on unless the visitor turned it off before.
+       Browsers stay silent until the first click or key on the page, so that first touch wakes it up. */
+    try { soundOn = localStorage.getItem('nostalgia.auction.sound') !== 'off'; } catch (_) {}
+    function wakeSound() {
+        if (!soundOn) return;
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        window.setTimeout(prepareStrike, 1500);
+        if (audio.state !== 'running') audio.resume().then(showSound).catch(function () {});
+    }
+    function showSound() {
+        $('room-sound').setAttribute('aria-pressed', String(soundOn));
+        $('room-sound-text').textContent = soundOn ? 'Sound on' : 'Sound off';
+    }
+    document.addEventListener('pointerdown', wakeSound, true);
+    document.addEventListener('keydown', wakeSound, true);
+    if (navigator.userActivation && navigator.userActivation.hasBeenActive) wakeSound();
+    showSound();
     function tone(frequency, length, volume, type, delay) {
-        if (!soundOn || !audio) return;
+        if (!soundOn || !audio || audio.state !== 'running') return;
         var start = audio.currentTime + (delay || 0), source = audio.createOscillator(), gain = audio.createGain();
         source.type = type || 'sine'; source.frequency.setValueAtTime(frequency, start);
         if (type === 'triangle') source.frequency.exponentialRampToValueAtTime(frequency / 3, start + length);
         gain.gain.setValueAtTime(volume, start); gain.gain.exponentialRampToValueAtTime(.0001, start + length);
         source.connect(gain).connect(audio.destination); source.start(start); source.stop(start + length);
     }
-    /* Hardwood on hardwood: a short click, the notes the wood rings at, a low thump, the small bounce and the hall around it. */
+    /* Warm wood on wood: a rounded knock, the low notes the wood rings at, the small bounce, the hall around it and a faint golden ring at the end. */
     var strikeSound = null;
     function makeStrike() {
-        var rate = audio.sampleRate, buffer = audio.createBuffer(2, Math.ceil(rate * 1.5), rate);
-        var notes = [[172, .055, .95], [418, .038, .8], [735, .027, .62], [1130, .019, .46], [1690, .013, .32], [2480, .008, .22], [3350, .005, .14]];
+        var rate = audio.sampleRate, buffer = audio.createBuffer(2, Math.ceil(rate * 2.6), rate);
+        var notes = [[146, .085, 1], [294, .06, .62], [523, .038, .3], [840, .022, .13], [1250, .013, .05]];
         for (var side = 0; side < 2; side++) {
             var data = buffer.getChannelData(side), dry = new Float32Array(data.length), peak = 0, soft = 0, i;
-            [[0, 1, 1], [.165, .2, 1.05], [.245, .07, 1.09]].forEach(function (hit) {
+            [[0, 1, 1], [.165, .14, 1.05], [.245, .04, 1.09]].forEach(function (hit) {
                 for (var n = Math.floor(hit[0] * rate), k = 0; k < rate * .4 && n + k < dry.length; k++) {
-                    var t = k / rate, value = (Math.random() * 2 - 1) * Math.exp(-t / .0022) * .75;
-                    notes.forEach(function (note, index) { value += Math.sin(6.28318 * note[0] * hit[2] * (1 + side * .002 * index) * t) * Math.exp(-t / note[1]) * note[2] * Math.min(1, t * 4000); });
+                    var t = k / rate, value = (Math.random() * 2 - 1) * Math.exp(-t / .004) * .07;
+                    notes.forEach(function (note, index) { value += Math.sin(6.28318 * note[0] * hit[2] * (1 + side * .002 * index) * t) * Math.exp(-t / note[1]) * note[2] * Math.min(1, t * 450); });
                     dry[n + k] += value * hit[1];
                 }
             });
             for (i = 0; i < data.length; i++) data[i] = dry[i];
             /* Echoes from the walls, each one later, weaker and duller */
             for (var echo = 0; echo < 46; echo++) {
-                var late = .011 + Math.pow(echo / 46, 1.4) * .85 + Math.random() * .012, gain = .17 * Math.exp(-late / .24) * (Math.random() < .5 ? -1 : 1), start = Math.floor(late * rate), dull = Math.min(.55, .12 + (1 - late) * .4);
+                var late = .011 + Math.pow(echo / 46, 1.4) * .85 + Math.random() * .012, gain = .17 * Math.exp(-late / .24) * (Math.random() < .5 ? -1 : 1), start = Math.floor(late * rate), dull = Math.min(.3, .08 + (1 - late) * .22);
                 for (i = 0, soft = 0; start + i < data.length; i++) { soft += (dry[i] - soft) * dull; data[start + i] += soft * gain; }
             }
+            /* The ring: three quiet notes that open slowly after the knock and fade away */
+            [[523.25, .05, .3], [783.99, .034, .38], [1046.5, .02, .46]].forEach(function (note) {
+                for (var n = Math.floor(note[2] * rate), k = 0; n + k < data.length; k++) { var t = k / rate; data[n + k] += Math.sin(6.28318 * note[0] * (1 + side * .0015) * t) * Math.min(1, t * 14) * Math.exp(-t / .55) * note[1]; }
+            });
             for (i = 0; i < data.length; i++) peak = Math.max(peak, Math.abs(data[i]));
-            for (i = 0; i < data.length; i++) data[i] *= .92 / peak * Math.min(1, (data.length - i) / (rate * .2));
+            for (i = 0; i < data.length; i++) data[i] *= .5 / peak * Math.min(1, (data.length - i) / (rate * .2));
         }
         return buffer;
     }
+    /* Made ahead of time, so the knock lands exactly when the gavel does. */
+    function prepareStrike() { if (soundOn && audio && !strikeSound) strikeSound = makeStrike(); }
     function strike(delay) {
         if (!soundOn || !audio) return null;
-        var source = audio.createBufferSource(); source.buffer = strikeSound = strikeSound || makeStrike();
+        var source = audio.createBufferSource(); prepareStrike(); source.buffer = strikeSound;
         source.connect(audio.destination); source.start(audio.currentTime + delay); return source;
     }
     function chime() { tone(880, .5, .16); tone(1320, .6, .11, 'sine', .09); }
     $('room-sound').addEventListener('click', function () {
         soundOn = !soundOn;
-        if (soundOn) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); chime(); }
-        this.setAttribute('aria-pressed', String(soundOn));
-        $('room-sound-text').textContent = soundOn ? 'Sound on' : 'Sound off';
+        try { localStorage.setItem('nostalgia.auction.sound', soundOn ? 'on' : 'off'); } catch (_) {}
+        if (soundOn) { wakeSound(); audio.resume().then(chime); }
+        else if (audio) audio.suspend();
+        showSound();
     });
 
     for (var i = 0; i < 22 && !calm; i++) {
@@ -290,6 +313,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $('room-finale-close').textContent = mine ? 'See my certificate' : 'Continue';
         returnFocus = document.activeElement;
         box.hidden = false; document.body.style.overflow = 'hidden'; $('room-finale-close').focus({ preventScroll: true });
+        prepareStrike();
         swing(sold && !calm);
         if (sold) { ringing = strike(calm ? 0 : HIT); if (!calm) window.setTimeout(function () { if (!box.hidden) confetti(mine ? 190 : 80); }, HIT * 1000); }
     }

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500&display=swap');
 #site-header {
     position: sticky;
     top: 0;
@@ -69,7 +70,7 @@
 .brand-tagline {
     margin-top: 5px;
     color: var(--color-muted);
-    font-family: var(--font-body);
+    font-family: 'Inter', sans-serif;
     font-size: 8px;
     font-style: normal;
     letter-spacing: .16em;
@@ -437,4 +438,215 @@
     .nav-links { gap: 13px; }
     .nav-actions { gap: 8px; }
     .nav-search { min-width: 120px; }
+}
+
+/* Every notice shows the item it is about. */
+.nav-notification-row .nav-notification-icon { position: relative; flex-basis: 54px; width: 54px; height: 54px; margin: 0; border-radius: 11px; }
+.nav-notification-icon img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; object-fit: cover; }
+.nav-notification-row .nav-notification-item { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; color: #7a3a2c; font-size: 13px; }
+.nav-notification-item b { min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.nav-notification-item i { flex: none; color: #412622; font-style: normal; font-weight: 600; }
+.nav-notification-row em { display: inline-block; margin-top: 8px; padding: 5px 13px; border-radius: 99px; background: #6b3029; color: #fff4e2; font: 600 12px/1.4 var(--font-body, Arial, sans-serif); }
+html[dir="rtl"] .nav-notification-arrow { transform: scaleX(-1); }
+
+/* Search by photo, inside the search box */
+.nav-search .nav-photo { flex: none; }
+.nav-search .nav-photo[disabled] { opacity: .5; }
+
+/* ==========================================================
+   Calmer bar: readable links, a lighter search box and one
+   shared shape for everything on the far side. Same colours.
+   ========================================================== */
+.site-header .nav-links a, .site-header .nav-sign-in { font-family: var(--font-body); font-size: 14px; font-weight: 500; letter-spacing: .01em; }
+.site-header .nav-links a { color: #f3e6da; }
+.site-header .nav-links a:hover, .site-header .nav-links a.active { color: #f0d2a0; }
+.site-header .nav-links a::after { height: 2px; border-radius: 2px; background: #d2ae76; transform-origin: center; }
+
+.site-header .nav-search { height: 40px; border-color: rgba(233, 205, 168, .34); background: rgba(255, 244, 232, .1); box-shadow: none; }
+.site-header .nav-search:hover { border-color: rgba(233, 205, 168, .6); background: rgba(255, 244, 232, .15); }
+.site-header .nav-search input { padding-inline: 18px 6px; color: #fff6ec; font-size: 13px; }
+.site-header .nav-search input::placeholder { color: #dcc6b8; opacity: 1; }
+.site-header .nav-search button { flex-basis: 38px; color: #ecd2ab; }
+.site-header .nav-search button:hover { color: #fff; }
+.site-header .nav-search button[type="submit"] { margin-inline-end: 4px; }
+.site-header .nav-search svg { width: 18px; height: 18px; }
+/* While typing it turns light, so the words are easy to read */
+.site-header .nav-search:focus-within { border-color: #d2ae76; background: #fbf4ec; box-shadow: 0 0 0 3px rgba(210, 174, 118, .24); }
+.site-header .nav-search:focus-within input { color: #35201b; }
+.site-header .nav-search:focus-within input::placeholder { color: #7d675c; }
+.site-header .nav-search:focus-within button { color: #6b3029; }
+
+.site-header .nav-actions { gap: 8px; }
+.site-header .nav-favorites, .site-header .nav-notifications { color: #f3e6da; }
+.site-header .nav-user-trigger { min-height: 40px; padding: 3px; padding-inline-end: 14px; border-color: rgba(233, 205, 168, .34); background: rgba(255, 244, 232, .1); }
+.site-header .nav-user-name { font-family: var(--font-body); font-size: 13px; font-weight: 500; }
+.site-header .nostalgia-language-switch { min-height: 40px; padding: 0 16px; border: 1px solid rgba(233, 205, 168, .34); border-radius: 999px; background: transparent; color: #f3e6da; box-shadow: none; font-size: 13px; font-weight: 500; }
+.site-header .nostalgia-language-switch:hover { border-color: #d2ae76; background: rgba(255, 244, 232, .1); color: #f0d2a0; }
+
+@media (min-width: 1001px) {
+    .site-header .nav-container { gap: 20px; }
+    .site-header .nav-links { gap: clamp(15px, 2vw, 30px); margin-inline: clamp(10px, 2.4vw, 40px) auto; }
+    .site-header .nav-search { flex: 0 1 326px; margin-inline: 0; }
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+    .site-header .nav-container { gap: 12px; }
+    .site-header .nav-links { gap: 14px; margin-inline-start: 6px; }
+    .site-header .nav-links a { font-size: 13px; }
+    .site-header .nav-actions { gap: 4px; }
+    .site-header .nav-user-name { max-width: 60px; }
+    .site-header .nav-search input { padding-inline-start: 14px; }
+}
+@media (max-width: 1000px) {
+    .site-header .nav-links a { padding: 13px 6px; border-top-color: rgba(233, 205, 168, .2); font-size: 15px; }
+    .site-header .nav-links a::after { display: none; }
+    .site-header .nav-search { height: 44px; }
+    .site-header .nav-toggle { width: 42px; height: 42px; padding: 0; border-color: rgba(233, 205, 168, .34); border-radius: 50%; background: rgba(255, 244, 232, .1); font-size: 18px; line-height: 1; }
+}
+
+/* ==========================================================
+   Glass bar, a matching pair with the side panel.
+   The glass sits on ::before, so fixed panels inside the
+   header still measure themselves against the screen.
+   ========================================================== */
+.site-header, .site-header.is-scrolled { border: 0; background: none; box-shadow: none; }
+.site-header::after { content: none; }
+.site-header::before { inset: 0; border: 1px solid rgb(255 236 220 / 24%); border-width: 0 0 1px; background: radial-gradient(ellipse at 8% 0, rgb(110 62 52 / 50%), transparent 60%), linear-gradient(155deg, rgb(62 30 25 / 87%), rgb(46 20 16 / 89%)); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); box-shadow: 0 12px 34px rgb(48 25 22 / 20%), inset 0 1px rgb(255 240 226 / 16%); }
+
+.site-header .nav-links a { padding: 9px 15px; border: 1px solid transparent; border-radius: 14px; color: #f6e4d8; font-size: 14.5px; font-weight: 400; letter-spacing: 0; transition: background-color .22s, color .22s, border-color .22s; }
+.site-header .nav-links a::after { content: none; }
+.site-header .nav-links a:hover { background: rgb(255 240 228 / 10%); color: #fff6ec; }
+.site-header .nav-links a.active { border-color: rgb(229 198 142 / 34%); background: rgb(229 198 142 / 22%); color: #fff6ec; font-weight: 500; }
+.site-header .nav-sign-in, .site-header .nav-user-name, .site-header .nostalgia-language-switch { font-weight: 400; }
+.site-header :is(.nav-search, .nav-user-trigger, .nav-sign-in, .nostalgia-language-switch) { border-color: rgb(255 236 220 / 20%); }
+.site-header :is(.nav-favorites, .nav-notifications) { color: #e5c68e; }
+
+@media (min-width: 1001px) {
+    #site-header { min-height: 0; padding: 4px clamp(12px, 2vw, 28px) 0; pointer-events: none; }
+    .site-header { pointer-events: auto; }
+    .site-header::before { border-width: 1px; border-radius: 24px; }
+    .site-header .nav-container { width: auto; max-width: 1380px; min-height: 72px; padding-inline: 24px 18px; }
+    .site-header .nav-links { gap: 2px; margin-inline-start: clamp(4px, 1.4vw, 22px); }
+
+    /* Pages that open with a picture: it runs on behind the glass */
+    body:has(.home > .nh, .stage-hero, .antiques-hero) #site-header { margin-bottom: -76px; }
+    .home { --home-header-height: 0px; }
+    .antiques-page .antiques-hero { min-height: 360px; padding-top: 104px; }
+    .stage-hero .stage-words li:nth-child(1) { top: calc(9% + 54px); }
+    .stage-hero .stage-words li:nth-child(2) { top: calc(7% + 54px); }
+}
+@media (min-width: 1001px) and (max-width: 1340px) {
+    .site-header .nav-container { gap: 10px; padding-inline: 16px 12px; }
+    .site-header .nav-links { gap: 0; margin-inline-start: 0; }
+    .site-header .nav-links a { padding-inline: 9px; font-size: 13.5px; }
+    /* The picture alone opens the account panel here, which leaves room for the search */
+    .site-header .nav-user-name { display: none; }
+    .site-header .nav-user-trigger { padding: 3px; }
+}
+@media (max-width: 1000px) {
+    .site-header .nav-links a, .site-header .nav-links a.active { border: 0; border-radius: 12px; }
+    .site-header .nav-links a { padding: 12px 14px; }
+    .site-header .nav-links { gap: 3px; }
+}
+/* No blur, or less transparency asked for: a solid bar */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header::before { background-color: #43241f; } }
+@media (prefers-reduced-transparency: reduce) { .site-header::before { background-color: #43241f; } }
+
+/* The bar's own lettering: the serif of the category cards, with Tajawal for Arabic */
+html body .site-header :is(.nav-links a, .nav-sign-in, .nav-user-name, .nostalgia-language-switch, .nostalgia-language-switch *, .nav-search input) { font-family: 'Cormorant Garamond', 'Tajawal', Georgia, serif !important; font-weight: 500; letter-spacing: 0; }
+html[dir="rtl"] body .site-header :is(.nav-links a, .nav-sign-in, .nav-user-name, .nostalgia-language-switch, .nostalgia-language-switch *, .nav-search input) { font-family: 'Tajawal', 'Segoe UI', sans-serif !important; }
+.site-header .nav-links a, .site-header .nav-links a.active { color: #fff; font-size: 15.5px; font-weight: 500; line-height: 1.2; }
+.site-header :is(.nav-sign-in, .nav-user-name) { font-size: 15px; }
+.site-header .nostalgia-language-switch { font-size: 12.5px; }
+.site-header .nav-search input { font-size: 14.5px; }
+html[dir="rtl"] .site-header .nav-links a { font-size: 13.5px; }
+html[dir="rtl"] .site-header :is(.nav-sign-in, .nav-user-name) { font-size: 13px; }
+html[dir="rtl"] .site-header .nostalgia-language-switch { font-size: 12.5px; }
+html[dir="rtl"] .site-header .nav-search input { font-size: 13px; }
+/* The phone menu is tapped with a finger, so its links stay a little larger */
+@media (max-width: 1000px) {
+    .site-header .nav-links a, .site-header .nav-links a.active { font-size: 17px; }
+    html[dir="rtl"] .site-header .nav-links a { font-size: 14.5px; }
+}
+
+/* ==========================================================
+   The bar is part of the page: no edge and no shadow of its
+   own. shared/nav-tone.js gives it the colour of the section
+   beneath it; over an opening picture it is clear.
+   ========================================================== */
+.site-header { --bar: #432421; --bar-ink: #fff; --bar-soft: #f0dccb; --bar-gold: #e5c68e; --bar-line: rgb(255 236 220 / 26%); --bar-hover: rgb(255 240 228 / 11%); }
+.site-header.is-light { --bar-ink: #432421; --bar-soft: #7a5d50; --bar-gold: #8f6420; --bar-line: rgb(67 36 33 / 24%); --bar-hover: rgb(67 36 33 / 7%); }
+/* Half way between two colours only the plain ink is clear enough */
+.site-header.is-between { --bar-gold: var(--bar-ink); --bar-soft: var(--bar-ink); }
+/* The lower edge melts into the page */
+.site-header::before, .site-header.is-scrolled::before { inset: 0 0 -16px; border: 0; border-radius: 0; background: var(--bar-fill, var(--bar)); -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* It appears once it knows its colour, so it never flashes in another one */
+.site-header:not(.is-toned) { opacity: 0; }
+.site-header.is-toned { transition: opacity .25s ease; }
+.site-header.is-toned::before { transition: background-color .5s ease-out; }
+.site-header.is-toned :is(.nav-links a, .brand-name, .brand-tagline, .brand-initial, .nav-sign-in, .nav-user-name, .nav-favorites, .nav-notifications, .nostalgia-language-switch, .nav-search button, .nav-toggle) { transition: color .5s ease, border-color .5s ease, background-color .3s ease; }
+
+.site-header :is(.nav-brand, .nav-links a, .nav-links a.active, .nav-sign-in, .nav-user-name, .nostalgia-language-switch, .nav-toggle) { color: var(--bar-ink); }
+.site-header .brand-tagline { color: var(--bar-soft); }
+.site-header .brand-initial { color: var(--bar-gold); text-shadow: none; }
+.site-header :is(.nav-favorites, .nav-notifications), .site-header .nav-notifications:is(.active, :hover), .site-header .nav-favorites:is(.active, :hover) { color: var(--bar-gold); }
+.site-header :is(.nav-user-trigger, .nav-sign-in, .nostalgia-language-switch, .nav-toggle) { border-color: var(--bar-line); background: none; }
+.site-header :is(.nav-user-trigger, .nav-sign-in, .nostalgia-language-switch, .nav-favorites, .nav-notifications, .nav-toggle):hover { border-color: var(--bar-line); background: var(--bar-hover); color: var(--bar-ink); }
+.site-header .nav-links a:hover { border-color: transparent; background: none; color: var(--bar-gold); }
+.site-header .nav-links a.active { border-color: transparent; background: none; }
+.site-header .nav-links a.active::after { right: 15px; bottom: 3px; left: 15px; height: 1.5px; background: var(--bar-gold); content: ""; transform: none; }
+.site-header .nav-notifications-count { border-color: var(--bar); background: var(--bar-gold); color: var(--bar); }
+.site-header.is-light .nav-notifications-count { color: #fff; }
+.site-header .nav-search:not(:focus-within) { border-color: var(--bar-line); background: var(--bar-hover); }
+.site-header .nav-search:not(:focus-within) input { color: var(--bar-ink); }
+.site-header .nav-search:not(:focus-within) input::placeholder { color: var(--bar-soft); }
+.site-header .nav-search:not(:focus-within) button { color: var(--bar-gold); }
+.site-header :is(a, button):focus-visible { outline: 2px solid var(--bar-gold); outline-offset: 2px; }
+.site-header .nav-search .nav-search-close { display: none; }
+
+/* Wide screens: the search is an icon; opened, it takes the place of the links. */
+@media (min-width: 1001px) {
+    #site-header { min-height: 0; padding: 0; pointer-events: auto; }
+    .site-header .nav-container { box-sizing: border-box; width: 100%; max-width: 1560px; min-height: 72px; gap: 18px; padding-inline: clamp(20px, 3.4vw, 56px); }
+    .site-header .brand-name { font-size: 31px; }
+    .site-header .brand-initial { font-size: 42px; }
+    .site-header .brand-tagline { margin-top: 4px; font-size: 7.2px; }
+    .site-header .nav-links { gap: clamp(0px, .5vw, 10px); margin-inline: auto; }
+    .site-header .nav-links a { padding: 8px 15px; }
+    .site-header .nav-actions { gap: 6px; }
+    .site-header :is(.nav-user-trigger, .nostalgia-language-switch, .nav-sign-in) { min-height: 38px; }
+
+    .site-header .nav-container:not(.search-open) .nav-search { flex: 0 0 40px; width: 40px; min-width: 0; height: 40px; margin: 0; border-color: transparent; background: none; }
+    .site-header .nav-container:not(.search-open) .nav-search:hover { border-color: var(--bar-line); background: var(--bar-hover); }
+    .site-header .nav-container:not(.search-open) .nav-search :is(input[type="search"], .nav-photo) { display: none; }
+    .site-header .nav-search button[type="submit"] { flex: 1 0 38px; margin: 0; }
+
+    .search-open .nav-links { display: none; }
+    .site-header .search-open .nav-search { flex: 0 1 600px; width: auto; max-width: none; height: 42px; margin-inline: auto; border-color: #d2ae76; background: #fbf4ec; animation: nav-search-open .28s ease-out; }
+    .site-header .search-open .nav-search input[type="search"] { display: block; color: #35201b; }
+    .site-header .search-open .nav-search input[type="search"]::-webkit-search-cancel-button { display: none; }
+    .site-header .search-open .nav-search input::placeholder { color: #7d675c; }
+    .site-header .search-open .nav-search :is(.nav-photo, .nav-search-close) { display: grid; }
+    .site-header .search-open .nav-search button { flex: 0 0 38px; color: #6b3029; }
+
+    /* The auction curtains hang at both ends, so the bar keeps clear of them */
+    body:has(.stage-hero) .site-header .nav-container { padding-inline: max(20px, 5.4vw); }
+    /* Pages that open with a picture: it starts behind the bar */
+    body:has(.home > .nh, .stage-hero, .antiques-hero) #site-header { margin-bottom: -72px; }
+}
+/* As wide as the far side, so the links stand in the middle of the page */
+@media (min-width: 1280px) { .site-header .nav-container:not(.search-open) .nav-brand { margin-right: 165px; } html[dir="rtl"] .site-header .nav-container:not(.search-open) .nav-brand { margin-right: 0; margin-left: 165px; } }
+@media (min-width: 1001px) and (max-width: 1140px) {
+    .site-header .nav-container { gap: 8px; padding-inline: 18px; }
+    .site-header .nav-links a { padding-inline: 10px; }
+    .site-header .nav-links a.active::after { right: 10px; left: 10px; }
+}
+@media (max-width: 1000px) {
+    .site-header .nav-links a { border-top: 1px solid var(--bar-line); border-radius: 0; }
+    .site-header .nav-links a.active { color: var(--bar-gold); }
+    .site-header .nav-links a.active::after { content: none; }
+}
+@keyframes nav-search-open { from { opacity: 0; transform: scaleX(.94); } }
+@media (prefers-reduced-motion: reduce) {
+    .site-header .search-open .nav-search { animation: none; }
+    .site-header.is-toned::before, .site-header.is-toned :is(a, button, span) { transition: none; }
 }

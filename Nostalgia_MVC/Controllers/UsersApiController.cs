@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Nostalgia_MVC.Data;
+using Nostalgia_MVC.Services;
 using Nostalgia_MVC.Models;
 using Nostalgia_MVC.Models.Validation;
 
@@ -25,7 +26,7 @@ public sealed class UsersApiController(ApplicationDbContext db, UserManager<Nost
         var claims = await users.GetClaimsAsync(user);
         var promptAlreadyShown = claims.Any(claim => claim.Type == ProfileSetupPromptedClaim && claim.Value == "true");
         var profileIncomplete = string.IsNullOrWhiteSpace(user.FirstName) || string.IsNullOrWhiteSpace(user.LastName) || string.IsNullOrWhiteSpace(user.PhoneNumber) || string.IsNullOrWhiteSpace(user.City);
-        return Ok(new { id = user.Id, user.Email, user.FirstName, user.LastName, name = $"{user.FirstName} {user.LastName}".Trim(), phone = user.PhoneNumber, user.Gender, user.City, photo = user.ProfilePhoto, photoUrl = user.ProfilePhoto, user.CreatedAt, isVerified = false, profileSetupPending = profileIncomplete && !promptAlreadyShown });
+        return Ok(new { id = user.Id, user.Email, user.FirstName, user.LastName, name = $"{user.FirstName} {user.LastName}".Trim(), phone = user.PhoneNumber, user.Gender, user.City, photo = user.ProfilePhoto, photoUrl = user.ProfilePhoto, user.CreatedAt, isVerified = await db.VerifiedMemberIds().ContainsAsync(user.Id), profileSetupPending = profileIncomplete && !promptAlreadyShown });
     }
 
     [HttpPost("profile-setup-prompted")]
@@ -100,6 +101,7 @@ public sealed class UsersApiController(ApplicationDbContext db, UserManager<Nost
     {
         var user = await users.FindByIdAsync(UserId.ToString()); if (user is null) return NotFound();
         var result = await users.ChangePasswordAsync(user, input.CurrentPassword, input.NewPassword);
+        if (result.Succeeded && User.IsInRole("ADMIN")) await HttpContext.RequestServices.GetRequiredService<Nostalgia_MVC.Services.AuditTrail>().SecurityAsync(user, "Password changed");
         return result.Succeeded ? NoContent() : BadRequest(new { message = string.Join(" ", result.Errors.Select(e => e.Description)) });
     }
 

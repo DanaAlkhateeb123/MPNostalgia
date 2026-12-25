@@ -1,84 +1,193 @@
 document.addEventListener('DOMContentLoaded', function () {
-    var store = window.NostalgiaNotifications, filter = 'all', items = [];
-    var list = document.getElementById('notification-list');
+    'use strict';
+    var store = window.NostalgiaNotifications, api = window.NostalgiaAPI.notifications, filter = 'all', items = [];
+    var $ = function (id) { return document.getElementById(id); };
     var icons = {
-        bag: '<path fill="#bd9190" d="m7 10 2-5h14l2 5v17H7Z"/><path fill="#eddbd5" d="M5 9h18v19H5Z"/><path fill="#a97778" d="m23 9 4 3v13l-4 3Z"/><path d="M11 11V8a4 4 0 0 1 8 0v3"/><path stroke="#fff5ed" d="M8 13v11"/><circle cx="22" cy="23" r="6" fill="#fff8f1" stroke="#a17c64"/><path stroke="#88694d" d="m19.5 23 1.7 1.7 3.4-3.7"/>',
-        box: '<path fill="#e6d2ad" d="m4 10 12-6 12 6-12 6Z"/><path fill="#c7ad80" d="M4 10v14l12 6V16Z"/><path fill="#ab8b61" d="m16 16 12-6v14l-12 6Z"/><path fill="#f7edd5" stroke="none" d="m10 7 12 6v6l-4 2v-6L6 9Z"/><path d="m4 10 12 6 12-6M16 16v14"/><path stroke="#f6e9ce" d="m7 22 5 2.5"/>',
-        truck: '<path fill="#bac7c3" d="M3 7h16v17H3Z"/><path fill="#879f9a" d="M19 13h6l5 6v5H19Z"/><path fill="#edf2eb" d="M22 15h2l3 4h-5Z"/><path d="M3 24h27"/><circle cx="9" cy="25" r="3.5" fill="#665a54" stroke="#665a54"/><circle cx="25" cy="25" r="3.5" fill="#665a54" stroke="#665a54"/><circle cx="9" cy="25" r="1.3" fill="#f6ebdd" stroke="none"/><circle cx="25" cy="25" r="1.3" fill="#f6ebdd" stroke="none"/><path stroke="#f6f4e9" d="M6 11h10M6 14h7"/><path stroke="#869d95" d="M1 17h7M1 20h4"/>',
-        check: '<path fill="#c7ceb0" d="M7 6h18v23H7Z"/><rect x="11" y="3" width="10" height="5" rx="2" fill="#929d79"/><path stroke="#fff9e9" d="M11 12h10M11 16h5M11 20h4"/><circle cx="24" cy="24" r="7" fill="#e4e8d8" stroke="#889574"/><path stroke="#6f805b" stroke-width="2" d="m20.5 24 2.4 2.4 4.7-5"/>'
+        orders: '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
+        selling: '<path d="M4 9h16l-2 12H6zM8 9V6a4 4 0 0 1 8 0v3"/>',
+        auctions: '<path d="m5 15 8-8 4 4-8 8zM11 5l2-2 8 8-2 2zM3 21h13"/>',
+        listings: '<path d="M3 4h9l9 9-8 8-10-9z"/><circle cx="8" cy="8" r="1.5"/>',
+        truck: '<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+        check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+        cancel: '<path d="m7 7 10 10M17 7 7 17"/>',
+        trophy: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 21h8"/>'
     };
-    icons.cancel = '<rect x="7" y="4" width="18" height="25" rx="3" fill="#e7d2cc"/><path d="M11 10h10M11 14h6" stroke="#ae857b"/><circle cx="23" cy="23" r="7" fill="#f5e4de" stroke="#a77369"/><path d="m20 20 6 6m0-6-6 6" stroke="#a0645b"/>';
-    icons.message = '<path d="M4 5h24v18H14l-7 5v-5H4Z" fill="#dfd4cf"/><path d="M9 11h14M9 16h10" stroke="#95786e"/>';
-    icons.auction = '<path d="m10 5 5-3 9 12-5 4Z" fill="#d9b79e"/><path d="m13 13-9 13 3 2 10-12" fill="#b78e75"/><path d="M18 26h10v4H16v-2Z" fill="#e7d2b4"/>';
-    icons.clock = '<circle cx="16" cy="17" r="12" fill="#e6d6b6"/><circle cx="16" cy="17" r="9" fill="#fff5df"/><path d="M16 10v8l5 3M12 2h8" stroke="#9b8056"/>';
-    icons.payment = '<rect x="3" y="6" width="26" height="20" rx="4" fill="#b6c3af"/><path d="M3 12h26" stroke="#7d9278" stroke-width="4"/><rect x="7" y="18" width="6" height="4" rx="1" fill="#f4e7bc" stroke="none"/><path d="M20 21h5" stroke="#eef2e7"/>';
-    icons.refund = '<circle cx="17" cy="18" r="10" fill="#ded1b1"/><path d="M19 13h-4a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-4m3-10v12M9 6H3v6M3 6a14 14 0 0 1 23-1" stroke="#9b8159"/>';
-    function el(tag, cls, value) { var node=document.createElement(tag); if(cls)node.className=cls; if(value)node.textContent=value; return node; }
-    function save() { store.save(items).catch(function (error) { document.getElementById('notification-status').textContent = error.message || 'Changes could not be saved.'; }); }
-    function relative(date) { var minutes=Math.max(0,Math.floor((Date.now()-date.getTime())/60000)); if(minutes<1)return 'Just now'; if(minutes<60)return minutes+' minutes ago'; var hours=Math.floor(minutes/60); if(hours<24)return hours+(hours===1?' hour ago':' hours ago'); var days=Math.floor(hours/24); return days+(days===1?' day ago':' days ago'); }
-    function render() {
-        document.querySelectorAll('[data-filter]').forEach(function(b){var f=b.dataset.filter;b.querySelector('b').textContent=items.filter(function(n){return f==='all'||(f==='unread'?!n.read:n.category===f);}).length;b.classList.toggle('active',f===filter);b.setAttribute('aria-pressed',String(f===filter));});
-        var shown=items.filter(function(n){return filter==='all'||(filter==='unread'?!n.read:n.category===filter);});
-        var direction=document.getElementById('notification-sort').value==='newest'?-1:1;
-        shown.sort(function(a,b){return direction*(window.NostalgiaTime.parse(a.createdAt)-window.NostalgiaTime.parse(b.createdAt));});
-        document.getElementById('mark-all').disabled=!items.some(function(n){return !n.read;});
+    var tasks = { pickup: 'Add pickup address', pay: 'Continue to payment', confirm: 'Confirm received', review: 'Review listing' };
 
-        document.getElementById('empty-state').hidden=shown.length>0;
-        list.replaceChildren();
-        shown.forEach(function(n){
-            var row=el('article','notification '+(['selling','orders','auctions','listings','payments'].indexOf(n.category)>=0?n.category:'orders')+(!n.read?' is-unread':''));
-            var dot=el('span','unread-dot');dot.setAttribute('aria-hidden','true');
-            var symbol=el('span','notification-symbol');symbol.setAttribute('aria-hidden','true');
-            var kind=n.kind||(/delivered|complete/.test(n.id)?'check':/shipping/.test(n.id)?'truck':n.category==='selling'?'bag':'box');
-            symbol.dataset.kind=kind;
-            symbol.innerHTML='<svg class="ui-icon" viewBox="0 0 32 32">'+(icons[kind]||icons.box)+'</svg>';
-            var copy=el('div');var heading=el('h2');var link=el('a','notification-link',n.title);
-            var allowed=['../user-listings/user-listings.html','/legacy/user-listings/user-listings.html','../order-tracking/order-tracking.html','../antiqes/antiqes.html','../saved-favorites/saved-favorites.html','/legacy/auctions/auctions.html'];
-            if (window.NostalgiaAuth && window.NostalgiaAuth.isAdmin()) allowed.push('../admin-listings/admin-listings.html');
-            var auctionCheckout = n.category === 'auctions' && (
-                /^\/legacy\/checkout-order-summary\/checkout-order-summary\.html\?auction=[0-9]+$/.test(n.href || '') ||
-                /^\.\.\/checkout-order-summary\/checkout-order-summary\.html\?auction=[0-9]+$/.test(n.href || ''));
-            link.href=allowed.indexOf(n.href)>=0||auctionCheckout?n.href:n.orderSide==='selling'||(!n.orderSide&&n.category==='selling')?'../user-selling/user-selling.html':'../user-buying/user-buying.html';link.addEventListener('click',function(){n.read=true;save();});heading.append(link);copy.append(heading,el('p','',n.body));
-            if (auctionCheckout && (/won the auction/i.test(n.title) || /^auction-won-/.test(n.id))) {
-                var paymentAction=el('a','auction-payment-button','Continue to payment');
-                paymentAction.href=n.href;
-                paymentAction.addEventListener('click',function(){n.read=true;save();});
-                copy.append(paymentAction);
-            }
-            if (window.NostalgiaPickup.eligible(n)) {
-                var pickupAction=el('div','pickup-action');
-                var pickupButton=el('button','pickup-button',window.NostalgiaPickup.hasDetails(n)?'View Pickup Details':'Arrange Pickup');
-                pickupButton.type='button';pickupButton.setAttribute('aria-haspopup','dialog');pickupButton.setAttribute('aria-controls','pickup-dialog');
-                pickupButton.addEventListener('click',function(){window.NostalgiaPickup.open(n.id);});
-                pickupAction.append(pickupButton);
-                if(window.NostalgiaPickup.hasDetails(n))pickupAction.append(el('span','pickup-status','Pickup Scheduled'));
-                copy.append(pickupAction);
-            }
-            var thumb=el('span');
-            if(n.image){try{var url=new URL(n.image,location.href);if(url.protocol==='https:'&&url.hostname==='images.unsplash.com'){thumb=el('img','notification-thumb');thumb.src=url.href;thumb.alt='';thumb.loading='lazy';}}catch(_){}}
-            var stamp=window.NostalgiaTime.parse(n.createdAt),date=new Date(stamp),time=el('time');if(Number.isFinite(stamp)){time.dateTime=new Date(stamp).toISOString();time.textContent=relative(date);time.title=window.NostalgiaTime.dateTime(stamp)+' · Jordan';}
-            var options=el('div','row-options');var trigger=el('button','options-trigger','⋮');trigger.type='button';trigger.setAttribute('aria-label','Options for '+n.title);trigger.setAttribute('aria-expanded','false');var menu=el('div','row-menu');menu.hidden=true;
-            var read=el('button','',n.read?'Mark as unread':'Mark as read');read.type='button';read.addEventListener('click',function(){n.read=!n.read;save();render();});var remove=el('button','','Dismiss');remove.type='button';remove.addEventListener('click',function(){items=items.filter(function(entry){return entry.id!==n.id;});save();render();});
-            menu.append(read,remove);trigger.addEventListener('click',function(){var open=menu.hidden;document.querySelectorAll('.row-menu').forEach(function(m){m.hidden=true;});document.querySelectorAll('.options-trigger').forEach(function(t){t.setAttribute('aria-expanded','false');});menu.hidden=!open;trigger.setAttribute('aria-expanded',String(open));});options.append(trigger,menu);row.append(dot,symbol,copy,thumb,time,options);list.append(row);
-        });
+    function el(tag, cls, value) { var node = document.createElement(tag); if (cls) node.className = cls; if (value != null) node.textContent = value; return node; }
+    function svg(path) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
+    function say(message) { $('notification-status').textContent = message; }
+    function money(value) { value = Number(value); return Number.isInteger(value) ? String(value) : value.toFixed(2); }
+    function stamp(item) { return window.NostalgiaTime.parse(item.createdAt); }
+    function iconFor(item) {
+        var type = item.type || '';
+        if (type === 'AuctionWon') return icons.trophy;
+        if (/cancelled|expired|unpaid|rejected/i.test(type)) return icons.cancel;
+        if (/completed|delivered|approved/i.test(type)) return icons.check;
+        if (/courier|delivery/i.test(type)) return icons.truck;
+        return icons[item.group] || icons.orders;
     }
-    var requestedPickup = new URLSearchParams(location.search).get('pickup');
+    function ago(time) {
+        var minutes = Math.max(0, Math.floor((Date.now() - time) / 60000)), hours = Math.floor(minutes / 60);
+        if (minutes < 1) return 'Just now';
+        if (minutes < 60) return minutes + (minutes === 1 ? ' minute ago' : ' minutes ago');
+        return hours < 6 ? hours + (hours === 1 ? ' hour ago' : ' hours ago') : window.NostalgiaTime.time(time);
+    }
+    function dayName(time) {
+        var day = window.NostalgiaTime.date(time, { month: 'long' });
+        return day === window.NostalgiaTime.date(Date.now(), { month: 'long' }) ? 'Today' : day === window.NostalgiaTime.date(Date.now() - 86400000, { month: 'long' }) ? 'Yesterday' : day;
+    }
+
+    // Many bids on the same auction become one notice that carries the others with it.
+    function stacked(list) {
+        var seen = {}, result = [];
+        list.forEach(function (item) {
+            var first = item.stackKey && seen[item.stackKey];
+            if (first) { first.members.push(item); if (!item.read) first.unread = true; return; }
+            var entry = { item: item, members: [item], unread: !item.read };
+            if (item.stackKey) seen[item.stackKey] = entry;
+            result.push(entry);
+        });
+        return result;
+    }
+    function setRead(entry, value) {
+        var changed = entry.members.filter(function (item) { return item.read !== value; });
+        changed.forEach(function (item) { item.read = value; });
+        return Promise.all(changed.map(function (item) { return api.update(item.id, { isRead: value }); }))
+            .then(function () { window.dispatchEvent(new Event('nostalgia-notifications-changed')); })
+            .catch(function (error) { say(error.message || 'Changes could not be saved.'); });
+    }
+    function photo(item) {
+        var box = el('span', 'note-photo'), source = item.item && item.item.image;
+        box.setAttribute('aria-hidden', 'true');
+        if (source) {
+            var image = el('img'); image.alt = ''; image.loading = 'lazy'; image.src = source;
+            image.addEventListener('error', function () { box.innerHTML = svg(iconFor(item)); }, { once: true });
+            var badge = el('span', 'note-badge'); badge.innerHTML = svg(iconFor(item));
+            box.append(image, badge);
+        } else box.innerHTML = svg(iconFor(item));
+        return box;
+    }
+    function facts(item) {
+        var row = el('div', 'note-facts');
+        if (item.item && item.item.price != null) row.append(el('strong', '', money(item.item.price) + ' JD'));
+        if (item.orderId && item.item && item.item.fromAuction) { var from = el('span', 'note-from'); from.innerHTML = svg(icons.auctions); from.append(el('span', '', 'From an auction')); row.append(from); }
+        if (item.orderNumber) row.append(el('span', '', 'Order #' + item.orderNumber));
+        return row;
+    }
+    function itemName(tag, cls, item) { var name = el(tag, cls); name.setAttribute('data-no-translate', ''); name.append(el('bdi', '', item.item.title)); return name; }
+
+    function task(item) {
+        var card = el('article', 'note task is-unread'), copy = el('div');
+        copy.append(el('p', 'note-event', item.title));
+        copy.append(item.item ? itemName('p', 'note-item', item) : '');
+        copy.append(el('p', 'note-body', item.body), facts(item));
+        var button;
+        if (item.needs === 'pickup') {
+            button = el('button', 'task-button', tasks.pickup); button.type = 'button';
+            button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-controls', 'pickup-dialog');
+            button.addEventListener('click', function () { window.NostalgiaPickup.open(item.id); });
+        } else {
+            button = el('a', 'task-button', tasks[item.needs]); button.href = item.link;
+            button.addEventListener('click', function () { setRead({ members: [item] }, true); });
+        }
+        card.append(photo(item), copy, button);
+        return card;
+    }
+    function closeMenus() {
+        document.querySelectorAll('.note-menu').forEach(function (menu) { menu.hidden = true; });
+        document.querySelectorAll('.note-more').forEach(function (button) { button.setAttribute('aria-expanded', 'false'); });
+    }
+    function menuButton(text, action) { var button = el('button', '', text); button.type = 'button'; button.addEventListener('click', action); return button; }
+    function note(entry) {
+        var item = entry.item, card = el('article', 'note' + (entry.unread ? ' is-unread' : '')), copy = el('div');
+        var event = el('p', 'note-event');
+        if (item.link) {
+            var link = el('a', '', item.title); link.href = item.link;
+            link.addEventListener('click', function () { setRead(entry, true); });
+            event.append(link);
+        } else event.textContent = item.title;
+        copy.append(event);
+        if (item.item) copy.append(itemName('p', 'note-item', item));
+        if (item.body) copy.append(el('p', 'note-body', item.body));
+        var row = facts(item);
+        if (item.type === 'AuctionNewBid' && entry.members.length > 1) row.append(el('span', '', entry.members.length + ' bids'));
+        if (row.childNodes.length) copy.append(row);
+
+        var side = el('div', 'note-side'), time = el('time'), at = stamp(item);
+        if (Number.isFinite(at)) { time.dateTime = new Date(at).toISOString(); time.textContent = ago(at); time.title = window.NostalgiaTime.dateTime(at) + ' · Jordan'; }
+        var options = el('div', 'note-options'), more = el('button', 'note-more'), menu = el('div', 'note-menu');
+        more.type = 'button'; more.innerHTML = svg('<circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>');
+        more.setAttribute('aria-label', 'More options'); more.setAttribute('aria-expanded', 'false'); menu.hidden = true;
+        more.addEventListener('click', function () { var open = menu.hidden; closeMenus(); menu.hidden = !open; more.setAttribute('aria-expanded', String(open)); });
+        if (window.NostalgiaPickup.eligible(item)) menu.append(menuButton(window.NostalgiaPickup.hasDetails(item) ? 'Edit pickup address' : 'Add pickup address', function () { closeMenus(); window.NostalgiaPickup.open(item.id); }));
+        menu.append(menuButton(entry.unread ? 'Mark as read' : 'Mark as unread', function () { setRead(entry, entry.unread); render(); }));
+        menu.append(menuButton('Dismiss', function () {
+            items = items.filter(function (other) { return entry.members.indexOf(other) < 0; }); render();
+            Promise.all(entry.members.map(function (member) { return api.remove(member.id); }))
+                .then(function () { window.dispatchEvent(new Event('nostalgia-notifications-changed')); })
+                .catch(function (error) { say(error.message || 'Changes could not be saved.'); load(); });
+        }));
+        options.append(more, menu); side.append(time, options);
+        card.append(photo(item), copy, side);
+        return card;
+    }
+
+    function matches(entry, name) { return name === 'all' || (name === 'unread' ? entry.unread : entry.item.group === name); }
+    function render() {
+        var waiting = items.filter(function (item) { return tasks[item.needs]; });
+        var news = stacked(items.filter(function (item) { return !tasks[item.needs]; }));
+        $('waiting').hidden = waiting.length === 0;
+        $('waiting-count').textContent = waiting.length;
+        $('waiting-list').replaceChildren.apply($('waiting-list'), waiting.map(task));
+
+        if (filter !== 'all' && filter !== 'unread' && !news.some(function (entry) { return matches(entry, filter); })) filter = 'all';
+        document.querySelectorAll('[data-filter]').forEach(function (button) {
+            var name = button.dataset.filter, count = news.filter(function (entry) { return matches(entry, name); }).length;
+            button.querySelector('b').textContent = count;
+            button.hidden = !count && name !== 'all' && name !== 'unread';
+            button.setAttribute('aria-pressed', String(name === filter));
+        });
+        $('mark-all').disabled = !items.some(function (item) { return !item.read; });
+        document.querySelector('.notes-bar').hidden = !news.length;
+
+        var shown = news.filter(function (entry) { return matches(entry, filter); }), day = null, nodes = [];
+        if ($('notification-sort').value === 'oldest') shown.reverse();
+        shown.forEach(function (entry) {
+            var name = dayName(stamp(entry.item));
+            if (name !== day) { day = name; var head = el('div', 'note-day'); head.append(el('h2', '', name)); nodes.push(head); }
+            nodes.push(note(entry));
+        });
+        $('notification-list').replaceChildren.apply($('notification-list'), nodes);
+        $('empty-state').hidden = shown.length > 0 || (waiting.length > 0 && !news.length);
+    }
+
+    var requestedPickup = new URLSearchParams(location.search).get('pickup'), drawn = '';
     function load() {
-        store.load().then(function (remoteItems) { items = remoteItems.filter(function (item) { return item.category !== 'messages'; }); render();
+        return store.load().then(function (rows) {
+            items = rows.filter(function (item) { return item.category !== 'messages'; })
+                .sort(function (a, b) { return stamp(b) - stamp(a) || Number(b.id) - Number(a.id); });
+            // The regular check redraws only when something changed, and never closes an open menu.
+            var now = JSON.stringify(items);
+            if (now !== drawn && !document.querySelector('.note-menu:not([hidden])')) { drawn = now; render(); }
             if (requestedPickup) {
                 var id = requestedPickup; requestedPickup = null;
-                var notice = items.find(function (item) { return item.id === id; });
-                if (window.NostalgiaPickup.eligible(notice)) window.NostalgiaPickup.open(id);
-            } })
-            .catch(function (error) { items = []; render(); document.getElementById('notification-status').textContent = error.message || 'Notifications could not be loaded.'; });
+                if (window.NostalgiaPickup.eligible(items.find(function (item) { return item.id === id; }))) window.NostalgiaPickup.open(id);
+            }
+        }).catch(function (error) { items = []; drawn = ''; render(); say(error.message || 'Notifications could not be loaded.'); });
     }
-    document.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.filter;render();});});
-    document.getElementById('notification-sort').addEventListener('change',render);
-    document.getElementById('mark-all').addEventListener('click',async function(){try{await window.NostalgiaAPI.notifications.markAllRead();items.forEach(function(n){n.read=true;});render();document.getElementById('notification-status').textContent='All notifications marked as read.';}catch(error){document.getElementById('notification-status').textContent=error.message||'Could not update notifications.';}});
-    document.addEventListener('click',function(e){if(!e.target.closest('.row-options')){document.querySelectorAll('.row-menu').forEach(function(m){m.hidden=true;});document.querySelectorAll('.options-trigger').forEach(function(t){t.setAttribute('aria-expanded','false');});}});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.row-menu').forEach(function(m){if(!m.hidden){m.hidden=true;var t=m.parentElement.querySelector('button');t.setAttribute('aria-expanded','false');t.focus();}});}});
-    window.addEventListener('nostalgia-pickup-updated',load);
-    window.addEventListener('nostalgia-auth-changed',load);load();
+    document.querySelectorAll('[data-filter]').forEach(function (button) { button.addEventListener('click', function () { filter = button.dataset.filter; render(); }); });
+    $('notification-sort').addEventListener('change', render);
+    $('mark-all').addEventListener('click', async function () {
+        try { await api.markAllRead(); items.forEach(function (item) { item.read = true; }); render(); window.dispatchEvent(new Event('nostalgia-notifications-changed')); say('All notifications marked as read.'); }
+        catch (error) { say(error.message || 'Could not update notifications.'); }
+    });
+    document.addEventListener('click', function (event) { if (!event.target.closest('.note-options')) closeMenus(); });
+    document.addEventListener('keydown', function (event) {
+        var open = document.querySelector('.note-menu:not([hidden])');
+        if (event.key === 'Escape' && open) { closeMenus(); open.parentElement.querySelector('.note-more').focus(); }
+    });
+    window.addEventListener('nostalgia-pickup-updated', load);
+    window.addEventListener('nostalgia-auth-changed', load); load();
     window.setInterval(function () { if (!document.hidden) load(); }, 45000);
 });
-

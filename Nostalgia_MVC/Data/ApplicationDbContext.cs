@@ -29,19 +29,29 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<Review> Reviews => Set<Review>();
     public DbSet<Feedback> Feedback => Set<Feedback>();
     public DbSet<AdminSetting> AdminSettings => Set<AdminSetting>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
     public DbSet<CourierProfile> CourierProfiles => Set<CourierProfile>();
     public DbSet<DeliveryAssignmentOffer> DeliveryAssignmentOffers => Set<DeliveryAssignmentOffer>();
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
+        KeepAuditLogsUnchanged();
         QueueNotificationEmails();
         return base.SaveChanges(acceptAllChangesOnSuccess);
     }
 
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
+        KeepAuditLogsUnchanged();
         QueueNotificationEmails();
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    // What was written down stays as it was, whatever the code asks for.
+    private void KeepAuditLogsUnchanged()
+    {
+        if (ChangeTracker.Entries<AuditLog>().Any(e => e.State is EntityState.Modified or EntityState.Deleted))
+            throw new InvalidOperationException("Audit log entries cannot be changed or deleted.");
     }
 
     private void QueueNotificationEmails()
@@ -57,6 +67,12 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     protected override void OnModelCreating(ModelBuilder b)
     {
         base.OnModelCreating(b);
+        b.Entity<AuditLog>(e => {
+            e.HasKey(x => x.AuditLogId);
+            e.Property(x => x.ActorName).HasMaxLength(160).IsRequired(); e.Property(x => x.Category).HasMaxLength(20).IsRequired(); e.Property(x => x.Action).HasMaxLength(60).IsRequired();
+            e.Property(x => x.Target).HasMaxLength(200); e.Property(x => x.Before).HasMaxLength(60); e.Property(x => x.After).HasMaxLength(60); e.Property(x => x.Details).HasMaxLength(500); e.Property(x => x.IpAddress).HasMaxLength(45);
+            e.HasIndex(x => x.CreatedAt); e.HasIndex(x => new { x.Category, x.CreatedAt });
+        });
         b.Entity<EmailJob>(e => {
             e.HasKey(x => x.Id);
             e.Property(x => x.Kind).HasMaxLength(30).IsRequired();

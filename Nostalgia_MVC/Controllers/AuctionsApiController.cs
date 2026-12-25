@@ -40,7 +40,7 @@ public sealed class AuctionsApiController(ApplicationDbContext db, AuctionBiddin
             userWinning = (a.Status == "active" || a.Status == "live") && userId != null && a.Bids.OrderByDescending(b => b.BidAmount).ThenBy(b => b.BidTime).ThenBy(b => b.BidId).Select(b => (int?)b.BidderId).FirstOrDefault() == userId,
             currentUserReminder = userId != null && db.AuctionReminders.Any(r => r.AuctionId == a.AuctionId && r.UserId == userId),
             reminderSet = userId != null && db.AuctionReminders.Any(r => r.AuctionId == a.AuctionId && r.UserId == userId),
-            image = a.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(),
+            image = a.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource.StartsWith("data:") ? "/api/auctions/images/" + i.ListingImageId : i.ImageSource).FirstOrDefault(),
             isLive = (a.Status == "active" || a.Status == "live") && a.StartsAt <= now && a.EndsAt > now
         }).ToListAsync();
         return Ok(rows);
@@ -53,13 +53,11 @@ public sealed class AuctionsApiController(ApplicationDbContext db, AuctionBiddin
         var userId = CurrentUserId;
         var row = await db.Auctions.AsNoTracking().Where(a => a.AuctionId == id && (a.Status == "active" || a.Status == "live" || a.Status == "ended"))
             .Select(a => new {
-                images = a.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).ToList(),
-                winnerName = a.Winner == null ? null : a.Winner.FirstName, a.ClosedAt,
+                                winnerName = a.Winner == null ? null : a.Winner.FirstName, a.ClosedAt,
                 a.AuctionId, a.ListingId, a.Listing.Title, a.Listing.Description, a.Listing.ItemCondition,
                 a.Listing.Material, location = a.Listing.ItemLocation, category = a.Listing.Category.CategoryName,
                 a.StartingPrice, a.CurrentBid, a.CurrencyCode, a.StartsAt, a.EndsAt, a.Status, a.WinnerUserId,
                 bidCount = a.Bids.Count, participantCount = a.Bids.Select(b => b.BidderId).Distinct().Count(),
-                image = a.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(),
                 sellerId = a.Listing.SellerId, sellerName = a.Listing.Seller.FirstName + " " + a.Listing.Seller.LastName,
                 bids = a.Bids.OrderByDescending(b => b.BidAmount).ThenByDescending(b => b.BidId).Take(20).Select(b => new { b.BidId, b.BidAmount, b.BidTime, bidder = b.Bidder.FirstName, mine = userId != null && b.BidderId == userId }),
                 currentUserBid = userId == null ? null : a.Bids.Where(b => b.BidderId == userId).OrderByDescending(b => b.BidAmount).Select(b => (decimal?)b.BidAmount).FirstOrDefault(),
@@ -67,6 +65,9 @@ public sealed class AuctionsApiController(ApplicationDbContext db, AuctionBiddin
                 isWatching = userId != null && db.AuctionReminders.Any(r => r.AuctionId == a.AuctionId && r.UserId == userId)
             }).SingleOrDefaultAsync();
         if (row is null) return NotFound();
+        // Asked for on its own: joined to the bids, every picture would be repeated once per bid.
+        var images = await db.ListingImages.AsNoTracking().Where(i => i.ListingId == row.ListingId).OrderBy(i => i.SortOrder)
+            .Select(i => i.ImageSource.StartsWith("data:") ? "/api/auctions/images/" + i.ListingImageId : i.ImageSource).ToListAsync();
         decimal? autoBidMaximum = userId is null ? null : await db.AuctionAutoBids.Where(x => x.AuctionId == id && x.UserId == userId).Select(x => (decimal?)x.MaxAmount).SingleOrDefaultAsync();
         var ordered = row.Status == "ended" && await db.Orders.AnyAsync(o => o.ListingId == row.ListingId && o.Status != "Cancelled");
         var won = row.Status == "ended" && userId.HasValue && row.WinnerUserId == userId;
@@ -74,12 +75,26 @@ public sealed class AuctionsApiController(ApplicationDbContext db, AuctionBiddin
             minimumIncrement = AuctionBiddingService.IncrementFor(row.CurrentBid), row.AuctionId, row.ListingId, id = row.AuctionId, listing = row.Title, row.Title, row.Description,
             row.ItemCondition, condition = row.ItemCondition, row.Material, row.location, row.category,
             row.StartingPrice, row.CurrentBid, price = row.CurrentBid, row.CurrencyCode, row.StartsAt, row.EndsAt,
-            row.Status, row.bidCount, row.participantCount, row.image, row.sellerId, row.sellerName, row.bids,
+            row.Status, row.bidCount, row.participantCount, image = images.FirstOrDefault(), row.sellerId, row.sellerName, row.bids,
             row.currentUserBid, row.isWatching, currentUserWon = won, isCurrentUserWinner = won, canCheckout = won && !ordered, isOwner = userId.HasValue && row.sellerId == userId,
-            autoBidMaximum, row.images, row.winnerName, row.ClosedAt, serverTime = now, extraTimeSeconds = (int)AuctionBiddingService.ExtraTime.TotalSeconds,
+            autoBidMaximum, images, row.winnerName, row.ClosedAt, serverTime = now, extraTimeSeconds = (int)AuctionBiddingService.ExtraTime.TotalSeconds,
             userWinning = (row.Status == "active" || row.Status == "live") && userId.HasValue && row.leaderId == userId,
             isLive = (row.Status == "active" || row.Status == "live") && row.StartsAt <= now && row.EndsAt > now
         });
+    }
+
+    /// <summary>An uploaded picture as a file the browser keeps, so it is downloaded once and not with every bid.</summary>
+    [AllowAnonymous, HttpGet("images/{imageId:int}")]
+    public async Task<IActionResult> Image(int imageId)
+    {
+        var source = await db.ListingImages.AsNoTracking()
+            .Where(i => i.ListingImageId == imageId && db.Auctions.Any(a => a.ListingId == i.ListingId && (a.Status == "active" || a.Status == "live" || a.Status == "ended")))
+            .Select(i => i.ImageSource).SingleOrDefaultAsync();
+        if (!StoredPicture.TryRead(source, out var bytes, out var type)) return NotFound();
+        // A changed picture gets a new number, so the saved copy never goes stale.
+        Response.Headers.CacheControl = "private, max-age=604800, immutable";
+        Response.Headers.XContentTypeOptions = "nosniff";
+        return File(bytes, type);
     }
 
     [Authorize(Roles = AdminBootstrapper.UserRole), HttpPost("{id:int}/bids")]

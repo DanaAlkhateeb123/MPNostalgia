@@ -2,6 +2,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Nostalgia_MVC.Data;
+using Nostalgia_MVC.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Nostalgia_MVC.Models;
@@ -99,7 +100,8 @@ public sealed class LegacyPagesController(ApplicationDbContext db, ICompositeVie
             sellerRatingCount = ratingCount,
             sellerMemberSince = listing.Seller.CreatedAt,
             sellerAvatarUrl = listing.Seller.ProfilePhoto,
-            sellerVerified = false,
+            sellerVerified = await db.VerifiedMemberIds().ContainsAsync(listing.SellerId),
+            sellerCity = listing.Seller.City,
             imageUrl = firstImage?.ImageSource,
             image = firstImage?.ImageSource,
             images = listing.Images.OrderBy(i => i.SortOrder).Select(i => new { imageSource = i.ImageSource, altText = i.AltText, sortOrder = i.SortOrder }).ToArray(),

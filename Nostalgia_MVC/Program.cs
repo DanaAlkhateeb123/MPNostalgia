@@ -13,9 +13,19 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.AddHttpClient("nostalgia-ollama", client => client.Timeout = Timeout.InfiniteTimeSpan);
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantChatService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantSiteContext>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.ListingPhotoService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.LocalAi>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.DiscoveryService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantShoppingService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantOrdersService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.DeliveryAssignmentService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AuditTrail>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AdminTodayService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.PickupCodeService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.NotificationViewService>();
 builder.Services.AddSingleton<Nostalgia_MVC.Services.AuctionLiveFeed>();
+builder.Services.AddSingleton<Nostalgia_MVC.Services.InvoicePdf>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionBiddingService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionLifecycleService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.AuctionClosingWorker>();

@@ -12,6 +12,7 @@
         { heading: 'Management' },
         { label: 'Users', page: 'admin-users', href: '../admin-users/admin-users.html', icon: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.4 3 5"/>' },
         { label: 'Feedback', page: 'admin-feedback', href: '../admin-feedback/admin-feedback.html', icon: '<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5a7.5 7.5 0 1 1 17-3Z"/><path d="M8 11h8M8 14.5h5"/>' },
+        { label: 'Audit log', page: 'admin-audit', href: '../admin-audit/admin-audit.html', icon: '<path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6z"/><path d="M9 10h6M9 13.5h4"/>' },
         { label: 'Settings', page: 'admin-settings', href: '../admin-settings/admin-settings.html', icon: '<path d="M19.14 12.94c.04-.3.06-.62.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54a7.1 7.1 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L3.25 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.7 7.7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58Z"/><circle cx="12" cy="12" r="3.2"/>' },
         { label: 'My Profile', page: 'profile', href: '../profile/profile.html', icon: '<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>' }
     ];
@@ -56,7 +57,7 @@
         var backdrop = document.getElementById('admin-sidebar-backdrop');
         var pinButton = document.getElementById('admin-sidebar-pin');
         var currentPage = window.location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/i, '');
-        var pinnablePages = ['admin-dashboard', 'admin-users', 'admin-listings', 'admin-orders', 'admin-deliveries', 'admin-couriers', 'admin-auctions', 'admin-reports', 'admin-feedback', 'admin-settings', 'profile'];
+        var pinnablePages = ['admin-dashboard', 'admin-users', 'admin-listings', 'admin-orders', 'admin-deliveries', 'admin-couriers', 'admin-auctions', 'admin-reports', 'admin-feedback', 'admin-audit', 'admin-settings', 'profile'];
         var canPinOnThisPage = pinnablePages.indexOf(currentPage) !== -1;
 
         if (!root || !panel || !trigger) return;

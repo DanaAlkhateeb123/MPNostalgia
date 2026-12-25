@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function escapeHtml(value) { return String(value).replace(/[&<>"']/g, function (character) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]; }); }
     function icon(name) { return '<svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#' + name + '"></use></svg>'; }
     function imageMarkup(item, extraClass) {
-        var source = item.image && (item.image.indexOf('data:image/') === 0 || /^https:\/\//i.test(item.image)) ? item.image : '../assets/images/' + (item.image || '');
+        var source = item.image && /^(data:image\/|https:\/\/|\/api\/)/i.test(item.image) ? item.image : '../assets/images/' + (item.image || '');
         return '<div class="auction-image-frame ' + extraClass + '" data-art="' + (item.art || 'listing') + '"><img src="' + escapeHtml(source) + '" alt="' + escapeHtml(item.title) + '" loading="lazy"><span class="auction-image-fallback" aria-hidden="true"><span class="auction-fallback-mark">N</span><small>' + escapeHtml(item.category) + '</small></span></div>';
     }
     function roomUrl(item) { return '../auction-room/auction-room.html?auction=' + encodeURIComponent(item.id); }
@@ -92,11 +92,20 @@ document.addEventListener('DOMContentLoaded', function () {
             if (image.complete && image.naturalWidth === 0) image.closest('.auction-image-frame').classList.add('auction-image-missing');
         });
         renderSpotlight(live[0]);
+        renderStageNow(live[0]);
         [['live', live], ['ending', ending], ['upcoming', upcoming], ['completed', completedAuctions]].forEach(function (group) {
             var empty = document.querySelector('[data-auction-empty="' + group[0] + '"]');
             if (empty) empty.hidden = group[1].length > 0;
         });
         updateTimers();
+    }
+    // The same auction is named in the hero, one click away from its room.
+    function renderStageNow(item) {
+        var link = document.getElementById('stage-now');
+        link.hidden = !item;
+        if (!item) return;
+        link.href = roomUrl(item);
+        link.innerHTML = '<i aria-hidden="true"></i><span>On stage now</span><b data-no-translate>' + escapeHtml(item.title) + '</b><strong data-auction-price="' + item.id + '">' + item.price + ' JD</strong>';
     }
     // The auction that ends first takes the stage at the top of the page.
     function renderSpotlight(item) {
@@ -264,6 +273,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opener && !opener.disabled) { openBid(opener.dataset.openBid, opener); return; }
         if (event.target.closest('[data-close-bid]')) closeBid();
     });
+    // "Explore Live Auctions" also works while another filter hides the live section.
+    document.querySelectorAll('a[href$="#auction-live"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (document.getElementById('auction-live').hidden) document.querySelector('[data-auction-filter="all"]').click();
+        });
+    });
     document.querySelectorAll('[data-auction-filter]').forEach(function (button) {
         button.addEventListener('click', function () {
             document.querySelectorAll('[data-auction-filter]').forEach(function (filter) {
@@ -332,6 +347,13 @@ document.addEventListener('DOMContentLoaded', function () {
     window.setInterval(function () { if (!document.hidden) update().catch(function () {}); }, 30000);
     window.NostalgiaAPI.auctions.live(0, function () { update().catch(function () {}); });
     refreshAuctions().then(render).catch(function (error) { document.getElementById('auction-live-grid').textContent = error.message || 'Auctions could not be loaded.'; });
+    // Administrators watch auctions; they cannot bid or set reminders, so those buttons are hidden for them.
+    function showForAccount() {
+        var auth = window.NostalgiaAuth;
+        document.body.classList.toggle('auctions-watch-only', Boolean(auth && auth.isAdmin(auth.getUser())));
+    }
+    if (window.NostalgiaAuth) window.NostalgiaAuth.ready.then(showForAccount);
+    window.addEventListener('nostalgia-auth-changed', showForAccount);
     window.addEventListener('nostalgia-auth-changed', function () { refreshAuctions().then(render).catch(function () {}); });
 });
 

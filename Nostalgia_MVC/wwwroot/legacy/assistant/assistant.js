@@ -6,7 +6,7 @@
 
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/legacy/assistant/assistant.css?v=9';
+    style.href = '/legacy/assistant/assistant.css?v=13';
     document.head.appendChild(style);
 
     const root = document.createElement('div');
@@ -20,7 +20,7 @@
                 <button class="na-close" type="button" aria-label="Close assistant">×</button>
             </header>
             <div class="na-messages" role="log" aria-live="polite"></div>
-            <div class="na-suggestions"><button type="button">How does buying work?</button><button type="button">How can I sell an item?</button></div>
+            <div class="na-suggestions"><button type="button" data-na-orders>Where is my order?</button><button type="button">How does buying work?</button><button type="button">How can I sell an item?</button></div>
             <form class="na-form"><textarea class="na-input" rows="1" maxlength="1000" placeholder="Ask Nostalgia…" aria-label="Ask Nostalgia"></textarea><button class="na-send" type="submit" aria-label="Send message">➤</button></form>
             <p class="na-note">Helpful answers from AI. Order and account details remain private.</p>
         </section>
@@ -42,6 +42,7 @@
     const input = root.querySelector('.na-input');
     const send = root.querySelector('.na-send');
     const suggestions = root.querySelector('.na-suggestions');
+    if (window.NostalgiaAuth.isAdmin() || window.NostalgiaAuth.isCourier()) root.querySelector('[data-na-orders]').remove();
     const intro = root.querySelector('.na-intro');
     const introDismiss = root.querySelector('.na-intro-dismiss');
     const statusEmoji = root.querySelector('[data-na-status]');
@@ -52,6 +53,7 @@
     const positionKey = 'nostalgia.assistant.position.v2.' + (user.id || user.email || 'user');
     const firstName = (user.firstName || user.name || user.email?.split('@')[0] || 'there').trim().split(/\s+/)[0];
     root.querySelector('.na-intro-greeting').textContent = `Hi ${firstName}! Welcome to Nostalgia! I'm your personal assistant. How can I help you today?`;
+    let introTimer;
     let history = [];
     try {
         const saved = JSON.parse(sessionStorage.getItem(key) || '[]');
@@ -67,6 +69,69 @@
         messages.appendChild(bubble);
         messages.scrollTop = messages.scrollHeight;
         return bubble;
+    }
+    function addItems(data) {
+        const list = document.createElement('div');
+        list.className = 'na-items';
+        data.items.forEach((item) => {
+            const link = document.createElement('a');
+            link.className = 'na-item';
+            link.href = '/legacy/item-details/item-details.html?item=' + encodeURIComponent(item.id);
+            const image = document.createElement('img');
+            image.alt = '';
+            if (item.imageUrl) image.src = item.imageUrl;
+            const copy = document.createElement('span');
+            const name = document.createElement('bdi');
+            name.dataset.noTranslate = '';
+            name.textContent = item.title;
+            const price = document.createElement('b');
+            price.textContent = item.price == null ? 'Price unavailable' : Number(item.price).toFixed(2) + ' JD';
+            copy.append(name, price);
+            link.append(image, copy);
+            list.appendChild(link);
+        });
+        if (data.searchUrl) {
+            const more = document.createElement('a');
+            more.className = 'na-more';
+            more.href = data.searchUrl;
+            more.textContent = 'See all matches';
+            list.appendChild(more);
+        }
+        messages.appendChild(list);
+    }
+    // Links come from our own server; anything that is not a page of this site is ignored.
+    const ownLink = (url) => typeof url === 'string' && /^\/(legacy|api\/orders)\//.test(url);
+    function addOrders(data) {
+        const list = document.createElement('div');
+        list.className = 'na-items';
+        list.dataset.noTranslate = '';
+        (data.orders || []).filter((order) => ownLink(order.url)).forEach((order) => {
+            const link = document.createElement('a');
+            link.className = 'na-item';
+            link.href = order.url;
+            const image = document.createElement('img');
+            image.alt = '';
+            if (order.imageUrl) image.src = order.imageUrl;
+            const copy = document.createElement('span');
+            const name = document.createElement('bdi');
+            name.textContent = order.title;
+            const status = document.createElement('b');
+            status.dir = 'auto';
+            status.textContent = order.status;
+            copy.append(name, status);
+            link.append(image, copy);
+            list.appendChild(link);
+        });
+        (data.links || []).filter((link) => ownLink(link.url)).forEach((item) => {
+            const link = document.createElement('a');
+            link.className = 'na-go';
+            link.dir = 'auto';
+            link.href = item.url;
+            link.textContent = item.label;
+            if (item.url.startsWith('/api/')) { link.target = '_blank'; link.rel = 'noopener'; }
+            list.appendChild(link);
+        });
+        messages.appendChild(list);
     }
     const expressions = {
         smile: ['😊', 'Ready to help'], focused: ['👀', 'Reading your message'], thinking: ['🤔', 'Thinking'],
@@ -90,13 +155,61 @@
             root.classList.add('na-companion-entering');
             window.setTimeout(() => root.classList.remove('na-companion-entering'), 3400);
         }
-        if (!sessionStorage.getItem(introKey)) {
-            sessionStorage.setItem(introKey, '1');
-            intro.hidden = false;
-            root.classList.add('na-intro-active');
-            window.setTimeout(hideIntro, 9000);
-        }
+        if (window.NostalgiaAuth.isAdmin()) watchForAdministrator();
+        else welcome();
     } catch (_) { /* The chat remains available if browser storage is disabled. */ }
+
+    function showIntro(milliseconds) {
+        window.clearTimeout(introTimer);
+        root.classList.remove('na-intro-leaving');
+        intro.hidden = false;
+        root.classList.add('na-intro-active');
+        introTimer = window.setTimeout(hideIntro, milliseconds);
+    }
+    function welcome() {
+        if (sessionStorage.getItem(introKey)) return;
+        sessionStorage.setItem(introKey, '1');
+        showIntro(9000);
+    }
+
+    /* For the administrator the robot says what is waiting: once when they arrive, and again only when something new comes in */
+    function watchForAdministrator() {
+        const toldKey = 'nostalgia.assistant.told.' + (user.id || 'admin');
+        async function look() {
+            if (document.hidden || !panel.hidden) return;
+            let items;
+            try {
+                const response = await fetch('/api/admin/today?assistant=true', { credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } });
+                if (!response.ok) return;
+                items = (await response.json()).items || [];
+            } catch (_) { return; }
+            let told = {};
+            try { told = JSON.parse(sessionStorage.getItem(toldKey) || '{}'); } catch (_) { /* Start again. */ }
+            const fresh = items.filter((item) => !told[item.key] || item.newest > told[item.key]);
+            fresh.forEach((item) => { told[item.key] = item.newest; });
+            try { sessionStorage.setItem(toldKey, JSON.stringify(told)); } catch (_) { return; }
+            if (!items.length) { welcome(); return; }
+            // The dashboard already shows the same list.
+            if (!fresh.length || document.getElementById('today-list')) return;
+            sessionStorage.setItem(introKey, '1');
+            const list = document.createElement('ul');
+            list.className = 'na-waiting';
+            fresh.forEach((item) => {
+                const line = document.createElement('li'), link = document.createElement('a'), count = document.createElement('b'), label = document.createElement('span');
+                link.href = new URL(item.href, location.origin + '/legacy/home/').href;
+                count.textContent = item.count; label.textContent = item.label;
+                link.append(count, label); line.append(link); list.append(line);
+            });
+            intro.querySelector('.na-waiting')?.remove();
+            intro.querySelector('.na-intro-greeting').textContent = `Hi ${firstName}! This needs you:`;
+            intro.querySelector('.na-intro-greeting').after(list);
+            introDismiss.setAttribute('aria-label', 'Dismiss message');
+            showIntro(20000);
+        }
+        look();
+        window.setInterval(look, 120000);
+        document.addEventListener('visibilitychange', look);
+    }
 
     function hideIntro() {
         if (intro.hidden) return;
@@ -213,10 +326,15 @@
             if (!response.ok) throw new Error(data.message || 'The assistant could not answer. Please try again.');
             waiting.classList.remove('na-msg-status');
             waiting.textContent = data.reply;
-            history.push({ role: 'assistant', content: data.reply });
+            if (Array.isArray(data.items) && data.items.length) addItems(data);
+            if ((data.orders || []).length || (data.links || []).length) addOrders(data);
+            // The titles are kept too, so a follow-up question can refer to them.
+            history.push({ role: 'assistant', content: data.reply + (data.items || []).map((item) => '\n' + item.title + (item.price == null ? '' : ' - ' + item.price + ' JD')).join('') + (data.orders || []).map((order) => '\n' + order.title + ' - ' + order.status).join('') });
             history = history.slice(-12);
             sessionStorage.setItem(key, JSON.stringify(history));
             setExpression('excited');
+            // Long enough to read the reply before the page changes.
+            if (ownLink(data.openUrl) && data.openUrl !== location.pathname + location.search) window.setTimeout(() => { location.href = data.openUrl; }, 1400);
         } catch (error) {
             waiting.textContent = error.message || 'The assistant is unavailable right now.';
             completedExpression = 'surprised';

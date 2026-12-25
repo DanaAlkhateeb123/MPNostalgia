@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                 category: categoryName, categoryKey: remote.categoryKey || 'all', breadcrumbCategory: categoryName,
                 rating: remote.sellerRating != null ? String(remote.sellerRating) + '/5' : '—', reviewCount: Number(remote.sellerRatingCount) || 0, image: remote.imageUrl || remote.image || '',
                 avatarUrl: remote.sellerAvatarUrl || remote.seller && remote.seller.avatarUrl || '', verified: !!(remote.sellerVerified || remote.seller && remote.seller.isVerified),
-                memberSince: remote.sellerMemberSince || '',
+                memberSince: remote.sellerMemberSince || '', sellerCity: remote.sellerCity || '',
                 description: remote.description || '', listingType: remote.listingType || 'Fixed Price', auctionId: remote.auctionId || '',
                 isOwner: Boolean(remote.isOwner), isOrdered: Boolean(remote.isOrdered)
             };
@@ -116,7 +116,11 @@ document.addEventListener('DOMContentLoaded', async function () {
     sellerAvatar.alt = seller.seller;
     document.getElementById('seller-profile-name').textContent = seller.seller;
     var verificationLabel = document.getElementById('seller-verification-label');
-    if (verificationLabel) verificationLabel.textContent = seller.verified ? 'Verified seller' : 'Not verified';
+    // The badge appears only when it is true; a green tick beside "Not verified" says two opposite things.
+    if (verificationLabel) {
+        verificationLabel.textContent = 'Verified seller';
+        verificationLabel.closest('.verified-label').hidden = !seller.verified;
+    }
     document.getElementById('seller-profile-rating').textContent = hasSellerRating ? sellerRating.toFixed(1) + '/5' : '—';
     document.getElementById('seller-profile-stars').textContent = hasSellerRating ? '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating) : '';
     document.getElementById('seller-profile-stars').setAttribute('aria-label', hasSellerRating ? sellerRating + ' out of 5 stars' : 'Seller rating unavailable');
@@ -127,7 +131,8 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.querySelector('.rating-stars').textContent = hasSellerRating ? '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating) : '';
     document.querySelector('.detail-rating').setAttribute('aria-label', hasSellerRating ? 'Average seller rating: ' + sellerRating.toFixed(1) + ' out of 5 from ' + seller.reviewCount + ' completed orders' : 'No completed-order ratings yet');
     document.getElementById('seller-member-since').textContent = seller.memberSince && Number.isFinite(window.NostalgiaTime.parse(seller.memberSince)) ? window.NostalgiaTime.date(seller.memberSince) : '—';
-    document.getElementById('seller-location').textContent = seller.location || '—';
+    // Where the seller lives, from their profile. The item's own location is in its details.
+    document.getElementById('seller-location').textContent = seller.sellerCity ? seller.sellerCity + ', Jordan' : '—';
     document.getElementById('seller-profile-trigger').addEventListener('click', function () {
         sellerDialog.showModal();
     });

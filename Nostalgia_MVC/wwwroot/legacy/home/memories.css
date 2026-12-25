@@ -1,0 +1,44 @@
+/* Shop by category on the home page: printed snapshots, each opening its category. */
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Caveat:wght@500&display=swap');
+.memories#categories { padding-block: clamp(44px, 4.6vw, 68px); overflow: hidden; background: linear-gradient(180deg, #fdfbf8, var(--color-background)); }
+.memories-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(24px, 3vw, 48px); }
+.memories-copy h2 { margin: 12px 0 16px; color: var(--color-primary); font-family: var(--font-heading); font-size: clamp(34px, 4vw, 54px); font-weight: 500; letter-spacing: -.03em; line-height: 1.08; }
+.memories-copy h2 em { color: #a3752f; font-weight: 400; }
+.memories-copy > p:not(.eyebrow) { max-width: 400px; margin: 0 0 26px; color: var(--color-muted); font-size: 16px; line-height: 1.75; }
+
+/* Large words, so the copy holds its own beside the prints */
+html body #categories .memories-copy .eyebrow { font-size: clamp(12px, 1vw, 14px); }
+html body #categories .memories-copy h2 { margin: 14px 0 16px; font-size: clamp(40px, 5vw, 76px); line-height: 1.02; }
+#categories .memories-copy h2 em { display: block; padding-block-end: .12em; }
+#categories .memories-copy > p:not(.eyebrow) { max-width: 500px; margin-bottom: 26px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.7; }
+#categories .memories-copy .btn--pill { padding: 15px 30px; font-size: clamp(13px, 1vw, 15px); }
+html[dir="rtl"] body #categories .memories-copy h2 { font-size: clamp(34px, 4vw, 60px); line-height: 1.25; }
+
+.memories-board { position: relative; height: clamp(440px, 44vw, 612px); }
+.memory { position: absolute; top: var(--y); left: var(--x); z-index: var(--z, 1); width: clamp(144px, 15.3vw, 214px); color: inherit; text-decoration: none; }
+.memory-print { position: relative; display: block; padding: 24px 10px 0; border-radius: 4px; background: #fffefb; box-shadow: 0 1px 2px rgb(60 30 20 / 18%), 0 18px 36px rgb(60 30 20 / 18%); rotate: var(--tilt); transform-origin: 50% 12px; transition: rotate .7s cubic-bezier(.3, 1.7, .5, 1), box-shadow .4s; }
+/* A brass pin holds each print; the print swings around it */
+.memory-print::before { position: absolute; z-index: 1; top: 13px; left: calc(50% - 3px); width: 13px; height: 9px; border-radius: 50%; background: rgb(50 25 15 / 42%); filter: blur(2.5px); content: ""; }
+.memory-print::after { position: absolute; z-index: 2; top: 4px; left: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff8e2 0 7%, transparent 24%), radial-gradient(circle at 42% 38%, #ecd097 0, #c99b4f 45%, #8f6426 78%, #69451a 100%); box-shadow: inset 0 0 0 .5px rgb(80 48 14 / 45%), 0 1px 1.5px rgb(50 25 15 / 45%); content: ""; }
+.memory img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 2px; object-fit: cover; }
+.memory-note { display: block; padding: 9px 4px 12px; color: #4a2a23; font: 500 26px/1.1 'Caveat', cursive; text-align: center; }
+html[dir="rtl"] body .memory .memory-note { font-family: 'Aref Ruqaa', serif !important; font-size: 20px; font-weight: 400; line-height: 1.5; }
+.memory:is(:hover, :focus-visible) { z-index: 9; }
+.memory:is(:hover, :focus-visible) .memory-print { rotate: 0deg; box-shadow: 0 2px 4px rgb(60 30 20 / 16%), 0 28px 50px rgb(60 30 20 / 26%); }
+.memory:focus-visible { outline: 2px solid var(--color-accent-dark); outline-offset: 6px; }
+.memory:nth-child(1) { --x: 0%; --y: 2%; --tilt: -5deg; }
+.memory:nth-child(2) { --x: 35%; --y: 0%; --tilt: 3deg; --z: 2; }
+.memory:nth-child(3) { --x: 69%; --y: 3%; --tilt: 6deg; }
+.memory:nth-child(4) { --x: 3%; --y: 53%; --tilt: 4deg; --z: 3; }
+.memory:nth-child(5) { --x: 37%; --y: 54%; --tilt: -4deg; --z: 4; }
+.memory:nth-child(6) { --x: 71%; --y: 55%; --tilt: 3deg; --z: 3; }
+
+@media (max-width: 900px) {
+    .memories-inner { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    /* A row of prints to slide through with a finger */
+    .memories-board { display: flex; height: auto; gap: 18px; margin-inline: calc(50% - 50vw); padding: 22px 24px 34px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .memories-board::-webkit-scrollbar { display: none; }
+    .memory { position: relative; top: auto; left: auto; flex: 0 0 min(58vw, 230px); scroll-snap-align: center; }
+    .memory-print { rotate: calc(var(--tilt) * .5); }
+}
+@media (prefers-reduced-motion: reduce) { .memory-print { transition: none; } }

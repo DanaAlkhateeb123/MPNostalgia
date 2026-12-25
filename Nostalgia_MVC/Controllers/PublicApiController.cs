@@ -16,7 +16,13 @@ public sealed class PublicApiController(ApplicationDbContext db) : ControllerBas
         var completed = await db.Orders.CountAsync(o => o.Status == "Completed");
         var average = await db.Reviews.Where(r => r.Order.Status == "Completed").Select(r => (double?)r.SellerRating).AverageAsync();
         var cities = await db.Users.Where(u => u.City != null && u.City != "").Select(u => u.City!).Distinct().CountAsync();
-        return Ok(new { piecesRehomed = completed, averageRating = average, citiesCount = cities });
+        // The same pieces a visitor can open now, and the people who buy and sell (not admins or couriers).
+        var pieces = await db.Listings.CountAsync(x => (x.Status == "approved" || x.Status == "active" || x.Status == "published")
+            && !db.Orders.Any(o => o.ListingId == x.ListingId && o.Status != "Cancelled")
+            && (x.Auction == null ? x.ListingType == null || !x.ListingType.ToLower().Contains("auction") : x.Auction.Status == "active" || x.Auction.Status == "live"));
+        var members = await db.Users.CountAsync(u => !db.UserRoles.Any(ur => ur.UserId == u.Id && db.Roles.Any(r => r.Id == ur.RoleId && (r.Name == "ADMIN" || r.Name == "COURIER"))));
+        var categories = await db.Categories.CountAsync();
+        return Ok(new { piecesRehomed = completed, averageRating = average, citiesCount = cities, piecesAvailable = pieces, membersCount = members, categoriesCount = categories });
     }
 
     public sealed record ContactInput([Required, MinLength(2), MaxLength(160)] string Name,

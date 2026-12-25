@@ -19,14 +19,20 @@
     function initials(name) { return String(name).split(/\s+/).map(function (part) { return part.charAt(0); }).slice(0, 2).join('').toUpperCase(); }
     function statusClass(status) {
         var key = String(status).toLowerCase();
-        if (/active|approved|delivered|completed|live|reviewed|resolved/.test(key)) return 'success';
+        if (/^(published|active)|approved|delivered|completed|live|reviewed|resolved/.test(key)) return 'success';
         if (/unverified/.test(key)) return 'warning';
-        if (/pending|preparing|new|follow-up|paused|paid/.test(key)) return 'warning';
-        if (/reject|suspend|disput|block/.test(key)) return 'error';
+        if (/pending|awaiting|preparing|new|follow-up|paused|paid/.test(key)) return 'warning';
+        if (/reject|suspend|disput|block|cancel/.test(key)) return 'error';
         if (/shipped|auction/.test(key)) return 'gold';
-        if (/scheduled|review/.test(key)) return 'info';
+        if (/scheduled|review|confirmed/.test(key)) return 'info';
         return 'muted';
     }
+    // "Listings 3 · Sales 2" with each word translated on its own.
+    function activity(text) { return String(text).split(' · ').map(function (part) { var m = part.match(/^(\D+) (\d+)$/); return m ? '<span class="admin-fact"><span>' + esc(m[1]) + '</span> <b>' + m[2] + '</b></span>' : '<span class="admin-muted">' + esc(part) + '</span>'; }).join(''); }
+    function photoUrl(source) { return !source ? '' : /^(https?:|data:image\/|\/)/i.test(source) ? source : '/legacy/assets/images/' + source; }
+    function photo(url) { return '<span class="ph">' + (url ? '<img src="' + esc(url) + '" alt="" loading="lazy" data-photo>' : '') + '</span>'; }
+    // A photo that no longer exists leaves the plain tile behind it.
+    section.addEventListener('error', function (event) { if (event.target.matches && event.target.matches('[data-photo]')) event.target.remove(); }, true);
     function pill(status) { return '<span class="pill pill--' + statusClass(status) + '">' + esc(status) + '</span>'; }
     function icon(name) {
         var paths = {
@@ -66,10 +72,10 @@
             if (page === 'reports') { window.adminReportData = await window.NostalgiaAPI.admin.dashboard({ range: reportRange }); renderReports(); return; }
             if (page === 'settings') { renderSettings(); await loadSettings(); return; }
             var rows = listify(await window.NostalgiaAPI.admin.resource(resource)).slice().sort(newestFirst);
-            if (page === 'users') data.users = rows.map(function (x) { var joinedAt = x.createdAt || x.joinedAt || ''; return { id: x.id || x.userId, name: x.name || [x.firstName, x.lastName].filter(Boolean).join(' '), email: x.email, location: x.city || x.location || '', joinedAt: joinedAt, joined: window.NostalgiaTime.date(joinedAt), activity: x.activity || x.activitySummary || '', isAdmin: Boolean(x.isAdministrator), status: x.status || 'Active' }; });
-            if (page === 'listings') data.listings = rows.map(function (x) { var date = x.submittedAt || x.createdAt; return Object.assign({}, x, { id: x.id || x.listingId, createdAt: date, title: x.title, seller: x.sellerName || x.seller && x.seller.name || '', category: x.categoryName || x.category || '', price: Number(x.price) || 0, status: String(x.status || 'pending').toLowerCase(), image: x.imageUrl || x.image || '', type: x.listingType || x.type, condition: x.itemCondition || x.condition, location: x.itemLocation || x.location, date: window.NostalgiaTime.dateTime(date) }); });
-            if (page === 'orders') data.orders = rows.map(function (x) { return { createdAt: x.createdAt, id: x.id || x.orderId, number: x.orderNumber || x.id || x.orderId, item: x.listingTitle || x.title || '', buyer: x.buyerName || '', seller: x.sellerName || '', amount: Number(x.totalAmount) || 0, status: x.status || 'Pending', date: window.NostalgiaTime.dateTime(x.createdAt) }; });
-            if (page === 'auctions') data.auctions = rows.map(function (x) { var end = window.NostalgiaTime.parse(x.endsAt || x.endTime || Date.now()), status = String(x.status || 'active').toLowerCase(); return { createdAt: x.createdAt || x.startsAt, id: x.id || x.auctionId, title: x.title || x.listing && x.listing.title, seller: x.sellerName || '', bid: Number(x.currentBid || x.price) || 0, bids: Number(x.bidCount || x.bids) || 0, watchers: Number(x.watcherCount || x.participants) || 0, remaining: Math.max(0, Math.floor((end - Date.now()) / 1000)), endsAt: x.endsAt || x.endTime, status: status === 'active' || status === 'live' ? 'Live' : status === 'paused' ? 'Paused' : (status.charAt(0).toUpperCase() + status.slice(1)).replace(/_/g, ' ') }; });
+            if (page === 'users') data.users = rows.map(function (x) { var joinedAt = x.createdAt || x.joinedAt || ''; return { id: x.id || x.userId, name: x.name || [x.firstName, x.lastName].filter(Boolean).join(' '), email: x.email, location: x.city || x.location || '', joinedAt: joinedAt, joined: window.NostalgiaTime.date(joinedAt), activity: x.activity || x.activitySummary || '', isAdmin: Boolean(x.isAdministrator), isCourier: Boolean(x.isCourier), isVerified: Boolean(x.isVerified), canVerify: Boolean(x.canVerify), status: x.status || 'Active' }; });
+            if (page === 'listings') data.listings = rows.map(function (x) { var date = x.submittedAt || x.createdAt; return Object.assign({}, x, { id: x.id || x.listingId, createdAt: date, title: x.title, seller: x.sellerName || x.seller && x.seller.name || '', category: x.categoryName || x.category || '', price: Number(x.price) || 0, status: String(x.status || 'pending').toLowerCase(), image: photoUrl(x.imageUrl || x.image), type: x.listingType || x.type, condition: x.itemCondition || x.condition, location: x.itemLocation || x.location, date: window.NostalgiaTime.dateTime(date) }); });
+            if (page === 'orders') data.orders = rows.map(function (x) { return { createdAt: x.createdAt, id: x.id || x.orderId, number: x.orderNumber || x.id || x.orderId, item: x.listingTitle || x.title || '', image: photoUrl(x.image), buyer: x.buyerName || '', seller: x.sellerName || '', amount: Number(x.totalAmount) || 0, status: x.status || 'Pending', date: window.NostalgiaTime.dateTime(x.createdAt) }; });
+            if (page === 'auctions') data.auctions = rows.map(function (x) { var end = window.NostalgiaTime.parse(x.endsAt || x.endTime || Date.now()), status = String(x.status || 'active').toLowerCase(); return { createdAt: x.createdAt || x.startsAt, id: x.id || x.auctionId, image: photoUrl(x.image), title: x.title || x.listing && x.listing.title, seller: x.sellerName || '', bid: Number(x.currentBid || x.price) || 0, bids: Number(x.bidCount || x.bids) || 0, watchers: Number(x.watcherCount || x.participants) || 0, remaining: Math.max(0, Math.floor((end - Date.now()) / 1000)), endsAt: x.endsAt || x.endTime, status: status === 'active' || status === 'live' ? 'Live' : status === 'paused' ? 'Paused' : (status.charAt(0).toUpperCase() + status.slice(1)).replace(/_/g, ' ') }; });
             if (page === 'feedback') data.feedback = rows.map(function (x) { return { createdAt: x.submittedAt || x.createdAt || x.date, id: x.id || x.feedbackId, name: x.name || x.reviewerName || 'Member', email: x.email || '', type: x.type || 'Buyer', rating: x.satisfactionRating || x.rating, subject: x.subject || x.topic || 'Review', message: x.message || x.messageText || x.reviewText || '', date: window.NostalgiaTime.dateTime(x.date || x.submittedAt || x.createdAt), status: x.status === 'In progress' ? 'Follow-up' : x.status === 'Resolved' || x.status === 'Closed' ? 'Reviewed' : x.status || 'New', contactId: x.contactId || null }; });
             ({ users: renderUsers, listings: renderListings, orders: renderOrders, auctions: renderAuctions, feedback: renderFeedback })[page]();
         } catch (error) {
@@ -90,10 +96,16 @@
     function tablePanel(title, subtitle, tools, headers, rows, emptyText) {
         return panel(title, subtitle, '<div class="admin-table-tools">' + tools + '</div><div class="table-wrap"><table class="dtable"><thead><tr>' + headers.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody data-admin-rows>' + rows + '</tbody></table></div><p class="empty" data-admin-empty hidden>' + esc(emptyText || 'No results match your filters.') + '</p>');
     }
+    function verifyControl(u, i) {
+        if (u.isAdmin || u.isCourier) return '';
+        if (u.isVerified) return '<button class="admin-action" data-admin-action="user-verify" data-index="' + i + '">Remove verification</button>';
+        if (u.canVerify) return '<button class="admin-action" data-admin-action="user-verify" data-index="' + i + '">Verify</button>';
+        return '<button class="admin-action" disabled>Verify</button><small class="admin-verify-note">Needs a confirmed email and a phone number</small>';
+    }
     function userRows(records) {
         return records.map(function (u) {
             var i = data.users.indexOf(u);
-            return '<tr><td><div class="cell-user"><span class="admin-initials">' + esc(initials(u.name)) + '</span><div class="admin-person-copy"><strong>' + esc(u.name) + '</strong><small>' + esc(u.email) + '</small></div></div></td><td>' + esc(u.location) + '</td><td class="muted">' + esc(u.joined) + '</td><td>' + esc(u.activity) + '</td><td>' + pill(u.status) + '</td><td>' + (u.isAdmin ? '<span class="muted">Admin</span>' : '<button class="admin-action" data-admin-action="user-toggle" data-index="' + i + '">' + (u.status === 'Suspended' ? 'Restore' : 'Suspend') + '</button>') + '</td></tr>';
+            return '<tr><td><div class="cell-user"><span class="admin-initials">' + esc(initials(u.name)) + '</span><div class="admin-person-copy"><strong>' + esc(u.name) + '</strong><small>' + esc(u.email) + '</small>' + (u.isVerified ? '<span class="admin-verified">Verified</span>' : '') + '</div></div></td><td>' + esc(u.location) + '</td><td class="muted">' + esc(u.joined) + '</td><td>' + activity(u.activity) + '</td><td>' + pill(u.status) + '</td><td>' + (u.isAdmin ? '<span class="muted">Admin</span>' : '<div class="admin-actions-cell">' + verifyControl(u, i) + '<button class="admin-action" data-admin-action="user-toggle" data-index="' + i + '">' + (u.status === 'Suspended' ? 'Restore' : 'Suspend') + '</button></div>') + '</td></tr>';
         }).join('');
     }
     function listingRows(records) {
@@ -101,7 +113,7 @@
             var i = data.listings.indexOf(item);
             var decision = '<button class="admin-action admin-action--primary" data-admin-action="listing-details" data-index="' + i + '">Review details</button>';
             var details = item.image ? '<a href="' + esc(item.image) + '" target="_blank" rel="noopener">Photo</a> · ' : '';
-            return '<tr><td><div class="cell-item"><span class="ph" style="--ph:' + esc(item.color || '#d6b878') + '"></span><div class="strong">' + esc(item.title) + '<small>' + esc(item.category) + ' · ' + details + esc(item.description || '') + '</small></div></div></td><td>' + esc(item.seller || item.owner || 'Seller') + '</td><td class="num strong">' + money(item.price) + '</td><td class="muted">' + esc(item.date || '') + '</td><td>' + pill(item.status) + (item.reviewReason ? '<small class="admin-muted">' + esc(item.reviewReason) + '</small>' : '') + '</td><td>' + decision + '</td></tr>';
+            return '<tr><td><div class="cell-item">' + photo(item.image) + '<div class="strong">' + esc(item.title) + '<small>' + esc(item.category) + ' · ' + details + esc(item.description || '') + '</small></div></div></td><td>' + esc(item.seller || item.owner || 'Seller') + '</td><td class="num strong">' + money(item.price) + '</td><td class="muted">' + esc(item.date || '') + '</td><td>' + pill(item.status) + (item.reviewReason ? '<small class="admin-muted">' + esc(item.reviewReason) + '</small>' : '') + '</td><td>' + decision + '</td></tr>';
         }).join('');
     }
     function orderRows(records) {
@@ -109,7 +121,7 @@
             var i = data.orders.indexOf(order);
             var nextStatus = order.status === 'Preparing' ? 'Picked Up' : order.status === 'Picked Up' ? 'Out for Delivery' : order.status === 'Out for Delivery' ? 'Delivered' : null;
             var action = nextStatus ? '<button class="admin-action" data-admin-action="order-advance" data-index="' + i + '">' + (nextStatus === 'Picked Up' ? 'Confirm pickup' : nextStatus === 'Delivered' ? 'Mark delivered' : 'Out for delivery') + '</button>' : '<a class="admin-action" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(order.id) + '">Details</a>';
-            return '<tr><td class="strong">' + esc(order.number || order.id) + '</td><td><div class="cell-item"><span class="ph" style="--ph:#e8d6c6"></span><div>' + esc(order.item) + '</div></div></td><td>' + esc(order.buyer) + '</td><td class="muted">' + esc(order.seller) + '</td><td class="num strong">' + money(order.amount) + '</td><td>' + pill(order.status) + '</td><td class="muted">' + esc(order.date) + '</td><td>' + action + '</td></tr>';
+            return '<tr><td class="strong">' + esc(order.number || order.id) + '</td><td><div class="cell-item">' + photo(order.image) + '<div>' + esc(order.item) + '</div></div></td><td>' + esc(order.buyer) + '</td><td class="muted">' + esc(order.seller) + '</td><td class="num strong">' + money(order.amount) + '</td><td>' + pill(order.status) + '</td><td class="muted">' + esc(order.date) + '</td><td>' + action + '</td></tr>';
         }).join('');
     }
     function renderUsers() {
@@ -157,7 +169,7 @@
             contentHost.querySelector('[data-auction-grid]').innerHTML = records.map(function (item) {
                 var i = data.auctions.indexOf(item);
                 var canToggle = item.status === 'Live' || item.status === 'Paused';
-                return '<article class="admin-auction-card"><div class="admin-auction-top"><div><h3>' + esc(item.title) + '</h3><p>Seller: ' + esc(item.seller) + '</p></div>' + pill(item.status) + '</div><div class="admin-auction-stats"><span>Current bid<strong>' + money(item.bid) + '</strong></span><span>Bids<strong>' + item.bids + '</strong></span><span>Watching<strong>' + item.watchers + '</strong></span></div><div class="admin-auction-actions"><span class="live-pill">' + (item.status === 'Live' ? 'Ends in' : 'Status') + ' <strong data-auction-time="' + i + '">' + (item.status === 'Live' ? formatRemaining(item.remaining) : esc(item.status)) + '</strong></span>' + (canToggle ? '<button class="admin-action" data-admin-action="auction-toggle" data-index="' + i + '">' + (item.status === 'Paused' ? 'Resume' : 'Pause') + '</button><button class="admin-action" data-admin-action="auction-end" data-index="' + i + '">End now</button><button class="admin-action admin-action--danger" data-admin-action="auction-cancel" data-index="' + i + '">Cancel auction</button>' : '') + '</div></article>';
+                return '<article class="admin-auction-card"><div class="admin-auction-top">' + photo(item.image) + '<div><h3 data-no-translate dir="auto">' + esc(item.title) + '</h3><p>Seller: ' + esc(item.seller) + '</p></div>' + pill(item.status) + '</div><div class="admin-auction-stats"><span>' + (item.status === 'Ended' ? (item.bids ? 'Final price' : 'Starting price') : 'Current bid') + '<strong>' + money(item.bid) + '</strong></span><span>Bids<strong>' + item.bids + '</strong></span><span>Watching<strong>' + item.watchers + '</strong></span></div><div class="admin-auction-actions"><span class="live-pill">' + (item.status === 'Live' ? 'Ends in' : item.status === 'Ended' ? 'Ended on' : 'Was due to end') + ' <strong data-auction-time="' + i + '">' + (item.status === 'Live' ? formatRemaining(item.remaining) : esc(window.NostalgiaTime.dateTime(item.endsAt))) + '</strong></span>' + (canToggle ? '<button class="admin-action" data-admin-action="auction-toggle" data-index="' + i + '">' + (item.status === 'Paused' ? 'Resume' : 'Pause') + '</button><button class="admin-action" data-admin-action="auction-end" data-index="' + i + '">End now</button><button class="admin-action admin-action--danger" data-admin-action="auction-cancel" data-index="' + i + '">Cancel auction</button>' : '') + '</div></article>';
             }).join('');
         }
         search.addEventListener('input', function () { auctionFilters.query = search.value; drawAuctions(); });
@@ -185,7 +197,7 @@
         var reportPeriod = snapshot.periods && snapshot.periods[reportRange];
         var reportMembers = (reportPeriod && reportPeriod.newMembers || []).reduce(function (total, n) { return total + n; }, 0);
         renderKpis([{ label: 'Gross sales', value: money(snapshot.grossSales || 0), note: 'selected period', icon: 'coin' }, { label: 'Completed orders', value: String(snapshot.completedOrders || 0), note: 'selected period', icon: 'order' }, { label: 'New members', value: String(reportMembers), note: 'selected period', icon: 'users' }, { label: 'Conversion', value: (Number(snapshot.conversionRate) || 0) + '%', note: 'orders completed', icon: 'trend' }]);
-        contentHost.innerHTML = '<article class="panel span-8 admin-data-panel"><div class="panel-head"><div><h3>Marketplace performance</h3><p>Sales and order activity over time</p></div><div class="seg" role="group" aria-label="Report period"><button type="button" data-report-range="7d" aria-pressed="true">7D</button><button type="button" data-report-range="30d" aria-pressed="false">30D</button><button type="button" data-report-range="90d" aria-pressed="false">90D</button><button type="button" data-report-range="12m" aria-pressed="false">12M</button></div></div><div class="admin-report-chart" id="admin-report-chart"></div></article><article class="panel span-4 admin-data-panel"><div class="panel-head"><div><h3>Category mix</h3><p>Sales by category</p></div></div><div id="admin-category-chart" class="admin-report-chart"></div></article><article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Export report</h3><p>Download the selected report period as CSV</p></div><button class="d-btn d-btn--ghost" type="button" data-admin-action="report-export">Export CSV</button></div></article>';
+        contentHost.innerHTML = '<article class="panel span-8 admin-data-panel"><div class="panel-head"><div><h3>Marketplace performance</h3><p>Sales over time</p></div><div class="seg" role="group" aria-label="Report period"><button type="button" data-report-range="7d" aria-pressed="true">7D</button><button type="button" data-report-range="30d" aria-pressed="false">30D</button><button type="button" data-report-range="90d" aria-pressed="false">90D</button><button type="button" data-report-range="12m" aria-pressed="false">12M</button></div></div><div class="admin-report-chart" id="admin-report-chart"></div></article><article class="panel span-4 admin-data-panel"><div class="panel-head"><div><h3>Category mix</h3><p>Sales by category</p></div></div><div id="admin-category-chart" class="admin-report-chart"></div></article><article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Export report</h3><p>Download the selected report period as CSV</p></div><button class="d-btn d-btn--ghost" type="button" data-admin-action="report-export">Export CSV</button></div></article>';
         drawReport(reportRange);
         contentHost.querySelectorAll('[data-report-range]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.reportRange === reportRange)); button.addEventListener('click', function () {
             reportRange = button.dataset.reportRange;
@@ -201,15 +213,14 @@
             document.getElementById('admin-category-chart').textContent = 'No category data available.';
             return;
         }
-        var labels = series.labels, sales = series.sales, orders = series.orders;
-        // Orders share the money axis, so the line is scaled and the tooltip shows the real count.
-        var orderScale = (Math.max.apply(null, sales.concat(0)) || 100) / (Math.max.apply(null, orders.concat(0)) || 1);
-        window.NC.line(document.getElementById('admin-report-chart'), { labels: labels, height: 280, format: window.NC.fmt.moneyCompact, tipFormat: window.NC.fmt.money, label: 'Sales over time', series: [{ name: 'Sales', color: '#8E3B46', values: sales }, { name: 'Orders', color: '#D1A94E', values: orders.map(function (v) { return v * orderScale; }), tipFormat: function (v) { return String(Math.round(v / orderScale)); }, dashed: true }] });
-        var colors = ['#8E3B46', '#D1A94E', '#3B7DB5', '#6A9A4A'];
+        var labels = series.labels;
+        window.NC.line(document.getElementById('admin-report-chart'), { labels: labels, height: 280, format: window.NC.fmt.moneyCompact, tipFormat: window.NC.fmt.money, label: 'Sales over time', series: [{ name: 'Sales', color: '#8E3B46', values: series.sales }] });
+        var colors = ['#8E3B46', '#C9952B', '#3B6FB6', '#D9774A', '#00857A'];
         var categoryTotal = (snapshot.categoryMix || []).reduce(function (total, item) { return total + (Number(item.value) || 0); }, 0);
-        var categoryItems = (snapshot.categoryMix || []).map(function (item, index) { return { name: item.name || item.category, value: categoryTotal ? Math.round(1000 * Number(item.value) / categoryTotal) / 10 : 0, color: colors[index % colors.length] }; });
+        var categoryItems = (snapshot.categoryMix || []).map(function (item, index) { return { name: item.name || item.category, value: Number(item.value) || 0, color: colors[index] }; });
+        if (categoryItems.length > 5) categoryItems = categoryItems.slice(0, 4).concat({ name: 'Other categories', value: categoryItems.slice(4).reduce(function (sum, item) { return sum + item.value; }, 0), color: '#a99a93' });
         if (!categoryItems.length) document.getElementById('admin-category-chart').textContent = 'No category data available.';
-        else window.NC.donut(document.getElementById('admin-category-chart'), { items: categoryItems, format: function (n) { return n + '%'; }, centerValue: '', centerLabel: 'Category mix', tipName: 'Share', label: 'Category mix' });
+        else window.NC.donut(document.getElementById('admin-category-chart'), { items: categoryItems, format: money, centerValue: money(categoryTotal), centerLabel: 'Total sales', tipName: 'Sales', label: 'Category mix' });
     }
     function syncContactMessages() {
         // Contact messages and reviews are supplied by the admin API resource.
@@ -248,16 +259,15 @@
             var i = data.feedback.indexOf(item);
             var marker = item.contactId ? '<span class="admin-contact-tag">Contact Us</span>' : '<span class="admin-rating" aria-label="' + item.rating + ' out of 5">' + String(item.rating) + '/5</span>';
             var sender = item.contactId && item.email ? '<a class="admin-contact-email" href="mailto:' + esc(item.email) + '">' + esc(item.email) + '</a>' : '';
-            var subjectLine = item.contactId ? 'Subject: ' + item.subject : item.subject;
             var action = item.contactId && item.email ? '<a class="admin-action admin-action--primary" href="mailto:' + esc(item.email) + '?subject=' + encodeURIComponent('Re: ' + item.subject) + '">Reply by email</a>' : '';
             var reviewAction = item.contactId ? '<button class="admin-action" data-admin-action="feedback-review" data-index="' + i + '"' + (item.status === 'Reviewed' ? ' disabled' : '') + '>' + (item.status === 'Reviewed' ? 'Reviewed' : 'Mark reviewed') + '</button>' : '';
-            return '<article class="admin-feedback-card' + (item.contactId ? ' admin-feedback-card--contact' : '') + '"><div class="admin-feedback-card-head"><div class="admin-feedback-person"><span class="admin-initials">' + esc(initials(item.name)) + '</span><div><strong>' + esc(item.name) + ' <span class="admin-muted">- ' + esc(item.type) + '</span></strong><small>' + esc(subjectLine) + ' - ' + esc(item.date) + '</small>' + sender + '</div></div>' + marker + '</div><p>' + esc(item.message) + '</p><div class="admin-feedback-meta">' + pill(item.status) + '<div class="admin-actions-cell">' + action + reviewAction + '</div></div></article>';
+            return '<article class="admin-feedback-card' + (item.contactId ? ' admin-feedback-card--contact' : '') + '"><div class="admin-feedback-card-head"><div class="admin-feedback-person"><span class="admin-initials">' + esc(initials(item.name)) + '</span><div><strong>' + esc(item.name) + ' <span class="admin-muted">- ' + esc(item.type) + '</span></strong><small><span>' + esc(item.subject) + '</span> · ' + esc(item.date) + '</small>' + sender + '</div></div>' + marker + '</div><p dir="auto">' + esc(item.message) + '</p><div class="admin-feedback-meta">' + pill(item.status) + '<div class="admin-actions-cell">' + action + reviewAction + '</div></div></article>';
         }).join('');
         contentHost.querySelector('[data-feedback-empty]').hidden = matches.length > 0;
     }
     function renderSettings() {
         renderKpis([]);
-        contentHost.innerHTML = '<form class="grid admin-settings-grid span-12" data-settings-form><article class="panel admin-data-panel admin-setting-panel"><div class="panel-head"><div><h3>Marketplace defaults</h3><p>Basic marketplace information</p></div></div><div class="admin-setting-group"><div class="admin-setting-field"><label for="setting-market-name">Marketplace name</label><input id="setting-market-name" name="marketplaceName"></div><div class="admin-setting-field"><label for="setting-currency">Display currency</label><select id="setting-currency" name="displayCurrency"><option value="JOD">JOD</option></select></div><div class="admin-setting-field"><label for="setting-support-email">Support email</label><input id="setting-support-email" name="supportEmail" type="email"></div><div class="admin-setting-field"><label for="setting-announcement">Admin announcement</label><textarea id="setting-announcement" name="announcement"></textarea></div></div></article><article class="panel admin-data-panel admin-setting-panel"><div class="panel-head"><div><h3>Workspace preferences</h3><p>Choose which alerts you want</p></div></div><div class="admin-setting-toggle"><span><strong>New listing alerts</strong><small>Notify when a listing needs review</small></span><input class="admin-switch" type="checkbox" name="listingAlerts"></div><div class="admin-setting-toggle"><span><strong>Order issue alerts</strong><small>Notify when an order dispute is opened</small></span><input class="admin-switch" type="checkbox" name="orderAlerts"></div><div class="admin-setting-toggle"><span><strong>Auction ending alerts</strong><small>Notify before a live auction closes</small></span><input class="admin-switch" type="checkbox" name="auctionAlerts"></div><div class="admin-setting-toggle"><span><strong>Weekly summary</strong><small>Send the configured summary to administrators</small></span><input class="admin-switch" type="checkbox" name="weeklySummary"></div></article><div class="admin-save-row"><button class="d-btn d-btn--ghost" type="reset">Reset</button><button class="d-btn" type="submit">Save settings</button></div></form>';
+        contentHost.innerHTML = '<form class="grid admin-settings-grid span-12" data-settings-form><article class="panel admin-data-panel admin-setting-panel"><div class="panel-head"><div><h3>What the assistant tells you</h3><p>The robot speaks up when one of these is waiting</p></div></div><label class="admin-setting-toggle"><span><strong>New listings</strong><small>A listing is waiting for your approval</small></span><input class="admin-switch" type="checkbox" name="listingAlerts"></label><label class="admin-setting-toggle"><span><strong>Orders and messages</strong><small>An order needs a courier, or a customer wrote to you</small></span><input class="admin-switch" type="checkbox" name="orderAlerts"></label><label class="admin-setting-toggle"><span><strong>Auctions ending today</strong><small>A live auction closes before midnight</small></span><input class="admin-switch" type="checkbox" name="auctionAlerts"></label></article><article class="panel admin-data-panel admin-setting-panel"><div class="panel-head"><div><h3>Support email</h3><p>Customers see it on the Contact Us page</p></div></div><div class="admin-setting-group"><div class="admin-setting-field"><label for="setting-support-email">Email address</label><input id="setting-support-email" name="supportEmail" type="email" dir="ltr" maxlength="256" placeholder="support@nostalgia.com"><small class="admin-muted">Leave it empty to keep support@nostalgia.com.</small></div></div></article><div class="admin-save-row"><button class="d-btn d-btn--ghost" type="reset">Undo changes</button><button class="d-btn" type="submit">Save settings</button></div></form>';
         contentHost.querySelector('[data-settings-form]').addEventListener('submit', function (event) { event.preventDefault(); saveSettings(event.currentTarget); });
         contentHost.querySelector('[data-settings-form]').addEventListener('reset', function () { window.setTimeout(loadSettings, 0); });
     }
@@ -266,7 +276,7 @@
         if (!form) return;
         try {
             var saved = await window.NostalgiaAPI.admin.resource('settings');
-            Object.keys(saved).forEach(function (key) { if (form.elements[key]) { if (form.elements[key].type === 'checkbox') form.elements[key].checked = Boolean(saved[key]); else form.elements[key].value = saved[key]; } });
+            Object.keys(saved).forEach(function (key) { if (form.elements[key]) { if (form.elements[key].type === 'checkbox') form.elements[key].checked = Boolean(saved[key]); else form.elements[key].value = saved[key] || ''; } });
         } catch (error) { showToast(error.message || 'Could not load admin settings.'); }
     }
     async function saveSettings(form) {
@@ -290,7 +300,12 @@
         var button = event.target.closest('[data-admin-action]');
         if (!button) return;
         var index = Number(button.dataset.index), action = button.dataset.adminAction;
-        if (action === 'user-toggle') {
+        if (action === 'user-verify') {
+            var person = data.users[index], verified = !person.isVerified;
+            button.disabled = true;
+            try { await window.NostalgiaAPI.request('/admin/users/' + encodeURIComponent(person.id) + '/verified', { method: 'PUT', body: { verified: verified } }); await loadPageData(); renderUsers(); showToast(verified ? 'Member verified.' : 'Verification removed.'); }
+            catch (error) { button.disabled = false; showToast(error.message || 'Could not update this member.'); }
+        } else if (action === 'user-toggle') {
             var member = data.users[index], newStatus = member.status === 'Suspended' ? 'Active' : 'Suspended';
             try { await window.NostalgiaAPI.admin.update('users', member.id, { status: newStatus }); await loadPageData(); renderUsers(); showToast(member.name + ' account updated.'); } catch (error) { showToast(error.message || 'Could not update this member.'); }
         } else if (action === 'listing-approve') {

@@ -11,7 +11,7 @@
 
 <br>
 
-**[Project files](#-project-files)** · **[Live auctions](#-live-auctions)** · **[Features](#-features)** · **[Run it locally](#-run-it-locally)**
+**[Project files](#-project-files)** · **[Live auctions](#-live-auctions)** · **[Smart help](#-smart-help)** · **[Features](#-features)** · **[Run it locally](#-run-it-locally)**
 
 <br>
 
@@ -43,11 +43,20 @@ Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what t
 - **Real-time room:** bids and the countdown update for everyone at once.
 - **Automatic bids:** set a maximum, and the system bids up to it for you.
 - **Fair ending:** a late bid adds two more minutes.
-- **A real finish:** the gavel falls with sound, and the winner has 72 hours to check out.
+- **A real finish:** the gavel falls with sound, and the winner gets a certificate and 72 hours to check out.
 
-<img src="Nostalgia_MVC/docs/screenshots/live-auctions.jpg" alt="The auctions page with a featured gramophone and four live auctions" width="100%">
+<img src="Nostalgia_MVC/docs/screenshots/live-auctions.jpg" alt="The auctions page, with a vintage camera and the auction on stage now" width="100%">
 
 <div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
+
+## 🤖 Smart help
+
+The models run on your own computer through Ollama. If Ollama is off, the rest of the site keeps working.
+
+- **Search in your own words:** write "camera under 80 JD" in English or Arabic, or search with a photo.
+- **Sell from a photo:** the site suggests a title, description, category and material. The seller checks them before publishing.
+- **Compare prices:** see what similar pieces cost before choosing a price.
+- **A personal assistant:** it answers from the person's own role and data, and tells the administrator what is waiting.
 
 ## ✨ Features
 
@@ -56,16 +65,16 @@ Click a role to see what it can do.
 <details open>
 <summary><b>🛍️ Buyer</b></summary>
 
-- Search and save favorites
+- Search by words or photo, and save favorites
 - Buy at a fixed price or bid
-- Track orders and rate sellers
+- Track orders, download invoices and rate sellers
 
 </details>
 
 <details>
 <summary><b>🏷️ Seller</b></summary>
 
-- List items with photos
+- List items with photos and suggested details
 - Set a price or start an auction
 - Prepare orders for pickup
 
@@ -75,6 +84,7 @@ Click a role to see what it can do.
 <summary><b>🚚 Courier</b></summary>
 
 - Accept deliveries
+- See the day's work on a dashboard
 - Collect items with a 6-digit code
 - Update the delivery status
 
@@ -83,15 +93,16 @@ Click a role to see what it can do.
 <details>
 <summary><b>🛡️ Admin</b></summary>
 
-- Review listings
-- Manage users, orders and deliveries
-- Read reports
+- Start with a summary of what is waiting today
+- Review listings and verify members
+- Manage users, auctions, orders and deliveries
+- Read reports and customer messages
+- See every admin action in the audit log
 
 </details>
 
 **Also included**
 
-- An assistant that answers in Arabic and English, based on the person's role and their own data
 - Full Arabic and English interface
 - Email confirmation and optional Google sign-in
 - Cash on delivery, plus a CliQ demo that never moves real money
@@ -101,15 +112,21 @@ Click a role to see what it can do.
 <table>
 <tr>
 <td width="50%"><img src="Nostalgia_MVC/docs/screenshots/explore.jpg" alt="Ten categories to explore"></td>
-<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/listing-create.png" alt="The form for selling an item"></td>
+<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/listing-create.jpg" alt="The form for selling an item"></td>
 </tr>
 <tr>
 <td align="center"><em>Explore ten categories</em></td>
 <td align="center"><em>Sell your own item</em></td>
 </tr>
+<tr>
+<td colspan="2"><img src="Nostalgia_MVC/docs/screenshots/admin-dashboard.jpg" alt="The administrator's dashboard with today's summary and the key figures"></td>
+</tr>
+<tr>
+<td align="center" colspan="2"><em>The administrator's day at a glance</em></td>
+</tr>
 </table>
 
-<sub>Auction screenshots use sample data.</sub>
+<sub>The screenshots use sample data.</sub>
 
 <div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
 
@@ -138,7 +155,7 @@ flowchart LR
 | Database | SQL Server, Entity Framework Core 10 (Code First) |
 | Frontend | Razor views, HTML, CSS, vanilla JavaScript |
 | Live updates | Server-Sent Events |
-| Assistant | A local model through [Ollama](https://ollama.com) |
+| Smart help | Local models through [Ollama](https://ollama.com) |
 
 ## 🚀 Run it locally
 
@@ -165,10 +182,12 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), SQL Server an
 
 4. Open `http://localhost:5255`.
 
-**Optional: the assistant.** Install Ollama and download the model. The rest of the site works without it.
+**Optional: smart help.** Install Ollama and download the models. The rest of the site works without them.
 
 ```bash
-ollama pull qwen3.5:9b
+ollama pull qwen3.5:9b   # the assistant
+ollama pull gemma3:4b    # photos
+ollama pull bge-m3       # search
 ```
 
 The administrator account, Google sign-in and other settings are explained in the [developer guide](Nostalgia_MVC/README.md).

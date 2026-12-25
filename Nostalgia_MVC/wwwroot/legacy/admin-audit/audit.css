@@ -1,0 +1,26 @@
+/* The audit log on the admin pages */
+.audit-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.audit-tools .search { flex: 1 1 260px; max-width: 420px; }
+.audit-table td { vertical-align: top; }
+.audit-table small { display: block; margin-top: 3px; color: var(--color-muted); font-size: 12px; line-height: 1.45; }
+.audit-time { white-space: nowrap; }
+.audit-item { min-width: 170px; max-width: 320px; overflow-wrap: anywhere; }
+.audit-change { min-width: 150px; }
+.audit-change .audit-arrow { display: inline-block; margin-inline: 6px; color: var(--color-accent-dark); }
+.audit-change s { color: var(--color-muted); text-decoration: none; }
+.audit-pages { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; color: var(--color-muted); font-size: 13px; }
+.audit-pages[hidden] { display: none; }
+html[dir="rtl"] .audit-table th { text-align: right; }
+.audit-table[aria-busy="true"] { opacity: .55; }
+
+/* On a phone each entry is a small card, so nothing has to be scrolled sideways */
+@media (max-width: 760px) {
+    .audit-tools .search { flex-basis: 100%; max-width: none; }
+    .audit-tools .select { flex: 1; min-width: 0; }
+    .audit-table, .audit-table tbody, .audit-table tr, .audit-table td { display: block; }
+    .audit-table thead { display: none; }
+    .audit-table tr { padding: 14px 8px; border-bottom: 1px solid var(--color-card-border); }
+    .audit-table tr:last-child { border-bottom: 0; }
+    .audit-table td { min-width: 0; max-width: none; padding: 3px 0; border: 0; }
+    .audit-table td:empty { display: none; }
+}

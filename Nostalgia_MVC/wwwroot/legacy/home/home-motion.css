@@ -1,0 +1,38 @@
+/* Movement on the home page that follows the scroll. Browsers without scroll timelines simply show the page as it is. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    @supports (animation-timeline: view()) {
+        /* The dark room opens like an arch */
+        #featured { animation: home-arch linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+        /* The words rise away as the page moves on */
+        .nh :is(.nh-hero-content, .nh-hero-stats) { animation: home-leave linear both; animation-timeline: scroll(root); animation-range: 12svh 80svh; }
+    }
+}
+@keyframes home-arch {
+    from { clip-path: inset(0 16% 0 16% round 360px 360px 0 0); }
+    to { clip-path: inset(0 0 0 0 round 0 0 0 0); }
+}
+@keyframes home-leave { to { opacity: 0; translate: 0 -70px; } }
+
+/* Handpicked treasures: the cards turn in one after the other, like doors, and lie flat once the row is in view */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        #featured { overflow: clip; } /* "hidden" would cut the cards off from the page scroll */
+        #featured .piece-grid { perspective: 1400px; view-timeline: --treasures block; }
+        #featured .piece { --turn: -80deg; --late: 0%; animation: home-turn-in ease-out both; animation-timeline: --treasures; animation-range: entry calc(12% + var(--late)) entry calc(66% + var(--late)); }
+        html[dir="rtl"] #featured .piece { --turn: 80deg; }
+        #featured .piece:nth-child(2) { --late: 9%; }
+        #featured .piece:nth-child(3) { --late: 18%; }
+        #featured .piece:nth-child(4) { --late: 27%; }
+        /* In two columns or one, every card follows its own place on the screen */
+        @media (max-width: 1000px) {
+            #featured .piece { --turn: -55deg; animation-timeline: view(); animation-range: entry calc(0% + var(--late)) entry calc(65% + var(--late)); }
+            html[dir="rtl"] #featured .piece { --turn: 55deg; }
+            #featured .piece:nth-child(n) { --late: 0%; }
+            #featured .piece:nth-child(even) { --late: 14%; }
+        }
+    }
+}
+@keyframes home-turn-in {
+    from { opacity: 0; rotate: y var(--turn); }
+    to { opacity: 1; rotate: y 0deg; }
+}

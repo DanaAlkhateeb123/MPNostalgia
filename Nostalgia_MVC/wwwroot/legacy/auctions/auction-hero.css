@@ -1,0 +1,82 @@
+/* The auction stage: a velvet curtain that opens on a film of real pieces. */
+.auction-hero.stage-hero { --beige: #EEE6DD; min-height: clamp(560px, 47vw, 690px); padding: 0; background: linear-gradient(100deg, #F5F0E9, var(--beige)); }
+/* The stage starts behind the navbar and fills the screen, so no empty strip shows under it */
+@media (min-width: 1001px) { .auction-hero.stage-hero { min-height: clamp(600px, 100svh, 1200px); padding-top: 76px; } }
+.stage-hero::before { display: none; }
+.stage-hero .auction-hero-inner { z-index: 5; }
+/* The words appear once the curtain is out of their way */
+.stage-hero .auction-hero-copy { max-width: 474px; padding-inline-start: 24px; opacity: 0; transition: opacity .7s; }
+.stage-hero.is-open .auction-hero-copy { opacity: 1; transition-delay: .55s; }
+.stage-hero h1 { color: #35201b; }
+.stage-hero h1 em { padding-inline-end: .08em; background: linear-gradient(100deg, #7a4c14 10%, #a8742a 42%, #8f5f1f 58%, #7a4c14); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.stage-hero.is-open h1 em { animation: stage-shine 1.8s .9s ease-out both; }
+.stage-hero .auction-eyebrow { color: #74490f; }
+.stage-hero .auction-hero-description { max-width: min(100%, 36vw); color: #49342b; }
+.stage-hero .auction-hero-note { border-color: #b3853c; color: #7a3a2c; }
+.stage-hero .auction-button-primary { border-color: transparent; background: #6b3029; color: #fff4e2; }
+.stage-hero .auction-button-primary:hover { background: #55231e; box-shadow: 0 12px 26px rgb(90 40 30 / 25%); }
+
+/* What is on sale right now */
+.stage-now { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 10px; margin: 0 0 22px; padding: 9px 16px; border: 1px solid #d3b88e; border-radius: 99px; background: rgb(255 251 244 / 75%); color: #35201b; font-size: 13px; text-decoration: none; transition: border-color .2s, background .2s; }
+.stage-now[hidden] { display: none; }
+.stage-now:hover { border-color: #a8752b; background: #fffbf4; }
+.stage-now i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #d23c30; box-shadow: 0 0 0 4px rgb(210 60 48 / 16%); }
+.stage-now b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.stage-now span { flex: none; }
+.stage-now strong { flex: none; color: #85591f; font-variant-numeric: tabular-nums; }
+
+/* The film fills the stage; its own soft beige side sits behind the words */
+.stage-scene { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.stage-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; filter: brightness(1.04) saturate(.82); }
+/* The pieces stand on the right of the film, so in Arabic it slides left instead of being mirrored */
+html[dir="rtl"] .stage-video { -webkit-mask-image: linear-gradient(90deg, #000 89%, transparent); mask-image: linear-gradient(90deg, #000 89%, transparent); transform: translateX(-36%); }
+
+/* A soft white veil behind the words; it fades out before it reaches the pieces */
+@media (min-width: 901px) {
+    .stage-scene::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(253 252 251 / 64%) 0%, rgb(253 252 251 / 60%) 26%, rgb(253 252 251 / 44%) 36%, rgb(253 252 251 / 17%) 45%, transparent 53%); content: ""; }
+    html[dir="rtl"] .stage-scene::after { background: linear-gradient(270deg, rgb(253 252 251 / 14%) 0%, rgb(253 252 251 / 14%) 26%, rgb(253 252 251 / 12%) 36%, rgb(253 252 251 / 6%) 45%, transparent 53%); }
+    .stage-words li { z-index: 2; }
+}
+
+/* Words floating around the pieces, in the same style as the About page */
+.stage-words { margin: 0; padding: 0; list-style: none; }
+.stage-words li { position: absolute; display: flex; align-items: center; gap: 9px; padding: 11px 16px; border: 1px solid rgb(179 133 60 / 32%); border-radius: 14px; background: rgb(255 253 249 / 96%); color: #4a2a23; box-shadow: 0 10px 26px rgb(60 30 20 / 16%); font-size: 13px; font-weight: 600; white-space: nowrap; animation: stage-word 9s ease-in-out infinite; }
+.stage-words svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #b3853c; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.stage-words li:nth-child(1) { top: 9%; inset-inline-start: 45%; }
+.stage-words li:nth-child(2) { top: 7%; inset-inline-end: 6.5%; animation-delay: -3s; }
+.stage-words li:nth-child(3) { top: 47%; inset-inline-end: 5%; animation-delay: -6s; }
+.stage-words li:nth-child(4) { bottom: 7%; inset-inline-start: 44%; animation-delay: -4.5s; }
+.stage-words li:nth-child(5) { bottom: 6%; inset-inline-end: 7%; animation-delay: -1.5s; }
+@keyframes stage-word { 0%, 100% { transform: rotate(-1deg); } 25% { transform: translate(5px, -7px) rotate(.6deg); } 50% { transform: translateY(-13px) rotate(1.4deg); } 75% { transform: translate(-5px, -6px) rotate(-.6deg); } }
+
+/* Heavy velvet: it gathers to the sides instead of sliding away */
+.stage-curtain { position: absolute; z-index: 4; top: -2%; bottom: -2%; width: 50.5%; background:
+    linear-gradient(rgb(10 2 2 / 55%), transparent 22%, transparent 74%, rgb(10 2 2 / 62%)),
+    repeating-linear-gradient(90deg, #2a090b 0, #5d171c 2.1%, #8b2a30 4.2%, #a03a3d 5%, #74202a 6.6%, #42101a 9%, #25070a 10.4%, #4d1318 12%, #7d242b 14.2%, #5a161c 16.4%, #2a090b 18.2%);
+    box-shadow: 0 0 26px rgb(50 15 12 / 45%); transition: transform 1.35s cubic-bezier(.55, .02, .18, 1); }
+.stage-curtain-left { left: 0; transform-origin: 0 0; }
+.stage-curtain-right { right: 0; transform-origin: 100% 0; }
+.is-open .stage-curtain-left { transform: translateX(-23%) scaleX(.3); }
+.is-open .stage-curtain-right { transform: translateX(23%) scaleX(.3); }
+
+@keyframes stage-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (max-width: 900px) {
+    .auction-hero.stage-hero { display: block; min-height: 0; padding: 44px 0 0; }
+    .stage-hero .auction-hero-copy { max-width: 540px; padding-inline: 14px; }
+    .stage-hero .auction-hero-description { font-size: 15px; }
+    .stage-hero .auction-hero-description { max-width: none; }
+    .stage-scene { position: relative; margin-top: 26px; aspect-ratio: 1.2; }
+    html .stage-hero .stage-video { -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); transform: none; }
+    .stage-words li { gap: 6px; padding: 8px 11px; font-size: 11.5px; }
+    .stage-words svg { width: 17px; height: 17px; }
+    .stage-words li:nth-child(1), .stage-words li:nth-child(4) { inset-inline-start: 6%; }
+    .stage-words li:nth-child(3) { display: none; }
+    .is-open .stage-curtain-left { transform: translateX(-26%) scaleX(.3); }
+    .is-open .stage-curtain-right { transform: translateX(26%) scaleX(.3); }
+}
+.stage-still .stage-curtain, .stage-still .auction-hero-copy { transition: none !important; }
+.stage-still h1 em, .stage-still .stage-words li { animation: none !important; }
+
+/* The menu lies on the film itself: a soft light behind it keeps its words clear */
+@media (min-width: 1001px) { .auction-hero.stage-hero::after { position: absolute; z-index: 3; inset: 0 0 auto; display: block; width: auto; height: 130px; border: 0; background: linear-gradient(rgb(245 238 229 / 92%) 25%, transparent); content: ""; opacity: 1; pointer-events: none; } }

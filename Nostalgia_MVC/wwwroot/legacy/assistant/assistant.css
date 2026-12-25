@@ -79,6 +79,12 @@
 .na-intro-card::after { position: absolute; right: 27px; bottom: -8px; width: 14px; height: 14px; border-right: 1px solid #e6d8c8; border-bottom: 1px solid #e6d8c8; background: var(--na-cream); content: ""; transform: rotate(45deg); }
 .na-intro-eyebrow { color: #8a5a4a; font-size: 10.5px; font-weight: 700; letter-spacing: .15em; }
 .na-intro-card p { margin: 7px 0 0; color: var(--na-ink); font-family: Georgia, serif; font-size: 16px; line-height: 1.4; }
+.na-waiting { display: grid; gap: 2px; margin: 8px -20px 0 -6px; padding: 0; list-style: none; }
+.na-waiting a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; color: var(--na-ink); font-size: 15px; line-height: 1.35; text-decoration: none; transition: background .2s ease; }
+.na-waiting a:hover { background: rgb(138 90 74 / 10%); }
+.na-waiting a:focus-visible { outline: 3px solid #d2ae66; outline-offset: 1px; }
+.na-waiting b { display: grid; min-width: 26px; height: 26px; flex: none; place-items: center; padding: 0 6px; border-radius: 13px; background: #54302d; color: #fff6ec; font-size: 13px; font-weight: 600; }
+[dir="rtl"] .na-waiting { margin: 8px -6px 0 -20px; }
 .na-intro-dismiss { position: absolute; top: 9px; right: 9px; display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid #e5d5c7; border-radius: 50%; background: #fff; color: #725d57; font-size: 18px; line-height: 1; cursor: pointer; }
 .na-intro-leaving { animation: na-intro-out .38s ease-in both; }
 
@@ -109,3 +115,17 @@
     .na-panel, .na-toggle, .na-companion, .na-intro-card, .na-intro-leaving { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
 }
 .reduce-motion .na-panel, .reduce-motion .na-toggle, .reduce-motion .na-companion, .reduce-motion .na-intro-card, .reduce-motion .na-intro-leaving { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+
+/* Items found for the shopper */
+.na-items { display: grid; gap: 8px; margin: -2px 0 12px; }
+.na-item { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid #e6d8c8; border-radius: 14px; background: #fff; color: #432421; text-decoration: none; }
+.na-item:hover, .na-item:focus-visible { border-color: var(--na-gold); }
+.na-item img { flex: none; width: 52px; height: 52px; border-radius: 10px; object-fit: cover; background: #f4eee6; }
+.na-item span { display: block; min-width: 0; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.na-item b { display: block; margin-top: 2px; color: #7d5a24; font-size: 13px; }
+.na-go { justify-self: start; max-width: 100%; padding: 8px 14px; border: 1px solid #d9c3a3; border-radius: 999px; background: #fff; color: #5a2b28; font-size: 13px; font-weight: 600; line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
+.na-go:hover, .na-go:focus-visible { border-color: var(--na-gold); background: #fbf5ec; }
+.na-more { justify-self: start; padding: 4px 2px; color: #6a4b2a; font-size: 13px; font-weight: 600; }
+
+/* On a phone the open chat needs the whole width; it has its own close button. */
+@media (max-width: 720px) { .na-toggle[aria-expanded="true"] { visibility: hidden; } }

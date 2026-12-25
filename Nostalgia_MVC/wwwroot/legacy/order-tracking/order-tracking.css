@@ -50,14 +50,14 @@
 .track-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
 
 /* Timeline */
-.track-list { margin: 0; padding: 0 0 0 8px; list-style: none; }
+.track-list { margin: 0; padding: 0; padding-inline-start: 8px; list-style: none; }
 
 .track-step { position: relative; display: flex; align-items: flex-start; }
 
 .track-step::before {
     content: '';
     position: absolute;
-    left: 13px;
+    inset-inline-start: 13px;
     top: 26px;
     bottom: 0;
     width: 2px;
@@ -236,7 +236,7 @@
     .track-step-icon { width: 34px; height: 34px; flex-basis: 34px; margin-left: 12px; }
     .track-step-icon svg { width: 17px; height: 17px; }
     .track-body { margin-left: 10px; }
-    .track-step::before { left: 13px; }
+    .track-step::before { inset-inline-start: 13px; }
 }
 
 @media (min-width: 768px) {
@@ -388,7 +388,7 @@
 .track-step .track-step-icon[data-kind="truck"] svg { stroke: #7e9087; }
 .track-step .track-step-icon[data-kind="check"] svg { stroke: #8a9473; }
 .track-body { padding-bottom: 20px; }
-.track-step.is-current .track-body { margin-left: 8px; padding: 10px 12px 12px; border: 1px solid #eee5da; border-radius: 12px; background: #fbf8f4; }
+.track-step.is-current .track-body { margin-inline-start: 8px; padding: 10px 12px 12px; border: 1px solid #eee5da; border-radius: 12px; background: #fbf8f4; }
 .track-step.is-current.is-last .track-body { padding-bottom: 12px; }
 .track-step--pickup .track-marker { border-color: #c7a568; }
 @media(max-width:600px) {
@@ -404,3 +404,12 @@
 .payment-status.is-pending { background: #f5e7c9; color: #845f22; }
 .payment-status.is-paid { background: #e0ecdf; color: #48714e; }
 .aside-delivery .payment-method { margin-top: 10px; color: #7c6b5a; font-size: 11px; line-height: 1.6; }
+
+/* The words change with who is looking, so nothing is shown until that is known */
+.track-main.is-loading :is(.track-head > div:first-child, .track-aside) { visibility: hidden; }
+.seller-track-avatar { display: grid; place-items: center; color: var(--color-primary); font-weight: 600; }
+.sale-next { display: inline-flex; min-height: 40px; align-items: center; margin-top: 12px; padding: 0 18px; border-radius: 99px; background: var(--color-primary); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
+.sale-next:hover { background: var(--color-primary-dark); }
+.invoice-button { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.invoice-button:hover { background: var(--color-primary-dark); }
+.invoice-button + .help-button { margin-top: 10px; }

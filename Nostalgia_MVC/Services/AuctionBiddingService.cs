@@ -98,9 +98,16 @@ public sealed class AuctionBiddingService(ApplicationDbContext db, AuctionLiveFe
             auction.CurrentBid = price;
             if (auction.EndsAt - now < ExtraTime) { auction.EndsAt = now + ExtraTime; extended = true; }
             var room = $"/legacy/auction-room/auction-room.html?auction={auctionId}";
-            db.Notifications.Add(new Notification { UserId = auction.Listing.SellerId, Category = "auctions", NotificationType = "AuctionNewBid", Title = "New bid on your auction", Body = $"A new bid of {price:0.00} JOD was placed on ‘{auction.Listing.Title}’.", ActionText = "View auction", Href = room, AuctionId = auctionId, ListingId = auction.ListingId });
+            // The seller hears about the first bid; the rest can be watched in the auction room.
+            if (previousLeader is null)
+                db.Notifications.Add(new Notification { UserId = auction.Listing.SellerId, Category = "auctions", NotificationType = "AuctionNewBid", Title = "New bid on your auction", Body = $"A new bid of {price:0.00} JOD was placed on ‘{auction.Listing.Title}’.", ActionText = "View auction", Href = room, AuctionId = auctionId, ListingId = auction.ListingId });
             if (previousLeader.HasValue && previousLeader != leader)
-                db.Notifications.Add(new Notification { UserId = previousLeader.Value, Category = "auctions", NotificationType = "AuctionOutbid", Title = "You have been outbid", Body = $"A higher bid was placed on ‘{auction.Listing.Title}’.", ActionText = "Bid again", Href = room, AuctionId = auctionId, ListingId = auction.ListingId });
+            {
+                // One unread reminder per auction is enough, however many times the lead changes.
+                var earlier = await db.Notifications.FirstOrDefaultAsync(n => n.UserId == previousLeader && n.AuctionId == auctionId && n.NotificationType == "AuctionOutbid" && !n.IsRead);
+                if (earlier is not null) earlier.CreatedAt = now;
+                else db.Notifications.Add(new Notification { UserId = previousLeader.Value, Category = "auctions", NotificationType = "AuctionOutbid", Title = "You have been outbid", Body = $"A higher bid was placed on ‘{auction.Listing.Title}’.", ActionText = "Bid again", Href = room, AuctionId = auctionId, ListingId = auction.ListingId });
+            }
         }
         await db.SaveChangesAsync();
         await tx.CommitAsync();

@@ -9,10 +9,10 @@ Open `Nostalgia_MVC_2.slnx` in Visual Studio, or open `Nostalgia_MVC_2.csproj` d
 ## Run
 
 1. Ensure SQL Server is running and the connection string in `appsettings.json` points to your local instance. The current connection targets the existing `NostalgiaDB` on `localhost` using Windows authentication.
-2. From this folder run `dotnet ef database update` to apply the checked-in Code First migrations. There are 11 migrations in `Migrations/`.
+2. From this folder run `dotnet ef database update` to apply the checked-in Code First migrations. There are 12 migrations in `Migrations/`.
 3. Run with `dotnet run` or use Visual Studio's Run button.
 
-The 30 frontend pages are MVC Razor views under `Views/Pages` and are available from the root home page and their `/legacy/.../*.html` routes. CSS, JavaScript, images, and reusable page fragments are in `wwwroot/legacy`. Backend source, EF models, context, and migrations live outside `wwwroot`. Existing marketplace prices and new listing prices use JOD. The delivery fee depends on distance and stays between `Checkout:MinimumDeliveryFeeJod` and `Checkout:MaximumDeliveryFeeJod` in `appsettings.json`. Payment deadlines for auction winners and unpaid online orders are under `PaymentDeadlines`.
+The frontend pages are MVC Razor views under `Views/Pages` and are available from the root home page and their `/legacy/.../*.html` routes. CSS, JavaScript, images, and reusable page fragments are in `wwwroot/legacy`. Backend source, EF models, context, and migrations live outside `wwwroot`. Existing marketplace prices and new listing prices use JOD. The delivery fee depends on distance and stays between `Checkout:MinimumDeliveryFeeJod` and `Checkout:MaximumDeliveryFeeJod` in `appsettings.json`. Payment deadlines for auction winners and unpaid online orders are under `PaymentDeadlines`.
 
 Checkout offers cash on delivery and a CliQ demo that never moves real money. Cash on delivery, listing creation/review, favorites, auction bids/reminders, delivery addresses, orders, tracking, notifications, reviews, and contact messages use the database.
 
@@ -35,6 +35,14 @@ The Google button stays hidden until both keys exist. To turn it on:
 ## Live auctions
 
 Every auction has its own room at `/legacy/auction-room/auction-room.html?auction=<id>`. Bids, automatic bids, the two-minute extra time and the result reach open pages through `GET /api/auctions/live` (Server-Sent Events). The gavel in `gavel.webp` is 24 rendered pictures in a 6 by 4 grid.
+
+## Smart help
+
+The assistant, search in your own words, search and listing suggestions from a photo, and the sentence in the administrator's summary use local Ollama models. Their names are under `Assistant` in `appsettings.json`: `OllamaModel` (text), `OllamaVisionModel` (photos) and `OllamaEmbeddingModel` (search). Requests wait in one queue, and the site works without them.
+
+## Audit log
+
+`Services/AuditTrail.cs` records administrator actions and sign-ins in `AuditLogs`. The records can be read and exported at `/legacy/admin-audit/admin-audit.html`; the site refuses to change or delete them.
 
 ## API checks
 

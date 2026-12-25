@@ -56,6 +56,24 @@
         field.addEventListener('change', function () { if (field.value.trim()) setError(field.name, ''); });
     });
 
+    // The topics beside the form choose its subject, and always show which one is chosen.
+    var topicButtons = Array.from(document.querySelectorAll('.contact-help-topics [data-topic]'));
+    function markTopic() {
+        topicButtons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.topic === topicField.value)); });
+    }
+    topicButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            if (form.hidden) document.getElementById('contact-another').click();
+            topicField.value = button.dataset.topic;
+            setError('topic', '');
+            markTopic();
+            var next = [nameField, emailField, messageField].find(function (field) { return !field.value.trim(); }) || messageField;
+            next.focus({ preventScroll: true });
+            next.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        });
+    });
+    topicField.addEventListener('change', markTopic);
+
     form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!validate()) {
@@ -88,6 +106,7 @@
 
     document.getElementById('contact-another').addEventListener('click', function () {
         form.reset();
+        markTopic();
         document.getElementById('contact-char-count').textContent = '0';
         form.hidden = false;
         success.hidden = true;

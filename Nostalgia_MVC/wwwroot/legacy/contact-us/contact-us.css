@@ -151,3 +151,20 @@ html[dir="rtl"] .contact-introduction h1 { letter-spacing: normal; line-height: 
     .contact-submit { width: 100%; }
     .contact-botanical { display: none; }
 }
+
+/* The form sits on its own light card, and the topics are small buttons that stay clear of the photo. */
+.contact-page .contact-form-card { padding: clamp(22px, 2.6vw, 38px); border: 1px solid #e3d5c4; border-radius: 22px; background: #fffdf9; box-shadow: 0 18px 46px rgba(67,36,33,.1); }
+.contact-page .contact-form-card .contact-input { background: #fbf6ef; }
+.contact-page .contact-botanical { display: none; }
+.contact-help-topics { max-width: 430px; }
+.contact-help-topics ul { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.contact-help-topics li { padding: 0; border: 0; }
+.contact-help-topics button { min-height: 40px; padding: 8px 16px; border: 1px solid #d9c5ab; border-radius: 999px; background: #fffaf3; color: #553b30; font: 600 13px/1.4 var(--font-body, Arial); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.contact-help-topics button:hover { border-color: #a77b3b; background: #f5e9d8; }
+.contact-help-topics button:focus-visible { outline: 2px solid #a77b3b; outline-offset: 2px; }
+.contact-help-topics button[aria-pressed="true"] { border-color: #432421; background: #432421; color: #fff8ee; }
+.contact-page .contact-main { padding-block-end: clamp(40px, 6vw, 90px); }
+@media (max-width: 760px) { .contact-page .contact-form-card { padding: 20px 18px; border-radius: 18px; } }
+/* The photo fades in from nothing, so its top edge never shows as a line. */
+.contact-page .contact-main::before { -webkit-mask-image: linear-gradient(to bottom, transparent 2px, #000 30%); mask-image: linear-gradient(to bottom, transparent 2px, #000 30%); }
+html[dir="rtl"] .contact-submit svg { transform: scaleX(-1); }

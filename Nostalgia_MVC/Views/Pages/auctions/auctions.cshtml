@@ -12,30 +12,38 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
     <link rel="stylesheet" href="../shared/headings.css">
-    <link rel="stylesheet" href="auctions.css">
+    <link rel="stylesheet" href="auctions.css?v=20261225-3">
+    <link rel="stylesheet" href="auction-hero.css?v=20261225-13">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-1"></script>
+    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
 </head>
 <body class="auction-page" data-scroll-progress>
     <div id="site-header"></div>
     <main>
-        <section class="auction-hero" aria-labelledby="auction-hero-title">
-            <video class="auction-hero-video" autoplay muted loop playsinline preload="metadata" poster="../assets/images/auction-hero-poster.jpg" aria-hidden="true" tabindex="-1">
-                <source src="../assets/videos/auction-linen-hero.mp4" type="video/mp4">
-            </video>
+        <section class="auction-hero stage-hero" aria-labelledby="auction-hero-title">
             <div class="auction-hero-inner">
                 <div class="auction-hero-copy" data-reveal="left">
                     <p class="auction-eyebrow"><span class="auction-eyebrow-line"></span> Live auctions</p>
                     <h1 id="auction-hero-title">Bid on pieces<br><em>worth competing for.</em></h1>
                     <p class="auction-hero-description">Discover unique antiques and vintage finds, place your bid, and follow the auction as it happens.</p>
-                    <a class="auction-button auction-button-primary" href="#auction-live">Explore Live Auctions <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"></use></svg></a>
+                    <a class="stage-now" id="stage-now" href="auctions.html#auction-live" hidden></a>
+                    <a class="auction-button auction-button-primary" href="auctions.html#auction-live">Explore Live Auctions <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"></use></svg></a>
                     <p class="auction-hero-note">Unique pieces. Limited time. One winning bid.</p>
                 </div>
             </div>
-            <span class="auction-hero-ornament auction-hero-ornament-one" aria-hidden="true"></span>
-            <span class="auction-hero-ornament auction-hero-ornament-two" aria-hidden="true"></span>
+            <div class="stage-scene">
+                <video class="stage-video" src="hero/auction.mp4?v=3" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+                <ul class="stage-words" aria-label="Why bid on Nostalgia">
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m15 5 12 12m-15-9 12 12M14 6l-4 4 12 12 4-4ZM16 16 5 27m-2 2h13"/></svg><span>Live Bidding</span></li>
+                    <li><svg aria-hidden="true"><use href="../assets/icons/why-icons.svg#verified"></use></svg><span>Reviewed Listings</span></li>
+                    <li><svg aria-hidden="true"><use href="../assets/icons/why-icons.svg#second-life"></use></svg><span>Automatic Bids</span></li>
+                    <li><svg aria-hidden="true"><use href="../assets/icons/why-icons.svg#payment"></use></svg><span>Cash on Delivery</span></li>
+                    <li><svg aria-hidden="true"><use href="../assets/icons/why-icons.svg#listing"></use></svg><span>Winner’s Certificate</span></li>
+                </ul>
+            </div>
+            <i class="stage-curtain stage-curtain-left" aria-hidden="true"></i><i class="stage-curtain stage-curtain-right" aria-hidden="true"></i>
         </section>
 
         <div class="auction-main-content">
@@ -87,7 +95,7 @@
                     <article class="auction-step"><span>02</span><h3>Stay updated</h3><p>Follow the countdown and check back to see whether another bid has taken the lead.</p></article>
                     <article class="auction-step"><span>03</span><h3>Win the auction</h3><p>When the auction ends, the highest eligible bidder can continue through Nostalgia checkout and the usual delivery process.</p></article>
                 </div>
-                <div class="auction-how-actions"><a class="auction-button auction-button-primary" href="#auction-live">Explore Live Auctions <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"></use></svg></a><a class="auction-learn-link" href="../about/about.html">Learn about Nostalgia <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"></use></svg></a></div>
+                <div class="auction-how-actions"><a class="auction-button auction-button-primary" href="auctions.html#auction-live">Explore Live Auctions <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"></use></svg></a><a class="auction-learn-link" href="../about/about.html">Learn about Nostalgia <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#arrow-right"></use></svg></a></div>
             </section>
         </div>
     </main>
@@ -110,8 +118,9 @@
     </dialog>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="../navbar/navbar.js?v=20"></script>
-    <script src="auctions.js?v=20261221-1" defer></script>
+    <script src="../navbar/navbar.js?v=28"></script>
+    <script src="auction-hero.js?v=20261225-2" defer></script>
+    <script src="auctions.js?v=20261225-4" defer></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>

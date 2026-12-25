@@ -5,7 +5,7 @@
         return String(user && (user.id || user.email) || 'guest');
     }
     api.eligible = function (n) {
-        return !!n && n.category === 'selling' && !['cancelled', 'delivered', 'completed'].includes(n.orderStatus) &&
+        return !!n && n.category === 'selling' && ['Order Confirmed', 'Preparing'].includes(n.orderStatus) &&
             (n.type === 'seller_order_received' || n.type === 'SellerOrderReceived');
     };
     api.hasDetails = function (n) {

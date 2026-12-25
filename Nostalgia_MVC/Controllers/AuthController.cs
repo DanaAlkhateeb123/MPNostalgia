@@ -19,7 +19,8 @@ public sealed class AuthController(
     SignInManager<NostalgiaUser> signIn,
     IAntiforgery antiforgery,
     Nostalgia_MVC.Data.ApplicationDbContext db,
-    EmailOtpService otp) : ControllerBase
+    EmailOtpService otp,
+    AuditTrail audit) : ControllerBase
 {
     private const string UserRole = "USER";
 
@@ -87,7 +88,10 @@ public sealed class AuthController(
         var result = await signIn.PasswordSignInAsync(user, request.Password,
             isPersistent: request.RememberMe, lockoutOnFailure: true);
         if (!result.Succeeded)
+        {
+            if (await users.IsInRoleAsync(user, "ADMIN")) await audit.SecurityAsync(user, "Sign-in failed", result.IsLockedOut ? "Account locked" : "Wrong password");
             return Unauthorized(new { message = "Email or password is incorrect." });
+        }
 
         if (user.RequiresEmailConfirmation && !user.EmailConfirmed)
         {
@@ -102,6 +106,7 @@ public sealed class AuthController(
             await signIn.SignOutAsync();
             return StatusCode(StatusCodes.Status403Forbidden, new { message = "This Courier account is inactive. Contact Nostalgia support." });
         }
+        if (accountRoles.Contains("ADMIN", StringComparer.OrdinalIgnoreCase)) await audit.SecurityAsync(user, "Signed in");
         return Ok(new
         {
             id = user.Id, user.Email, user.FirstName, user.LastName,
@@ -165,7 +170,11 @@ public sealed class AuthController(
         await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
         if (!result.Succeeded) return SignInPage(result.IsLockedOut ? "inactive" : "failed");
         if (isCourier) return LocalRedirect("/legacy/courier/dashboard");
-        if (roles.Contains("ADMIN", StringComparer.OrdinalIgnoreCase)) return LocalRedirect("/legacy/admin-dashboard/admin-dashboard.html");
+        if (roles.Contains("ADMIN", StringComparer.OrdinalIgnoreCase))
+        {
+            await audit.SecurityAsync(user, "Signed in", "Google");
+            return LocalRedirect("/legacy/admin-dashboard/admin-dashboard.html");
+        }
         return LocalRedirect(returnUrl is not null && returnUrl.StartsWith("/legacy/", StringComparison.Ordinal) && Url.IsLocalUrl(returnUrl)
             && !returnUrl.StartsWith("/legacy/login/", StringComparison.Ordinal) ? returnUrl : "/legacy/home/home.html");
     }
@@ -283,12 +292,14 @@ public sealed class AuthController(
         job.ProtectedCode = null;
         await db.SaveChangesAsync();
         await transaction.CommitAsync();
+        if (await users.IsInRoleAsync(user, "ADMIN")) await audit.SecurityAsync(user, "Password changed", "Email code");
         return Ok(new { message = "Your password has been changed. You can now sign in." });
     }
 
     [Authorize, HttpPost("logout")]
     public async Task<IActionResult> Logout()
     {
+        if (User.IsInRole("ADMIN") && await users.GetUserAsync(User) is { } administrator) await audit.SecurityAsync(administrator, "Signed out");
         await signIn.SignOutAsync();
         return NoContent();
     }

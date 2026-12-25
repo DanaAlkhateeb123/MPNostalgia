@@ -57,13 +57,34 @@ document.addEventListener('DOMContentLoaded', async function () {
 /* Public marketplace figures are supplied by the server. */
 (function loadPublicStats() {
     var nodes = document.querySelectorAll('[data-public-stat]');
+    // While the opening screen covers the page, counting waits for its doors to part.
+    function afterIntro(run) {
+        var intro = document.getElementById('intro');
+        if (!intro || intro.classList.contains('is-parted')) run();
+        else window.addEventListener('nostalgia:intro-done', function () { setTimeout(run, 350); }, { once: true });
+    }
     window.NostalgiaAPI.stats.public().then(function (stats) {
         nodes.forEach(function (node) {
             if (node.dataset.publicStat === 'averageRating' && stats.averageRating == null) return;
             var value = Number(stats[node.dataset.publicStat]);
             if (!Number.isFinite(value)) return;
             var decimals = Number(node.dataset.decimals || 0);
-            node.textContent = value.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + (node.dataset.suffix || '');
+            function show(number) { node.textContent = number.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + (node.dataset.suffix || ''); }
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { show(value); return; }
+            // Counts up the first time the number is seen.
+            show(0);
+            new IntersectionObserver(function (entries, watcher) {
+                if (!entries[0].isIntersecting) return;
+                watcher.disconnect();
+                afterIntro(function () {
+                    var began = performance.now();
+                    requestAnimationFrame(function step(now) {
+                        var part = Math.min(1, Math.max(0, now - began) / 2200);
+                        show(part === 1 ? value : value * (1 - Math.pow(1 - part, 3)));
+                        if (part < 1) requestAnimationFrame(step);
+                    });
+                });
+            }).observe(node);
         });
         var average = stats.averageRating == null ? NaN : Number(stats.averageRating);
         var stars = document.querySelector('.fb-summary .fb-stars');
@@ -83,83 +104,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     video.load();
     var playback = video.play();
     if (playback && typeof playback.catch === 'function') playback.catch(function () { /* Muted autoplay may still be restricted by the browser. */ });
-})();
-(function loadMemberReviews() {
-    var track = document.getElementById('member-reviews');
-    if (!track) return;
-    var fallbackAvatar = '/legacy/home/assets/reviewers/reviewer-portraits.png';
-    var sampleReviews = [
-        { rating: 5, reviewText: 'I found a lovely piece with a story, and the whole experience felt clear and easy.', reviewerName: 'Lina A.', context: 'Sample buyer feedback' },
-        { rating: 5, reviewText: 'The listing had the details I needed, and I knew what to expect at every step.', reviewerName: 'Sara M.', context: 'Sample buyer feedback' },
-        { rating: 5, reviewText: 'A thoughtful way to find pre-loved treasures and give them a new home.', reviewerName: 'Omar K.', context: 'Sample buyer feedback' },
-        { rating: 5, reviewText: 'Browsing was simple, and coordinating my order felt reassuring.', reviewerName: 'Rana H.', context: 'Sample buyer feedback' }
-    ];
-    function createCard(review, index) {
-        var figure = document.createElement('figure'); figure.className = 'fb-card'; figure.tabIndex = 0;
-        var rating = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
-        var stars = document.createElement('div'); stars.className = 'fb-stars'; stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-        var quote = document.createElement('blockquote'); quote.textContent = review.reviewText || review.text || '';
-        var caption = document.createElement('figcaption'), avatar = document.createElement('span'); avatar.className = 'avatar fb-avatar';
-        var name = review.reviewerName || review.authorName || 'Member';
-        function useFallbackPortrait() {
-            var positions = ['left top', 'right top', 'left bottom', 'right bottom'];
-            avatar.style.backgroundImage = 'url("' + fallbackAvatar + '")';
-            avatar.style.backgroundSize = '200% 200%';
-            avatar.style.backgroundPosition = positions[index % positions.length];
-        }
-        if (review.avatarUrl) {
-            var image = document.createElement('img');
-            image.src = review.avatarUrl;
-            image.alt = '';
-            image.loading = 'lazy';
-            image.width = 44;
-            image.height = 44;
-            image.onerror = function () { image.remove(); useFallbackPortrait(); };
-            avatar.appendChild(image);
-        } else useFallbackPortrait();
-        var attribution = document.createElement('span'), strong = document.createElement('strong'), small = document.createElement('small');
-        strong.textContent = name; small.textContent = review.listingTitle || review.context || '';
-        attribution.append(strong, small); caption.append(avatar, attribution); figure.append(stars, quote, caption); return figure;
-    }
-    var originalCards = [];
-    function fillMarquee() {
-        if (!originalCards.length) return;
-        var group = document.createElement('div');
-        group.className = 'fb-group';
-        track.replaceChildren(group);
-        originalCards.forEach(function (card) { group.appendChild(card.cloneNode(true)); });
-        var minimumWidth = track.parentElement.clientWidth;
-        while (group.getBoundingClientRect().width < minimumWidth && group.children.length < 200) {
-            originalCards.forEach(function (card) {
-                var copy = card.cloneNode(true);
-                copy.setAttribute('aria-hidden', 'true'); copy.tabIndex = -1;
-                group.appendChild(copy);
-            });
-        }
-        var duplicate = group.cloneNode(true);
-        duplicate.setAttribute('aria-hidden', 'true');
-        duplicate.querySelectorAll('.fb-card').forEach(function (card) { card.tabIndex = -1; });
-        track.appendChild(duplicate);
-        track.style.setProperty('--fb-duration', Math.max(20, group.getBoundingClientRect().width / 35) + 's');
-    }
-    function renderReviews(reviews) {
-        track.replaceChildren();
-        reviews.forEach(function (review, index) { if (review && (review.reviewText || review.text)) track.appendChild(createCard(review, index)); });
-        if (!track.children.length) sampleReviews.forEach(function (review, index) { track.appendChild(createCard(review, index)); });
-        originalCards = Array.from(track.children);
-        fillMarquee();
-    }
-    if ('ResizeObserver' in window) {
-        var lastWidth = 0;
-        new ResizeObserver(function () {
-            var width = track.parentElement.clientWidth;
-            if (width !== lastWidth) { lastWidth = width; fillMarquee(); }
-        }).observe(track.parentElement);
-    }
-    window.NostalgiaAPI.reviews.list({ featured: true, limit: 8 }).then(function (response) {
-        var reviews = Array.isArray(response) ? response : response && response.items || [];
-        renderReviews(reviews);
-    }).catch(function () { renderReviews([]); });
 })();
 /* Home FAQ: accessible single-open accordion with a measured height transition. */
 (function initHomeFaq() {

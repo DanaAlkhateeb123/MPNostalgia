@@ -87,7 +87,7 @@ public sealed class AssistantSiteContext(ApplicationDbContext db, IConfiguration
     }
 
     // Ready wording for each stage, so the model does not have to interpret a status code.
-    private static string WhereIsItNow(string status, bool seller, bool arabic) => status switch
+    internal static string WhereIsItNow(string status, bool seller, bool arabic) => status switch
     {
         "Awaiting Payment" => arabic ? "بانتظار الدفع" : "waiting for payment",
         "Order Confirmed" => seller ? (arabic ? "عندك، بانتظار تجهيزك له" : "with you, waiting for you to prepare it") : (arabic ? "عند البائع، تم تأكيد الطلب ولم يبدأ التجهيز بعد" : "with the seller, confirmed, not prepared yet"),

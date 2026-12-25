@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             var card = document.createElement('article');
             var itemId = String(item.id || item.listingId);
             var categoryKey = item.categoryKey || item.category && item.category.key || item.category || 'other';
-            var conditionValue = item.itemCondition || item.condition || 'used';
+            var conditionValue = String(item.itemCondition || item.condition || 'used').trim().replace(/\s+/g, '-');
             var condition = ['new', 'excellent', 'very-good', 'good', 'fair', 'poor'].indexOf(String(conditionValue).toLowerCase()) !== -1 ? String(conditionValue).toLowerCase() : 'used';
             card.className = 'product-card';
             card.dataset.item = itemId;
@@ -79,7 +79,9 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (!resultsHeader) return;
         var siteHeader = document.getElementById('site-header');
         var offset = (siteHeader ? siteHeader.getBoundingClientRect().height : 0) + 16;
-        var top = resultsHeader.getBoundingClientRect().top + window.scrollY - offset;
+        // On wide screens the ribbon stays whole under the menu instead of hiding behind it.
+        var ribbon = window.matchMedia('(min-width: 1001px)').matches && document.querySelector('.collection-ribbon');
+        var top = (ribbon || resultsHeader).getBoundingClientRect().top + window.scrollY - offset;
         var behavior = requestedBehavior || (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
         window.scrollTo({ top: Math.max(0, top), behavior: behavior });
     }
@@ -107,18 +109,25 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
     var matchedCategory = tabs.find(function (tab) {
         var label = categoryLabel(tab).toLocaleLowerCase();
-        return normalizedSearch && (normalizedSearch === tab.dataset.category || normalizedSearch === label || normalizedSearch === label.replace(/s$/, '') || normalizedSearch.includes(label));
+        return normalizedSearch && (normalizedSearch === tab.dataset.category || normalizedSearch === label || normalizedSearch === label.replace(/s$/, ''));
     });
+    var photoSearch = params.has('photo');
     var state = {
         category: matchedCategory ? matchedCategory.dataset.category : (categoryFromUrl ? categoryFromUrl.dataset.category : 'all'),
         condition: 'all', sort: 'default',
-        search: searchQuery && !matchedCategory ? normalizedSearch : ''
+        search: photoSearch || !matchedCategory ? normalizedSearch : '',
+        // Listing ids chosen by the smart search, best first. While it is still looking, "waiting" keeps the empty message away.
+        found: photoSearch ? [] : null, waiting: false
     };
+    var categoryEmptyMessage = emptyMessage.textContent;
 
     if (matchedCategory || categoryFromUrl) {
         var selectedCategoryTab = matchedCategory || categoryFromUrl;
         title.textContent = categoryLabel(selectedCategoryTab);
         description.textContent = categoryDescriptions[state.category];
+    } else if (photoSearch) {
+        title.textContent = 'Search by photo';
+        description.textContent = 'Pieces like the one in your photo.';
     } else if (state.search) {
         title.textContent = 'Search results';
         description.textContent = 'Items matching “' + searchQuery + '”.';
@@ -127,19 +136,21 @@ document.addEventListener('DOMContentLoaded', async function () {
         description.textContent = 'A little something from every category, ready to find a new home.';
     }
     tabs.forEach(function (tab) {
-        var selected = tab === matchedCategory || (!matchedCategory && !state.search && tab.dataset.category === state.category);
+        var selected = tab === matchedCategory || (!matchedCategory && !state.search && !photoSearch && tab.dataset.category === state.category);
         tab.classList.toggle('is-active', selected);
         tab.setAttribute('aria-selected', String(selected));
         if (selected) tab.setAttribute('aria-current', 'true');
         else tab.removeAttribute('aria-current');
     });
 
+    function place(card) { return state.found ? state.found.indexOf(Number(card.dataset.item)) : -1; }
     function applyFilters() {
         var visibleCount = 0;
         var matchingCards = cards.filter(function (card) {
             var matches = (state.category === 'all' || card.dataset.category === state.category) &&
                 (state.condition === 'all' || card.dataset.condition === state.condition) &&
-                (!state.search || (card.querySelector('.product-title').textContent).toLocaleLowerCase().includes(state.search));
+                ((!state.search && !state.found) || place(card) >= 0 ||
+                    (state.search && (card.querySelector('.product-title').textContent).toLocaleLowerCase().includes(state.search)));
             card.hidden = !matches;
             if (matches) visibleCount += 1;
             return matches;
@@ -152,17 +163,18 @@ document.addEventListener('DOMContentLoaded', async function () {
             if (state.sort === 'price-desc') return -priceDiff;
             if (state.sort === 'date-desc') return -dateDiff;
             if (state.sort === 'date-asc') return dateDiff;
+            if (state.found && place(a) !== place(b)) return (place(a) < 0 ? Infinity : place(a)) - (place(b) < 0 ? Infinity : place(b));
             return cards.indexOf(a) - cards.indexOf(b);
         });
         matchingCards.forEach(function (card) { grid.appendChild(card); });
 
-        emptyMessage.hidden = visibleCount > 0;
+        emptyMessage.hidden = visibleCount > 0 || state.waiting;
     }
 
     tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
             if (tab.dataset.category === 'antiques') {
-                window.location.href = '../antiqes/antiqes.html';
+                window.location.href = '../antiqes/antiqes.html#all-listings';
                 return;
             }
             tabs.forEach(function (item) {
@@ -174,6 +186,10 @@ document.addEventListener('DOMContentLoaded', async function () {
             });
             state.category = tab.dataset.category;
             state.search = '';
+            state.found = null;
+            state.waiting = false;
+            emptyMessage.textContent = categoryEmptyMessage;
+            window.NostalgiaSmartSearch.clear();
             title.textContent = categoryLabel(tab);
             description.textContent = categoryDescriptions[state.category];
             state.condition = 'all';
@@ -245,9 +261,36 @@ document.addEventListener('DOMContentLoaded', async function () {
         });
     }).catch(function () {});
 
+    function useFound(ids, message) {
+        state.waiting = false;
+        if (ids) state.found = ids;
+        if (!ids && partCategory) {
+            // Without the AI, "leather bags" still opens the bags.
+            state.search = '';
+            state.category = partCategory.dataset.category;
+        }
+        emptyMessage.textContent = message || 'Nothing fits your search right now. Try other words or a different price.';
+        applyFilters();
+    }
+    var partCategory = tabs.find(function (tab) { return normalizedSearch.includes(categoryLabel(tab).toLocaleLowerCase()); });
+    if (photoSearch || state.search) {
+        state.waiting = true;
+        if (photoSearch) window.NostalgiaSmartSearch.photo(useFound);
+        else window.NostalgiaSmartSearch.text(searchQuery, useFound);
+    }
     applyFilters();
-    if (window.location.hash === '#category-results') {
-        window.addEventListener('load', function () { scrollToResults('auto'); }, { once: true });
+    // Someone who asked for a category, a search or a photo lands on its items, not on the top of the page.
+    // A visitor coming back, or already scrolling, stays where they are.
+    var asked = categoryFromUrl || photoSearch || searchQuery || window.location.hash === '#category-results';
+    if (asked && (window.scrollY === 0 || window.location.hash === '#category-results')) {
+        scrollToResults('instant');
+        // The menu and photos arrive a little later and push the page down; hold the place until they settle or the visitor moves.
+        var hold = new ResizeObserver(function () { scrollToResults('instant'); });
+        var release = function () { hold.disconnect(); };
+        hold.observe(document.body);
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (name) { window.addEventListener(name, release, { once: true, passive: true }); });
+        // Two frames later, so a tab opened in the background still settles when it is first shown.
+        window.setTimeout(function () { requestAnimationFrame(function () { requestAnimationFrame(release); }); }, 3000);
     }
 });
 
