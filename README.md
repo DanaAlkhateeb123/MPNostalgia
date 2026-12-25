@@ -11,7 +11,7 @@ A Jordanian marketplace for pre-loved items, vintage finds and live auctions.
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-B89A62?style=flat-square&logo=javascript&logoColor=2C1715)
 ![Languages](https://img.shields.io/badge/Languages-English_%7C_العربية-432421?style=flat-square)
 
-<img src="Nostalgia_MVC/docs/screenshots/home.jpg" alt="Nostalgia home page" width="100%">
+<img src="Nostalgia_MVC/docs/screenshots/hero.webp" alt="The moving Nostalgia home page: discover, buy, sell, vintage, antiques and auctions" width="100%">
 
 </div>
 
@@ -45,14 +45,47 @@ Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what t
 - **Fair ending:** a late bid adds two more minutes.
 - **A real finish:** the gavel falls with sound, and the winner has 72 hours to check out.
 
+<img src="Nostalgia_MVC/docs/screenshots/gavel-sold.webp" alt="The gavel falls and the word SOLD appears" width="100%">
+
 ## ✨ Features
 
-| Role | What they can do |
-|---|---|
-| **Buyer** | Search, save favorites, buy or bid, track orders, rate sellers |
-| **Seller** | List items with photos, set a price or start an auction, prepare orders |
-| **Courier** | Accept deliveries, collect items with a 6-digit code, update the status |
-| **Admin** | Review listings, manage users, orders and deliveries, read reports |
+Click a role to see what it can do.
+
+<details open>
+<summary><b>🛍️ Buyer</b></summary>
+
+- Search and save favorites
+- Buy at a fixed price or bid
+- Track orders and rate sellers
+
+</details>
+
+<details>
+<summary><b>🏷️ Seller</b></summary>
+
+- List items with photos
+- Set a price or start an auction
+- Prepare orders for pickup
+
+</details>
+
+<details>
+<summary><b>🚚 Courier</b></summary>
+
+- Accept deliveries
+- Collect items with a 6-digit code
+- Update the delivery status
+
+</details>
+
+<details>
+<summary><b>🛡️ Admin</b></summary>
+
+- Review listings
+- Manage users, orders and deliveries
+- Read reports
+
+</details>
 
 **Also included**
 
@@ -60,6 +93,9 @@ Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what t
 - Full Arabic and English interface
 - Email confirmation and optional Google sign-in
 - Cash on delivery, plus a CliQ demo that never moves real money
+
+<details>
+<summary><b>🖼️ See more screenshots</b></summary>
 
 <table>
 <tr>
@@ -71,6 +107,8 @@ Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what t
 <td align="center"><em>Browse live auctions</em></td>
 </tr>
 </table>
+
+</details>
 
 <sub>Screenshots use sample data.</sub>
 
@@ -103,6 +141,9 @@ flowchart LR
 
 ## 🚀 Run it locally
 
+<details>
+<summary><b>Show the steps</b></summary>
+
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), SQL Server and the EF Core tool (`dotnet tool install --global dotnet-ef`).
 
 1. Clone the project:
@@ -131,7 +172,12 @@ ollama pull qwen3.5:9b
 
 The administrator account, Google sign-in and other settings are explained in the [developer guide](Nostalgia_MVC/README.md).
 
+</details>
+
 ## 📁 Project structure
+
+<details>
+<summary><b>Show the folders</b></summary>
 
 ```text
 Nostalgia_MVC/
@@ -144,6 +190,8 @@ Nostalgia_MVC/
 ├── wwwroot/legacy/   Styles, scripts and images
 └── docs/             API list, documentation and screenshots
 ```
+
+</details>
 
 ---
 
