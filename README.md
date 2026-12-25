@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="Nostalgia_MVC/docs/screenshots/banner.svg" alt="Nostalgia. Old finds. New stories. A Jordanian marketplace for pre-loved items, vintage finds and live auctions." width="100%">
+<img src="Nostalgia_MVC/docs/screenshots/banner.svg" alt="Nostalgia" width="100%">
 
 <br><br>
 
