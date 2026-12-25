@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/screenshots/nostalgia-logo-dark.svg"><img src="Nostalgia_MVC/docs/screenshots/nostalgia-logo-light.svg" alt="Nostalgia" width="560"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/screenshots/nostalgia-logo-dark.svg"><img src="Nostalgia_MVC/docs/screenshots/nostalgia-logo-light.svg" alt="Nostalgia" width="220"></picture>
 
 <br><br>
 
