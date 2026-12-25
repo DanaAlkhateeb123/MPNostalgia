@@ -212,10 +212,10 @@ BOOKS|الكتب
 COLLECTIBLES|المقتنيات
 MORE|المزيد
 See the item price and delivery fee before placing your order. You can pay in cash when it arrives.|اطّلع على سعر القطعة ورسوم التوصيل قبل تقديم طلبك. يمكنك الدفع نقدًا عند الاستلام.
-You will receive an order notification. Save your pickup location, prepare the item, and hand it to the Nostalgia Courier with your pickup code. You can follow every step from My Orders.|سيصلك إشعار بالطلب. احفظ موقع الاستلام، وجهّز القطعة، ثم سلّمها لمندوب نوستالجيا مع رمز الاستلام. يمكنك متابعة كل خطوة من صفحة طلباتي.
+You will receive an order notification. Save your pickup location, prepare the item, and hand it to the Nostalgia Courier with your pickup code. You can follow every step from Selling.|سيصلك إشعار بالطلب. احفظ موقع الاستلام، وجهّز القطعة، ثم سلّمها لمندوب نوستالجيا مع رمز الاستلام. يمكنك متابعة كل خطوة من صفحة مبيعاتي.
 After the buyer confirms receipt, your payout is marked as due: the item price minus the 5% commission. Automatic transfers to sellers are not connected yet.|بعد أن يؤكد المشتري الاستلام، تُسجَّل مستحقاتك: سعر القطعة ناقص عمولة 5%. التحويل التلقائي للبائعين غير متاح بعد.
 A Nostalgia Courier collects the item from the seller and delivers it to the buyer. The delivery fee depends on the distance and is shown before you confirm the order.|يستلم مندوب نوستالجيا القطعة من البائع ويوصلها إلى المشتري. تعتمد رسوم التوصيل على المسافة وتظهر قبل تأكيد الطلب.
-Yes, from My Orders, until the seller saves the pickup details. After that the order cannot be cancelled online, so contact support if something needs attention.|نعم، من صفحة طلباتي، إلى أن يحفظ البائع تفاصيل الاستلام. بعد ذلك لا يمكن إلغاء الطلب من الموقع، لذا تواصل مع الدعم عند الحاجة.
+Yes, from Buying, until the seller saves the pickup details. After that the order cannot be cancelled online, so contact support if something needs attention.|نعم، من صفحة مشترياتي، إلى أن يحفظ البائع تفاصيل الاستلام. بعد ذلك لا يمكن إلغاء الطلب من الموقع، لذا تواصل مع الدعم عند الحاجة.
 Yes. Nostalgia keeps 5% of the item price from each sale. The delivery fee is separate and paid by the buyer.|نعم. تحتفظ نوستالجيا بنسبة 5% من سعر القطعة عن كل عملية بيع. رسوم التوصيل منفصلة ويدفعها المشتري.
 Cancelling an unpaid order is free. If the order was already paid, Nostalgia keeps 5% of the item price and marks the rest, including the delivery fee, for refund.|إلغاء الطلب غير المدفوع مجاني. إذا كان الطلب مدفوعًا، تحتفظ نوستالجيا بنسبة 5% من سعر القطعة ويُسجَّل الباقي، مع رسوم التوصيل، للاسترداد.
 If the order was not paid, no commission is charged. If it was paid and the buyer cancels, Nostalgia keeps the 5% commission.|إذا لم يكن الطلب مدفوعًا فلا تُحتسب عمولة. إذا كان مدفوعًا وألغاه المشتري، تحتفظ نوستالجيا بعمولة 5%.
@@ -271,8 +271,8 @@ Use at least 10 characters, with uppercase and lowercase letters and a number.|�
 Your new password must be at least 10 characters.|يجب ألا تقل كلمة المرور الجديدة عن 10 أحرف.
 Complete demo payment|إتمام الدفع التجريبي
 Demo payment complete. Your order is confirmed.|اكتمل الدفع التجريبي. تم تأكيد طلبك.
-Your order was saved, but the demo payment did not go through. You can try again from My Orders.|حُفظ طلبك، لكن الدفع التجريبي لم يكتمل. يمكنك المحاولة مجددًا من صفحة طلباتي.
-That pickup code is incorrect or expired. The seller can get a new code from My Orders if it expired.|رمز الاستلام غير صحيح أو منتهي الصلاحية. إذا انتهت صلاحيته، يمكن للبائع الحصول على رمز جديد من صفحة طلباتي.
+Your order was saved, but the demo payment did not go through. You can try again from Buying.|حُفظ طلبك، لكن الدفع التجريبي لم يكتمل. يمكنك المحاولة مجددًا من صفحة مشترياتي.
+That pickup code is incorrect or expired. The seller can get a new code from Selling if it expired.|رمز الاستلام غير صحيح أو منتهي الصلاحية. إذا انتهت صلاحيته، يمكن للبائع الحصول على رمز جديد من صفحة مبيعاتي.
 End now|إنهاء الآن
 Cancel auction|إلغاء المزاد
 End this auction now?|إنهاء هذا المزاد الآن؟
@@ -437,14 +437,14 @@ Location not provided|الموقع غير محدد
 Choose a delivery location to calculate the fee.|اختر موقع التوصيل لحساب الرسوم.
 Simulate CliQ payment?|تجربة الدفع عبر CliQ؟
 This is a local demo. Confirming simulates a successful payment without transferring money.|هذه تجربة فقط. التأكيد يحاكي دفعًا ناجحًا دون تحويل أي مبلغ.
-The server did not return the order ID. Check My Orders before trying again.|تحقق من «طلباتي» قبل المحاولة مجددًا.
+The server did not return the order ID. Check Buying before trying again.|تحقق من «مشترياتي» قبل المحاولة مجددًا.
 Demo payment complete|اكتمل الدفع التجريبي
 Your order is confirmed. The CliQ payment was simulated locally.|تم تأكيد طلبك. دفعة CliQ كانت تجريبية.
 JoPACC CliQ · Demo payment|كليك CliQ · دفع تجريبي
 JoPACC CliQ|كليك CliQ
 Demo · no real money|تجريبي · بدون مال حقيقي
 Payment pending|الدفع معلق
-Please check My Orders before trying again.|يرجى التحقق من «طلباتي» قبل المحاولة مجددًا.
+Please check Buying before trying again.|يرجى التحقق من «مشترياتي» قبل المحاولة مجددًا.
 Saved for future orders|محفوظ للطلبات القادمة
 For this order only · Not saved|لهذا الطلب فقط · غير محفوظ
 The delivery fee could not be calculated for this map location.|تعذر حساب رسوم التوصيل لهذا الموقع.
@@ -615,9 +615,9 @@ Your account changed. Close this window and open the order again.|تغيّر ح�
 This order is no longer available for pickup.|لم يعد هذا الطلب متاحًا للاستلام.
 Pickup details could not be saved. Please try again.|تعذر حفظ تفاصيل الاستلام. يرجى المحاولة مجددًا.
 Order reference required|يلزم رقم الطلب
-Open a specific order from My Orders to view its tracking details.|افتح الطلب من «طلباتي» لمتابعته.
+Open a specific order from Buying or Selling to view its tracking details.|افتح الطلب من «مشترياتي» أو «مبيعاتي» لمتابعته.
 Order could not load|تعذر تحميل الطلب
-Order details could not be loaded. Open this order from My Orders and try again.|تعذر تحميل تفاصيل الطلب. افتحه من «طلباتي» وحاول مجددًا.
+Order details could not be loaded. Open this order from Buying or Selling and try again.|تعذر تحميل تفاصيل الطلب. افتحه من «مشترياتي» أو «مبيعاتي» وحاول مجددًا.
 Order details could not be loaded.|تعذر تحميل تفاصيل الطلب.
 Cash collected|تم استلام المبلغ
 Pay on delivery|الدفع عند الاستلام
@@ -944,7 +944,8 @@ Declined|مرفوض
 Earnings|الأرباح
 →|←
 ←|→
-← Back to my orders|→ رجوع إلى طلباتي
+← Back to Buying|→ رجوع إلى مشترياتي
+← Back to Selling|→ رجوع إلى مبيعاتي
 ← Back to orders|→ رجوع إلى الطلبات
 BUY|اشترِ
 SELL|بِع
@@ -1048,3 +1049,24 @@ My account|حسابي
 Open menu|افتح القائمة
 Close menu|إغلاق القائمة
 Courier menu|قائمة المندوب
+Buying|مشترياتي
+Selling|مبيعاتي
+Account · Buying|الحساب · مشترياتي
+Account · Selling|الحساب · مبيعاتي
+Back to Buying|العودة إلى مشترياتي
+Choose an order from Buying or Selling to see its delivery progress.|اختر طلبًا من «مشترياتي» أو «مبيعاتي» لمتابعة توصيله.
+Your purchases live here. Sign in to see them.|مشترياتك هنا. سجّل الدخول لرؤيتها.
+Your sales live here. Sign in to see them.|مبيعاتك هنا. سجّل الدخول لرؤيتها.
+Track everything you've bought, from order to doorstep.|تابع كل ما اشتريته، من الطلب حتى باب بيتك.
+See who ordered your items, prepare them and follow your earnings.|تابع الطلبات على قطعك، وجهّزها، وراقب أرباحك.
+Keep exploring|تابع التصفح
+Search purchases|ابحث في مشترياتك
+Search sales|ابحث في مبيعاتك
+No purchases here yet.|لا توجد مشتريات هنا بعد.
+No sales here yet.|لا توجد مبيعات هنا بعد.
+List an item|اعرض قطعة
+Your earnings|أرباحك
+You receive the item price minus the 5% commission.|تستلم سعر القطعة بعد خصم عمولة 5%.
+Save the pickup details first, then start preparing the item.|احفظ تفاصيل الاستلام أولًا، ثم ابدأ بتجهيز القطعة.
+Give the pickup code only to the Courier who collects the item.|أعطِ رمز الاستلام فقط للمندوب الذي يستلم القطعة.
+Your payment is due after the buyer confirms receipt.|يُستحق مبلغك بعد أن يؤكد المشتري الاستلام.

@@ -8,6 +8,7 @@
 .order-img { position: relative; width: 72px; height: 72px; border-radius: 16px; background: var(--ph); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); transition: transform var(--dur-base) var(--ease-out); }
 .order:hover .order-img { transform: scale(1.05) rotate(-2deg); }
 .order-img svg { position: absolute; inset: 22%; width: 56%; height: 56%; fill: none; stroke: rgba(61, 35, 38, .55); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.order-img img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
 .order-title { margin: 0; font-family: var(--font-heading); font-size: 17px; }
 .order-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; color: var(--color-muted); font-size: 12.5px; }
 .order-price { text-align: right; }

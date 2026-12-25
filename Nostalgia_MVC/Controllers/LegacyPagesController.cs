@@ -25,6 +25,10 @@ public sealed class LegacyPagesController(ApplicationDbContext db, ICompositeVie
         relative = relative[..^5];
         if (relative.Split('/').Any(part => part is "" or "." or "..")) return NotFound();
 
+        // Orders used to be one page with a switch; older notifications and bookmarks still point to it.
+        if (relative.Equals("user-orders/user-orders", StringComparison.OrdinalIgnoreCase))
+            return Redirect(Request.Query["view"] == "selling" ? "/legacy/user-selling/user-selling.html" : "/legacy/user-buying/user-buying.html");
+
         var viewPath = $"~/Views/Pages/{relative}.cshtml";
         if (!viewEngine.GetView(null, viewPath, isMainPage: true).Success) return NotFound();
         if (relative.Equals("item-details/item-details", StringComparison.OrdinalIgnoreCase))

@@ -61,19 +61,24 @@ document.addEventListener('DOMContentLoaded', async function () {
         openButton.hidden = true;
     }
     if (!orderId) {
-        showUnavailable('Order reference required', 'Open a specific order from My Orders to view its tracking details.');
-        document.querySelector('.completion-thanks').textContent = 'Choose an order from My Orders to see its delivery progress.';
+        showUnavailable('Order reference required', 'Open a specific order from Buying or Selling to view its tracking details.');
+        document.querySelector('.completion-thanks').textContent = 'Choose an order from Buying or Selling to see its delivery progress.';
         return;
     }
     var order;
     try { order = await window.NostalgiaAPI.orders.get(orderId); }
-    catch (error) { showUnavailable('Order could not load', error.message || 'Order details could not be loaded. Open this order from My Orders and try again.'); document.querySelector('.completion-thanks').textContent = error.message || 'Order details could not be loaded.'; return; }
+    catch (error) { showUnavailable('Order could not load', error.message || 'Order details could not be loaded. Open this order from Buying or Selling and try again.'); document.querySelector('.completion-thanks').textContent = error.message || 'Order details could not be loaded.'; return; }
 
     if (order.adminView) {
         var backLink = document.querySelector('.track-back');
         if (backLink) { backLink.href = '../admin-orders/admin-orders.html'; backLink.textContent = '← Back to orders'; }
         openButton.hidden = true;
         document.querySelectorAll('#confirm-delivery-dialog .delivery-dialog-actions, #order-completed-dialog .completion-actions').forEach(function (actions) { actions.hidden = true; });
+    }
+
+    if (!order.adminView && order.isBuyer === false) {
+        var salesLink = document.querySelector('.track-back');
+        if (salesLink) { salesLink.href = '../user-selling/user-selling.html'; salesLink.textContent = '← Back to Selling'; }
     }
 
     var item = order.listing || {};

@@ -1,0 +1,84 @@
+@{ Layout = null; }
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/legacy/user-buying/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buying | Nostalgia</title>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261222-notify3">
+    <link rel="stylesheet" href="../shared/dashboard.css">
+    <link rel="stylesheet" href="../shared/dialogs.css">
+    <link rel="stylesheet" href="../user-orders/user-orders.css?v=20261225-1">
+    <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js?v=20261225-1"></script>
+</head>
+<body data-require-auth="true" data-orders="buying">
+    <div id="site-header"></div>
+
+    <main class="gate" id="page-gate" hidden>
+        <div class="gate-card">
+            <div class="gate-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 15v2"/></svg></div>
+            <h1>Sign in to <span class="heading-accent">continue</span></h1>
+            <p>Your purchases live here. Sign in to see them.</p>
+            <a class="d-btn" href="../login/login.html">Sign in</a>
+        </div>
+    </main>
+
+    <main class="dash" id="page-app" hidden>
+        <header class="dash-head">
+            <div>
+                <p class="dash-eyebrow">Account &middot; Buying</p>
+                <h1 class="dash-title">My <em>purchases</em></h1>
+                <p class="dash-sub">Track everything you've bought, from order to doorstep.</p>
+            </div>
+            <div class="dash-actions">
+                <a class="d-btn d-btn--ghost" href="../categories/categories.html">Keep exploring</a>
+            </div>
+        </header>
+
+        <section class="grid" id="kpi-grid" aria-label="Summary"></section>
+
+        <section class="grid">
+            <article class="panel span-8">
+                <div class="panel-head">
+                    <div><h3>Purchases</h3><p>Everything you've ordered</p></div>
+                    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="order-search" type="search" placeholder="Search purchases" aria-label="Search purchases"></label>
+                </div>
+                <div class="chips" id="status-chips" role="group" aria-label="Filter by status"></div>
+                <ul class="order-list" id="order-list"></ul>
+                <p class="empty" id="order-empty" hidden>No purchases here yet. <a href="../categories/categories.html">Explore Nostalgia</a></p>
+            </article>
+            <div class="side-stack span-4">
+                <article class="panel">
+                    <div class="panel-head"><div><h3>Spending</h3><p>Last 6 months</p></div></div>
+                    <div id="month-chart"></div>
+                    <p class="chart-total"><span>Spent in 6 months</span><strong id="chart-total">0 JD</strong></p>
+                </article>
+                <article class="panel panel--dark">
+                    <div class="panel-head"><div><h3>Order payment</h3><p>Pay in cash when the item arrives, or use the CliQ demo.</p></div></div>
+                    <ul class="tips">
+                        <li>Confirm delivery only when the item is in your hands.</li>
+                        <li>Need help with an order? Contact Nostalgia support.</li>
+                        <li>Leave feedback to help the community buy with confidence.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-stack" id="toasts" aria-live="polite"></div>
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/dialogs.js"></script>
+    <script src="../shared/api.js?v=20261224-2"></script>
+    <script src="../navbar/navbar.js?v=20"></script>
+    <script src="../shared/charts.js?v=20261224-2"></script>
+    <script src="../user-orders/user-orders.js?v=20261225-1"></script>
+    <script src="../shared/motion.js" defer></script>
+    <script src="../footer/footer.js?v=20261205-1" defer></script>
+</body>
+</html>

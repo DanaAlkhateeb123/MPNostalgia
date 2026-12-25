@@ -223,10 +223,12 @@
                 const type = String(n.type || '').toLowerCase();
                 let supplied;
                 try { supplied = new URL(n.href || '', location.origin + '/legacy/notifications/notifications.html'); } catch (_) {}
-                const safe = supplied && supplied.origin === location.origin && /^\/legacy\/(admin-[a-z-]+|courier|user-listings|user-orders|order-tracking|auctions|checkout-order-summary|saved-favorites)\//.test(supplied.pathname);
+                const safe = supplied && supplied.origin === location.origin && /^\/legacy\/(admin-[a-z-]+|courier|user-listings|user-orders|user-buying|user-selling|order-tracking|auctions|checkout-order-summary|saved-favorites)\//.test(supplied.pathname);
                 if (safe && (/\/admin-/.test(supplied.pathname) || /\/courier\//.test(supplied.pathname) || n.category === 'listings' || n.category === 'auctions')) return supplied.pathname + supplied.search;
                 if (type === 'seller_order_received' || type === 'pickup_details_updated') return '/legacy/notifications/notifications.html?pickup=' + encodeURIComponent(n.id);
-                if (type === 'delivered_confirm_receipt') return '/legacy/user-orders/user-orders.html?view=buying';
+                if (type === 'delivered_confirm_receipt') return '/legacy/user-buying/user-buying.html';
+                // The seller's pickup code is shown on the Selling page.
+                if (type === 'courier_assigned' && n.orderSide === 'selling') return '/legacy/user-selling/user-selling.html';
                 if (Number.isSafeInteger(id) && id > 0) {
                     if (window.NostalgiaAuth && window.NostalgiaAuth.isCourier()) return '/legacy/courier/deliveries';
                     return '/legacy/order-tracking/order-tracking.html?order=' + encodeURIComponent(id);
@@ -442,7 +444,7 @@
         document.body.insertAdjacentHTML("beforeend", sidebarDocument.body.innerHTML);
         const sidebarScript = document.createElement("script");
         const sidebarScriptUrl = new URL(sidebarScriptPath, document.baseURI);
-        sidebarScriptUrl.searchParams.set("v", "9");
+        sidebarScriptUrl.searchParams.set("v", "10");
         sidebarScript.src = sidebarScriptUrl.href;
         sidebarScript.onload = () => isAdmin ? window.initAdminSidebar?.() : window.initAccountSidebar?.();
         document.body.appendChild(sidebarScript);

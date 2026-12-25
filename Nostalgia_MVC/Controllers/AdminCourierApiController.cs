@@ -152,7 +152,7 @@ public sealed class AdminCourierApiController(ApplicationDbContext db, UserManag
         db.Notifications.AddRange(
             new Notification { UserId = courier.Id, Category = "orders", NotificationType = "delivery_assigned", Title = "Delivery assigned to you", Body = $"You were assigned order #{delivery.Order.OrderNumber}. Review the pickup and drop-off details.", OrderId = delivery.OrderId, Href = "/legacy/courier/deliveries" },
             new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier has been assigned to order #{delivery.Order.OrderNumber}.", OrderId = delivery.OrderId },
-            new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier accepted pickup for order #{delivery.Order.OrderNumber}. Your pickup code is available in My Orders.", OrderId = delivery.OrderId });
+            new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier accepted pickup for order #{delivery.Order.OrderNumber}. Your pickup code is available in Selling.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); await transaction.CommitAsync();
         await assignments.OfferWaitingAsync();
         return Ok(new { deliveryId, courierId = courier.Id, status = delivery.Status, pickupCodeExpiresAt = delivery.PickupDetails.VerificationCodeExpiresAt });

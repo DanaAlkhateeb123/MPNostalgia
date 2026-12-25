@@ -34,7 +34,8 @@ public sealed class NotificationsApiController(ApplicationDbContext db, Delivery
             {
                 id = n.NotificationId, n.Category, type = n.NotificationType, n.Title, n.Body,
                 actionText = n.ActionText, href = n.Href, isRead = n.IsRead,
-                n.OrderId, n.ListingId, n.AuctionId, n.CreatedAt
+                n.OrderId, n.ListingId, n.AuctionId, n.CreatedAt,
+                orderSide = n.Order == null ? null : n.Order.SellerId == UserId ? "selling" : n.Order.BuyerId == UserId ? "buying" : null
             }).ToListAsync();
         return Ok(rows);
     }
@@ -49,7 +50,7 @@ public sealed class NotificationsApiController(ApplicationDbContext db, Delivery
                 id = n.NotificationId, n.Category, type = n.NotificationType, n.Title, n.Body,
                 actionText = n.ActionText, href = n.Href, isRead = n.IsRead, n.OrderId, n.ListingId, n.AuctionId, n.CreatedAt,
                 image = n.Listing == null ? null : n.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(),
-                orderStatus = n.Order == null ? null : n.Order.Status,
+                orderStatus = n.Order == null ? null : n.Order.Status, orderSide = n.Order == null ? null : n.Order.SellerId == UserId ? "selling" : n.Order.BuyerId == UserId ? "buying" : null,
                 pickup = n.Order == null || n.Order.SellerId != UserId || n.Order.Delivery == null || n.Order.Delivery.PickupDetails == null ? null : new
                 {
                     name = n.Order.Delivery.PickupDetails.ContactName, phone = n.Order.Delivery.PickupDetails.PhoneNumber,

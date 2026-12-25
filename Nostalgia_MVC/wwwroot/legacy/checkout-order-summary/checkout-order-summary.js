@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if ((!checkoutItem && !auctionOrder) || !checkoutQuote) continueButton.disabled = true;
     var orderConfirmationDialog = document.getElementById('order-confirmation-dialog');
     if (auctionOrder && auctionOrder.paymentStatus === 'paid') {
-        window.location.replace('../user-orders/user-orders.html?auction=' + encodeURIComponent(auctionOrder.id));
+        window.location.replace('../user-buying/user-buying.html?auction=' + encodeURIComponent(auctionOrder.id));
         return;
     }
     if (auctionOrder) {
@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                 paymentMethod: document.querySelector('input[name="payment_method"]:checked').value === 'jopacc' ? 'JoPaccDemo' : 'CashOnDelivery', couponCode: appliedCoupon || null
             });
             var orderId = currentOrder && (currentOrder.id || currentOrder.orderId);
-            if (!orderId) throw new Error('The server did not return the order ID. Check My Orders before trying again.');
+            if (!orderId) throw new Error('The server did not return the order ID. Check Buying before trying again.');
             if (currentOrder.paymentStatus === 'Pending' && document.querySelector('input[name="payment_method"]:checked').value === 'jopacc') {
                 var paymentFailed = false;
                 try {
@@ -223,11 +223,11 @@ document.addEventListener('DOMContentLoaded', async function () {
                 } catch (paymentError) {
                     paymentFailed = true;
                     document.getElementById('order-confirmation-title').textContent = 'Payment pending';
-                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order was saved, but the demo payment did not go through. You can try again from My Orders.';
+                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order was saved, but the demo payment did not go through. You can try again from Buying.';
                 }
                 var viewPaymentOrder = orderConfirmationDialog.querySelector('.confirmation-actions a');
-                viewPaymentOrder.href = paymentFailed ? '../user-orders/user-orders.html' : '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
-                viewPaymentOrder.textContent = paymentFailed ? 'My orders' : 'View Order';
+                viewPaymentOrder.href = paymentFailed ? '../user-buying/user-buying.html' : '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
+                viewPaymentOrder.textContent = paymentFailed ? 'Buying' : 'View Order';
                 cashConfirmDialog.close();
                 orderConfirmationDialog.showModal();
                 return;
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             orderConfirmationDialog.showModal();
         } catch (error) {
             cashConfirmDialog.close();
-            await window.NostalgiaDialogs.alert(error.message || 'Please check My Orders before trying again.', { title: 'Could not confirm order', tone: 'error' });
+            await window.NostalgiaDialogs.alert(error.message || 'Please check Buying before trying again.', { title: 'Could not confirm order', tone: 'error' });
             placingOrder = false;
             confirmOrder.disabled = false;
             confirmOrder.textContent = 'Confirm order';

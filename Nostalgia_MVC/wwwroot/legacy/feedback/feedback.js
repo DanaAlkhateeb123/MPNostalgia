@@ -44,8 +44,8 @@ document.addEventListener('DOMContentLoaded', function () {
             thanks.hidden = false;
             var homeLink = thanks.querySelector('a');
             if (orderId && homeLink) {
-                homeLink.href = '../user-orders/user-orders.html';
-                homeLink.textContent = 'Back to My Orders';
+                homeLink.href = '../user-buying/user-buying.html';
+                homeLink.textContent = 'Back to Buying';
             }
         } catch (error) {
             await window.NostalgiaDialogs.alert(error.message || 'Your feedback could not be submitted. Please try again.', { title: 'Feedback not sent', tone: 'error' });

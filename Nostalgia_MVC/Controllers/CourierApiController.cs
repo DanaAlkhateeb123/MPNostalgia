@@ -116,7 +116,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Courier Assigned", Description = "A Courier accepted the delivery assignment.", EventAt = now, Location = delivery.PickupDetails.City + ", " + delivery.PickupDetails.Governorate, RecordedByUserId = courierId });
         db.Notifications.AddRange(
             new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier has been assigned to order #{delivery.Order.OrderNumber}.", OrderId = delivery.OrderId },
-            new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier accepted pickup for order #{delivery.Order.OrderNumber}. Use the pickup verification code in My Orders.", OrderId = delivery.OrderId },
+            new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "courier_assigned", Title = "Courier assigned", Body = $"A Courier accepted pickup for order #{delivery.Order.OrderNumber}. Use the pickup verification code in Selling.", OrderId = delivery.OrderId },
             new Notification { UserId = courierId, Category = "orders", NotificationType = "delivery_assignment_confirmed", Title = "Delivery accepted", Body = $"You are assigned to order #{delivery.Order.OrderNumber}. View the delivery details and seller pickup code before heading out.", OrderId = delivery.OrderId, Href = "/legacy/courier/deliveries" });
         await db.SaveChangesAsync(); await tx.CommitAsync();
         return Ok(new { deliveryId = delivery.DeliveryId, status = delivery.Status, pickupCodeExpiresAt = delivery.PickupDetails.VerificationCodeExpiresAt });
@@ -162,7 +162,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         if (!pickupCodes.Verify(delivery.PickupDetails, input.Code, now))
         {
             await db.SaveChangesAsync();
-            return BadRequest(new { message = delivery.PickupDetails.VerificationCodeLockedUntil > now ? "Too many incorrect codes. Try again in 15 minutes." : "That pickup code is incorrect or expired. The seller can get a new code from My Orders if it expired." });
+            return BadRequest(new { message = delivery.PickupDetails.VerificationCodeLockedUntil > now ? "Too many incorrect codes. Try again in 15 minutes." : "That pickup code is incorrect or expired. The seller can get a new code from Selling if it expired." });
         }
         delivery.PickedUpAt = now; delivery.Status = "Picked Up"; delivery.Order.Status = "Picked Up";
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Picked Up", Description = "The item was handed to the Courier after pickup code verification.", EventAt = now, Location = delivery.PickupDetails.City + ", " + delivery.PickupDetails.Governorate, RecordedByUserId = UserId });
@@ -200,7 +200,7 @@ public sealed class CourierApiController(ApplicationDbContext db, DeliveryAssign
         }
         var now = DateTime.UtcNow; delivery.Status = "Delivered Awaiting Buyer"; delivery.DeliveredAt = now; delivery.Order.Status = "Delivered Awaiting Buyer";
         delivery.Order.TrackingEvents.Add(new OrderTrackingEvent { Status = "Delivered Awaiting Buyer", Description = "Your item has been delivered! Please confirm that you received it. ❤️", EventAt = now, Location = delivery.City + ", " + delivery.Governorate, RecordedByUserId = UserId });
-        db.Notifications.AddRange(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "delivered_confirm_receipt", Title = "Confirm your delivery", Body = $"Order #{delivery.Order.OrderNumber} was delivered. Confirm receipt in My Orders to complete the order.", ActionText = "Confirm received", Href = "/legacy/user-orders/user-orders.html", OrderId = delivery.OrderId }, new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "delivered_awaiting_buyer", Title = "Delivery completed", Body = $"The Courier delivered order #{delivery.Order.OrderNumber}. It is waiting for the buyer to confirm receipt.", OrderId = delivery.OrderId });
+        db.Notifications.AddRange(new Notification { UserId = delivery.Order.BuyerId, Category = "orders", NotificationType = "delivered_confirm_receipt", Title = "Confirm your delivery", Body = $"Order #{delivery.Order.OrderNumber} was delivered. Confirm receipt in Buying to complete the order.", ActionText = "Confirm received", Href = "/legacy/user-buying/user-buying.html", OrderId = delivery.OrderId }, new Notification { UserId = delivery.Order.SellerId, Category = "orders", NotificationType = "delivered_awaiting_buyer", Title = "Delivery completed", Body = $"The Courier delivered order #{delivery.Order.OrderNumber}. It is waiting for the buyer to confirm receipt.", OrderId = delivery.OrderId });
         await db.SaveChangesAsync(); return NoContent();
     }
 

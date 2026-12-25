@@ -21,7 +21,7 @@
         var backdrop = document.getElementById('account-sidebar-backdrop');
         var pinButton = document.getElementById('account-sidebar-pin');
         var currentPage = window.location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/i, '');
-        var pinnablePages = ['user-listings', 'user-orders', 'saved-favorites', 'settings', 'profile'];
+        var pinnablePages = ['user-listings', 'user-buying', 'user-selling', 'notifications', 'saved-favorites', 'settings', 'profile'];
         var canPinOnThisPage = pinnablePages.indexOf(currentPage) !== -1;
 
         if (!root || !trigger) return;

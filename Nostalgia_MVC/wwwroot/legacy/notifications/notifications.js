@@ -33,12 +33,12 @@ document.addEventListener('DOMContentLoaded', function () {
             symbol.dataset.kind=kind;
             symbol.innerHTML='<svg class="ui-icon" viewBox="0 0 32 32">'+(icons[kind]||icons.box)+'</svg>';
             var copy=el('div');var heading=el('h2');var link=el('a','notification-link',n.title);
-            var allowed=['../user-listings/user-listings.html','/legacy/user-listings/user-listings.html','../order-tracking/order-tracking.html','../user-orders/user-orders.html','../antiqes/antiqes.html','../saved-favorites/saved-favorites.html','/legacy/auctions/auctions.html'];
+            var allowed=['../user-listings/user-listings.html','/legacy/user-listings/user-listings.html','../order-tracking/order-tracking.html','../antiqes/antiqes.html','../saved-favorites/saved-favorites.html','/legacy/auctions/auctions.html'];
             if (window.NostalgiaAuth && window.NostalgiaAuth.isAdmin()) allowed.push('../admin-listings/admin-listings.html');
             var auctionCheckout = n.category === 'auctions' && (
                 /^\/legacy\/checkout-order-summary\/checkout-order-summary\.html\?auction=[0-9]+$/.test(n.href || '') ||
                 /^\.\.\/checkout-order-summary\/checkout-order-summary\.html\?auction=[0-9]+$/.test(n.href || ''));
-            link.href=allowed.indexOf(n.href)>=0||auctionCheckout?n.href:'../user-orders/user-orders.html';link.addEventListener('click',function(){n.read=true;save();});heading.append(link);copy.append(heading,el('p','',n.body));
+            link.href=allowed.indexOf(n.href)>=0||auctionCheckout?n.href:n.orderSide==='selling'||(!n.orderSide&&n.category==='selling')?'../user-selling/user-selling.html':'../user-buying/user-buying.html';link.addEventListener('click',function(){n.read=true;save();});heading.append(link);copy.append(heading,el('p','',n.body));
             if (auctionCheckout && (/won the auction/i.test(n.title) || /^auction-won-/.test(n.id))) {
                 var paymentAction=el('a','auction-payment-button','Continue to payment');
                 paymentAction.href=n.href;
