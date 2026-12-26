@@ -438,6 +438,24 @@ namespace Nostalgia_MVC.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("Nostalgia_MVC.Models.ContactTriage", b =>
+                {
+                    b.Property<int>("FeedbackId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("ByAdmin")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("FeedbackId");
+
+                    b.ToTable("ContactTriages");
+                });
+
             modelBuilder.Entity("Nostalgia_MVC.Models.CourierProfile", b =>
                 {
                     b.Property<int>("UserId")
@@ -881,6 +899,38 @@ namespace Nostalgia_MVC.Migrations
                     b.HasIndex("ListingId");
 
                     b.ToTable("ListingImages");
+                });
+
+            modelBuilder.Entity("Nostalgia_MVC.Models.ListingStory", b =>
+                {
+                    b.Property<int>("ListingId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Period")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<bool>("PeriodBySeller")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Signs")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Text")
+                        .HasMaxLength(1200)
+                        .HasColumnType("nvarchar(1200)");
+
+                    b.HasKey("ListingId");
+
+                    b.ToTable("ListingStories");
                 });
 
             modelBuilder.Entity("Nostalgia_MVC.Models.ListingView", b =>
@@ -1726,6 +1776,17 @@ namespace Nostalgia_MVC.Migrations
                     b.Navigation("Bidder");
                 });
 
+            modelBuilder.Entity("Nostalgia_MVC.Models.ContactTriage", b =>
+                {
+                    b.HasOne("Nostalgia_MVC.Models.Feedback", "Feedback")
+                        .WithOne()
+                        .HasForeignKey("Nostalgia_MVC.Models.ContactTriage", "FeedbackId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Feedback");
+                });
+
             modelBuilder.Entity("Nostalgia_MVC.Models.CourierProfile", b =>
                 {
                     b.HasOne("Nostalgia_MVC.Models.NostalgiaUser", "User")
@@ -1848,6 +1909,17 @@ namespace Nostalgia_MVC.Migrations
                     b.HasOne("Nostalgia_MVC.Models.Listing", "Listing")
                         .WithMany("Images")
                         .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Listing");
+                });
+
+            modelBuilder.Entity("Nostalgia_MVC.Models.ListingStory", b =>
+                {
+                    b.HasOne("Nostalgia_MVC.Models.Listing", "Listing")
+                        .WithOne("Story")
+                        .HasForeignKey("Nostalgia_MVC.Models.ListingStory", "ListingId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -2035,6 +2107,8 @@ namespace Nostalgia_MVC.Migrations
                     b.Navigation("Favorites");
 
                     b.Navigation("Images");
+
+                    b.Navigation("Story");
 
                     b.Navigation("Views");
                 });

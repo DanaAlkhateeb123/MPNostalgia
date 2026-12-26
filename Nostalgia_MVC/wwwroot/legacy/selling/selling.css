@@ -334,3 +334,39 @@ textarea.sell-input { resize: none; }
 .price-advisor-item { display: block; overflow-wrap: anywhere; }
 .price-advisor-list small { color: var(--color-muted); }
 .price-advisor-list b { flex: none; color: var(--color-primary); }
+
+/* The story of an antique */
+.story-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--color-accent) 38%, transparent); border-radius: 16px; background: #fbf8f4; }
+.story-card > div { flex: 1 1 220px; }
+:root body .story-card h3 { margin: 0 0 4px; color: var(--color-primary); font-size: 1.35rem; line-height: 1.25; }
+.story-card p { margin: 0; color: var(--color-muted); font-size: 14px; line-height: 1.5; }
+.story-card button { min-height: 44px; padding-inline: 22px; background: var(--color-white); }
+.story-helper { width: min(600px, calc(100% - 28px)); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; padding: 0 30px 30px; border: 1px solid #dccbb0; border-radius: 22px; background: #fbf8f4; color: var(--color-text); box-shadow: 0 24px 80px rgb(35 29 27 / 30%); }
+.story-helper[open] { display: grid; gap: 16px; }
+.story-helper::backdrop { background: rgba(35, 29, 27, .56); backdrop-filter: blur(3px); }
+.story-card[hidden], .story-photo[hidden], .story-helper > [hidden], .story-result[hidden] { display: none; }
+.story-head { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 -30px; padding: 24px 30px 12px; background: #fbf8f4; }
+.story-helper .preview-close { background: var(--color-white); }
+/* An empty field with automatic direction would put its Arabic example on the left. */
+[dir="rtl"] .story-helper .sell-input:placeholder-shown { direction: rtl; text-align: right; }
+:root body .story-helper h2 { margin: 0; color: var(--color-primary); font-size: 1.8rem; line-height: 1.25; }
+.story-photo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--color-muted); font-size: 14px; }
+.story-helper > #story-done { justify-self: stretch; background: var(--color-primary); }
+@media (max-width: 560px) { .story-helper { padding: 0 20px 20px; } .story-head { margin: 0 -20px; padding: 18px 20px 10px; } .story-card button { width: 100%; } }
+.story-helper p { margin: 0; }
+.story-helper-lead, .story-signs-title { color: var(--color-muted); font-size: 14px; line-height: 1.55; }
+.story-helper > button { justify-self: start; min-height: 44px; padding-inline: 24px; background: var(--color-white); }
+.story-helper button:disabled { cursor: wait; opacity: .65; }
+.story-helper-status { color: var(--color-primary); font-size: 14px; font-weight: 600; }
+.story-helper-status:empty { display: none; }
+.story-helper-status[data-tone="good"] { color: #2f6646; }
+.story-helper-status[data-tone="bad"] { color: #9a3b2f; }
+.story-result { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.story-result .price-advisor-button { justify-self: start; }
+.story-signs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.story-signs button { display: inline-flex; min-height: 34px; align-items: center; gap: 8px; padding: 4px 13px; border: 1px solid #dccbb0; border-radius: 99px; background: var(--color-white); color: var(--color-primary); font-size: 14px; cursor: pointer; }
+.story-signs button:hover { border-color: var(--color-primary); }
+#preview-story { margin-top: 18px; }
+
+.condition-note { margin: 8px 0 0; color: #8a5a12; font-size: 14px; line-height: 1.45; }
+.condition-note[hidden] { display: none; }

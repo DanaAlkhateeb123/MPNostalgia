@@ -14,6 +14,8 @@ public sealed class LocalAi(IHttpClientFactory clients, IConfiguration configura
     // When Ollama is off, Windows takes seconds to say so. For a short while after that, nobody waits for it again.
     private static long offUntil;
     private static readonly ConcurrentDictionary<string, Queue<DateTime>> Requests = new();
+    // Arabic letters as they are; written as codes, an example teaches the model nothing.
+    private static readonly JsonSerializerOptions Readable = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
     private readonly HttpClient client = clients.CreateClient("nostalgia-ollama");
     private readonly string baseUrl = (configuration["Assistant:OllamaBaseUrl"] ?? "http://localhost:11434").TrimEnd('/');
     private readonly string visionModel = configuration["Assistant:OllamaVisionModel"] ?? "gemma3:4b";
@@ -24,10 +26,13 @@ public sealed class LocalAi(IHttpClientFactory clients, IConfiguration configura
     public static object ArabicText() => new { type = "string", pattern = "^[\u0621-\u063A\u0641-\u064A0-9 .،-]+$" };
     /// <summary>Plain English words, so the model cannot run on past the end of its sentence.</summary>
     public static object EnglishText() => new { type = "string", pattern = "^[A-Za-z][A-Za-z ,'-]+[.!]$" };
+    /// <summary>A few plain English sentences.</summary>
+    public static object EnglishStory() => new { type = "string", pattern = "^[A-Za-z][A-Za-z0-9 ,.'-]+[.]$" };
+    public static object SomeOf(int most, params string[] values) => new { type = "array", items = OneOf(values), minItems = 1, maxItems = most };
     public static object OneOf(params string[] values) => new { type = "string", @enum = values };
 
-    /// <summary>Asks for an answer in the given shape. The caller still checks every value it uses.</summary>
-    public async Task<JsonElement> AskAsync(string instructions, string question, Dictionary<string, object> shape, byte[]? jpeg, int maximumTokens, CancellationToken cancellationToken)
+    /// <summary>Asks for an answer in the given shape. Examples show the model earlier questions with good answers. The caller still checks every value it uses.</summary>
+    public async Task<JsonElement> AskAsync(string instructions, string question, Dictionary<string, object> shape, byte[]? jpeg, int maximumTokens, CancellationToken cancellationToken, (string Question, object Answer)[]? examples = null)
     {
         object user = jpeg is null ? new { role = "user", content = question } : new { role = "user", content = question, images = new[] { Convert.ToBase64String(jpeg) } };
         var reply = await PostAsync("/api/chat", new
@@ -37,7 +42,7 @@ public sealed class LocalAi(IHttpClientFactory clients, IConfiguration configura
             keep_alive = "2m",
             options = new { temperature = 0, num_predict = maximumTokens, num_ctx = 4096 },
             format = new { type = "object", properties = shape, required = shape.Keys },
-            messages = new[] { new { role = "system", content = instructions }, user }
+            messages = (object[])[new { role = "system", content = instructions }, .. (examples ?? []).SelectMany(e => new object[] { new { role = "user", content = e.Question }, new { role = "assistant", content = JsonSerializer.Serialize(e.Answer, Readable) } }), user]
         }, cancellationToken);
         try
         {

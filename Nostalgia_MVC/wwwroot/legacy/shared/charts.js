@@ -37,7 +37,7 @@
     }
 
     function niceMax(max) {
-        if (max <= 0) return 1;
+        if (max <= 0) return 4; // An empty chart still gets whole numbers on its axis.
         var pow = Math.pow(10, Math.floor(Math.log10(max)));
         var n = max / pow;
         var step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
@@ -147,6 +147,8 @@
             var all = [];
             cfg.series.forEach(function (s) { all = all.concat(s.values); });
             var max = niceMax(Math.max.apply(null, all) * 1.04);
+            // Counts have no halves: keep the five axis labels whole, so small numbers do not repeat.
+            if (cfg.whole) max = Math.max(4, Math.ceil(max / 4) * 4);
             var n = cfg.labels.length;
             var f = cfg.format || fmt.compact;
             var X = function (i) { return m.l + (n === 1 ? iw / 2 : i * iw / (n - 1)); };
@@ -170,7 +172,8 @@
             var every = cfg.tickEvery || Math.ceil(n / Math.max(2, Math.floor(iw / 70)));
             cfg.labels.forEach(function (lb, i) {
                 if (i % every !== 0 && i !== n - 1) return;
-                if (i === n - 1 && (n - 1) % every !== 0 && (n - 1 - Math.floor((n - 1) / every) * every) < every / 2) return;
+                // The last label always shows; one that would run into it gives way.
+                if (i !== n - 1 && X(n - 1) - X(i) < String(cfg.labels[n - 1]).length * 7 + String(lb).length * (i === 0 ? 7 : 3.5) + 8) return;
                 var t = el('text', { x: X(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle', fill: muted, 'font-size': 11 }, svg);
                 t.textContent = lb;
             });

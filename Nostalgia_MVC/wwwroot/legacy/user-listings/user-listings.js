@@ -18,7 +18,6 @@
     var ICON = {
         eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
         heart: '<path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.4Z"/>',
-        chat: '<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5a7.5 7.5 0 1 1 17-3Z"/>',
         box: '<path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9"/>',
         gavel: '<path d="m13 4 7 7M9 8l7 7M4 20l7-7M10.5 3.5l4 4-5 5-4-4zM14 11l4 4-3 3-4-4z"/>',
         bag: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
@@ -38,7 +37,7 @@
             var startsAt = item.startsAt ? window.NostalgiaTime.parse(item.startsAt) : 0;
             var cardStatus = publishedStatus ? (auctionType ? (auctionStatus === 'ended' || (endsAt && endsAt <= Date.now()) ? 'ended' : auctionStatus === 'paused' ? 'paused' : startsAt > Date.now() ? 'upcoming' : 'auction') : 'active') : status;
             if (publishedStatus && item.orderStatus) cardStatus = item.orderStatus === 'Completed' ? 'sold' : 'reserved';
-            return { isAuction: auctionType, orderStatus: item.orderStatus || "", hasOrder: item.hasOrder === true, canEdit: item.canEdit === true, canDelete: item.canDelete === true, id: item.id || item.listingId, t: item.title || 'Untitled listing', cat: item.categoryName || item.category || 'Other', st: cardStatus, price: Number(item.currentBid || item.price) || 0, salePrice: item.saleAmount != null ? Number(item.saleAmount) : item.finalSaleAmount != null ? Number(item.finalSaleAmount) : null, currencyCode: item.currencyCode || 'JOD', createdAt: item.createdAt || '', age: Number.isFinite(created) ? Math.max(0, Math.floor((Date.now() - created) / 86400000)) : null, bids: Number(item.bidCount || item.bids) || 0, endsAt: item.endsAt ? window.NostalgiaTime.parse(item.endsAt) : 0, views: Number(item.viewCount) || 0, saves: Number(item.favoriteCount || item.saveCount) || 0, msgs: Number(item.messageCount) || 0, ph: '#eee7df', icon: auctionType ? 'gavel' : 'box', image: item.imageUrl || item.image || '', reason: item.reviewReason || '', insight: item.performanceInsight || '', description: item.description || '', images: item.images || [], trend: Array.isArray(item.viewTrend) ? item.viewTrend : [] };
+            return { isAuction: auctionType, orderStatus: item.orderStatus || "", hasOrder: item.hasOrder === true, canEdit: item.canEdit === true, canDelete: item.canDelete === true, id: item.id || item.listingId, t: item.title || 'Untitled listing', cat: item.categoryName || item.category || 'Other', st: cardStatus, price: Number(item.currentBid || item.price) || 0, salePrice: item.saleAmount != null ? Number(item.saleAmount) : item.finalSaleAmount != null ? Number(item.finalSaleAmount) : null, currencyCode: item.currencyCode || 'JOD', createdAt: item.createdAt || '', age: Number.isFinite(created) ? Math.max(0, Math.floor((Date.now() - created) / 86400000)) : null, bids: Number(item.bidCount || item.bids) || 0, endsAt: item.endsAt ? window.NostalgiaTime.parse(item.endsAt) : 0, views: Number(item.viewCount) || 0, saves: Number(item.favoriteCount || item.saveCount) || 0, ph: '#eee7df', icon: auctionType ? 'gavel' : 'box', image: item.imageUrl || item.image || '', reason: item.reviewReason || '', description: item.description || '', images: item.images || [], trend: Array.isArray(item.viewTrend) ? item.viewTrend : [] };
         });
     }
     function escapeHtml(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]; }); }
@@ -72,14 +71,65 @@
             var result = await window.NostalgiaAPI.listings.analytics({ metric: state.metric });
             var labels = result.labels || [], values = result.values || [];
             if (!labels.length || !values.length) { $('views-chart').textContent = 'No performance history is available.'; return; }
-            NC.line($('views-chart'), { labels: labels, height: 270, format: fmt.compact, tipFormat: fmt.num, label: state.metric, series: [{ name: state.metric === 'views' ? 'Views' : 'Saves', color: C[0], values: values }] });
+            NC.line($('views-chart'), { labels: labels, height: 270, whole: true, format: fmt.compact, tipFormat: fmt.num, label: state.metric, series: [{ name: state.metric === 'views' ? 'Views' : 'Saves', color: C[0], values: values }] });
         } catch (error) { $('views-chart').textContent = error.message || 'Performance history could not be loaded.'; }
     }
 
-    function renderInsights() {
-        var insights = LIST.filter(function (l) { return l.insight; });
-        $('insights').innerHTML = insights.length ? insights.map(function (l) { return '<li><strong>' + escapeHtml(l.t) + '</strong><span>' + escapeHtml(l.insight) + '</span></li>'; }).join('') : '<li><span>No performance insights are available yet.</span></li>';
+    // Price check: only fixed-price items that are on sale or awaiting review. It runs when the seller asks, a few items at a time.
+    var PER_CHECK = 4, advice = {}, batch = [], checking = null, adviceError = '';
+    function money(value) { return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(value) + ' JD'; }
+    function priceable() { return LIST.filter(function (l) { return !l.isAuction && (l.st === 'active' || l.st === 'pending') && l.price > 0; }); }
+    function adviceText(item) {
+        var found = advice[item.id];
+        if (!found.enough) return ['Not enough similar items to compare yet.', ''];
+        var range = found.low === found.high ? 'Similar items cost ' + money(found.low) : 'Similar items: ' + money(found.low) + ' to ' + money(found.high);
+        return [range, item.price > found.high ? 'Your price is higher than similar items.' : item.price < found.low ? 'Your price is lower than similar items.' : 'Your price is in the usual range.'];
     }
+    // One item when the seller picked it from the list, otherwise all of them.
+    function chosen() {
+        var id = $('insights-item').value;
+        return priceable().filter(function (l) { return !id || String(l.id) === id; });
+    }
+    function renderPicker() {
+        var select = $('insights-item'), before = select.value, items = priceable();
+        select.innerHTML = '<option value="">All my items</option>' + items.map(function (l) { return '<option data-no-translate value="' + escapeHtml(l.id) + '">' + escapeHtml(l.t) + '</option>'; }).join('');
+        select.value = items.some(function (l) { return String(l.id) === before; }) ? before : '';
+        select.hidden = items.length < 2;
+    }
+    function renderInsights() {
+        if (!checking) renderPicker();
+        var items = chosen(), picked = !!$('insights-item').value || items.length === 1, done = items.filter(function (l) { return advice[l.id]; }), left = items.length - done.length, button = $('insights-check');
+        // One item shows every detail. Several show in short, four at a time, so the box needs no scrolling.
+        var shown = picked ? done : done.filter(function (l) { return batch.indexOf(l.id) >= 0; });
+        if (!shown.length && !checking) shown = done.slice(0, PER_CHECK);
+        $('insights').classList.toggle('is-short', !picked);
+        var rows = shown.map(function (l) {
+            var text = adviceText(l), name = '<strong data-no-translate><bdi>' + escapeHtml(l.t) + '</bdi></strong>';
+            if (!picked) return '<li>' + name + '<em>' + money(l.price) + '</em>' + (text[1] ? '<b>' + text[1] + '</b>' : '<span>' + text[0] + '</span>') + '</li>';
+            return '<li>' + name + '<span>Your price: ' + money(l.price) + '</span><span>' + text[0] + '</span>' + (text[1] ? '<b>' + text[1] + '</b>' : '') + '</li>';
+        });
+        if (checking) rows.push('<li><strong data-no-translate><bdi>' + escapeHtml(checking.t) + '</bdi></strong><span>Comparing with similar items…</span></li>');
+        if (!rows.length) rows.push('<li><span>' + (items.length ? picked ? 'Press the button to compare this price with similar items.' : 'Press the button to compare your prices with similar items.' : 'You have no fixed-price listings to compare.') + '</span></li>');
+        if (adviceError) rows.push('<li><span>' + escapeHtml(adviceError) + '</span></li>');
+        $('insights').innerHTML = rows.join('');
+        button.hidden = !left;
+        button.disabled = $('insights-item').disabled = !!checking;
+        button.textContent = picked ? 'Check this price' : done.length ? 'Check more items' : 'Check my prices';
+    }
+    $('insights-item').addEventListener('change', function () { adviceError = ''; renderInsights(); });
+    $('insights-check').addEventListener('click', async function () {
+        if (checking) return;
+        adviceError = '';
+        var next = chosen().filter(function (l) { return !advice[l.id]; }).slice(0, PER_CHECK);
+        batch = next.map(function (l) { return l.id; });
+        for (var i = 0; i < next.length; i++) {
+            checking = next[i]; renderInsights();
+            try {
+                advice[checking.id] = await window.NostalgiaAPI.request('/discovery/price', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: checking.t, listingId: checking.id }) });
+            } catch (error) { adviceError = error.message || 'Price comparison is not available right now.'; break; }
+        }
+        checking = null; renderInsights();
+    });
 
     function renderChips() {
         var counts = { all: LIST.length }; Object.keys(NAMES).forEach(function (k) { counts[k] = LIST.filter(function (l) { return l.st === k; }).length; });
@@ -107,9 +157,9 @@
                 (l.st === 'reserved' && l.orderStatus ? '<div class="lcard-ai"><strong>Order status:</strong> ' + escapeHtml(l.orderStatus) + '</div>' : '') +
                 (l.reason ? '<div class="lcard-ai"><strong>Admin feedback:</strong> ' + escapeHtml(l.reason) + '</div>' : '') +
                 (l.ai ? '<div class="lcard-ai">✦ ' + l.ai + '</div>' : '') +
-                '<div class="lcard-stats"><span title="Views">' + svg('eye') + fmt.num(l.views) + '</span><span title="Saves">' + svg('heart') + l.saves + '</span><span title="Messages">' + svg('chat') + l.msgs + '</span><div class="lcard-spark" data-sp="' + l.id + '"></div></div>' +
+                '<div class="lcard-stats"><span title="Views">' + svg('eye') + fmt.num(l.views) + '</span><span title="Saves">' + svg('heart') + l.saves + '</span><div class="lcard-spark" data-sp="' + l.id + '"></div></div>' +
                 '<div class="lcard-actions">' + (l.hasOrder ? '<a class="d-btn d-btn--ghost d-btn--sm" href="../user-selling/user-selling.html">View orders</a>' : l.st === 'sold' ? '<span class="d-btn d-btn--ghost d-btn--sm">Marked sold</span>' : !l.canEdit ? '<span class="d-btn d-btn--ghost d-btn--sm">Editing unavailable</span>' : l.st === 'blocked' && l.isAuction ? '<a class="d-btn d-btn--sm" href="../selling/selling.html?edit=' + encodeURIComponent(l.id) + '">Edit &amp; resubmit</a>' : l.st === 'blocked' ? '<button class="d-btn d-btn--sm" type="button" data-resubmit="' + escapeHtml(l.id) + '">Edit &amp; resubmit</button>' : l.st === 'pending' ? '<span class="d-btn d-btn--ghost d-btn--sm">Under admin review</span>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../selling/selling.html?edit=' + encodeURIComponent(l.id) + '">' + (l.st === 'draft' ? 'Finish &amp; publish' : 'Edit') + '</a>') +
-                (l.canDelete ? '<button class="icon-btn" type="button" data-del="' + l.id + '" aria-label="Delete ' + l.t + '">' + svg('trash') + '</button>' : '') + '</div></div></article>';
+                (l.canDelete ? '<button class="icon-btn" type="button" data-del="' + l.id + '" aria-label="Delete ' + escapeHtml(l.t) + '">' + svg('trash') + '</button>' : '') + '</div></div></article>';
         }).join('');
         $('l-empty').hidden = rows.length > 0;
         rows.forEach(function (l) { var c = document.querySelector('[data-sp="' + l.id + '"]'); if (c && l.trend.length) NC.spark(c, l.trend, l.st === 'sold' ? C[2] : C[0]); });
@@ -123,7 +173,7 @@
     $('l-sort').addEventListener('change', function (e) { state.sort = e.target.value; renderGrid(); });
     $('metric-seg').addEventListener('click', function (e) {
         var b = e.target.closest('[data-metric]'); if (!b || b.dataset.metric === state.metric) return;
-        state.metric = b.dataset.metric; $('metric-seg').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderChart();
+        state.metric = b.dataset.metric; $('metric-title').textContent = state.metric === 'views' ? 'Views on your listings' : 'Saves on your listings'; $('metric-seg').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderChart();
     });
     $('l-grid').addEventListener('click', async function (e) {
         var del = e.target.closest('[data-del]'), resubmit = e.target.closest('[data-resubmit]');
@@ -143,7 +193,7 @@
         if (!item) return;
         if (del && !await window.NostalgiaDialogs.confirm('Delete “' + item.t + '”? This action cannot be undone.', { title: 'Delete this listing?', confirmText: 'Delete listing', cancelText: 'Keep listing', tone: 'danger' })) return;
         try {
-            await window.NostalgiaAPI.listings.remove(id); LIST.splice(LIST.indexOf(item), 1); toast('Listing deleted');
+            await window.NostalgiaAPI.listings.remove(id); LIST.splice(LIST.indexOf(item), 1); toast('Listing deleted'); renderInsights();
             card.classList.add('is-leaving'); renderKpis(); renderChips(); renderGrid();
         } catch (error) { toast(error.message || 'Could not update this listing.'); }
     });

@@ -60,12 +60,12 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
 
     public sealed record RecentListing(int Id, string Title, decimal? Price, string CurrencyCode, string? ImageUrl);
 
-    /// <summary>A member gets the history of their own account, on any device. A visitor has none, so the browser sends the ids it remembers.</summary>
+    /// <summary>A member gets the history of their own account, on any device. A visitor has none, and an administrator's visits are not counted, so for them the browser sends the ids it remembers.</summary>
     [HttpGet("recently-viewed")]
     public async Task<IActionResult> RecentlyViewed([FromQuery] string? ids, [FromQuery] int current = 0)
     {
         Response.Headers.CacheControl = "no-store";
-        var keys = CurrentUserId is int memberId
+        var keys = CurrentUserId is int memberId && !User.IsInRole("ADMIN")
             ? await db.ListingViews.AsNoTracking().Where(v => v.ViewerUserId == memberId && v.ListingId != current && v.Listing.SellerId != memberId)
                 .GroupBy(v => v.ListingId).OrderByDescending(g => g.Max(v => v.ViewedAt)).Select(g => g.Key).Take(30).ToArrayAsync()
             : (ids ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).Take(12)
@@ -113,7 +113,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
 
     public sealed record ListingInput(string? Title, string? Description, string? ItemCondition, string? Material,
         string? ItemLocation, string? ListingType, decimal? Price, int? CategoryId, string? CategoryKey,
-        string? CurrencyCode, DateTime? StartsAt, DateTime? EndsAt, string? Status, Guid? SubmissionId = null);
+        string? CurrencyCode, DateTime? StartsAt, DateTime? EndsAt, string? Status, Guid? SubmissionId = null, string? Story = null);
 
     private async Task<(ListingInput? Input, List<IFormFile> Files)> ReadInputAsync()
     {
@@ -124,7 +124,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
             int? categoryId = int.TryParse(form["categoryId"], out var c) ? c : null;
             DateTime? startsAt = DateTime.TryParse(form["startsAt"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var start) ? start : null;
             DateTime? endsAt = DateTime.TryParse(form["endsAt"], null, System.Globalization.DateTimeStyles.RoundtripKind, out var end) ? end : null;
-            var input = new ListingInput(form["title"], form["description"], form["itemCondition"], form["material"], form["itemLocation"], form["listingType"], price, categoryId, form["categoryKey"], form["currencyCode"], startsAt, endsAt, form["status"], Guid.TryParse(form["submissionId"], out var submissionId) ? submissionId : null);
+            var input = new ListingInput(form["title"], form["description"], form["itemCondition"], form["material"], form["itemLocation"], form["listingType"], price, categoryId, form["categoryKey"], form["currencyCode"], startsAt, endsAt, form["status"], Guid.TryParse(form["submissionId"], out var submissionId) ? submissionId : null, form.TryGetValue("story", out var story) ? story.ToString() : null);
             return (input, form.Files.GetFiles("images").ToList());
         }
         var json = await Request.ReadFromJsonAsync<ListingInput>();
@@ -153,6 +153,37 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
         return error is null ? Ok(result) : StatusCode(status, new { message = error });
     }
 
+    public sealed record StoryNotes(string? Title, string? Origin, string? Owner, string? Memory);
+
+    [Authorize(Roles = AdminBootstrapper.UserRole), HttpPost("antique-estimate"), RequestSizeLimit(ListingPhotoService.MaxPhotoBytes + 20_000)]
+    public async Task<IActionResult> AntiqueEstimate(IFormFile? photo, [FromServices] AntiqueStoryService stories, CancellationToken cancellationToken)
+    {
+        if (photo is null || photo.Length == 0 || photo.Length > ListingPhotoService.MaxPhotoBytes) return BadRequest(new { message = "This photo could not be read. Please try another one." });
+        await using var stream = new MemoryStream(); await photo.CopyToAsync(stream, cancellationToken);
+        var (result, error, status) = await stories.EstimateAsync(CurrentUserId!.Value, stream.ToArray(), cancellationToken);
+        return error is null ? Ok(result) : StatusCode(status, new { message = error });
+    }
+
+    [Authorize(Roles = AdminBootstrapper.UserRole), HttpPost("antique-story")]
+    public async Task<IActionResult> AntiqueStory([FromBody] StoryNotes notes, [FromServices] AntiqueStoryService stories, CancellationToken cancellationToken)
+    {
+        var (story, error, status) = await stories.WriteAsync(CurrentUserId!.Value, notes.Title, notes.Origin, notes.Owner, notes.Memory, cancellationToken);
+        return error is null ? Ok(new { story }) : StatusCode(status, new { message = error });
+    }
+
+    /// <summary>The story card of an antique, for whoever may see the item itself. An item without one answers with no content.</summary>
+    [HttpGet("{id:int}/story")]
+    public async Task<IActionResult> Story(int id)
+    {
+        var viewerId = CurrentUserId; var isAdmin = User.IsInRole(AdminBootstrapper.AdminRole);
+        var story = await db.ListingStories.AsNoTracking().Where(s => s.ListingId == id && (isAdmin || s.Listing.SellerId == viewerId
+                || (s.Listing.Auction == null
+                    ? (s.Listing.Status == "approved" || s.Listing.Status == "active" || s.Listing.Status == "published") && !db.Orders.Any(o => o.ListingId == id && o.Status != "Cancelled")
+                    : s.Listing.Auction.Status == "active" || s.Listing.Auction.Status == "live" || s.Listing.Auction.Status == "ended")))
+            .Select(s => new { s.Text, s.Period, s.PeriodBySeller, s.Kind, s.Signs }).SingleOrDefaultAsync();
+        return story is null ? NoContent() : Ok(new { story.Text, story.Period, story.PeriodBySeller, story.Kind, signs = story.Signs.Split(',', StringSplitOptions.RemoveEmptyEntries) });
+    }
+
     [Authorize(Roles = AdminBootstrapper.UserRole), HttpPost]
     [RequestSizeLimit(55_000_000)]
     public async Task<IActionResult> Create()
@@ -178,6 +209,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
         const string currency = "JOD";
         if (!string.IsNullOrWhiteSpace(input.CurrencyCode) && !string.Equals(input.CurrencyCode.Trim(), currency, StringComparison.OrdinalIgnoreCase)) return BadRequest(new { message = "All marketplace prices must use JOD." });
         var item = new Listing { SubmissionId = input.SubmissionId == Guid.Empty ? null : input.SubmissionId, SellerId = sellerId, CategoryId = category.CategoryId, Title = title, Description = input.Description?.Trim(), ItemCondition = input.ItemCondition.Trim(), Material = input.Material.Trim(), ItemLocation = input.ItemLocation.Trim(), ListingType = type, Price = input.Price, CurrencyCode = currency, Status = "pending", SubmittedAt = now, CreatedAt = now, Images = images };
+        if (AntiqueStoryService.Apply(item, category.CategoryKey, input.Story) is string storyError) return BadRequest(new { message = storyError });
         if (type == "auction") item.Auction = new Auction { StartingPrice = input.Price!.Value, CurrentBid = input.Price.Value, CurrencyCode = currency, StartsAt = input.StartsAt!.Value, EndsAt = input.EndsAt!.Value, Status = "pending_approval" };
         db.Listings.Add(item);
         var adminRoleId = await db.Roles.Where(role => role.Name == AdminBootstrapper.AdminRole).Select(role => (int?)role.Id).SingleOrDefaultAsync();
@@ -243,7 +275,7 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
     {
         var sellerId = CurrentUserId!.Value;
         await using var transaction = await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
-        var item = await db.Listings.Include(x => x.Images).Include(x => x.Auction).SingleOrDefaultAsync(x => x.ListingId == id);
+        var item = await db.Listings.Include(x => x.Images).Include(x => x.Auction).Include(x => x.Story).SingleOrDefaultAsync(x => x.ListingId == id);
         if (item is null) return NotFound(); if (item.SellerId != sellerId) return Forbid(); if (item.Status == "sold") return Conflict(new { message = "Sold listings cannot be edited." });
         if (await db.Orders.AnyAsync(o => o.ListingId == id && o.Status != "Cancelled"))
             return Conflict(new { message = "A listing with an active order cannot be edited." });
@@ -274,6 +306,8 @@ public sealed class ListingsApiController(ApplicationDbContext db) : ControllerB
             var category = input.CategoryId.HasValue ? await db.Categories.SingleOrDefaultAsync(c => c.CategoryId == input.CategoryId && c.IsActive) : await db.Categories.SingleOrDefaultAsync(c => c.CategoryKey == input.CategoryKey && c.IsActive);
             if (category is null) return BadRequest(new { message = "Category is unavailable." }); item.CategoryId = category.CategoryId;
         }
+        var categoryKey = await db.Categories.Where(c => c.CategoryId == item.CategoryId).Select(c => c.CategoryKey).SingleAsync();
+        if (AntiqueStoryService.Apply(item, categoryKey, input.Story) is string storyError) return BadRequest(new { message = storyError });
         if (item.Auction is not null)
         {
             // The form works in whole minutes, so a start within the same minute is the saved start left unchanged.

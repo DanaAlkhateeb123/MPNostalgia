@@ -26,7 +26,29 @@ public sealed class ListingPhotoService(ApplicationDbContext db, LocalAi ai, ILo
         ("sofa", "furniture", "أريكة"), ("rug", "furniture", "سجادة"), ("chess set", "games", "طقم شطرنج"), ("shoe", "shoes", "حذاء"), ("boot", "shoes", "حذاء طويل"), ("jacket", "clothes", "سترة"), ("coat", "clothes", "معطف"), ("shirt", "clothes", "قميص"), ("dress", "clothes", "فستان")
     ];
 
-    public sealed record Suggestion(string Title, string Description, string CategoryKey, string Material);
+    public sealed record Suggestion(string Title, string Description, string CategoryKey, string Material, string? ConditionKey, bool CheckCondition);
+
+    // Two short questions, because the small model answers one long question badly: which marks it sees, and which grade fits.
+    private async Task<(string? Key, bool Marks)> ConditionAsync(byte[] jpeg, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var seen = await ai.AskAsync("You are a careful inspector of second-hand goods. Most photos show items without damage. Name the marks you see on the item: dark crack lines, dirty blotches, tears, rust, missing parts. If you see none, write \"none\".",
+                "Look at this item.", new() { ["marks"] = LocalAi.Text(), ["amount"] = LocalAi.OneOf("none", "a few small marks", "many marks") }, jpeg, 80, cancellationToken);
+            var graded = await ai.AskAsync("You grade second-hand items from a photo, as a shop would. Excellent: looks new. Very Good: clean, tiny signs of use. Good: normal wear. Fair: obvious stains, scratches or cracks. Poor: broken.",
+                "Look at this item.", new() { ["condition"] = LocalAi.OneOf("Excellent", "Very Good", "Good", "Fair", "Poor") }, jpeg, 30, cancellationToken);
+            var marks = seen.GetProperty("amount").GetString() != "none" || !Regex.IsMatch(seen.GetProperty("marks").GetString() ?? "", @"^\W*none\W*$", RegexOptions.IgnoreCase);
+            var grade = graded.GetProperty("condition").GetString()!.ToLowerInvariant().Replace(' ', '-');
+            // It never praises an item on which it saw marks.
+            return (marks && grade is ("excellent" or "very-good") ? "good" : grade, marks);
+        }
+        catch (Exception error) when (error is LocalAiException or InvalidOperationException or KeyNotFoundException)
+        {
+            // The other details are still useful without a grade.
+            logger.LogWarning(error, "The condition could not be suggested.");
+            return (null, false);
+        }
+    }
 
     public async Task<(Suggestion? Result, string? Error, int Status)> SuggestAsync(int userId, byte[] jpeg, bool arabic, CancellationToken cancellationToken)
     {
@@ -48,7 +70,7 @@ public sealed class ListingPhotoService(ApplicationDbContext db, LocalAi ai, ILo
                 return value.Length > max ? value[..max].TrimEnd() : value;
             }
             if (Read(answer, "photoShows", 60) != Item) return (null, "We could not find an item in this photo. Try a clear photo of the item on its own.", 422);
-            // The model's answer is a suggestion from outside: only known categories pass. It does not judge the condition, because it guesses wear that is not there.
+            // The model's answer is a suggestion from outside: only known categories pass.
             var title = Read(answer, "title", 120).TrimEnd('.');
             if (title.Length == 0) return (null, "This photo could not be read. Please try another one.", 502);
             var description = string.Join(' ', Regex.Split(Read(answer, "description", 600), @"(?<=[.!])\s+").Where(sentence => !Claim.IsMatch(sentence)));
@@ -66,7 +88,8 @@ public sealed class ListingPhotoService(ApplicationDbContext db, LocalAi ai, ILo
                 description = description.Length == 0 ? "" : string.Join(' ', Regex.Split(Read(translated, "description", 600), @"(?<=[.])\s+").Where(sentence => !Claim.IsMatch(sentence)));
                 material = material.Length == 0 ? "" : Read(translated, "material", 80).TrimEnd('.');
             }
-            return (new Suggestion(title, description, category, material), null, 200);
+            var (condition, marks) = await ConditionAsync(jpeg, cancellationToken);
+            return (new Suggestion(title, description, category, material, condition, marks), null, 200);
         }
         catch (LocalAiException error)
         {

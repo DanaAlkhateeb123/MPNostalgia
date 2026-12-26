@@ -78,6 +78,7 @@
             if (page === 'auctions') data.auctions = rows.map(function (x) { var end = window.NostalgiaTime.parse(x.endsAt || x.endTime || Date.now()), status = String(x.status || 'active').toLowerCase(); return { createdAt: x.createdAt || x.startsAt, id: x.id || x.auctionId, image: photoUrl(x.image), title: x.title || x.listing && x.listing.title, seller: x.sellerName || '', bid: Number(x.currentBid || x.price) || 0, bids: Number(x.bidCount || x.bids) || 0, watchers: Number(x.watcherCount || x.participants) || 0, remaining: Math.max(0, Math.floor((end - Date.now()) / 1000)), endsAt: x.endsAt || x.endTime, status: status === 'active' || status === 'live' ? 'Live' : status === 'paused' ? 'Paused' : (status.charAt(0).toUpperCase() + status.slice(1)).replace(/_/g, ' ') }; });
             if (page === 'feedback') data.feedback = rows.map(function (x) { return { createdAt: x.submittedAt || x.createdAt || x.date, id: x.id || x.feedbackId, name: x.name || x.reviewerName || 'Member', email: x.email || '', type: x.type || 'Buyer', rating: x.satisfactionRating || x.rating, subject: x.subject || x.topic || 'Review', message: x.message || x.messageText || x.reviewText || '', date: window.NostalgiaTime.dateTime(x.date || x.submittedAt || x.createdAt), status: x.status === 'In progress' ? 'Follow-up' : x.status === 'Resolved' || x.status === 'Closed' ? 'Reviewed' : x.status || 'New', contactId: x.contactId || null }; });
             ({ users: renderUsers, listings: renderListings, orders: renderOrders, auctions: renderAuctions, feedback: renderFeedback })[page]();
+            if (page === 'feedback') readContactMessages();
         } catch (error) {
             data[page] = [];
             showToast(error.message || 'Could not load admin data.');
@@ -226,11 +227,85 @@
         // Contact messages and reviews are supplied by the admin API resource.
     }
     async function saveContactMessageStatus(item) { if (item.id) await window.NostalgiaAPI.admin.update(item.contactId ? 'contact-messages' : 'feedback', item.id, { status: item.status }); }
-    var feedbackTab = 'feedback';
+    // Opens on the messages when one of them is new; the choice is the administrator's after that.
+    var feedbackTab = '';
+    // What the assistant found in each contact message: { id: { kind, priority, reply } }.
+    var triage = {}, triageKinds = [], triageState = '';
+    var priorities = [['Urgent', 'error'], ['Needs a reply', 'gold'], ['Can wait', 'muted']];
+    async function readContactMessages() {
+        if (!data.feedback.some(function (item) { return item.contactId; })) return;
+        triageState = 'reading'; showTriageNote();
+        try {
+            var before = Infinity, result;
+            do {
+                result = await window.NostalgiaAPI.request('/admin/contact-messages/triage', { method: 'POST', body: {} });
+                result.rows.forEach(function (row) { triage[row.id] = row; });
+                triageKinds = result.kinds;
+                if (result.assistantOff || result.remaining >= before) break;
+                before = result.remaining;
+            } while (before > 0);
+            triageState = result.assistantOff ? 'off' : 'done';
+        } catch (_) { triageState = 'off'; }
+        // A reply someone is already writing stays as it is.
+        if (!contentHost.querySelector('[data-reply]:focus')) renderFeedbackList();
+        showTriageNote();
+    }
+    function showTriageNote() {
+        var note = contentHost.querySelector('[data-triage-note]');
+        if (!note) return;
+        note.hidden = feedbackTab !== 'contact' || !triageState;
+        note.classList.toggle('is-reading', triageState === 'reading');
+        note.textContent = triageState === 'reading' ? 'The assistant is reading the new messages…'
+            : triageState === 'off' ? 'The assistant is not available now, so new messages are shown by date.'
+            : 'Sorted by importance. In each group, the message that has waited longest comes first.';
+    }
+    /** Open messages by importance, the longest wait first; finished ones follow, newest first. */
+    function byImportance(a, b) {
+        function group(item) { return item.status === 'Reviewed' ? 9 : triage[item.contactId] ? triage[item.contactId].priority : 1; }
+        return group(a) - group(b) || (a.status === 'Reviewed' ? newestFirst(a, b) : newestFirst(b, a));
+    }
+    function replyBox(item) {
+        var found = triage[item.contactId];
+        if (!found || item.status === 'Reviewed') return '';
+        var options = triageKinds.map(function (kind) { return '<option value="' + esc(kind.key) + '"' + (kind.key === found.kind ? ' selected' : '') + '>' + esc(kind.label) + '</option>'; }).join('');
+        return '<details class="admin-reply" data-reply-for="' + item.contactId + '"><summary>Suggested reply</summary><div class="admin-reply-body"><label class="admin-reply-kind"><span>This message is about</span><select class="select" data-triage-kind>' + options + '</select></label><textarea data-reply dir="auto" data-no-translate aria-label="Reply">' + esc(found.reply) + '</textarea><div class="admin-actions-cell"><button type="button" class="admin-action admin-action--primary" data-reply-send>Open in email</button><button type="button" class="admin-action" data-reply-copy>Copy reply</button></div></div></details>';
+    }
+    function fitReply(box) { box.style.height = 'auto'; box.style.height = box.scrollHeight + 2 + 'px'; }
+    window.addEventListener('resize', function () { contentHost.querySelectorAll('.admin-reply[open] [data-reply]').forEach(fitReply); });
+    async function copyReply(text) {
+        try { await navigator.clipboard.writeText(text); return true; } catch (_) { return false; }
+    }
+    contentHost.addEventListener('toggle', function (event) {
+        if (event.target.matches && event.target.matches('.admin-reply[open]')) fitReply(event.target.querySelector('[data-reply]'));
+    }, true);
+    contentHost.addEventListener('input', function (event) { if (event.target.matches('[data-reply]')) fitReply(event.target); });
+    contentHost.addEventListener('change', async function (event) {
+        if (!event.target.matches('[data-triage-kind]')) return;
+        var id = event.target.closest('[data-reply-for]').dataset.replyFor;
+        try {
+            triage[id] = await window.NostalgiaAPI.request('/admin/contact-messages/' + id + '/triage', { method: 'PUT', body: { kind: event.target.value } });
+            renderFeedbackList();
+            var box = contentHost.querySelector('[data-reply-for="' + id + '"]');
+            if (box) { box.open = true; fitReply(box.querySelector('[data-reply]')); box.scrollIntoView({ block: 'nearest' }); }
+        } catch (error) { event.target.value = triage[id].kind; showToast(error.message || 'Could not update this message.'); }
+    });
+    contentHost.addEventListener('click', async function (event) {
+        var send = event.target.closest('[data-reply-send]'), copy = event.target.closest('[data-reply-copy]');
+        if (!send && !copy) return;
+        var box = event.target.closest('[data-reply-for]'), text = box.querySelector('[data-reply]').value.trim();
+        if (copy) { showToast(await copyReply(text) ? 'Reply copied.' : 'The reply could not be copied. Select the text and copy it.'); return; }
+        var item = data.feedback.find(function (row) { return String(row.contactId) === box.dataset.replyFor; });
+        var link = 'mailto:' + encodeURIComponent(item.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Re: ' + item.subject);
+        var full = link + '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+        // Windows cuts longer mail links, so a long reply is copied and pasted instead.
+        if (full.length > 2000) { full = link; showToast(await copyReply(text) ? 'This reply is long, so it was copied. Paste it into the email.' : 'This reply is long. Copy it into the email yourself.'); }
+        window.location.href = full;
+    });
     function renderFeedback() {
         syncContactMessages();
         var contacts = data.feedback.filter(function (item) { return item.contactId; });
         var newContacts = contacts.filter(function (item) { return item.status === 'New'; }).length;
+        if (!feedbackTab) feedbackTab = newContacts ? 'contact' : 'feedback';
         var awaiting = data.feedback.filter(function (item) { return item.status === 'New' || item.status === 'Follow-up'; }).length;
         var rated = data.feedback.filter(function (item) { return Number(item.rating) > 0; });
         var average = rated.length ? rated.reduce(function (sum, item) { return sum + Number(item.rating); }, 0) / rated.length : 0;
@@ -238,16 +313,16 @@
         contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Feedback &amp; contact messages</h3><p>Manage marketplace reviews and contact inquiries</p></div></div>' +
             '<div class="admin-feedback-tabs" role="tablist" aria-label="Message type"><button type="button" role="tab" data-feedback-tab="feedback">Feedback</button><button type="button" role="tab" data-feedback-tab="contact">Contact messages</button></div>' +
             '<div class="admin-table-tools"><label class="search">' + icon('star') + '<input type="search" data-feedback-search placeholder="Search name, email, subject or message" aria-label="Search messages"></label><select class="select" data-feedback-filter aria-label="Filter status"><option value="all">All statuses</option><option>New</option><option>Follow-up</option><option>Reviewed</option></select></div>' +
-            '<div class="admin-feedback-list" data-feedback-list role="tabpanel"></div><p class="empty" data-feedback-empty hidden>No messages match your filters.</p></article>';
+            '<p class="admin-triage-note" data-triage-note role="status" hidden></p><div class="admin-feedback-list" data-feedback-list role="tabpanel"></div><p class="empty" data-feedback-empty hidden>No messages match your filters.</p></article>';
         contentHost.querySelectorAll('[data-feedback-tab]').forEach(function (button) {
             button.setAttribute('aria-selected', String(button.dataset.feedbackTab === feedbackTab));
             button.addEventListener('click', function () {
                 feedbackTab = button.dataset.feedbackTab;
                 contentHost.querySelectorAll('[data-feedback-tab]').forEach(function (tab) { tab.setAttribute('aria-selected', String(tab === button)); });
-                renderFeedbackList();
+                renderFeedbackList(); showTriageNote();
             });
         });
-        renderFeedbackList();
+        renderFeedbackList(); showTriageNote();
         contentHost.querySelector('[data-feedback-search]').addEventListener('input', renderFeedbackList);
         contentHost.querySelector('[data-feedback-filter]').addEventListener('change', renderFeedbackList);
     }
@@ -255,13 +330,15 @@
         var q = (contentHost.querySelector('[data-feedback-search]').value || '').trim().toLowerCase();
         var status = contentHost.querySelector('[data-feedback-filter]').value;
         var matches = data.feedback.filter(function (item) { return (feedbackTab === 'contact' ? Boolean(item.contactId) : !item.contactId) && (status === 'all' || item.status === status) && (!q || (item.name + ' ' + item.email + ' ' + item.type + ' ' + item.subject + ' ' + item.message).toLowerCase().indexOf(q) > -1); });
+        if (feedbackTab === 'contact') matches.sort(byImportance);
         contentHost.querySelector('[data-feedback-list]').innerHTML = matches.map(function (item) {
             var i = data.feedback.indexOf(item);
-            var marker = item.contactId ? '<span class="admin-contact-tag">Contact Us</span>' : '<span class="admin-rating" aria-label="' + item.rating + ' out of 5">' + String(item.rating) + '/5</span>';
+            var found = item.contactId && item.status !== 'Reviewed' && triage[item.contactId], kind = found && triageKinds.find(function (row) { return row.key === found.kind; });
+            var marker = found ? '<span class="admin-triage-tags"><span class="pill pill--' + priorities[found.priority][1] + '">' + priorities[found.priority][0] + '</span>' + (kind ? '<span class="admin-contact-tag">' + esc(kind.label) + '</span>' : '') + '</span>' : item.contactId ? '<span class="admin-contact-tag">Contact Us</span>' : '<span class="admin-rating" aria-label="' + item.rating + ' out of 5">' + String(item.rating) + '/5</span>';
             var sender = item.contactId && item.email ? '<a class="admin-contact-email" href="mailto:' + esc(item.email) + '">' + esc(item.email) + '</a>' : '';
-            var action = item.contactId && item.email ? '<a class="admin-action admin-action--primary" href="mailto:' + esc(item.email) + '?subject=' + encodeURIComponent('Re: ' + item.subject) + '">Reply by email</a>' : '';
+            var action = item.contactId && item.email && !found ? '<a class="admin-action admin-action--primary" href="mailto:' + esc(item.email) + '?subject=' + encodeURIComponent('Re: ' + item.subject) + '">Reply by email</a>' : '';
             var reviewAction = item.contactId ? '<button class="admin-action" data-admin-action="feedback-review" data-index="' + i + '"' + (item.status === 'Reviewed' ? ' disabled' : '') + '>' + (item.status === 'Reviewed' ? 'Reviewed' : 'Mark reviewed') + '</button>' : '';
-            return '<article class="admin-feedback-card' + (item.contactId ? ' admin-feedback-card--contact' : '') + '"><div class="admin-feedback-card-head"><div class="admin-feedback-person"><span class="admin-initials">' + esc(initials(item.name)) + '</span><div><strong>' + esc(item.name) + ' <span class="admin-muted">- ' + esc(item.type) + '</span></strong><small><span>' + esc(item.subject) + '</span> · ' + esc(item.date) + '</small>' + sender + '</div></div>' + marker + '</div><p dir="auto">' + esc(item.message) + '</p><div class="admin-feedback-meta">' + pill(item.status) + '<div class="admin-actions-cell">' + action + reviewAction + '</div></div></article>';
+            return '<article class="admin-feedback-card' + (item.contactId ? ' admin-feedback-card--contact' : '') + (found && found.priority === 0 ? ' is-urgent' : '') + '"><div class="admin-feedback-card-head"><div class="admin-feedback-person"><span class="admin-initials">' + esc(initials(item.name)) + '</span><div><strong>' + esc(item.name) + ' <span class="admin-muted">- ' + esc(item.type) + '</span></strong><small><span>' + esc(item.subject) + '</span> · ' + esc(item.date) + '</small>' + sender + '</div></div>' + marker + '</div><p dir="auto">' + esc(item.message) + '</p><div class="admin-feedback-meta">' + pill(item.status) + '<div class="admin-actions-cell">' + action + reviewAction + '</div></div>' + replyBox(item) + '</article>';
         }).join('');
         contentHost.querySelector('[data-feedback-empty]').hidden = matches.length > 0;
     }
@@ -335,6 +412,8 @@
             detailsHost.innerHTML = '<p class="dash-eyebrow">Listing review</p><h2 id="listing-dialog-title">' + esc(item.title || 'Untitled listing') + '</h2>' +
                 (item.image ? '<div class="admin-listing-photo"><img src="' + esc(item.image) + '" alt="Photo of ' + esc(item.title) + '"></div>' : '') +
                 '<div class="admin-listing-facts"><p><span>Seller</span><strong>' + esc(sellerName) + '</strong></p><p><span>Seller email</span><strong>' + esc(ownerEmail || 'Not provided') + '</strong></p><p><span>Category</span><strong>' + esc(item.category || 'Not provided') + '</strong></p><p><span>Condition</span><strong>' + esc(item.condition || 'Not provided') + '</strong></p><p><span>' + (String(item.type).toLowerCase() === 'auction' ? 'Starting bid' : 'Price') + '</span><strong>' + money(item.price) + '</strong></p>' + (String(item.type).toLowerCase() === 'auction' ? '<p><span>Auction starts</span><strong>' + esc(item.startsAt ? window.NostalgiaTime.dateTime(item.startsAt) + ' · Jordan' : 'Not set') + '</strong></p><p><span>Auction ends</span><strong>' + esc(item.endAt ? window.NostalgiaTime.dateTime(item.endAt) + ' · Jordan' : 'Not set') + '</strong></p>' : '') + '<p><span>Material</span><strong>' + esc(item.material || 'Not provided') + '</strong></p><p><span>Listing type</span><strong>' + esc(item.type || 'Not provided') + '</strong></p><p><span>Location</span><strong>' + esc(item.location || 'Not provided') + '</strong></p><p><span>Status</span><strong>' + esc(item.status) + '</strong></p><p><span>Submitted</span><strong>' + esc(window.NostalgiaTime.dateTime(item.submittedAt || item.date) || 'Not provided') + '</strong></p></div><section class="admin-listing-description"><h3>Description</h3><p>' + esc(item.description || 'No description provided.') + '</p></section>' + ((item.reviewReason || item.previousReviewReason) ? '<p class="admin-listing-current-reason"><strong>Previous return reason:</strong> ' + esc(item.reviewReason || item.previousReviewReason) + '</p>' : '');
+            var storyHost = document.createElement('section'); storyHost.hidden = true; detailsHost.appendChild(storyHost);
+            window.NostalgiaStory.load(storyHost, item.id);
             var reasonControl = detailDialog.querySelector('.admin-listing-reason');
             var errorNode = detailDialog.querySelector('[data-listing-error]');
             reasonControl.hidden = !isReviewable; errorNode.hidden = true; detailDialog.querySelector('[data-listing-reason]').value = '';

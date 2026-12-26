@@ -58,10 +58,11 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (sellerAvatar) sellerAvatar.hidden = true;
         var paymentMethod = document.getElementById('payment-method');
         if (paymentMethod) paymentMethod.textContent = '';
-        var shipping = document.querySelector('.aside-delivery > div:nth-of-type(1)');
+        var shipping = document.querySelector('.aside-delivery > div:nth-of-type(2)');
         if (shipping) { shipping.querySelector('.strong').textContent = '—'; shipping.querySelector('.small').textContent = ''; }
         document.getElementById('estimated-delivery').textContent = '—';
-        document.querySelector('.tracking-chip').textContent = '';
+        var chip = document.querySelector('.tracking-chip');
+        if (chip) chip.textContent = '';
         openButton.hidden = true;
     }
     if (!orderId) {

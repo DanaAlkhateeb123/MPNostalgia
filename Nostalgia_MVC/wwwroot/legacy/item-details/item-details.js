@@ -21,11 +21,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             antiqueItems[requestedItem] = {
                 title: remote.title || 'Marketplace item',
                 price: money + ' JD',
-                condition: remote.itemCondition || remote.condition || 'Used', material: remote.material || 'See item description',
+                condition: String(remote.itemCondition || remote.condition || 'Used').replace(/-/g, ' ').replace(/\b[a-z]/g, function (letter) { return letter.toUpperCase(); }), material: remote.material || 'See item description',
                 location: remote.itemLocation || remote.location || 'Jordan', seller: sellerName,
                 initials: sellerName.split(/\s+/).map(function (part) { return part.charAt(0); }).join('').slice(0, 2).toUpperCase(),
                 category: categoryName, categoryKey: remote.categoryKey || 'all', breadcrumbCategory: categoryName,
-                rating: remote.sellerRating != null ? String(remote.sellerRating) + '/5' : '—', reviewCount: Number(remote.sellerRatingCount) || 0, image: remote.imageUrl || remote.image || '',
+                rating: remote.sellerRating != null ? String(remote.sellerRating) + '/5' : '—', reviewCount: Number(remote.sellerRatingCount) || 0, image: String(remote.imageUrl || remote.image || '').replace(/^[\w-]+\.\w+$/, '/legacy/assets/images/$&'),
                 avatarUrl: remote.sellerAvatarUrl || remote.seller && remote.seller.avatarUrl || '', verified: !!(remote.sellerVerified || remote.seller && remote.seller.isVerified),
                 memberSince: remote.sellerMemberSince || '', sellerCity: remote.sellerCity || '',
                 description: remote.description || '', listingType: remote.listingType || 'Fixed Price', auctionId: remote.auctionId || '',
@@ -41,27 +41,35 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (antique) {
         page.hidden = false;
         document.title = antique.title + ' | Nostalgia';
+        if (antique.categoryKey === 'antiques') window.NostalgiaStory.load(document.getElementById('item-story'), requestedItem);
         document.querySelector('.breadcrumb a:nth-of-type(2)').href = '../categories/categories.html?category=' + encodeURIComponent(antique.categoryKey || 'antiques');
         document.querySelector('.breadcrumb a:nth-of-type(2)').textContent = antique.breadcrumbCategory || 'Antiques';
         document.querySelector('.breadcrumb .current').textContent = antique.title;
         var galleryImage = document.querySelector('.gallery-frame img');
-        if (antique.image) { galleryImage.src = antique.image; galleryImage.hidden = false; } else galleryImage.hidden = true;
+        if (antique.image) {
+            galleryImage.src = antique.image; galleryImage.hidden = false;
+            // The same photo, blurred, fills the space beside a photo that is not as wide as its frame.
+            galleryImage.parentElement.style.setProperty('--photo', 'url(' + JSON.stringify(antique.image) + ')');
+        } else galleryImage.hidden = true;
         galleryImage.alt = antique.title;
         document.getElementById('item-category').textContent = antique.category;
         document.getElementById('item-title').textContent = antique.title;
         document.getElementById('item-price').textContent = antique.price;
         document.getElementById('item-condition').textContent = antique.condition;
         document.getElementById('detail-category').textContent = antique.category;
-        document.getElementById('detail-condition').textContent = antique.condition;
-        document.getElementById('detail-material').textContent = antique.material;
+        document.getElementById('detail-material').textContent = antique.material.charAt(0).toUpperCase() + antique.material.slice(1);
         document.getElementById('detail-material').classList.remove('detail-unprovided');
         document.getElementById('detail-location').textContent = antique.location;
-        document.getElementById('detail-listing-type').textContent = /^fixed$/i.test(antique.listingType) ? 'Fixed Price' : /^auction$/i.test(antique.listingType) ? 'Auction' : antique.listingType;
-        document.querySelector('.detail-rating').setAttribute('aria-label', antique.rating === '—' ? 'Seller rating unavailable' : antique.rating + ' out of 5 stars');
-        document.querySelector('.rating-value').textContent = antique.rating;
+        var saleType = /^fixed$/i.test(antique.listingType) ? 'Fixed Price' : /^auction$/i.test(antique.listingType) ? 'Auction' : antique.listingType;
+        // The facts a buyer looks for first, in one line. What the seller did not tell is left out.
+        var glance = document.getElementById('item-glance');
+        [remote.material, antique.location, saleType].filter(Boolean).forEach(function (fact) {
+            var part = document.createElement('span'); part.textContent = fact.charAt(0).toUpperCase() + fact.slice(1); glance.appendChild(part);
+        });
         document.getElementById('seller-profile-trigger').textContent = antique.seller;
         document.getElementById('seller-avatar-fallback').textContent = antique.initials;
         document.querySelector('.item-description > p').textContent = antique.description;
+        document.querySelector('.item-description').hidden = !antique.description.trim();
         var purchaseButton = document.querySelector('.item-buy');
         if (/auction|offer/i.test(antique.listingType)) {
             purchaseButton.textContent = 'View Auction';
@@ -74,6 +82,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             });
             var savedCode = window.NostalgiaCoupons.read(couponId);
             if (savedCode) {
+                couponPanel.open = true;
                 window.NostalgiaAPI.checkout.quote({ listingId: Number(couponId), couponCode: savedCode })
                     .then(function (q) { couponBinding.show(q.couponCode, q.discountAmount); })
                     .catch(function () { window.NostalgiaCoupons.save(couponId, ''); });
@@ -127,14 +136,14 @@ document.addEventListener('DOMContentLoaded', async function () {
     var ratingLabel = seller.reviewCount === 1 ? '1 completed-order review' : seller.reviewCount + ' completed-order reviews';
     document.getElementById('seller-profile-rating-caption').textContent = hasSellerRating ? 'Average · ' + ratingLabel : 'No ratings yet';
     document.getElementById('seller-rating-caption').textContent = hasSellerRating ? ratingLabel : 'No ratings yet';
-    document.querySelector('.rating-value').textContent = hasSellerRating ? sellerRating.toFixed(1) : '—';
+    document.querySelector('.rating-value').textContent = hasSellerRating ? sellerRating.toFixed(1) : '';
     document.querySelector('.rating-stars').textContent = hasSellerRating ? '★'.repeat(roundedRating) + '☆'.repeat(5 - roundedRating) : '';
     document.querySelector('.detail-rating').setAttribute('aria-label', hasSellerRating ? 'Average seller rating: ' + sellerRating.toFixed(1) + ' out of 5 from ' + seller.reviewCount + ' completed orders' : 'No completed-order ratings yet');
     document.getElementById('seller-member-since').textContent = seller.memberSince && Number.isFinite(window.NostalgiaTime.parse(seller.memberSince)) ? window.NostalgiaTime.date(seller.memberSince) : '—';
     // Where the seller lives, from their profile. The item's own location is in its details.
     document.getElementById('seller-location').textContent = seller.sellerCity ? seller.sellerCity + ', Jordan' : '—';
-    document.getElementById('seller-profile-trigger').addEventListener('click', function () {
-        sellerDialog.showModal();
+    ['seller-profile-trigger', 'seller-view'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function () { sellerDialog.showModal(); });
     });
     document.getElementById('seller-dialog-close').addEventListener('click', function () {
         sellerDialog.close();

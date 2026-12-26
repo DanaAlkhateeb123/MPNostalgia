@@ -1252,12 +1252,10 @@ From accepting to delivering|من القبول حتى التسليم
 Before you joined|قبل انضمامك
 You delivered the item.|سلّمت القطعة.
 Start with a photo|ابدأ بصورة
-AI suggests the title, description, category and material. You check them and add the condition yourself.|يقترح الذكاء الاصطناعي العنوان والوصف والفئة والخامة. راجعها ثم أضف الحالة بنفسك.
 Choose a photo|اختر صورة
 Fill in from my photo|املأ التفاصيل من صورتي
 Looking at your photo. This takes a few seconds…|ننظر إلى صورتك. يحتاج هذا بضع ثوانٍ…
 The photo changed. Press the button to read the new one.|تغيّرت الصورة. اضغط الزر لقراءة الصورة الجديدة.
-Done. Check the marked fields, then add the condition, any flaws, the price and the location.|تم. راجع الحقول المميّزة، ثم أضف الحالة وأي عيوب والسعر والموقع.
 Your details are already filled in, so nothing was changed.|التفاصيل معبأة مسبقًا، فلم نغيّر شيئًا.
 The photo helper is not available right now. You can fill in the details yourself.|مساعد الصور غير متاح الآن. يمكنك تعبئة التفاصيل بنفسك.
 This photo could not be read. Please try another one.|تعذّرت قراءة هذه الصورة. جرّب صورة أخرى.
@@ -1465,3 +1463,155 @@ Starting price|السعر الابتدائي
 Delivered without a courier on the site|سُلّم دون مندوب مسجّل في الموقع
 Enter a valid email address.|أدخل بريدًا إلكترونيًا صحيحًا.
 Suggestion|اقتراح
+The story of this piece|حكاية القطعة
+Optional, for antiques only. Answer what you know. AI turns your words into a short story and guesses the age from your photo.|اختياري، ولقطع الأنتيكا فقط. أجب عمّا تعرفه، وسيحوّل الذكاء الاصطناعي كلامك إلى حكاية قصيرة ويخمّن عمر القطعة من صورتها.
+Where did it come from?|من أين جاءت؟
+Who used it?|من كان يستخدمها؟
+What do you remember about it?|ماذا تتذكر عنها؟
+e.g. My grandfather's house in Irbid|مثلًا: من بيت جدي في إربد
+e.g. My grandfather|مثلًا: جدي
+e.g. We woke up to its sound every morning|مثلًا: كنا نصحو على صوتها كل صباح
+Write the story|اكتب الحكاية
+Story|الحكاية
+Estimated age|العمر التقديري
+I don't know|لا أعرف
+Seen in the photo. Remove anything that is not right.|تفاصيل ظهرت في الصورة. احذف ما ليس صحيحًا.
+Remove this detail|احذف هذا التفصيل
+Buyers see the story only after you send the listing and an admin approves it.|يرى المشترون الحكاية بعد أن ترسل الإعلان ويوافق عليه المدير.
+Remove the story|احذف الحكاية
+The story was removed.|حُذفت الحكاية.
+Answer a question or add a photo first.|أجب عن سؤال أو أضف صورة أولًا.
+Working on it. This takes a few seconds…|جارٍ العمل عليها. يستغرق ذلك بضع ثوانٍ…
+Done. Read the story and check the age. Change anything you like.|تم. اقرأ الحكاية وراجع العمر، وعدّل ما تشاء.
+Done. Read the story and change anything you like. Add a photo to get an estimated age.|تم. اقرأ الحكاية وعدّل ما تشاء. أضف صورة لتحصل على عمر تقديري.
+Here is an estimated age. Answer a question above to get a story too.|هذا عمر تقديري. أجب عن سؤال في الأعلى لتحصل على حكاية أيضًا.
+The story you have now will be replaced.|ستُستبدل الحكاية الحالية.
+Write it again?|نكتبها من جديد؟
+Write again|اكتبها من جديد
+The saved story could not be loaded. It will stay as it is.|تعذّر تحميل الحكاية المحفوظة. ستبقى كما هي.
+Answer at least one question first.|أجب عن سؤال واحد على الأقل.
+Please keep each answer under 300 characters.|اجعل كل إجابة أقل من 300 حرف.
+Please keep the story under 1,200 characters.|اجعل الحكاية أقل من 1200 حرف.
+You have tried several times. Please wait a minute and try again.|حاولت عدة مرات. انتظر دقيقة ثم حاول مجددًا.
+The story helper is not available right now. You can write the story yourself.|مساعد الحكاية غير متاح الآن. يمكنك كتابة الحكاية بنفسك.
+The story of this item could not be read. Please check it and try again.|تعذّرت قراءة حكاية هذه القطعة. راجعها وحاول مجددًا.
+Age, according to the seller|العمر حسب البائع
+Before 1850|قبل عام 1850
+After 1990|بعد عام 1990
+Why this guess?|لماذا هذا التقدير؟
+Did you know?|هل تعلم؟
+The age is an AI guess from the photo, not an expert appraisal.|العمر تخمين من الذكاء الاصطناعي حسب الصورة، وليس تقييم خبير.
+Flower decoration|زخرفة زهور
+Roman numerals|أرقام رومانية
+Gold-coloured trim|حواف ذهبية اللون
+Engraved metal|معدن منقوش
+Carved wood|خشب محفور
+Slender turned stem|ساق رفيعة مخروطة
+Blue and white pattern|نقش أزرق وأبيض
+Curved handles|مقابض منحنية
+Warm brass colour|لون نحاسي دافئ
+Scrollwork|زخارف ملتفّة
+Glass parts|أجزاء زجاجية
+Leather parts|أجزاء جلدية
+Woven or stitched pattern|نقش منسوج أو مطرّز
+Round body with a narrow neck|جسم مستدير وعنق ضيق
+Round keys|مفاتيح مستديرة
+Metal body|هيكل معدني
+Wooden case|صندوق خشبي
+Plain, simple shape|شكل بسيط
+Many older clocks had to be wound by hand, often once a week.|كثير من الساعات القديمة كان يحتاج إلى تعبئة باليد، غالبًا مرة في الأسبوع.
+People carried pocket watches on a chain before wristwatches became common.|كان الناس يحملون ساعة الجيب بسلسلة قبل انتشار ساعات اليد.
+A tea set was often kept for guests and brought out on special days.|كان طقم الشاي يُحفظ غالبًا للضيوف ويُستخدم في الأيام المميزة.
+In many Arab homes, offering coffee to a guest is a long-standing sign of welcome.|تقديم القهوة للضيف عادة ترحيب قديمة في كثير من البيوت العربية.
+Vases have long been made to be admired on their own, not only to hold flowers.|صُنعت المزهريات منذ القدم للزينة بحد ذاتها، لا لحمل الزهور فقط.
+Before electric light, people carried candlesticks from room to room.|قبل الكهرباء كان الناس يحملون الشمعدان من غرفة إلى أخرى.
+Old frames were often gilded so they would catch the light in a dim room.|كانت الإطارات القديمة تُذهّب غالبًا لتعكس الضوء في الغرف المعتمة.
+The order of the letters on an English keyboard today comes from typewriters.|ترتيب الحروف في لوحة المفاتيح الإنجليزية اليوم جاء من الآلة الكاتبة.
+Early phone calls were connected by hand by an operator at a switchboard.|كانت المكالمات الأولى يوصلها موظف المقسم يدويًا.
+Families used to gather around the radio to hear the news and music together.|كانت العائلات تجتمع حول الراديو لسماع الأخبار والموسيقى معًا.
+Early gramophones needed no electricity. They were wound by hand.|لم تكن الغرامافونات الأولى تحتاج إلى كهرباء، بل كانت تُدار باليد.
+A roll of film held only a small number of pictures, so people chose each one carefully.|كان فيلم الكاميرا يتسع لعدد قليل من الصور، فكان الناس يختارون كل صورة بعناية.
+Oil lamps lit homes at night before electricity arrived.|كانت مصابيح الزيت تنير البيوت ليلًا قبل وصول الكهرباء.
+Old mirrors often show dark spots where the silver behind the glass has aged.|تظهر في المرايا القديمة غالبًا بقع داكنة بسبب تقادم الفضة خلف الزجاج.
+Small decorated boxes kept jewellery, letters and keepsakes safe.|كانت العلب المزخرفة الصغيرة تحفظ المجوهرات والرسائل والتذكارات.
+Quilts and woven pieces were often made at home and handed down in the family.|كانت الألحفة والمنسوجات تُصنع غالبًا في البيت وتتوارثها العائلة.
+Decorated plates were often hung on the wall instead of being used at the table.|كانت الصحون المزخرفة تُعلّق غالبًا على الحائط بدل استخدامها على المائدة.
+Small statues were a popular way to bring art into the home.|كانت التماثيل الصغيرة طريقة محبوبة لإدخال الفن إلى البيت.
+Furniture made by hand is never exactly alike, even when it comes from the same workshop.|الأثاث المصنوع يدويًا لا يتطابق تمامًا، حتى لو خرج من الورشة نفسها.
+Travellers packed their belongings in strong trunks for long journeys by ship or train.|كان المسافرون يضعون أمتعتهم في صناديق متينة للرحلات الطويلة بالسفينة أو القطار.
+Many families kept one sewing machine for years and handed it down.|احتفظت عائلات كثيرة بماكينة خياطة واحدة لسنوات طويلة وتوارثتها.
+Shopkeepers weighed goods by balancing them against metal weights.|كان أصحاب المحلات يزنون البضاعة بموازنتها مع أوزان معدنية.
+Coins often carry the ruler or the symbols of the place that made them.|تحمل العملات غالبًا صورة الحاكم أو رموز المكان الذي صُنعت فيه.
+An old object often passes through several homes, and each one adds to its story.|كثيرًا ما تنتقل القطعة القديمة بين عدة بيوت، ويضيف كل بيت شيئًا إلى حكايتها.
+Very Good|جيدة جدًا
+Items you view will appear here.|ستظهر هنا القطع التي تشاهدها.
+Optional. A short story helps buyers feel close to an antique.|اختياري. الحكاية القصيرة تقرّب المشتري من القطعة.
+Add a story|أضف حكاية
+Read or change the story|اقرأ الحكاية أو عدّلها
+Your story is ready and will be sent with the listing.|حكايتك جاهزة، وستُرسل مع الإعلان.
+Add a photo to get an estimated age.|أضف صورة لتحصل على عمر تقديري.
+Add a photo|أضف صورة
+Photo added.|أُضيفت الصورة.
+Save and continue|احفظ وتابع
+Saves on your listings|مرات حفظ إعلاناتك
+Monthly totals for the last 6 months|المجموع الشهري لآخر 6 أشهر
+Your prices next to similar items on Nostalgia|أسعارك مقارنةً بقطع مشابهة على نوستالجيا
+Check my prices|قارن أسعاري
+Check more items|قارن قطعًا أخرى
+Press the button to compare your prices with similar items.|اضغط على الزر لمقارنة أسعارك بأسعار قطع مشابهة.
+You have no fixed-price listings to compare.|ليس لديك إعلانات بسعر ثابت لمقارنتها.
+Not enough similar items to compare yet.|لا توجد قطع مشابهة كافية للمقارنة بعد.
+Your price is higher than similar items.|سعرك أعلى من القطع المشابهة.
+Your price is lower than similar items.|سعرك أقل من القطع المشابهة.
+Your price is in the usual range.|سعرك ضمن المعدل المعتاد.
+You have asked several times. Please wait a minute and try again.|طلبت المقارنة عدة مرات. انتظر دقيقة ثم حاول مجددًا.
+All my items|كل قطعي
+Choose an item|اختر قطعة
+Check this price|قارن هذا السعر
+Press the button to compare this price with similar items.|اضغط على الزر لمقارنة هذا السعر بأسعار قطع مشابهة.
+AI suggests the title, description, category, condition and material. You check them before sending.|يقترح الذكاء الاصطناعي العنوان والوصف والفئة والحالة والخامة، وأنت تراجعها قبل الإرسال.
+Done. Check the marked fields, especially the condition, then add any flaws, the price and the location.|تم. راجع الحقول المميّزة، وخصوصًا الحالة، ثم أضف أي عيوب والسعر والموقع.
+AI may have seen marks on the item. Check the condition and mention any flaws.|ربما لاحظ الذكاء الاصطناعي آثارًا على القطعة. راجع الحالة واذكر أي عيوب.
+Photography was presented to the world.|قُدّم التصوير الفوتوغرافي للعالم.
+The telephone was patented.|سُجّلت براءة اختراع الهاتف.
+The Hejaz Railway, which crosses Jordan, reached Medina.|وصل الخط الحجازي، الذي يمر بالأردن، إلى المدينة المنورة.
+Jordan became independent.|استقل الأردن.
+People walked on the Moon for the first time.|مشى الإنسان على القمر لأول مرة.
+Petra became one of the New Seven Wonders of the World.|أصبحت البترا من عجائب الدنيا السبع الجديدة.
+This piece was probably already around.|غالبًا كانت هذه القطعة موجودة وقتها.
+Around the time this piece was made.|في الفترة التي صُنعت فيها هذه القطعة تقريبًا.
+Before this piece was made.|قبل أن تُصنع هذه القطعة.
+View seller|عرض البائع
+Have a coupon?|معك قسيمة خصم؟
+Urgent|عاجلة
+Needs a reply|تحتاج ردًا
+Can wait|يمكن أن تنتظر
+Suggested reply|الرد المقترح
+This message is about|موضوع الرسالة
+Reply|الرد
+Open in email|افتح في البريد
+Copy reply|نسخ الرد
+Reply copied.|تم نسخ الرد.
+The reply could not be copied. Select the text and copy it.|تعذّر نسخ الرد. حدّد النص وانسخه.
+This reply is long, so it was copied. Paste it into the email.|الرد طويل، لذلك نسخناه لك. الصقه في البريد.
+This reply is long. Copy it into the email yourself.|الرد طويل. انسخه إلى البريد بنفسك.
+The assistant is reading the new messages…|المساعد يقرأ الرسائل الجديدة…
+The assistant is not available now, so new messages are shown by date.|المساعد غير متاح الآن، لذلك تظهر الرسائل الجديدة حسب التاريخ.
+Sorted by importance. In each group, the message that has waited longest comes first.|مرتبة حسب الأهمية، وفي كل مجموعة تظهر الرسالة الأقدم انتظارًا أولًا.
+Could not update this message.|تعذّر تحديث هذه الرسالة.
+Choose what this message is about.|اختر موضوع هذه الرسالة.
+Late order|طلب متأخر
+Problem with an item|مشكلة في قطعة
+Payment or refund|دفع أو استرداد
+Report about a member|بلاغ عن مستخدم
+Sign-in problem|مشكلة في الدخول
+Change an order|تعديل طلب
+Website problem|مشكلة في الموقع
+Delivery question|سؤال عن التوصيل
+Payment question|سؤال عن الدفع
+Edit a listing|تعديل قطعة معروضة
+Selling question|سؤال عن البيع
+Auction question|سؤال عن المزاد
+General question|سؤال عام
+Kind words|كلام لطيف
+Unclear or spam|غير واضحة أو مزعجة

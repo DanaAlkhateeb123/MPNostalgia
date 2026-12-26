@@ -145,8 +145,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderItem() {
         document.title = auction.title + ' | Nostalgia';
         $('room-title').textContent = auction.title;
-        $('room-category').textContent = auction.category || ''; $('room-condition').textContent = auction.itemCondition || '';
+        $('room-category').textContent = auction.category || ''; $('room-condition').textContent = String(auction.itemCondition || '').replace(/-/g, ' ').replace(/\b[a-z]/g, function (letter) { return letter.toUpperCase(); });
         $('room-description').textContent = auction.description || '—';
+        window.NostalgiaStory.load($('room-story'), auction.listingId);
         $('room-seller').textContent = auction.sellerName; $('room-material').textContent = auction.material || '—'; $('room-location').textContent = auction.location || '—';
         $('room-starting').textContent = money(auction.startingPrice);
         var photos = auction.images && auction.images.length ? auction.images : [auction.image], main = $('room-photo');

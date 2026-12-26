@@ -156,6 +156,15 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         item.Status = status; item.AdminNote = input.AdminNote?.Trim(); item.ReviewedAt = DateTime.UtcNow; await db.SaveChangesAsync(); return NoContent();
     }
 
+    /// <summary>Sorts open contact messages by importance, a few new ones at a time.</summary>
+    [HttpPost("contact-messages/triage")]
+    public async Task<IActionResult> Triage([FromServices] ContactTriageService triage, CancellationToken cancellationToken) => Ok(await triage.ReadAsync(cancellationToken));
+
+    public sealed record TriageInput(string? Kind);
+    [HttpPut("contact-messages/{id:int}/triage")]
+    public async Task<IActionResult> ChooseKind(int id, TriageInput input, [FromServices] ContactTriageService triage, CancellationToken cancellationToken)
+        => await triage.ChooseAsync(id, input.Kind ?? "", cancellationToken) is { } row ? Ok(row) : BadRequest(new { message = "Choose what this message is about." });
+
     [HttpGet("settings")]
     public async Task<IActionResult> Settings()
     {
@@ -190,7 +199,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         var order = await db.Orders.AsNoTracking().Where(o => o.OrderId == id).Select(o => new
         {
             id = o.OrderId, orderId = o.OrderId, o.OrderNumber, o.BuyerId, o.SellerId, o.ListingId,
-            listing = new { id = o.ListingId, title = o.Listing.Title, imageUrl = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault(), itemCondition = o.Listing.ItemCondition, location = o.Listing.ItemLocation, listingType = o.Listing.ListingType },
+            listing = new { id = o.ListingId, title = o.Listing.Title, imageUrl = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource.StartsWith("data:") ? "/api/admin/images/" + i.ListingImageId : i.ImageSource).FirstOrDefault(), itemCondition = o.Listing.ItemCondition, location = o.Listing.ItemLocation, listingType = o.Listing.ListingType },
             listingTitle = o.Listing.Title, title = o.Listing.Title,
             sellerName = o.Seller.FirstName + " " + o.Seller.LastName, buyerName = o.Buyer.FirstName + " " + o.Buyer.LastName,
             sellerEmail = o.Seller.Email, buyerEmail = o.Buyer.Email, status = o.Status,

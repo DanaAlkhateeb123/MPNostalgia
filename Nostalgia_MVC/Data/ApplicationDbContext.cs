@@ -13,6 +13,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Listing> Listings => Set<Listing>();
     public DbSet<ListingImage> ListingImages => Set<ListingImage>();
+    public DbSet<ListingStory> ListingStories => Set<ListingStory>();
     public DbSet<ListingView> ListingViews => Set<ListingView>();
     public DbSet<Favorite> Favorites => Set<Favorite>();
     public DbSet<Auction> Auctions => Set<Auction>();
@@ -28,6 +29,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
     public DbSet<EmailJob> EmailJobs => Set<EmailJob>();
     public DbSet<Review> Reviews => Set<Review>();
     public DbSet<Feedback> Feedback => Set<Feedback>();
+    public DbSet<ContactTriage> ContactTriages => Set<ContactTriage>();
     public DbSet<AdminSetting> AdminSettings => Set<AdminSetting>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
     public DbSet<CourierProfile> CourierProfiles => Set<CourierProfile>();
@@ -94,6 +96,11 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         b.Entity<UserPickupAddress>(e => { e.HasKey(x => x.UserPickupAddressId); e.HasOne(x => x.User).WithOne(x => x.PickupAddress).HasForeignKey<UserPickupAddress>(x => x.UserId).OnDelete(DeleteBehavior.Restrict); Coordinate(e.Property(x => x.Latitude)); Coordinate(e.Property(x => x.Longitude)); });
         b.Entity<UserDeliveryAddress>(e => { e.HasKey(x => x.UserDeliveryAddressId); e.HasIndex(x => x.UserId).IsUnique(); Address(e.Property(x => x.RecipientName), e.Property(x => x.PhoneNumber), e.Property(x => x.Governorate), e.Property(x => x.City), e.Property(x => x.Street), e.Property(x => x.Building), e.Property(x => x.Unit)); Coordinate(e.Property(x => x.Latitude)); Coordinate(e.Property(x => x.Longitude)); e.HasOne(x => x.User).WithOne(x => x.DeliveryAddress).HasForeignKey<UserDeliveryAddress>(x => x.UserId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<Category>(e => { e.HasKey(x => x.CategoryId); e.HasIndex(x => x.CategoryKey).IsUnique(); e.HasIndex(x => x.CategoryName).IsUnique(); e.Property(x => x.CategoryKey).HasMaxLength(40).IsRequired(); e.Property(x => x.CategoryName).HasMaxLength(80).IsRequired(); });
+        b.Entity<ListingStory>(e => {
+            e.HasKey(x => x.ListingId); e.Property(x => x.ListingId).ValueGeneratedNever(); e.Property(x => x.Text).HasMaxLength(1200);
+            e.Property(x => x.Period).HasMaxLength(20).IsRequired(); e.Property(x => x.Kind).HasMaxLength(30).IsRequired(); e.Property(x => x.Signs).HasMaxLength(100).IsRequired();
+            e.HasOne(x => x.Listing).WithOne(x => x.Story).HasForeignKey<ListingStory>(x => x.ListingId).OnDelete(DeleteBehavior.Cascade);
+        });
         b.Entity<Listing>(e => {
             e.HasIndex(x => new { x.SellerId, x.SubmissionId }).IsUnique().HasFilter("[SubmissionId] IS NOT NULL");
             e.HasKey(x => x.ListingId); e.Property(x => x.Title).HasMaxLength(200).IsRequired(); e.Property(x => x.Description).HasColumnType("nvarchar(max)");
@@ -120,6 +127,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
         b.Entity<Notification>(e => { e.HasKey(x => x.NotificationId); e.Property(x => x.Category).HasMaxLength(30).IsRequired(); e.Property(x => x.NotificationType).HasMaxLength(50); e.Property(x => x.Title).HasMaxLength(200).IsRequired(); e.Property(x => x.Body).HasColumnType("nvarchar(max)").IsRequired(); e.Property(x => x.ActionText).HasMaxLength(100); e.Property(x => x.Href).HasMaxLength(500); e.HasOne<NostalgiaUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Order).WithMany().HasForeignKey(x => x.OrderId).OnDelete(DeleteBehavior.Restrict); e.HasOne(x => x.Listing).WithMany().HasForeignKey(x => x.ListingId).OnDelete(DeleteBehavior.Restrict); e.HasOne<Auction>().WithMany().HasForeignKey(x => x.AuctionId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<Review>(e => { e.ToTable(t => t.HasCheckConstraint("CK_Reviews_Ratings", "[SatisfactionRating] BETWEEN 1 AND 5 AND [SellerRating] BETWEEN 1 AND 5")); e.HasKey(x => x.ReviewId); e.HasIndex(x => x.OrderId).IsUnique(); e.Property(x => x.ReviewText).HasColumnType("nvarchar(max)").IsRequired(); e.Property(x => x.FollowUpEmail).HasMaxLength(255); e.HasOne(x => x.Order).WithOne(x => x.Review).HasForeignKey<Review>(x => x.OrderId).OnDelete(DeleteBehavior.Restrict); });
         b.Entity<Feedback>(e => { e.HasKey(x => x.FeedbackId); e.Property(x => x.Name).HasMaxLength(160).IsRequired(); e.Property(x => x.Email).HasMaxLength(255).IsRequired(); e.Property(x => x.Topic).HasMaxLength(80).IsRequired(); e.Property(x => x.MessageText).HasColumnType("nvarchar(max)").IsRequired(); e.Property(x => x.Status).HasMaxLength(20).HasDefaultValue("New"); e.Property(x => x.AdminNote).HasColumnType("nvarchar(max)"); e.HasOne<NostalgiaUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict); });
+        b.Entity<ContactTriage>(e => { e.HasKey(x => x.FeedbackId); e.Property(x => x.FeedbackId).ValueGeneratedNever(); e.Property(x => x.Kind).HasMaxLength(30).IsRequired(); e.HasOne(x => x.Feedback).WithOne().HasForeignKey<ContactTriage>(x => x.FeedbackId).OnDelete(DeleteBehavior.Cascade); });
         b.Entity<AdminSetting>(e => { e.HasKey(x => x.AdminSettingsId); e.HasIndex(x => x.AdminUserId).IsUnique(); e.Property(x => x.MarketplaceName).HasMaxLength(100).HasDefaultValue("Nostalgia"); e.Property(x => x.DisplayCurrency).HasMaxLength(3).HasDefaultValue("JOD"); e.Property(x => x.SupportEmail).HasMaxLength(255); e.Property(x => x.Announcement).HasColumnType("nvarchar(max)"); e.HasOne(x => x.AdminUser).WithMany().HasForeignKey(x => x.AdminUserId).OnDelete(DeleteBehavior.Restrict); });
     }
 

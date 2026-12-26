@@ -64,7 +64,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         cards = Array.from(grid.querySelectorAll('.product-card'));
     }
 
-    grid.replaceChildren();
+    // The message for an empty result lives in the grid too, so it stays.
+    grid.replaceChildren(emptyMessage);
 
     try { addPublishedItems(await window.NostalgiaAPI.listings.list({ status: 'Published' })); }
     catch (error) { emptyMessage.hidden = false; emptyMessage.textContent = error.message || 'Marketplace listings could not be loaded.'; }
@@ -174,7 +175,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
             if (tab.dataset.category === 'antiques') {
-                window.location.href = '../antiqes/antiqes.html#all-listings';
+                window.location.href = '../antiqes/antiqes.html';
                 return;
             }
             tabs.forEach(function (item) {

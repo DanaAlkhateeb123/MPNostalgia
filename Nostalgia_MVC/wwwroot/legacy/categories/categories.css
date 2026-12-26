@@ -333,8 +333,10 @@
 .rating-value { color: var(--color-text); font-weight: 600; }
 .rating-source { color: var(--color-muted); }
 .empty-category {
-    margin: 24px 0;
-    padding: 32px 20px;
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 40px 20px;
+    font-size: 16px;
     border: 1px dashed var(--color-border);
     border-radius: var(--radius-md);
     color: var(--color-muted);

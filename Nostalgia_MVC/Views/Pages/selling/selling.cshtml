@@ -12,11 +12,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="selling.css?v=20261225-4">
+    <link rel="stylesheet" href="selling.css?v=20261226-3">
     <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
     <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="../shared/antique-story.css?v=3">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
+    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -33,7 +34,7 @@
                 <span class="photo-helper-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#camera"/></svg></span>
                 <div class="photo-helper-text">
                     <h2 id="photo-helper-title">Start with a photo</h2>
-                    <p>AI suggests the title, description, category and material. You check them and add the condition yourself.</p>
+                    <p>AI suggests the title, description, category, condition and material. You check them before sending.</p>
                     <p id="photo-helper-status" role="status"></p>
                 </div>
                 <button class="btn-primary btn--pill" id="photo-helper-button" type="button"><span>Choose a photo</span></button>
@@ -75,6 +76,7 @@
                                     </select>
                                     <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#chevron-down"/></svg>
                                 </div>
+                                <p class="condition-note" id="condition-note" role="status" hidden>AI may have seen marks on the item. Check the condition and mention any flaws.</p>
                             </div>
                         </div>
 
@@ -109,6 +111,14 @@
                         </div>
 
                         <div class="price-advisor" id="price-advisor" role="status" hidden></div>
+
+                        <section class="story-card" id="story-card" aria-labelledby="story-card-title" hidden>
+                            <div>
+                                <h3 id="story-card-title">The story of this piece</h3>
+                                <p id="story-card-text">Optional. A short story helps buyers feel close to an antique.</p>
+                            </div>
+                            <button class="btn-secondary btn--pill" id="story-open" type="button" aria-haspopup="dialog">Add a story</button>
+                        </section>
 
                         <div class="curator-note">
                             <svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#info"/></svg>
@@ -173,16 +183,39 @@
         <div class="preview-head"><div><p class="sell-kicker"><span class="kicker-line" aria-hidden="true"></span><span class="preview-eyebrow">Review your listing</span></p><h2 id="preview-title">Preview</h2></div><button class="preview-close" type="button" aria-label="Close preview">&times;</button></div>
         <div class="preview-content">
             <div class="preview-photo" id="preview-photo"><span>No photo selected</span></div>
-            <div class="preview-details"><h3 id="preview-item-title"></h3><p class="preview-price" id="preview-price"></p><dl id="preview-facts"></dl><p class="preview-description" id="preview-description"></p></div>
+            <div class="preview-details"><h3 id="preview-item-title"></h3><p class="preview-price" id="preview-price"></p><dl id="preview-facts"></dl><p class="preview-description" id="preview-description"></p><section id="preview-story" hidden></section></div>
         </div>
         <p class="preview-location" id="preview-location"></p>
         <div class="preview-actions"><button class="btn-secondary btn--pill preview-back" type="button">Back to edit</button><button class="btn-primary btn--pill" id="preview-publish" type="button">Submit for review</button></div>
     </dialog>
+    <dialog class="story-helper" id="story-helper" aria-labelledby="story-helper-title">
+        <div class="story-head"><h2 id="story-helper-title">The story of this piece</h2><button class="preview-close" id="story-close" type="button" aria-label="Close">&times;</button></div>
+        <p class="story-helper-lead">Optional, for antiques only. Answer what you know. AI turns your words into a short story and guesses the age from your photo.</p>
+        <div class="sell-field"><label for="story-origin">Where did it come from?</label><input class="sell-input" id="story-origin" dir="auto" type="text" maxlength="300" placeholder="e.g. My grandfather's house in Irbid"></div>
+        <div class="sell-field"><label for="story-owner">Who used it?</label><input class="sell-input" id="story-owner" dir="auto" type="text" maxlength="300" placeholder="e.g. My grandfather"></div>
+        <div class="sell-field"><label for="story-memory">What do you remember about it?</label><textarea class="sell-input" id="story-memory" dir="auto" rows="2" maxlength="300" placeholder="e.g. We woke up to its sound every morning"></textarea></div>
+        <div class="story-photo" id="story-photo"><p>Add a photo to get an estimated age.</p><button class="price-advisor-button" id="story-photo-button" type="button">Add a photo</button></div>
+        <button class="btn-secondary btn--pill" id="story-write" type="button">Write the story</button>
+        <p class="story-helper-status" id="story-status" role="status"></p>
+        <div class="story-result" id="story-result" hidden>
+            <div class="sell-field"><label for="story-text">Story</label><textarea class="sell-input" id="story-text" dir="auto" rows="5" maxlength="1200"></textarea></div>
+            <div class="sell-field">
+                <label for="story-period">Estimated age</label>
+                <div class="select-box"><select class="sell-input" id="story-period"><option value="">I don't know</option></select><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#chevron-down"/></svg></div>
+            </div>
+            <div id="story-signs-row" hidden><p class="story-signs-title">Seen in the photo. Remove anything that is not right.</p><div class="story-signs" id="story-signs"></div></div>
+            <p class="story-helper-lead">Buyers see the story only after you send the listing and an admin approves it.</p>
+            <button class="price-advisor-button" id="story-remove" type="button">Remove the story</button>
+        </div>
+        <button class="btn-primary btn--pill" id="story-done" type="button" hidden>Save and continue</button>
+    </dialog>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
     <script src="../shared/photo-tools.js?v=1"></script>
-    <script src="selling.js?v=20261225-1" defer></script>
-    <script src="photo-helper.js?v=2" defer></script>
+    <script src="selling.js?v=20261226-1" defer></script>
+    <script src="../shared/antique-story.js?v=3"></script>
+    <script src="story-helper.js?v=2" defer></script>
+    <script src="photo-helper.js?v=4" defer></script>
     <script src="price-advisor.js?v=1" defer></script>
     <script src="../navbar/navbar.js?v=28"></script>
     <script src="../shared/motion.js" defer></script>

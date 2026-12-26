@@ -13,9 +13,13 @@ All routes are rooted at `/api`. Authentication uses ASP.NET Core Identity cooki
 - `GET|PUT /users/me`, `GET|PUT /users/me/settings`, `GET|PUT /users/me/delivery-address`, `GET|PUT /users/me/pickup-address`, `PUT /users/me/password`
 - `GET /users/me/notifications`, notification read/update/delete routes
 - `GET /reviews`, `POST /reviews`, `POST /feedback`, `POST /contact-messages`
+- `POST /listings/antique-estimate`, `POST /listings/antique-story`, `GET /listings/{id}/story`
 - `GET /discovery/search`, `POST /discovery/photo`, `POST /discovery/price`
+- `GET /listings/recently-viewed`
+- `GET /orders/images/{imageId}` (the item photo, for the buyer and the seller of the order only)
 - `GET /orders/{id}/invoice` (PDF)
 - `GET /admin/today`, `GET /admin/today-advice`, `GET /admin/audit-logs`, `GET /admin/audit-logs/export` (ADMIN role)
+- `POST /admin/contact-messages/triage` (sorts open messages by importance with a suggested reply), `PUT /admin/contact-messages/{id}/triage` (corrects what a message is about) (ADMIN role)
 - `/admin` dashboard, listings, feedback, settings, orders, auctions, and users endpoints (ADMIN role)
 
 ## Data model notes

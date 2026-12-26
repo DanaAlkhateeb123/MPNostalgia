@@ -70,7 +70,7 @@ public sealed class DiscoveryService(ApplicationDbContext db, LocalAi ai, ILogge
         var kinds = rows.Where(r => ids.Contains(r.ListingId)).Select(r => (r.Category, Thing: Thing(r.Title))).Where(k => k.Thing.Length > 0).ToHashSet();
         var others = rows.Where(r => priced.ContainsKey(r.ListingId) && !ids.Contains(r.ListingId) && kinds.Contains((r.Category, Thing(r.Title)))).Select(r => r.ListingId);
         var items = ids.Concat(others).Take(12).Select(id => priced[id]).ToArray();
-        if (items.Length < 3) return new PriceAdvice(false, null, null, null, items);
+        if (items.Length < 2) return new PriceAdvice(false, null, null, null, items);
         var prices = items.Select(i => i.Price).Order().ToArray();
         var middle = prices.Length % 2 == 1 ? prices[prices.Length / 2] : (prices[prices.Length / 2 - 1] + prices[prices.Length / 2]) / 2;
         return new PriceAdvice(true, Math.Round(middle, 0, MidpointRounding.AwayFromZero) is var whole && whole > 0 ? whole : middle, prices[0], prices[^1], items);

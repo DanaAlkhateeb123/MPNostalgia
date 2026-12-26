@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelector('.sell-sub').textContent = 'Your changes will be reviewed by an admin before they appear publicly.';
         syncListingType();
         renderUploadPreviews();
+        document.dispatchEvent(new CustomEvent('nostalgia:listing-filled', { detail: { edit: true, image: existingImages[0] || '' } }));
     }
 
     function syncListingType() {
@@ -148,6 +149,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 label.textContent = fact[0]; value.textContent = fact[1]; row.append(label, value); facts.appendChild(row);
             });
         }
+
+        window.NostalgiaStory.render(document.getElementById('preview-story'), window.NostalgiaStoryForm.value() || null, 'h4');
 
         var photo = document.getElementById('preview-photo');
         photo.replaceChildren();
@@ -251,7 +254,8 @@ document.addEventListener('DOMContentLoaded', function () {
             itemLocation: locations.location.value.trim(),
             listingType: isAuction ? 'Auction' : 'FixedPrice',
             startsAt: isAuction ? startsAtUtc : null,
-            endsAt: isAuction ? endsAtUtc : null
+            endsAt: isAuction ? endsAtUtc : null,
+            story: window.NostalgiaStoryForm.value()
         };
         var button = document.getElementById('preview-publish');
         submitting = true;

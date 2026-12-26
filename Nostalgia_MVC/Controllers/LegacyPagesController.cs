@@ -33,13 +33,7 @@ public sealed class LegacyPagesController(ApplicationDbContext db, ICompositeVie
         var viewPath = $"~/Views/Pages/{relative}.cshtml";
         if (!viewEngine.GetView(null, viewPath, isMainPage: true).Success) return NotFound();
         if (relative.Equals("item-details/item-details", StringComparison.OrdinalIgnoreCase))
-        {
             ViewData["InitialListingJson"] = await LoadInitialListingAsync();
-            string[] marketplaceCategoryKeys = ["antiques", "furniture", "electronics", "clothes", "books", "games", "accessories", "bags", "shoes", "other"];
-            ViewData["SidebarCategories"] = await db.Categories.AsNoTracking()
-                .Where(c => c.IsActive && marketplaceCategoryKeys.Contains(c.CategoryKey))
-                .OrderBy(c => c.CategoryName).ToListAsync();
-        }
         return View(viewPath);
     }
 
@@ -69,7 +63,6 @@ public sealed class LegacyPagesController(ApplicationDbContext db, ICompositeVie
             await db.SaveChangesAsync();
         }
 
-        ViewData["CurrentCategoryKey"] = listing.Category.CategoryKey;
         var firstImage = listing.Images.OrderBy(i => i.SortOrder).FirstOrDefault();
         var ratingQuery = db.Reviews.Where(r => r.Order.SellerId == listing.SellerId && r.Order.Status == "Completed");
         var rating = await ratingQuery

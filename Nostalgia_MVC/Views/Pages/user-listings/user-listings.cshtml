@@ -11,10 +11,10 @@
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
     <link rel="stylesheet" href="../shared/dashboard.css">
-    <link rel="stylesheet" href="user-listings.css">
+    <link rel="stylesheet" href="user-listings.css?v=20261226-6">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
+    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -45,7 +45,7 @@
         <section class="grid">
             <article class="panel span-8">
                 <div class="panel-head">
-                    <div><h3>Views on your listings</h3><p>Daily visits to your items, last 30 days</p></div>
+                    <div><h3 id="metric-title">Views on your listings</h3><p>Monthly totals for the last 6 months</p></div>
                     <div class="seg" id="metric-seg" role="group" aria-label="Metric">
                         <button type="button" data-metric="views" aria-pressed="true">Views</button>
                         <button type="button" data-metric="saves" aria-pressed="false">Saves</button>
@@ -54,8 +54,12 @@
                 <div id="views-chart"></div>
             </article>
             <article class="panel panel--dark span-4">
-                <div class="panel-head"><div><h3>AI price insight</h3><p>Suggestions based on similar sold items</p></div><span class="pill pill--gold">AI</span></div>
-                <ul class="insights" id="insights"></ul>
+                <div class="panel-head"><div><h3>AI price insight</h3><p>Your prices next to similar items on Nostalgia</p></div><span class="pill pill--gold">AI</span></div>
+                <div class="insights-tools">
+                    <select class="insights-item" id="insights-item" aria-label="Choose an item" hidden><option value="">All my items</option></select>
+                    <button class="insights-check" id="insights-check" type="button" hidden>Check my prices</button>
+                </div>
+                <ul class="insights" id="insights" aria-live="polite"></ul>
             </article>
         </section>
 
@@ -91,8 +95,8 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
     <script src="../navbar/navbar.js?v=28"></script>
-    <script src="../shared/charts.js?v=20261224-2"></script>
-    <script src="user-listings.js?v=20261225-1"></script>
+    <script src="../shared/charts.js?v=20261226-3"></script>
+    <script src="user-listings.js?v=20261226-4"></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>

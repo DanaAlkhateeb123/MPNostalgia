@@ -16,8 +16,9 @@
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="auction-room.css?v=20261225-2">
     <link rel="prefetch" href="gavel.webp" as="image">
+    <link rel="stylesheet" href="../shared/antique-story.css?v=3">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261225-8"></script>
+    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
 </head>
 <body class="room-page">
     <div id="site-header"></div>
@@ -113,6 +114,8 @@
             </section>
         </div>
 
+        <section id="room-story" hidden></section>
+
         <section class="room-certificate" id="room-certificate" aria-labelledby="room-certificate-title" hidden>
             <h2 id="room-certificate-title">Your certificate</h2>
             <canvas id="room-certificate-canvas" width="1600" height="1130" role="img" aria-label="Certificate for the winning bid"></canvas>
@@ -134,7 +137,8 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
     <script src="../navbar/navbar.js?v=28"></script>
-    <script src="auction-room.js?v=20261225-4" defer></script>
+    <script src="../shared/antique-story.js?v=3"></script>
+    <script src="auction-room.js?v=20261226-1" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>
 </html>
