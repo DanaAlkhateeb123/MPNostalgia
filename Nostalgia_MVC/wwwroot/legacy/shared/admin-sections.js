@@ -107,7 +107,7 @@
     function userRows(records) {
         return records.map(function (u) {
             var i = data.users.indexOf(u);
-            return '<tr><td><div class="cell-user"><span class="admin-initials">' + esc(initials(u.name)) + '</span><div class="admin-person-copy"><strong>' + esc(u.name) + '</strong><small>' + esc(u.email) + '</small>' + (u.isVerified ? '<span class="admin-verified">Verified</span>' : '') + '</div></div></td><td>' + esc(u.location) + '</td><td class="muted">' + esc(u.joined) + '</td><td>' + activity(u.activity) + '</td><td>' + pill(u.status) + '</td><td>' + (u.isAdmin ? '<span class="muted">Admin</span>' : '<div class="admin-actions-cell">' + verifyControl(u, i) + '<button class="admin-action" data-admin-action="user-toggle" data-index="' + i + '">' + (u.status === 'Suspended' ? 'Restore' : 'Suspend') + '</button></div>') + '</td></tr>';
+            return '<tr><td><div class="cell-user"><span class="admin-initials">' + esc(initials(u.name)) + '</span><div class="admin-person-copy"><strong>' + esc(u.name) + '</strong><small>' + esc(u.email) + '</small>' + (u.isVerified ? '<span class="admin-verified">Verified</span>' : '') + '</div></div></td><td>' + esc(u.location) + '</td><td class="muted">' + esc(u.joined) + '</td><td>' + activity(u.activity) + '</td><td>' + pill(u.status) + '</td><td>' + (u.isAdmin ? '<span class="muted">Admin</span>' : '<div class="admin-actions-cell">' + verifyControl(u, i) + '<button class="admin-action" data-admin-action="user-toggle" data-index="' + i + '">' + (u.status === 'Suspended' ? 'Restore' : 'Suspend') + '</button><button class="admin-action" data-admin-action="user-delete" data-index="' + i + '">Delete</button></div>') + '</td></tr>';
         }).join('');
     }
     function listingRows(records) {
@@ -417,6 +417,18 @@
             button.disabled = true;
             try { await window.NostalgiaAPI.request('/admin/users/' + encodeURIComponent(person.id) + '/verified', { method: 'PUT', body: { verified: verified } }); await loadPageData(); renderUsers(); showToast(verified ? 'Member verified.' : 'Verification removed.'); }
             catch (error) { button.disabled = false; showToast(error.message || 'Could not update this member.'); }
+        } else if (action === 'user-delete') {
+            var leaving = data.users[index], where = '/admin/users/' + encodeURIComponent(leaving.id);
+            button.disabled = true;
+            try {
+                var found = await window.NostalgiaAPI.request(where + '/deletion');
+                if (found.problem) await window.NostalgiaDialogs.alert(found.problem, { title: 'This account cannot be deleted' });
+                else if (await window.NostalgiaDialogs.confirm('The account of ' + leaving.name + ' (' + leaving.email + ') is removed from the database with its listings (' + found.listings + ') and messages (' + found.messages + '). This cannot be undone.', { title: 'Delete this account for good?', confirmText: 'Delete account', cancelText: 'Go back', tone: 'danger' })) {
+                    await window.NostalgiaAPI.request(where, { method: 'DELETE' });
+                    await loadPageData(); renderUsers(); showToast('Account deleted.');
+                }
+            } catch (error) { showToast(error.message || 'Could not delete this account.'); }
+            button.disabled = false;
         } else if (action === 'user-toggle') {
             var member = data.users[index], newStatus = member.status === 'Suspended' ? 'Active' : 'Suspended';
             try { await window.NostalgiaAPI.admin.update('users', member.id, { status: newStatus }); await loadPageData(); renderUsers(); showToast(member.name + ' account updated.'); } catch (error) { showToast(error.message || 'Could not update this member.'); }

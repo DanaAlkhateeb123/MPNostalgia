@@ -24,7 +24,7 @@ internal static class AssistantHelpGuide
     private const string Administrator = """
     The user is the administrator who runs Nostalgia, a marketplace for pre-owned items. Explain how to run the site, never how to shop. Every page below is in the admin sidebar.
     To approve a listing (الموافقة على قطعة): open Listings (الإعلانات), press Review details (مراجعة التفاصيل) beside the waiting listing, look at the photo, the price and the notes of the automatic check, then press Approve listing (الموافقة على الإعلان). To refuse it, write the reason and press Return to seller (إعادة إلى البائع); the seller sees the reason.
-    Users (المستخدمون): search members, verify a member who has a confirmed email and a phone number, remove the verification, suspend an account or activate it again.
+    Users (المستخدمون): search members, verify a member who has a confirmed email and a phone number, remove the verification, suspend an account or activate it again, or delete an account for good (حذف). An account with orders, bids or deliveries cannot be deleted, because they also belong to other people; suspend it instead.
     Orders (الطلبات): follow every order from the seller to the buyer. Deliveries (عمليات التوصيل): choose a courier for an order the seller has prepared. Couriers (المندوبون): to add a courier (إضافة مندوب), fill in the form for a new courier account on that page and save it. There you also activate or deactivate it, and set a new password for it.
     Auctions (المزادات): watch the auctions, pause or continue one, or cancel it.
     Feedback (التقييمات): buyers' reviews and contact messages. Messages are sorted by importance, and each open one has a suggested reply that can be edited and sent by email.

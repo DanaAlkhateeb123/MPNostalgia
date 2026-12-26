@@ -11,7 +11,7 @@ namespace Nostalgia_MVC.Controllers;
 [ApiController, Authorize(Roles = AdminBootstrapper.AdminRole), Route("api/admin/payouts")]
 public sealed class AdminPayoutsApiController(ApplicationDbContext db, AuditTrail audit) : ControllerBase
 {
-    private const string PaidAction = "Seller paid", ReferenceLabel = "Transfer reference: ";
+    private const string PaidAction = SellerTransfer.PaidAction, ReferenceLabel = SellerTransfer.ReferenceLabel;
     public sealed record PaidInput(string? Reference);
 
     [HttpGet]
@@ -37,7 +37,7 @@ public sealed class AdminPayoutsApiController(ApplicationDbContext db, AuditTrai
             dueSince = o.Delivery!.BuyerConfirmedAt ?? o.CreatedAt,
             transfer = db.AuditLogs.Where(a => a.Action == PaidAction && a.TargetId == o.OrderId).OrderByDescending(a => a.AuditLogId).Select(a => new { a.CreatedAt, a.Details }).FirstOrDefault()
         }).ToListAsync();
-        var items = found.Select(o => new { o.id, o.OrderNumber, o.item, o.amount, o.seller, o.email, o.phone, o.dueSince, paidAt = o.transfer?.CreatedAt, reference = Reference(o.transfer?.Details) });
+        var items = found.Select(o => new { o.id, o.OrderNumber, o.item, o.amount, o.seller, o.email, o.phone, o.dueSince, paidAt = o.transfer?.CreatedAt, reference = SellerTransfer.Reference(o.transfer?.Details) });
         async Task<object> Sum(IQueryable<Order> group) => new { count = await group.CountAsync(), amount = await group.SumAsync(o => (decimal?)o.SellerAmount) ?? 0m };
         return Ok(new { items, total, page, summary = new { due = await Sum(due), paid = await Sum(paid) } });
     }
@@ -59,11 +59,5 @@ public sealed class AdminPayoutsApiController(ApplicationDbContext db, AuditTrai
         await db.SaveChangesAsync();
         await tx.CommitAsync();
         return NoContent();
-    }
-
-    private static string? Reference(string? details)
-    {
-        var start = details?.IndexOf(ReferenceLabel, StringComparison.Ordinal) ?? -1;
-        return start < 0 ? null : details![(start + ReferenceLabel.Length)..];
     }
 }

@@ -1834,4 +1834,18 @@ The seller payouts could not be loaded. Please try again.|تعذّر تحميل 
 Seller paid|دُفع للبائع
 Your money was sent|تم تحويل مبلغك
 Paid to you|دُفع لك
-Nostalgia sent you this amount. The transfer reference is in your notifications.|حوّلت لك نوستالجيا هذا المبلغ. رقم الحوالة موجود في إشعاراتك.
+Nostalgia sent you this amount.|حوّلت لك نوستالجيا هذا المبلغ.
+Account deleted|حذف حساب
+Account deleted.|حُذف الحساب.
+Delete account|حذف الحساب
+Delete this account for good?|حذف هذا الحساب نهائيًا؟
+This account cannot be deleted|لا يمكن حذف هذا الحساب
+Could not delete this account.|تعذّر حذف هذا الحساب.
+This account is no longer there.|لم يعد هذا الحساب موجودًا.
+You cannot delete your own account.|لا يمكنك حذف حسابك.
+Administrator accounts cannot be deleted.|لا يمكن حذف حسابات الإدارة.
+This account has orders, and they are also the record of the other buyer or seller. Suspend the account instead.|لهذا الحساب طلبات، وهي أيضًا سجل للطرف الآخر من مشترٍ أو بائع. أوقف الحساب بدلًا من حذفه.
+This account has bids in auctions, and deleting them would change the results. Suspend the account instead.|لهذا الحساب مزايدات، وحذفها يغيّر نتائج المزادات. أوقف الحساب بدلًا من حذفه.
+People have bid on this account’s auctions. Suspend the account instead.|زايد آخرون في مزادات هذا الحساب. أوقف الحساب بدلًا من حذفه.
+This courier has deliveries, and they are part of customers’ orders. Suspend the account instead.|لهذا المندوب عمليات توصيل، وهي جزء من طلبات الزبائن. أوقف الحساب بدلًا من حذفه.
+This account is being used right now, so nothing was deleted. Please try again.|الحساب قيد الاستخدام الآن، فلم يُحذف شيء. حاول مرة أخرى.

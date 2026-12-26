@@ -217,3 +217,4 @@
     .completion-total { grid-column: 2; }
     .completion-delivery-note { text-align: left; }
 }
+.payment-transfer bdi { color: #2b2422; font-weight: 600; overflow-wrap: anywhere; }

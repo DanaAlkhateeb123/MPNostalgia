@@ -81,6 +81,8 @@ builder.Services.AddIdentity<NostalgiaUser, IdentityRole<int>>(options =>
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
+// A deleted account is signed out within a minute.
+builder.Services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = TimeSpan.FromMinutes(1));
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.Name = "Nostalgia.Auth";

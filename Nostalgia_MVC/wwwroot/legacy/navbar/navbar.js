@@ -538,7 +538,7 @@
         document.body.insertAdjacentHTML("beforeend", sidebarDocument.body.innerHTML);
         const sidebarScript = document.createElement("script");
         const sidebarScriptUrl = new URL(sidebarScriptPath, document.baseURI);
-        sidebarScriptUrl.searchParams.set("v", "10");
+        sidebarScriptUrl.searchParams.set("v", "11");
         sidebarScript.src = sidebarScriptUrl.href;
         sidebarScript.onload = () => isAdmin ? window.initAdminSidebar?.() : window.initAccountSidebar?.();
         document.body.appendChild(sidebarScript);

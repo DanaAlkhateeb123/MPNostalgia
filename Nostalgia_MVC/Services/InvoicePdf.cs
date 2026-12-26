@@ -32,6 +32,8 @@ public sealed record InvoiceData
     public string? PaymentMethod { get; init; }
     public bool Paid { get; init; }
     public string? PayoutStatus { get; init; }
+    public DateTime? PayoutSentAt { get; init; }
+    public string? PayoutReference { get; init; }
     public DateTime OrderedAt { get; init; }
     public DateTime? PaidAt { get; init; }
     public DateTime? PickedUpAt { get; init; }
@@ -221,6 +223,13 @@ public sealed class InvoicePdf
                             PaymentService.CliQ => T("CliQ through the JoPACC sandbox. This was a test payment; no real money was transferred.", "كليك عبر بيئة JoPACC التجريبية. هذا دفع تجريبي ولم تُحوّل أموال حقيقية."),
                             "JoPACC Demo" => T("CliQ through JoPACC. This was a demo payment; no real money was transferred.", "كليك عبر JoPACC. هذا دفع تجريبي ولم تُحوّل أموال حقيقية."),
                             _ => data.PaymentMethod ?? "—"
+                        });
+                    if (data.PayoutReference is { } reference && data.PayoutSentAt is { } sentAt)
+                        note.Item().PaddingTop(2).Text(text =>
+                        {
+                            text.Span(T("Transfer reference: ", "رقم الحوالة: "));
+                            text.Span(Ltr(reference)).SemiBold();
+                            text.Span(" · " + Date(sentAt));
                         });
                     if (selling) note.Item().Text(T("The delivery fee is paid by the buyer and is not part of your sale.", "رسوم التوصيل يدفعها المشتري وليست جزءًا من بيعتك.")).FontSize(9.5f).FontColor(Muted);
                 });

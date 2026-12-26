@@ -10,7 +10,7 @@
     var pager = window.NostalgiaPager.bar('audit', window.NostalgiaPager.rows, function (to, moved) { page = to; load().then(function () { if (moved) window.NostalgiaPager.toTop(table); }); });
     empty.after(pager.node);
     var tones = { 'Listing approved': 'success', 'Seller paid': 'success', 'Member verified': 'success', 'Account reactivated': 'success', 'Courier activated': 'success', 'Courier added': 'success', 'Auction resumed': 'success',
-        'Listing rejected': 'error', 'Order cancelled': 'error', 'Auction cancelled': 'error', 'Account suspended': 'error', 'Courier deactivated': 'error', 'Sign-in failed': 'error',
+        'Listing rejected': 'error', 'Order cancelled': 'error', 'Auction cancelled': 'error', 'Account suspended': 'error', 'Account deleted': 'error', 'Courier deactivated': 'error', 'Sign-in failed': 'error',
         'Listing returned': 'warning', 'Auction paused': 'warning', 'Verification removed': 'warning', 'Courier password reset': 'warning', 'Password changed': 'warning' };
 
     function make(tag, name, text, asWritten) {

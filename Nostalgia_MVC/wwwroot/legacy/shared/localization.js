@@ -177,6 +177,8 @@
         [/^You owe sellers: (\S+) JD$/, 'مستحق للبائعين: {1} دينار'],
         [/^Paid to sellers: (\S+) JD$/, 'دُفع للبائعين: {1} دينار'],
         [/^Send (\S+) JD to (.+) from your bank or CliQ first\. Then write the transfer reference here, and the seller is told\.$/, 'حوّل أولًا {1} دينار إلى {2} من البنك أو كليك، ثم اكتب رقم الحوالة هنا وسيصل إشعار إلى البائع.'],
+        [/^The account of (.+) \((.+)\) is removed from the database with its listings \((\d+)\) and messages \((\d+)\)\. This cannot be undone\.$/, 'سيُحذف حساب {1} (\u2066{2}\u2069) من قاعدة البيانات مع إعلاناته ({3}) ورسائله ({4}). لا يمكن التراجع عن ذلك.'],
+        [/^Listings deleted: (\d+)$/, 'الإعلانات المحذوفة: {1}'],
         [/^Refunded: (\S+) JD$/, 'أُعيد: {1} دينار'],
         [/^Refund pending: (\S+) JD$/, 'بانتظار الإعادة: {1} دينار'],
         [/^PayPal refused the refund \((.+)\)\.$/, 'رفض PayPal الاسترداد ({1}).'],

@@ -90,7 +90,7 @@
             trigger.hidden = !user;
             if (signIn) signIn.hidden = Boolean(user);
             if (!user) {
-                setPinned(false);
+                setPinned(false, false);
                 closeSidebar();
                 return;
             }
@@ -98,6 +98,14 @@
             if (sidebarName) sidebarName.textContent = name || 'Nostalgia member';
             setAvatar(navImage, navInitials, user.photo, name);
             setAvatar(sidebarImage, sidebarInitials, user.photo, name);
+            restorePin();
+        }
+
+        // The menu stays beside its own pages. Only someone who unpins it gets it as a drawer, until they choose a page from it again.
+        function restorePin() {
+            var unpinned = false;
+            try { unpinned = window.sessionStorage.getItem('nostalgia.sidebarUnpinned') === '1'; } catch (_) { /* Pinned, as usual. */ }
+            if (canPinOnThisPage && !unpinned && !trigger.hidden && !root.classList.contains('is-pinned')) setPinned(true, false);
         }
 
         function openSidebar() {
@@ -127,11 +135,12 @@
         }
 
         function setPinned(pinned, persist) {
+            var wanted = pinned;
             pinned = pinned && window.matchMedia('(min-width: 901px)').matches;
             if (persist !== false) {
                 try {
-                    if (pinned) window.sessionStorage.setItem('nostalgia.sidebarPinned', 'admin');
-                    else window.sessionStorage.removeItem('nostalgia.sidebarPinned');
+                    if (wanted) window.sessionStorage.removeItem('nostalgia.sidebarUnpinned');
+                    else window.sessionStorage.setItem('nostalgia.sidebarUnpinned', '1');
                 } catch (_) { /* Pinning remains available for the current page. */ }
             }
             if (pinButton) {
@@ -189,11 +198,7 @@
             }
         });
         window.addEventListener('nostalgia-auth-updated', renderUser);
-        window.matchMedia('(min-width: 901px)').addEventListener('change', function (screen) { if (!screen.matches && root.classList.contains('is-pinned')) setPinned(false); });
+        window.matchMedia('(min-width: 901px)').addEventListener('change', function (screen) { if (screen.matches) restorePin(); else if (root.classList.contains('is-pinned')) setPinned(false, false); });
         renderUser();
-        try {
-            if (canPinOnThisPage && window.sessionStorage.getItem('nostalgia.sidebarPinned') === 'admin' && !trigger.hidden) setPinned(true, false);
-            else if (!canPinOnThisPage && window.sessionStorage.getItem('nostalgia.sidebarPinned')) setPinned(false);
-        } catch (_) { /* Continue with the drawer unpinned if session storage is unavailable. */ }
     };
 })();

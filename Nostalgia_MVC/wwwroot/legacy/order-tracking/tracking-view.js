@@ -39,6 +39,21 @@
 
     function find(selector) { return document.querySelector(selector); }
     function money(value) { return Number(value || 0).toFixed(2) + ' JD'; }
+
+    // The reference the administrator wrote down, so the seller can compare it with the bank.
+    async function showTransfer(orderId) {
+        var found;
+        try { found = await window.NostalgiaAPI.request('/orders/' + encodeURIComponent(orderId) + '/transfer'); } catch (_) { return; }
+        if (!found || !found.reference || document.getElementById('payment-transfer')) return;
+        var line = document.createElement('p'), label = document.createElement('span'), code = document.createElement('bdi'), day = document.createElement('span');
+        line.id = 'payment-transfer'; line.className = 'payment-method payment-transfer';
+        label.textContent = 'Transfer reference';
+        code.dir = 'ltr'; code.textContent = found.reference; code.setAttribute('data-no-translate', ''); day.setAttribute('data-no-translate', '');
+        function write() { day.textContent = new Date(window.NostalgiaTime.parse(found.sentAt)).toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Amman' }); }
+        write(); window.addEventListener('nostalgia-language-changed', write);
+        line.append(label, ' ', code, ' · ', day);
+        document.getElementById('payment-method').after(line);
+    }
     // A new element, because the translator remembers the words of headings it has already seen.
     function heading(selector, text, accent) {
         var old = find(selector), fresh = old.cloneNode(false), mark = document.createElement('span');
@@ -104,10 +119,12 @@
             status.textContent = cancelled ? 'Payout cancelled' : paid ? 'Paid to you' : due ? 'Payout due' : 'Payout pending';
             status.classList.toggle('is-paid', due && !cancelled); status.classList.toggle('is-pending', !due || cancelled);
             find('#payment-method').textContent = cancelled ? 'No money is due for this sale.'
-                : paid ? 'Nostalgia sent you this amount. The transfer reference is in your notifications.'
+                : paid ? 'Nostalgia sent you this amount.'
                 : due ? 'The buyer confirmed receipt. Nostalgia owes you this amount.'
                 : sale.buyerPaid ? 'The buyer paid. Your money is due after they confirm receipt.'
                 : order.status === 'Awaiting Payment' ? 'The buyer has not paid yet.' : 'The buyer pays on delivery. Your money is due after they confirm receipt.';
+
+            if (paid && !cancelled) showTransfer(order.id || order.orderId);
 
             var place = find('#ship-to'), pickup = sale.pickup;
             place.querySelector('.label').textContent = 'Pickup from you';

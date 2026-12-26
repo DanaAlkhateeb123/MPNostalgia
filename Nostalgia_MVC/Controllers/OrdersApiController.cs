@@ -122,6 +122,16 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         return order is null ? NotFound() : Ok(order);
     }
 
+    /// <summary>When the seller's money was sent, and the reference of the transfer. Only the seller can ask.</summary>
+    [HttpGet("{id:int}/transfer")]
+    public async Task<IActionResult> Transfer(int id)
+    {
+        var sellerId = UserId;
+        if (!await db.Orders.AnyAsync(o => o.OrderId == id && o.SellerId == sellerId && o.Payment!.SellerPayoutStatus == "Paid")) return NotFound();
+        var (sentAt, reference) = await SellerTransfer.ForOrderAsync(db, id);
+        return Ok(new { sentAt, reference });
+    }
+
     /// <summary>The picture of an item this person bought or sold. Sent on its own, because a large one made the whole order slow to open.</summary>
     [HttpGet("images/{imageId:int}")]
     public async Task<IActionResult> Image(int imageId)
@@ -441,6 +451,7 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
         static string Place(params string?[] parts) => string.Join(", ", parts.Where(part => !string.IsNullOrWhiteSpace(part)).Select(part => char.ToUpperInvariant(part!.Trim()[0]) + part.Trim()[1..]).Distinct(StringComparer.OrdinalIgnoreCase));
         var photo = await db.ListingImages.Where(i => i.ListingId == order.ListingId).OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefaultAsync();
         var delivery = order.Delivery; var pickup = delivery?.PickupDetails;
+        (DateTime? SentAt, string? Reference) transfer = selling && order.Payment?.SellerPayoutStatus == "Paid" ? await SellerTransfer.ForOrderAsync(db, id) : default;
         // The seller never receives the buyer's name, address, phone or payment details.
         var pdf = invoices.Create(new InvoiceData
         {
@@ -453,7 +464,7 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
             CourierName = delivery?.Courier is { } courier ? (courier.FirstName + " " + courier.LastName).Trim() : null,
             ItemPrice = order.ItemPrice, Discount = selling ? 0 : order.DiscountAmount, CouponCode = selling ? null : order.CouponCode, DeliveryFee = selling ? 0 : order.DeliveryFee, Total = selling ? 0 : order.TotalAmount,
             Commission = selling ? order.CommissionAmount : 0, NetAmount = selling ? order.SellerAmount : 0,
-            PaymentMethod = selling ? null : order.Payment?.PaymentMethod, Paid = !selling && order.Payment?.PaymentStatus == "Paid", PaidAt = selling ? null : order.Payment?.PaidAt, PayoutStatus = selling ? order.Payment?.SellerPayoutStatus : null,
+            PaymentMethod = selling ? null : order.Payment?.PaymentMethod, Paid = !selling && order.Payment?.PaymentStatus == "Paid", PaidAt = selling ? null : order.Payment?.PaidAt, PayoutStatus = selling ? order.Payment?.SellerPayoutStatus : null, PayoutSentAt = transfer.SentAt, PayoutReference = transfer.Reference,
             OrderedAt = order.CreatedAt, PickedUpAt = delivery?.PickedUpAt, DeliveredAt = delivery?.DeliveredAt, CompletedAt = completedAt
         }, lang == "ar");
         Response.Headers.CacheControl = "no-store";
