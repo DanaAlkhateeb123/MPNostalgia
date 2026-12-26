@@ -1,4 +1,5 @@
-@{ Layout = null; }
+@inject Nostalgia_MVC.Services.SiteRules Rules
+@{ Layout = null; var commission = await Rules.CommissionTextAsync(); }
 @removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="home.css?v=20261225-2">
     <link rel="stylesheet" href="memories.css?v=4">
     <link rel="stylesheet" href="/legacy/home/preview-hero.css?v=25">
@@ -22,7 +23,7 @@
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="../shared/text-reveal.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
+    <script src="/legacy/shared/localization.js?v=20261227-2"></script>
 </head>
 <body class="home-page" data-scroll-progress>
 
@@ -268,7 +269,7 @@
                                 </button>
                             </h3>
                             <div class="home-faq-panel" id="home-faq-answer-05" role="region" aria-labelledby="home-faq-trigger-05" aria-hidden="true" hidden>
-                                <div class="home-faq-answer">After the buyer confirms receipt, your payout is marked as due: the item price minus the 5% commission. Automatic transfers to sellers are not connected yet.</div>
+                                <div class="home-faq-answer">After the buyer confirms receipt, your payout is marked as due: the item price minus the @commission commission. We then send it to you and give you the transfer reference.</div>
                             </div>
                         </article>
 
@@ -316,7 +317,7 @@
                                 </button>
                             </h3>
                             <div class="home-faq-panel" id="home-faq-answer-09" role="region" aria-labelledby="home-faq-trigger-09" aria-hidden="true" hidden>
-                                <div class="home-faq-answer">Yes. Nostalgia keeps 5% of the item price from each sale. The delivery fee is separate and paid by the buyer.</div>
+                                <div class="home-faq-answer">Yes. Nostalgia keeps @commission of the item price from each sale. The delivery fee is separate and paid by the buyer.</div>
                             </div>
                         </article>
 
@@ -328,7 +329,7 @@
                                 </button>
                             </h3>
                             <div class="home-faq-panel" id="home-faq-answer-10" role="region" aria-labelledby="home-faq-trigger-10" aria-hidden="true" hidden>
-                                <div class="home-faq-answer">Cancelling an unpaid order is free. If the order was already paid, Nostalgia keeps 5% of the item price and marks the rest, including the delivery fee, for refund.</div>
+                                <div class="home-faq-answer">Cancelling an unpaid order is free. If the order was already paid, Nostalgia keeps @commission of the item price and returns the rest, including the delivery fee. PayPal payments are returned automatically.</div>
                             </div>
                         </article>
 
@@ -340,19 +341,19 @@
                                 </button>
                             </h3>
                             <div class="home-faq-panel" id="home-faq-answer-11" role="region" aria-labelledby="home-faq-trigger-11" aria-hidden="true" hidden>
-                                <div class="home-faq-answer">Contact Nostalgia support if a seller cannot complete an order. The current system does not process seller cancellations or online refunds automatically.</div>
+                                <div class="home-faq-answer">Contact Nostalgia support if a seller cannot complete an order. The team will look into it with you.</div>
                             </div>
                         </article>
 
                         <article class="home-faq-item" data-reveal="up">
                             <h3 class="home-faq-heading">
                                 <button class="home-faq-trigger" id="home-faq-trigger-12" type="button" aria-expanded="false" aria-controls="home-faq-answer-12">
-                                    <span class="home-faq-number">12</span><span class="home-faq-question">What happens to the 5% commission if an order is cancelled?</span>
+                                    <span class="home-faq-number">12</span><span class="home-faq-question">What happens to the @commission commission if an order is cancelled?</span>
                                     <svg class="home-faq-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
                                 </button>
                             </h3>
                             <div class="home-faq-panel" id="home-faq-answer-12" role="region" aria-labelledby="home-faq-trigger-12" aria-hidden="true" hidden>
-                                <div class="home-faq-answer">If the order was not paid, no commission is charged. If it was paid and the buyer cancels, Nostalgia keeps the 5% commission.</div>
+                                <div class="home-faq-answer">If the order was not paid, no commission is charged. If it was paid and the buyer cancels, Nostalgia keeps the @commission commission.</div>
                             </div>
                         </article>
                     </div>
@@ -391,7 +392,7 @@
 
     </main>
 
-    <script src="../navbar/navbar.js?v=28"></script>
+    <script src="../navbar/navbar.js?v=29"></script>
     <script src="../shared/auth.js"></script>
     <script src="../shared/jordan-phone.js"></script>
     <script src="../complete-profile/complete-profile.js?v=20261205-1" defer></script>

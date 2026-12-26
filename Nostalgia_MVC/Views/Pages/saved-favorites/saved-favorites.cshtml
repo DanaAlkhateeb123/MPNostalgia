@@ -14,10 +14,10 @@
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="saved-favorites.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
+    <script src="/legacy/shared/localization.js?v=20261227-2"></script><link rel="stylesheet" href="/legacy/shared/pager.css?v=1"><script src="/legacy/shared/pager.js?v=1" defer></script>
 </head>
 <body>
     <div id="site-header"></div>
@@ -43,7 +43,7 @@
             <div class="guest-notice-actions"><a id="guest-sign-in" href="../login/login.html">Sign in</a><a id="guest-register" href="../login/login.html?mode=register">Create account</a></div>
         </aside>
 
-        <section class="favorites-grid" id="favorites-list" aria-label="Your favorite items" hidden aria-busy="true"></section>
+        <section class="favorites-grid" id="favorites-list" data-paged="favorites" data-paged-cards aria-label="Your favorite items" hidden aria-busy="true"></section>
 
         <section class="favorites-empty" id="favorites-empty" aria-labelledby="favorites-empty-title" hidden>
             <span class="favorites-empty-icon" aria-hidden="true">♡</span>
@@ -57,7 +57,7 @@
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
     <script src="saved-favorites.js" defer></script>
-    <script src="../navbar/navbar.js?v=28"></script>
+    <script src="../navbar/navbar.js?v=29"></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>

@@ -138,6 +138,31 @@
     };
 })();
 
+/* One line from the administrator above the bar. The last one is drawn at once, so the page does not jump on every visit. */
+(function installAnnouncement() {
+    const mount = document.getElementById('site-header'), last = 'nostalgia-announcement', closed = 'nostalgia-announcement-closed';
+    if (!mount || /\/legacy\/(admin-|courier)/.test(location.pathname)) return;
+    let current = null, bar = null;
+    function draw() {
+        const text = current && (document.documentElement.lang === 'ar' ? current.arabic : current.english), id = current && current.english + '|' + current.arabic;
+        if (!text || localStorage.getItem(closed) === id) { if (bar) bar.remove(); bar = null; return; }
+        if (!bar) {
+            bar = document.createElement('div');
+            bar.className = 'site-announcement';
+            bar.innerHTML = '<p data-no-translate dir="auto"></p><button type="button" aria-label="Close announcement">&times;</button>';
+            bar.lastElementChild.addEventListener('click', function () { localStorage.setItem(closed, current.english + '|' + current.arabic); draw(); });
+            mount.before(bar);
+        }
+        bar.firstElementChild.textContent = text;
+    }
+    try { current = JSON.parse(sessionStorage.getItem(last)); draw(); } catch (_) { current = null; }
+    fetch('/api/public/announcement', { cache: 'no-store' }).then(function (answer) { return answer.ok ? answer.json() : null; }).then(function (found) {
+        if (!found) return;
+        current = found; sessionStorage.setItem(last, JSON.stringify(found)); draw();
+    }).catch(function () { /* the page works without it */ });
+    window.addEventListener('nostalgia-language-changed', draw);
+})();
+
 (async () => {
     const mount = document.getElementById("site-header");
     if (!mount) return;

@@ -42,3 +42,12 @@
 .step.is-done i::before { border-color: var(--color-accent); background: var(--color-accent); }
 .step.is-current i::before { border-color: var(--color-primary); background: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 15%, transparent); }
 .step.is-current span::after { content: none; }
+
+/* Paying a saved order with PayPal */
+.paypal-dialog { width: min(420px, calc(100% - 32px)); padding: 30px; color: var(--color-text); background: var(--color-white); border: 1px solid var(--color-card-border); border-radius: 22px; text-align: center; }
+.paypal-dialog::backdrop { background: color-mix(in srgb, var(--color-text) 56%, transparent); }
+.paypal-dialog h2 { margin: 0; font-size: 1.4rem; }
+.paypal-dialog p { margin: 10px 0 18px; color: var(--color-muted); font-size: 13.5px; line-height: 1.55; }
+.paypal-dialog #paypal-button { min-height: 48px; }
+.paypal-dialog .paypal-dialog-error { margin: 14px 0 0; color: #a23c3c; }
+.paypal-dialog-close { position: absolute; top: 12px; inset-inline-end: 12px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--color-surface); color: var(--color-muted); font-size: 20px; cursor: pointer; }

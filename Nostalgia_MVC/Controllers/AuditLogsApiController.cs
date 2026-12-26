@@ -12,16 +12,17 @@ namespace Nostalgia_MVC.Controllers;
 [ApiController, Authorize(Roles = AdminBootstrapper.AdminRole), Route("api/admin/audit-logs")]
 public sealed class AuditLogsApiController(ApplicationDbContext db) : ControllerBase
 {
-    private const int PageSize = 20, ExportLimit = 5000;
+    private const int LargestPage = 100, ExportLimit = 5000;
 
     [HttpGet]
-    public async Task<IActionResult> List([FromQuery] string? category = null, [FromQuery] string? search = null, [FromQuery] string? range = null, [FromQuery] int page = 1)
+    public async Task<IActionResult> List([FromQuery] string? category = null, [FromQuery] string? search = null, [FromQuery] string? range = null, [FromQuery] int page = 1, [FromQuery] int size = 20)
     {
         var rows = Filter(category, search, range);
+        size = Math.Clamp(size, 1, LargestPage);
         var total = await rows.CountAsync();
-        var pages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize));
+        var pages = Math.Max(1, (int)Math.Ceiling(total / (double)size));
         page = Math.Clamp(page, 1, pages);
-        var items = await rows.OrderByDescending(x => x.CreatedAt).ThenByDescending(x => x.AuditLogId).Skip((page - 1) * PageSize).Take(PageSize)
+        var items = await rows.OrderByDescending(x => x.CreatedAt).ThenByDescending(x => x.AuditLogId).Skip((page - 1) * size).Take(size)
             .Select(x => new { id = x.AuditLogId, x.ActorName, x.Category, x.Action, x.TargetId, x.Target, x.Before, x.After, x.Details, x.IpAddress, x.CreatedAt }).ToListAsync();
         DateTime today = Start("today")!.Value, week = Start("7d")!.Value;
         var all = db.AuditLogs.AsNoTracking();

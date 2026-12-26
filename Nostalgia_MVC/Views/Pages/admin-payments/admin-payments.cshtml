@@ -1,0 +1,82 @@
+@{ Layout = null; }
+@removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/legacy/admin-payments/">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../shared/auth.js"></script>
+    <script src="../shared/admin-guard.js"></script>
+    <title>Payments | Nostalgia Admin</title>
+    <link rel="stylesheet" href="../shared/global.css">
+    <link rel="stylesheet" href="../shared/components.css">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
+    <link rel="stylesheet" href="../shared/dashboard.css">
+    <link rel="stylesheet" href="../shared/admin-section.css?v=11">
+    <link rel="stylesheet" href="../admin-audit/audit.css?v=3"><link rel="stylesheet" href="payments.css?v=3">
+    <link rel="stylesheet" href="/legacy/shared/localization.css">
+    <script src="/legacy/shared/localization.js?v=20261227-2"></script><link rel="stylesheet" href="/legacy/shared/pager.css?v=1"><script src="/legacy/shared/pager.js?v=1" defer></script><script src="/legacy/shared/count-up.js?v=3" defer></script>
+</head>
+<body>
+    <div id="site-header"></div>
+    <main class="dash admin-section-page" id="payments">
+        <header class="dash-head">
+            <div><p class="dash-eyebrow">Administration</p><h1 class="dash-title">Payments</h1><p class="dash-sub">What you owe sellers, and the CliQ and PayPal payments from buyers.</p></div>
+        </header>
+        <section class="grid" data-admin-kpis id="payments-summary"></section>
+        <section class="grid">
+            <article class="panel span-12 admin-data-panel">
+                <div class="panel-head"><div><h3>Seller payouts</h3><p>A seller is owed the money once the buyer confirms receipt.</p></div><strong id="payouts-total" aria-live="polite"></strong></div>
+                <div class="audit-tools">
+                    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="payouts-search" type="search" maxlength="60" placeholder="Search by order, seller or reference" aria-label="Search seller payouts"></label>
+                    <select class="select" id="payouts-status" aria-label="Status">
+                        <option value="due">Waiting for payment</option>
+                        <option value="paid">Paid</option>
+                    </select>
+                </div>
+                <div class="table-wrap">
+                    <table class="dtable audit-table payouts-table">
+                        <thead><tr><th data-day>Due since</th><th>Order</th><th>Seller</th><th>Amount</th><th>Transfer</th></tr></thead>
+                        <tbody id="payouts-rows"></tbody>
+                    </table>
+                </div>
+                <p class="empty" id="payouts-empty" role="status" hidden></p>
+            </article>
+            <article class="panel span-12 admin-data-panel">
+                <div class="panel-head"><div><h3>Online payments</h3><p>CliQ and PayPal payments. Card details are never stored.</p></div></div>
+                <div class="audit-tools">
+                    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="payments-search" type="search" maxlength="100" placeholder="Search by order, buyer or ID" aria-label="Search payments"></label>
+                    <select class="select" id="payments-status" aria-label="Status">
+                        <option value="all">All statuses</option>
+                        <option value="succeeded">Successful</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                    <select class="select" id="payments-provider" aria-label="Payment method">
+                        <option value="all">All methods</option>
+                        <option value="JoPACC CliQ">JoPACC CliQ</option>
+                        <option value="PayPal">PayPal</option>
+                    </select>
+                    <select class="select" id="payments-range" aria-label="Period">
+                        <option value="all">Any time</option>
+                        <option value="today">Today</option>
+                        <option value="7d">Last 7 days</option>
+                        <option value="30d">Last 30 days</option>
+                    </select>
+                </div>
+                <div class="table-wrap">
+                    <table class="dtable audit-table payments-table">
+                        <thead><tr><th>Time</th><th>Order</th><th>Buyer</th><th>Method</th><th>Amount</th><th>Status</th><th>References</th></tr></thead>
+                        <tbody id="payments-rows"></tbody>
+                    </table>
+                </div>
+                <p class="empty" id="payments-empty" role="status" hidden></p>
+            </article>
+        </section>
+    </main>
+    <script src="../navbar/navbar.js?v=29"></script>
+    <script src="../shared/api.js?v=20261224-2"></script>
+    <script src="payments.js?v=2" defer></script><script src="payouts.js?v=1" defer></script>
+    <script src="../shared/motion.js" defer></script>
+</body>
+</html>

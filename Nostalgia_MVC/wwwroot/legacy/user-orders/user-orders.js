@@ -30,6 +30,33 @@
     var ORDERS = [];
 
     var state = { status: 'all', q: '' };
+    function exactMoney(amount) { return Number(amount).toFixed(2) + ' JD'; }
+    var payPalFor = null;
+    async function openPayPal(orderId) {
+        var dialog = $('paypal-dialog'), host = $('paypal-button'), problem = $('paypal-dialog-error');
+        var order = ORDERS.find(function (item) { return item.id === orderId; });
+        if (!dialog || !order) return;
+        function say(message) { problem.textContent = message || ''; problem.hidden = !message; }
+        payPalFor = orderId;
+        say(''); host.replaceChildren(); $('paypal-dialog-amount').textContent = '';
+        dialog.showModal();
+        try {
+            var methods = await window.NostalgiaAPI.request('/payments/methods');
+            if (payPalFor !== orderId) return;
+            if (!methods.payPal) { say('Online payments are turned off.'); return; }
+            $('paypal-dialog-amount').textContent = 'PayPal charges in US dollars: ' + window.NostalgiaPayPal.dollars(methods.payPal, order.total);
+            await window.NostalgiaPayPal.render(host, methods.payPal, {
+                orderId: async function () { return orderId; },
+                done: async function (payment) {
+                    dialog.close();
+                    toast(payment.status === 'Succeeded' ? 'Payment complete. Your order is confirmed.' : payment.message);
+                    await loadOrders(); renderAll();
+                },
+                failed: function () { say('PayPal could not complete the payment. Your order is saved, and you can try again from Buying.'); }
+            });
+        } catch (error) { if (payPalFor === orderId) say(error.message); }
+    }
+    if ($('paypal-dialog')) $('paypal-dialog').querySelector('.paypal-dialog-close').addEventListener('click', function () { $('paypal-dialog').close(); });
     function normalizeOrders(rows) {
         return (Array.isArray(rows) ? rows : rows && rows.items || []).map(function (o) {
             var rawStatus = String(o.status || o.st || 'Paid');
@@ -46,7 +73,7 @@
             if (status === 'Awaiting Payment') status = 'Pending';
             if (!STATUS[status]) status = 'Pending';
             var date = o.createdAt || o.date;
-            return { pickupScheduled: o.pickupScheduled === true, pickupNotificationId: o.pickupNotificationId, itemPrice: o.itemPrice == null ? null : Number(o.itemPrice), commission: o.commissionAmount == null ? null : Number(o.commissionAmount), id: String(o.id || o.orderId), number: String(o.orderNumber || o.id || o.orderId), t: o.listingTitle || o.title || 'Marketplace item', who: buying ? o.sellerName || 'Seller' : o.buyerName || 'Nostalgia buyer', city: o.city || o.deliveryCity || '', price: Number(buying ? (o.totalAmount != null ? o.totalAmount : o.price) : (o.sellerNetAmount != null ? o.sellerNetAmount : o.sellerPayout != null ? o.sellerPayout : o.totalAmount != null ? o.totalAmount : o.price)) || 0, rating: o.sellerRating == null ? null : Number(o.sellerRating), payoutStatus: o.payoutStatus || null, deliveryStatus: deliveryStatus, assignedCourierName: o.assignedCourierName || '', st: status, payable: buying && rawStatus === 'Awaiting Payment' && o.paymentMethod === 'JoPACC Demo', cancelable: buying && o.buyerCanCancel === true, paymentStatus: o.paymentStatus || 'Pending', refundAmount: Number(o.refundAmount) || 0, refundStatus: o.refundStatus || 'None', buyerConfirmedDelivery: o.buyerConfirmedDelivery === true, hasReview: o.hasReview === true, date: date ? window.NostalgiaTime.date(date) : '', ph: '#e8d6c6', icon: 'bag', auction: Boolean(o.auctionId), image: o.imageUrl || '' };
+            return { keptOnCancel: o.keptOnCancel, pickupScheduled: o.pickupScheduled === true, pickupNotificationId: o.pickupNotificationId, itemPrice: o.itemPrice == null ? null : Number(o.itemPrice), commission: o.commissionAmount == null ? null : Number(o.commissionAmount), id: String(o.id || o.orderId), number: String(o.orderNumber || o.id || o.orderId), t: o.listingTitle || o.title || 'Marketplace item', who: buying ? o.sellerName || 'Seller' : o.buyerName || 'Nostalgia buyer', city: o.city || o.deliveryCity || '', price: Number(buying ? (o.totalAmount != null ? o.totalAmount : o.price) : (o.sellerNetAmount != null ? o.sellerNetAmount : o.sellerPayout != null ? o.sellerPayout : o.totalAmount != null ? o.totalAmount : o.price)) || 0, rating: o.sellerRating == null ? null : Number(o.sellerRating), payoutStatus: o.payoutStatus || null, deliveryStatus: deliveryStatus, assignedCourierName: o.assignedCourierName || '', st: status, payable: buying && rawStatus === 'Awaiting Payment' && (o.paymentMethod === 'JoPACC CliQ' || o.paymentMethod === 'JoPACC Demo' || o.paymentMethod === 'PayPal'), payPal: o.paymentMethod === 'PayPal', total: Number(o.totalAmount), cancelable: buying && o.buyerCanCancel === true, paymentStatus: o.paymentStatus || 'Pending', refundAmount: Number(o.refundAmount) || 0, refundStatus: o.refundStatus || 'None', buyerConfirmedDelivery: o.buyerConfirmedDelivery === true, hasReview: o.hasReview === true, date: date ? window.NostalgiaTime.date(date) : '', ph: '#e8d6c6', icon: 'bag', auction: Boolean(o.auctionId), image: o.imageUrl || '' };
         });
     }
     async function loadOrders() {
@@ -90,7 +117,7 @@
             var idx = (STATUS[o.st] || STATUS.Pending)[0];
             var steps = STEPS.map(function (s, n) { return '<div class="step ' + (o.st !== 'Cancelled' && (n < idx || o.st === 'Completed') ? 'is-done' : o.st !== 'Cancelled' && n === idx ? 'is-current' : '') + '" style="--n:' + n + '"><i></i><span>' + s + '</span></div>'; }).join('');
             var actions = buying
-                ? (o.st === 'Completed' ? '<span class="order-cancel-note">Order completed</span><a class="d-btn d-btn--ghost d-btn--sm" href="' + invoiceUrl(o.id) + '" download data-invoice>Download invoice</a>' + (o.hasReview ? '<span class="order-cancel-note">Feedback submitted</span>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../feedback/feedback.html?order=' + encodeURIComponent(o.id) + '">Leave feedback</a>') : o.st === 'Delivered' ? '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a><button class="d-btn d-btn--sm" type="button" data-confirm-received="' + escapeHtml(o.id) + '">Confirm received</button>' : o.st === 'Cancelled' ? '<span class="order-cancel-note">This order was cancelled.</span>' + (o.refundStatus === 'Pending' && o.refundAmount > 0 ? '<span class="order-cancel-note">Refund of ' + fmt.money(o.refundAmount) + ' is pending; the 5% item commission is retained.</span>' : '') : '<a class="d-btn d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a>' + (o.payable ? '<button class="d-btn d-btn--sm" type="button" data-pay="' + escapeHtml(o.id) + '">Complete demo payment</button>' : '') + (o.cancelable ? '<button class="d-btn d-btn--ghost d-btn--sm" type="button" data-cancel="' + escapeHtml(o.id) + '">Cancel order</button>' : ''))
+                ? (o.st === 'Completed' ? '<span class="order-cancel-note">Order completed</span><a class="d-btn d-btn--ghost d-btn--sm" href="' + invoiceUrl(o.id) + '" download data-invoice>Download invoice</a>' + (o.hasReview ? '<span class="order-cancel-note">Feedback submitted</span>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../feedback/feedback.html?order=' + encodeURIComponent(o.id) + '">Leave feedback</a>') : o.st === 'Delivered' ? '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a><button class="d-btn d-btn--sm" type="button" data-confirm-received="' + escapeHtml(o.id) + '">Confirm received</button>' : o.st === 'Cancelled' ? '<span class="order-cancel-note">This order was cancelled.</span>' + (o.refundAmount > 0 ? '<span class="order-cancel-note">' + (o.refundStatus === 'Refunded' ? 'Refunded: ' : 'Refund pending: ') + exactMoney(o.refundAmount) + '</span>' : '') : '<a class="d-btn d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a>' + (o.payable && o.payPal ? '<button class="d-btn d-btn--sm" type="button" data-paypal="' + escapeHtml(o.id) + '">Pay with PayPal</button>' : o.payable ? '<button class="d-btn d-btn--sm" type="button" data-pay="' + escapeHtml(o.id) + '">Complete test payment</button>' : '') + (o.cancelable ? '<button class="d-btn d-btn--ghost d-btn--sm" type="button" data-cancel="' + escapeHtml(o.id) + '">Cancel order</button>' : ''))
                 : (o.st === 'Order Confirmed' ? (o.pickupScheduled
                     ? '<button class="d-btn d-btn--sm" type="button" data-prepare="' + escapeHtml(o.id) + '">Start preparing</button>'
                     : '<a class="d-btn d-btn--sm" href="../notifications/notifications.html' + (o.pickupNotificationId ? '?pickup=' + encodeURIComponent(o.pickupNotificationId) : '') + '">Arrange pickup</a><button class="d-btn d-btn--ghost d-btn--sm" type="button" disabled title="Save pickup details first">Start preparing</button>') : (o.st === 'Preparing' || o.st === 'Offer Pending' || o.st === 'Unassigned' || o.st === 'Courier Assigned' || o.st === 'Pickup In Progress') ? (o.st === 'Preparing' ? '<span class="order-cancel-note">Preparing for Courier pickup</span>' : '<span class="order-cancel-note">' + escapeHtml(o.st === 'Offer Pending' ? 'Finding an available Courier' : o.st === 'Unassigned' ? 'Waiting for admin to assign a Courier' : o.st === 'Pickup In Progress' ? 'Courier arrived for pickup' : 'Courier assigned') + '</span>') + (o.assignedCourierName && (o.st === 'Courier Assigned' || o.st === 'Pickup In Progress') ? '<span class="order-cancel-note">' + escapeHtml(o.assignedCourierName) + '</span>' : '') + (o.st === 'Courier Assigned' || o.st === 'Pickup In Progress' ? '<button class="d-btn d-btn--ghost d-btn--sm" type="button" data-pickup-code="' + escapeHtml(o.id) + '">Show pickup code</button>' : '') + '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">Track order</a>' : '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + encodeURIComponent(o.id) + '">View tracking</a>' + (o.st === 'Completed' ? '<a class="d-btn d-btn--ghost d-btn--sm" href="' + invoiceUrl(o.id) + '" download data-invoice>Download sale statement</a>' : ''));
@@ -134,14 +161,17 @@
             } catch (error) { receivedButton.disabled = false; toast(error.message || 'Could not confirm receipt.'); }
             return;
         }
+        var payPalButton = e.target.closest('[data-paypal]');
+        if (payPalButton) { openPayPal(payPalButton.dataset.paypal); return; }
         var payButton = e.target.closest('[data-pay]');
         if (payButton) {
             payButton.disabled = true;
             try {
-                await window.NostalgiaAPI.request('/payments/orders/' + encodeURIComponent(payButton.dataset.pay) + '/simulate', { method: 'POST', body: {} });
-                toast('Demo payment complete. Your order is confirmed.');
+                payButton.textContent = 'Contacting JoPACC…';
+                var payment = await window.NostalgiaAPI.request('/payments/orders/' + encodeURIComponent(payButton.dataset.pay) + '/pay', { method: 'POST', body: {} });
+                toast(payment.status === 'Succeeded' ? 'Test payment complete. Your order is confirmed.' : payment.message);
                 await loadOrders(); renderAll();
-            } catch (error) { payButton.disabled = false; toast(error.message || 'The demo payment could not be completed.'); }
+            } catch (error) { payButton.disabled = false; payButton.textContent = 'Complete test payment'; toast(error.message || 'The test payment could not be completed.'); }
             return;
         }
         var cancelButton = e.target.closest('[data-cancel]');
@@ -149,9 +179,9 @@
             var orderId = cancelButton.dataset.cancel;
             var selectedOrder = ORDERS.find(function (item) { return item.id === orderId; });
             var paid = selectedOrder && selectedOrder.paymentStatus === 'Paid';
-            var prompt = paid ? 'You can cancel only before the seller starts preparing. Nostalgia will retain 5% of the item price and mark the remaining paid amount, including delivery, for refund.' : 'You can cancel only before the seller starts preparing this order. Would you like to cancel it?';
+            var prompt = paid ? 'You can cancel only before the seller starts preparing. Nostalgia keeps its commission of ' + Number(selectedOrder.keptOnCancel || 0).toFixed(2) + ' JD and returns the rest, including delivery.' : 'You can cancel only before the seller starts preparing this order. Would you like to cancel it?';
             if (await window.NostalgiaDialogs.confirm(prompt, { title: 'Cancel this order?', confirmText: 'Cancel order', cancelText: 'Keep order', tone: 'warning' })) {
-                try { var result = await window.NostalgiaAPI.orders.cancel(orderId); var order = ORDERS.find(function (item) { return item.id === orderId; }); if (order) { order.st = 'Cancelled'; order.cancelable = false; order.refundAmount = Number(result && result.refundAmount) || 0; order.refundStatus = result && result.refundPending ? 'Pending' : 'None'; } toast(result && result.refundPending ? 'Order cancelled. Refund of ' + fmt.money(result.refundAmount) + ' is pending; the 5% item commission is retained.' : 'Order #' + (order ? order.number : orderId) + ' cancelled'); renderKpis(); renderChips(); renderList(); }
+                try { var result = await window.NostalgiaAPI.orders.cancel(orderId); var order = ORDERS.find(function (item) { return item.id === orderId; }); if (order) { order.st = 'Cancelled'; order.cancelable = false; order.refundAmount = Number(result && result.refundAmount) || 0; order.refundStatus = result && result.refunded ? 'Refunded' : result && result.refundPending ? 'Pending' : 'None'; } toast(result && result.refunded ? 'Order cancelled. ' + exactMoney(result.refundAmount) + ' was sent back to your PayPal account; Nostalgia keeps its commission.' : result && result.refundPending ? 'Order cancelled. Refund of ' + exactMoney(result.refundAmount) + ' is pending; Nostalgia keeps its commission.' : 'Order #' + (order ? order.number : orderId) + ' cancelled'); renderKpis(); renderChips(); renderList(); }
                 catch (error) { toast(error.message || 'This order can no longer be cancelled.'); }
             }
             return;

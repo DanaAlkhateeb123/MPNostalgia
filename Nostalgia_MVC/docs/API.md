@@ -19,7 +19,11 @@ All routes are rooted at `/api`. Authentication uses ASP.NET Core Identity cooki
 - `GET /orders/images/{imageId}` (the item photo, for the buyer and the seller of the order only)
 - `GET /orders/{id}/invoice` (PDF)
 - `GET /admin/today`, `GET /admin/today-advice`, `GET /admin/audit-logs`, `GET /admin/audit-logs/export` (ADMIN role)
-- `POST /admin/contact-messages/triage` (sorts open messages by importance with a suggested reply), `PUT /admin/contact-messages/{id}/triage` (corrects what a message is about) (ADMIN role)
+- `POST /admin/contact-messages/triage` (sorts open messages by importance with a suggested reply), `PUT /admin/contact-messages/{id}/triage` (corrects what a message is about), `POST /admin/contact-messages/{id}/reply` (emails the reply) (ADMIN role)
+- `GET /admin/listings/checks` (saved notes on pending listings), `POST /admin/listings/{id}/check` (compares the photo with the title and the price with similar items; it never decides) (ADMIN role)
+- `GET /admin/reports/options`, `GET /admin/reports/preview`, `GET /admin/reports/download?format=xlsx|pdf` (sales, orders, listings, members or auctions, with a period, status, category and columns) (ADMIN role)
+- `GET /public/announcement`: the line shown on top of the site
+- `GET|POST /admin/coupons`, `PUT|DELETE /admin/coupons/{id}` (ADMIN role)
 - `/admin` dashboard, listings, feedback, settings, orders, auctions, and users endpoints (ADMIN role)
 
 ## Data model notes

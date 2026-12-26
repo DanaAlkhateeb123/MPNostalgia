@@ -21,6 +21,22 @@
         'The order was cancelled because it was not paid in time.': 'Cancelled because the buyer did not pay in time.'
     };
 
+    // One short sentence for where the order is: buyer, seller, administrator
+    var nowTitles = {
+        'Awaiting Payment': ['Waiting for your payment', 'Waiting for the buyer to pay', 'Waiting for payment'],
+        'Order Confirmed': ['Your order is confirmed', 'You have a new sale', 'The order is confirmed'],
+        'Preparing': ['The seller is preparing your item', 'You are preparing the item', 'The seller is preparing the item'],
+        'Courier Assigned': ['A courier will collect your item', 'A courier will collect the item', 'A courier will collect the item'],
+        'Pickup In Progress': ['A courier is collecting your item', 'The courier is at your address', 'The courier is at the seller'],
+        'Picked Up': ['The courier has your item', 'The courier has the item', 'The courier has the item'],
+        'Out for Delivery': ['Your item is on its way', 'The item is on its way to the buyer', 'The item is on its way'],
+        'Delivered': ['Your item has arrived', 'The item reached the buyer', 'The item reached the buyer'],
+        'Completed': ['Your order is complete', 'This sale is complete', 'This order is complete'],
+        'Cancelled': ['This order was cancelled', 'This sale was cancelled', 'This order was cancelled']
+    };
+    nowTitles.Shipped = nowTitles['Picked Up'];
+    nowTitles['Delivered Awaiting Buyer'] = nowTitles.Delivered;
+
     function find(selector) { return document.querySelector(selector); }
     function money(value) { return Number(value || 0).toFixed(2) + ' JD'; }
     // A new element, because the translator remembers the words of headings it has already seen.
@@ -58,6 +74,11 @@
     window.NostalgiaTrackingView = {
         saleStatus: function (status) { return saleStatuses[status] || status; },
         saleEvent: function (text) { return /^Buyer cancelled before seller preparation\./.test(text || '') ? 'The buyer cancelled before you started preparing.' : saleEvents[text] || text; },
+        nowTitle: function (status, viewer) { return (nowTitles[status] || [status, status, status])[viewer]; },
+        purchase: function (status) {
+            if (status === 'Completed') head('YOUR FIND', 'It is finally', 'home.', 'We hope you love it as much as its last owner did.');
+            if (status === 'Cancelled') head('YOUR ORDER', 'This order was', 'cancelled.', 'You can still find something with a story.');
+        },
         admin: function () {
             head('ORDER', 'Order', 'progress', 'Every step of this order.');
             heading('.summary-heading', 'The', 'order');
@@ -77,30 +98,31 @@
             find('.aside-seller-info p').textContent = order.buyerName || 'Nostalgia buyer';
             find('.aside-seller-info div > span').textContent = 'Buyer';
 
-            var due = order.payoutStatus === 'Due';
+            var paid = order.payoutStatus === 'Paid', due = paid || order.payoutStatus === 'Due';
             var status = find('#payment-status');
             find('.payment-status-line .label').textContent = 'Your earnings';
-            status.textContent = cancelled ? 'Payout cancelled' : due ? 'Payout due' : 'Payout pending';
+            status.textContent = cancelled ? 'Payout cancelled' : paid ? 'Paid to you' : due ? 'Payout due' : 'Payout pending';
             status.classList.toggle('is-paid', due && !cancelled); status.classList.toggle('is-pending', !due || cancelled);
             find('#payment-method').textContent = cancelled ? 'No money is due for this sale.'
+                : paid ? 'Nostalgia sent you this amount. The transfer reference is in your notifications.'
                 : due ? 'The buyer confirmed receipt. Nostalgia owes you this amount.'
                 : sale.buyerPaid ? 'The buyer paid. Your money is due after they confirm receipt.'
                 : order.status === 'Awaiting Payment' ? 'The buyer has not paid yet.' : 'The buyer pays on delivery. Your money is due after they confirm receipt.';
 
-            var rows = document.querySelectorAll('.aside-delivery > div:not(.payment-summary)');
-            var pickup = sale.pickup;
-            rows[0].querySelector('.label').textContent = 'Pickup from you';
-            rows[0].querySelector('.strong').textContent = pickup ? pickup.contactName : 'Not arranged yet';
-            rows[0].querySelector('.small').textContent = pickup ? [pickup.street, pickup.building, pickup.unit, pickup.city, pickup.governorate].filter(Boolean).join(', ') : '';
-            rows[1].querySelector('.label').textContent = 'Courier';
-            rows[1].querySelector('#estimated-delivery').textContent = sale.courierName || 'Not assigned yet';
-            var next = nextStep(order, sale);
-            rows[2].querySelector('.label').textContent = 'What happens now';
-            rows[2].querySelector('.tracking-chip').textContent = next.text;
+            var place = find('#ship-to'), pickup = sale.pickup;
+            place.querySelector('.label').textContent = 'Pickup from you';
+            place.querySelector('.strong').textContent = pickup ? pickup.contactName : 'Not arranged yet';
+            place.querySelector('.small').textContent = pickup ? [pickup.street, pickup.building, pickup.unit, pickup.city, pickup.governorate].filter(Boolean).join(', ') : '';
+            find('#sale-courier').hidden = cancelled;
+            find('#sale-courier .strong').textContent = sale.courierName || 'Not assigned yet';
+            var next = nextStep(order, sale), step = find('#sale-next-step');
+            find('#delivery-when').hidden = true;
+            step.hidden = false;
+            step.querySelector('.tracking-chip').textContent = next.text;
             if (next.href) {
                 var link = document.createElement('a');
-                link.className = 'sale-next'; link.href = next.href; link.textContent = next.label;
-                rows[2].append(link);
+                link.className = 'now-action'; link.href = next.href; link.textContent = next.label;
+                step.after(link);
             }
         }
     };

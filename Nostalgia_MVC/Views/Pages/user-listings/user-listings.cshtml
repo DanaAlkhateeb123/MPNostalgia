@@ -9,12 +9,12 @@
     <title>My Listings | Nostalgia</title>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="../shared/dashboard.css">
-    <link rel="stylesheet" href="user-listings.css?v=20261226-6">
+    <link rel="stylesheet" href="user-listings.css?v=20261226-9">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
+    <script src="/legacy/shared/localization.js?v=20261227-2"></script><link rel="stylesheet" href="/legacy/shared/pager.css?v=1"><script src="/legacy/shared/pager.js?v=1" defer></script><script src="/legacy/shared/count-up.js?v=3" defer></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -72,7 +72,7 @@
                 </div>
             </div>
             <div class="chips" id="l-chips" role="group" aria-label="Filter listings"></div>
-            <div class="listing-grid" id="l-grid"></div>
+            <div class="listing-grid" id="l-grid" data-paged="my-items" data-paged-cards></div>
             <p class="empty" id="l-empty" hidden>Nothing here. <a href="../selling/selling.html">List something new</a></p>
         </section>
     </main>
@@ -94,7 +94,7 @@
     <div class="toast-stack" id="toasts" aria-live="polite"></div>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="../navbar/navbar.js?v=28"></script>
+    <script src="../navbar/navbar.js?v=29"></script>
     <script src="../shared/charts.js?v=20261226-3"></script>
     <script src="user-listings.js?v=20261226-4"></script>
     <script src="../shared/motion.js" defer></script>

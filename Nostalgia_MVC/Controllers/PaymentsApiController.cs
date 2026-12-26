@@ -1,50 +1,39 @@
-using System.Data;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Nostalgia_MVC.Data;
-using Nostalgia_MVC.Models;
+using Nostalgia_MVC.Services;
 
 namespace Nostalgia_MVC.Controllers;
 
 [ApiController, Authorize(Roles = AdminBootstrapper.UserRole), Route("api/payments")]
-public sealed class PaymentsApiController(ApplicationDbContext db, IConfiguration configuration) : ControllerBase
+public sealed class PaymentsApiController(PaymentService payments, IConfiguration configuration) : ControllerBase
 {
     [HttpGet("methods")]
-    public IActionResult Methods() => Ok(new { joPaccCliQ = configuration.GetValue<bool>("JoPacc:DemoEnabled") });
-
-    [HttpPost("orders/{orderId:int}/simulate")]
-    public async Task<IActionResult> Simulate(int orderId)
+    public IActionResult Methods() => Ok(new
     {
-        var buyerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-        await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-        var payment = await db.Payments.Include(p => p.Order)
-            .SingleOrDefaultAsync(p => p.OrderId == orderId && p.Order.BuyerId == buyerId);
-        if (payment is null) return NotFound();
-        if (!configuration.GetValue<bool>("JoPacc:DemoEnabled") || payment.PaymentMethod != "JoPACC Demo")
-            return Conflict(new { message = "Only local JoPACC demo payments can be simulated." });
-        if (payment.PaymentStatus == "Paid")
-            return Ok(new { payment.PaymentStatus, payment.PaidAt, payment.Amount, payment.CurrencyCode, simulated = true });
-        if (payment.PaymentStatus != "Pending" || payment.Order.Status != "Awaiting Payment")
-            return Conflict(new { message = "This order is not waiting for payment." });
+        joPaccCliQ = JoPaccGateway.IsEnabled(configuration),
+        // The client ID is public: PayPal's button needs it in the page. The secret never leaves the server.
+        payPal = PayPalGateway.IsEnabled(configuration) ? new { clientId = configuration["PayPal:ClientId"], currency = PayPalGateway.Currency, jodPerDollar = PayPalGateway.JodPerDollar(configuration), test = configuration["PayPal:BaseUrl"]!.Contains("sandbox", StringComparison.OrdinalIgnoreCase) } : null
+    });
 
-        payment.PaymentStatus = "Paid";
-        payment.PaidAt = DateTime.UtcNow;
-        payment.ProviderReference = $"DEMO-{Guid.NewGuid():N}";
-        payment.Order.Status = "Order Confirmed";
-        db.OrderTrackingEvents.Add(new OrderTrackingEvent {
-            OrderId = payment.OrderId, Status = "Order Confirmed",
-            Description = "Demo payment completed. The order is ready for seller preparation.",
-            EventAt = payment.PaidAt.Value, RecordedByUserId = buyerId
-        });
-        db.Notifications.Add(new Notification {
-            UserId = payment.Order.SellerId, Category = "selling", NotificationType = "seller_order_received",
-            Title = "New Order Received", Body = $"Demo payment for order #{payment.Order.OrderNumber} is complete. Please prepare the item for pickup.",
-            OrderId = payment.OrderId
-        });
-        await db.SaveChangesAsync();
-        await transaction.CommitAsync();
-        return Ok(new { payment.PaymentStatus, payment.PaidAt, payment.Amount, payment.CurrencyCode, simulated = true });
+    /// <summary>Pays the order, or continues a payment that did not finish. It takes no card details: the amount comes from the order.</summary>
+    [HttpPost("orders/{orderId:int}/pay")]
+    public Task<IActionResult> Pay(int orderId, CancellationToken cancellationToken) => AnswerAsync(JoPaccGateway.IsEnabled(configuration), buyer => payments.PayWithCliQAsync(orderId, buyer, cancellationToken));
+
+    [HttpPost("orders/{orderId:int}/paypal")]
+    public Task<IActionResult> StartPayPal(int orderId, CancellationToken cancellationToken) => AnswerAsync(PayPalGateway.IsEnabled(configuration), buyer => payments.StartPayPalAsync(orderId, buyer, cancellationToken));
+
+    [HttpPost("orders/{orderId:int}/paypal/capture")]
+    public Task<IActionResult> CapturePayPal(int orderId, CancellationToken cancellationToken) => AnswerAsync(PayPalGateway.IsEnabled(configuration), buyer => payments.CapturePayPalAsync(orderId, buyer, cancellationToken));
+
+    private async Task<IActionResult> AnswerAsync(bool enabled, Func<int, Task<PaymentService.Result?>> work)
+    {
+        if (!enabled) return Conflict(new { message = "Online payments are turned off." });
+        var result = await work(int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!));
+        if (result is null) return NotFound();
+        if (result.Status == "Conflict") return Conflict(new { message = result.Message });
+        var t = result.Transaction;
+        return Ok(new { status = result.Status, message = result.Message, t?.Provider, t?.Reference, t?.MessageId, t?.ConfirmationId, t?.Amount, t?.CurrencyCode, t?.ChargedAmount, t?.ChargedCurrency, t?.CompletedAt });
     }
 }

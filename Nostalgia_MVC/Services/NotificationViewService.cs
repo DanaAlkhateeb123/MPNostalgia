@@ -123,6 +123,7 @@ public sealed class NotificationViewService(ApplicationDbContext db, IConfigurat
             "out_for_delivery" or "order_out_for_delivery" when buyer => ("Your item is on its way to you", "Keep your phone close, the courier may call."),
             "delivered_confirm_receipt" or "order_delivered" when buyer => ("Your item has arrived", needs == "confirm" ? "Did you receive it? Confirm to complete the order." : "You confirmed that you received it."),
             "order_completed" when seller => ("Your sale is complete", "The buyer received the item. Your payout is due."),
+            "seller_paid" when seller => ("Your money was sent", n.Body),
             "order_cancelled" when seller => ("An order for your item was cancelled", "It was cancelled before pickup."),
             "order_cancelled" when buyer => ("Your order was cancelled", n.Body.Contains("not paid in time") ? "It was not paid in time." : "You will not receive this item."),
             "AuctionNewBid" => ("People are bidding on your auction", open ? "The auction is still open." : "The auction has ended."),

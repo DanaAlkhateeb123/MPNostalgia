@@ -12,12 +12,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="auctions.css?v=20261225-3">
     <link rel="stylesheet" href="auction-hero.css?v=20261225-13">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
+    <script src="/legacy/shared/localization.js?v=20261227-2"></script><link rel="stylesheet" href="/legacy/shared/pager.css?v=1"><script src="/legacy/shared/pager.js?v=1" defer></script>
 </head>
 <body class="auction-page" data-scroll-progress>
     <div id="site-header"></div>
@@ -60,7 +60,7 @@
                 <header class="auction-section-header" data-reveal="up">
                     <div><p class="auction-eyebrow">Open for bids</p><h2 id="auction-live-title">Live Auctions <span class="auction-count-badge"></span></h2></div>
                 </header>
-                <div class="auction-live-grid" id="auction-live-grid"></div>
+                <div class="auction-live-grid" id="auction-live-grid" data-paged="auctions-live" data-paged-cards></div>
                 <div class="auction-empty" data-auction-empty="live" hidden><strong>The stage is quiet for now.</strong><p>New auctions open often. Have something worth competing for?</p><a class="auction-button auction-button-secondary" href="../selling/selling.html">Put it up for auction</a></div>
             </section>
 
@@ -68,7 +68,7 @@
                 <header class="auction-section-header" data-reveal="up">
                     <div><p class="auction-eyebrow">The final stretch</p><h2 id="auction-ending-title">Ending Soon <span class="auction-count-badge"></span></h2></div>
                 </header>
-                <div class="auction-compact-list" id="auction-ending-list"></div>
+                <div class="auction-compact-list" id="auction-ending-list" data-paged="auctions-ending" data-paged-cards></div>
                 <div class="auction-empty" data-auction-empty="ending" hidden><strong>Nothing ends in the next 24 hours.</strong></div>
             </section>
 
@@ -76,7 +76,7 @@
                 <header class="auction-section-header" data-reveal="up">
                     <div><p class="auction-eyebrow">Coming to the rostrum</p><h2 id="auction-upcoming-title">Upcoming Auctions <span class="auction-count-badge"></span></h2></div>
                 </header>
-                <div class="auction-upcoming-grid" id="auction-upcoming-grid"></div>
+                <div class="auction-upcoming-grid" id="auction-upcoming-grid" data-paged="auctions-upcoming" data-paged-cards></div>
                 <div class="auction-empty" data-auction-empty="upcoming" hidden><strong>No auctions are scheduled yet.</strong></div>
             </section>
 
@@ -84,7 +84,7 @@
                 <header class="auction-section-header" data-reveal="up">
                     <div><p class="auction-eyebrow">A look back</p><h2 id="auction-completed-title">Completed Auctions <span class="auction-count-badge"></span></h2></div>
                 </header>
-                <div class="auction-completed-grid" id="auction-completed-grid"></div>
+                <div class="auction-completed-grid" id="auction-completed-grid" data-paged="auctions-completed" data-paged-cards></div>
                 <div class="auction-empty" data-auction-empty="completed" hidden><strong>No auctions have ended yet.</strong></div>
             </section>
 
@@ -118,7 +118,7 @@
     </dialog>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="../navbar/navbar.js?v=28"></script>
+    <script src="../navbar/navbar.js?v=29"></script>
     <script src="auction-hero.js?v=20261225-2" defer></script>
     <script src="auctions.js?v=20261225-4" defer></script>
     <script src="../shared/motion.js" defer></script>

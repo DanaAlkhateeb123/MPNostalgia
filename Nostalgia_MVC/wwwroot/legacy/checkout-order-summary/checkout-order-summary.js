@@ -141,47 +141,106 @@ document.addEventListener('DOMContentLoaded', async function () {
     var cashCopy = cashConfirmDialog.querySelector('p');
     var cashTitleHtml = cashTitle.innerHTML;
     var cashCopyHtml = cashCopy.innerHTML;
+    var payPal = null, payPalDrawn = false;
     window.NostalgiaAPI.request('/payments/methods').then(function (methods) {
         if (methods && methods.joPaccCliQ) document.getElementById('jopacc-option').hidden = false;
+        payPal = methods && methods.payPal;
+        // Without its keys PayPal cannot be used, so the option says so instead of failing later.
+        var payPalChoice = document.querySelector('input[name="payment_method"][value="paypal"]');
+        payPalChoice.disabled = !payPal;
+        if (!payPal) document.getElementById('paypal-note').textContent = 'Not available yet';
+        else if (payPal.test) document.getElementById('paypal-note').textContent = 'PayPal test payment · no real money';
+        document.getElementById('paypal-option').hidden = false;
+        updateContinueButton();
     }).catch(function () {});
 
     function updateContinueButton() {
-        var selectedMethod = document.querySelector('input[name="payment_method"]:checked');
-        continueButton.textContent = selectedMethod && selectedMethod.value === 'cod' ? 'Place Cash Order' : 'Proceed to Payment';
+        var selected = chosenMethod(), total = checkoutQuote && checkoutQuote.totalAmount;
+        continueButton.textContent = selected === 'cod' ? 'Place Cash Order' : total != null ? 'Pay ' + Number(total).toFixed(2) + ' JD' : 'Pay';
+        document.getElementById('card-form').hidden = selected !== 'jopacc';
+        document.getElementById('paypal-area').hidden = selected !== 'paypal';
+        continueButton.hidden = selected === 'paypal';
+        if (selected !== 'paypal') return;
+        document.getElementById('paypal-amount').textContent = total != null ? 'PayPal charges in US dollars: ' + window.NostalgiaPayPal.dollars(payPal, total) : '';
+        if (!payPalDrawn) drawPayPal();
+    }
+    function payPalProblem(message) {
+        var box = document.getElementById('paypal-error');
+        box.textContent = message || ''; box.hidden = !message;
+    }
+    function drawPayPal() {
+        payPalDrawn = true;
+        payPalProblem('');
+        window.NostalgiaPayPal.render('#paypal-button', payPal, {
+            ready: function () {
+                payPalProblem('');
+                if (!deliveryReady()) return false;
+                if (checkoutQuote && checkoutQuote.deliveryFee != null) return true;
+                payPalProblem('The delivery fee is not ready yet. Try again in a moment.');
+                return false;
+            },
+            orderId: async function () { return createOrder('PayPal'); },
+            done: function (payment, orderId) { showPaymentResult(payment, orderId); orderConfirmationDialog.showModal(); },
+            failed: function (error) {
+                payPalProblem(error && error.payload && error.message || 'The order could not be placed. Please try again.');
+                if (deliveryForOrder) refreshDeliveryQuote(deliveryForOrder).catch(function () {});
+            }
+        }).catch(function (error) { payPalDrawn = false; payPalProblem(error.message); });
+    }
+    function chosenMethod() {
+        var selected = document.querySelector('input[name="payment_method"]:checked');
+        return selected ? selected.value : null;
     }
 
     paymentMethods.forEach(function (method) {
         method.addEventListener('change', updateContinueButton);
     });
-    continueButton.addEventListener('click', async function () {
+    function deliveryReady() {
         if (!window.NostalgiaJordanPhone || !window.NostalgiaJordanPhone.isValid(deliveryForOrder && deliveryForOrder.phone || '')) {
             openEditor();
             if (deliveryForOrder) validateDeliveryPhone();
             fields.phone.focus();
-            return;
+            return false;
         }
         if (!deliveryForOrder || !Number.isFinite(Number(deliveryForOrder.latitude)) || !Number.isFinite(Number(deliveryForOrder.longitude))) {
-            var locationError = document.getElementById('delivery-location-required');
-            locationError.hidden = false;
+            document.getElementById('delivery-location-required').hidden = false;
             openEditor();
-            return;
+            return false;
         }
+        return true;
+    }
+    async function createOrder(paymentMethod) {
+        // The order is made once; another try pays the same one.
+        if (currentOrder && (currentOrder.id || currentOrder.orderId)) return currentOrder.id || currentOrder.orderId;
+        currentOrder = await window.NostalgiaAPI.orders.create({
+            listingId: checkoutItem && (checkoutItem.id || checkoutItem.listingId) || null,
+            auctionId: auctionOrder && (auctionOrder.id || auctionOrder.auctionId) || null,
+            delivery: deliveryForOrder,
+            paymentMethod: paymentMethod, couponCode: appliedCoupon || null, expectedTotal: checkoutQuote && checkoutQuote.totalAmount
+        });
+        var orderId = currentOrder && (currentOrder.id || currentOrder.orderId);
+        if (!orderId) throw new Error('The server did not return the order ID. Check Buying before trying again.');
+        return orderId;
+    }
+    continueButton.addEventListener('click', async function () {
+        if (!deliveryReady()) return;
         if (!checkoutQuote || checkoutQuote.deliveryFee == null) {
             try { await refreshDeliveryQuote(deliveryForOrder); }
             catch (error) { await window.NostalgiaDialogs.alert(error.message || 'Choose a delivery location to calculate the fee.', { title: 'Delivery fee unavailable', tone: 'warning' }); return; }
         }
         document.getElementById('delivery-location-required').hidden = true;
-        var selectedMethod = document.querySelector('input[name="payment_method"]:checked');
-        var method = selectedMethod && selectedMethod.value === 'cod' ? 'CashOnDelivery' : selectedMethod && selectedMethod.value === 'jopacc' ? 'JoPaccCliQ' : null;
+        var method = chosenMethod();
         if (!method) return;
+        if (method === 'jopacc' && !window.NostalgiaTestCard.validate()) return;
         cashTitle.innerHTML = cashTitleHtml;
         cashCopy.innerHTML = cashCopyHtml;
         var amountText = cashCopy.querySelectorAll('strong')[2];
         if (amountText) amountText.textContent = moneyJd(checkoutQuote.totalAmount);
-        if (method === 'JoPaccCliQ') {
-            cashTitle.textContent = 'Simulate CliQ payment?';
-            cashCopy.textContent = 'This is a local demo. Confirming simulates a successful payment without transferring money.';
+        if (method !== 'cod') {
+            cashTitle.textContent = 'Confirm test payment?';
+            cashCopy.textContent = 'A test payment of ' + Number(checkoutQuote.totalAmount).toFixed(2) + ' JD will be sent to the JoPACC sandbox. No real money is transferred.';
         }
+        confirmOrder.textContent = method === 'cod' ? 'Confirm order' : 'Pay now';
         cashConfirmDialog.showModal();
     });
 
@@ -199,35 +258,41 @@ document.addEventListener('DOMContentLoaded', async function () {
     cashConfirmDialog.addEventListener('click', function (event) {
         if (event.target === cashConfirmDialog) closeCashConfirmation();
     });
+    function showPaymentResult(payment, orderId) {
+        var done = payment.status === 'Succeeded', dialog = orderConfirmationDialog;
+        dialog.dataset.payment = done ? 'done' : payment.status === 'Failed' ? 'failed' : 'pending';
+        dialog.querySelector('.confirmation-icon path').setAttribute('d', done ? 'm5 12 4.5 4.5L19 7' : payment.status === 'Failed' ? 'M7 7l10 10M17 7 7 17' : 'M12 6v6l4 2');
+        document.getElementById('order-confirmation-title').textContent = done ? (payment.provider === 'PayPal' ? 'Payment complete' : 'Test payment complete') : payment.status === 'Failed' ? 'Payment failed' : 'Payment pending';
+        dialog.querySelector('.confirmation-copy').textContent = !done ? payment.message : payment.provider === 'PayPal' ? 'PayPal confirmed your payment and your order is confirmed.' : 'JoPACC confirmed the test payment and your order is confirmed. No real money was transferred.';
+        dialog.querySelector('.confirmation-item span').textContent = (chosenMethod() === 'paypal' ? 'PayPal' : 'JoPACC CliQ') + ' · ' + Number(currentOrder.totalAmount).toFixed(2) + ' JD';
+        var receipt = document.getElementById('payment-receipt');
+        receipt.replaceChildren();
+        [['Transaction reference', payment.reference], [payment.provider === 'PayPal' ? 'PayPal order' : 'Message ID', payment.messageId], ['Confirmation ID', payment.confirmationId], ['Charged amount', payment.provider === 'PayPal' && done ? Number(payment.chargedAmount).toFixed(2) + ' ' + payment.chargedCurrency : null]].forEach(function (row) {
+            if (!row[1]) return;
+            var title = document.createElement('dt'), value = document.createElement('dd');
+            title.textContent = row[0]; value.textContent = row[1]; value.dir = 'ltr'; value.setAttribute('data-no-translate', '');
+            receipt.append(title, value);
+        });
+        receipt.hidden = !receipt.childElementCount;
+        var link = dialog.querySelector('.confirmation-actions a');
+        link.href = done ? '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId) : '../user-buying/user-buying.html';
+        link.textContent = done ? 'View Order' : 'Open Buying';
+    }
     confirmOrder.addEventListener('click', async function () {
         if (placingOrder) return;
         placingOrder = true;
         confirmOrder.disabled = true;
-        confirmOrder.textContent = 'Placing order…';
+        var online = chosenMethod() !== 'cod';
+        confirmOrder.textContent = online ? 'Contacting JoPACC…' : 'Placing order…';
         try {
-            currentOrder = await window.NostalgiaAPI.orders.create({
-                listingId: checkoutItem && (checkoutItem.id || checkoutItem.listingId) || null,
-                auctionId: auctionOrder && (auctionOrder.id || auctionOrder.auctionId) || null,
-                delivery: deliveryForOrder,
-                paymentMethod: document.querySelector('input[name="payment_method"]:checked').value === 'jopacc' ? 'JoPaccDemo' : 'CashOnDelivery', couponCode: appliedCoupon || null
-            });
-            var orderId = currentOrder && (currentOrder.id || currentOrder.orderId);
-            if (!orderId) throw new Error('The server did not return the order ID. Check Buying before trying again.');
-            if (currentOrder.paymentStatus === 'Pending' && document.querySelector('input[name="payment_method"]:checked').value === 'jopacc') {
-                var paymentFailed = false;
-                try {
-                    await window.NostalgiaAPI.request('/payments/orders/' + encodeURIComponent(orderId) + '/simulate', { method: 'POST', body: {} });
-                    document.getElementById('order-confirmation-title').textContent = 'Demo payment complete';
-                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order is confirmed. The CliQ payment was simulated locally.';
-                    orderConfirmationDialog.querySelector('.confirmation-item span').textContent = 'JoPACC CliQ · Demo payment';
-                } catch (paymentError) {
-                    paymentFailed = true;
-                    document.getElementById('order-confirmation-title').textContent = 'Payment pending';
-                    orderConfirmationDialog.querySelector('.confirmation-copy').textContent = 'Your order was saved, but the demo payment did not go through. You can try again from Buying.';
-                }
-                var viewPaymentOrder = orderConfirmationDialog.querySelector('.confirmation-actions a');
-                viewPaymentOrder.href = paymentFailed ? '../user-buying/user-buying.html' : '../order-tracking/order-tracking.html?order=' + encodeURIComponent(orderId);
-                viewPaymentOrder.textContent = paymentFailed ? 'Buying' : 'View Order';
+            var orderId = await createOrder(online ? 'JoPaccCliQ' : 'CashOnDelivery');
+            if (online) {
+                var payment;
+                // The order is saved by now, so whatever happens to the payment is shown with it and never as "order failed".
+                try { payment = await window.NostalgiaAPI.request('/payments/orders/' + encodeURIComponent(orderId) + '/pay', { method: 'POST', body: {} }); }
+                catch (paymentError) { payment = { status: 'Pending', message: 'We could not check the payment. Your order is saved, and you can try the payment again from Buying.' }; }
+                window.NostalgiaTestCard.clear();
+                showPaymentResult(payment, orderId);
                 cashConfirmDialog.close();
                 orderConfirmationDialog.showModal();
                 return;
@@ -249,9 +314,10 @@ document.addEventListener('DOMContentLoaded', async function () {
         } catch (error) {
             cashConfirmDialog.close();
             await window.NostalgiaDialogs.alert(error.message || 'Please check Buying before trying again.', { title: 'Could not confirm order', tone: 'error' });
+            try { await refreshDeliveryQuote(deliveryForOrder); } catch (_) { /* the message above already says what to do */ }
             placingOrder = false;
             confirmOrder.disabled = false;
-            confirmOrder.textContent = 'Confirm order';
+            confirmOrder.textContent = online ? 'Pay now' : 'Confirm order';
         }
     });
     function leaveConfirmedOrder() {
@@ -334,6 +400,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById('summary-delivery-fee').textContent = deliveryText;
         document.getElementById('summary-total').textContent = totalText;
         continueButton.disabled = false;
+        updateContinueButton();
         var cashAmount = document.querySelectorAll('#cash-confirm-dialog p strong');
         if (cashAmount[2]) cashAmount[2].textContent = totalText;
         var orderTotal = orderConfirmationDialog.querySelector('.confirmation-item span');

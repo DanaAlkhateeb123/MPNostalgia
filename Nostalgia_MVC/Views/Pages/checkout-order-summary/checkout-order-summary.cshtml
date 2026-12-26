@@ -1,4 +1,5 @@
-@{ Layout = null; }
+@inject Nostalgia_MVC.Services.SiteRules Rules
+@{ Layout = null; var site = await Rules.CurrentAsync(); }
 @removeTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 <!DOCTYPE html>
 <html lang="en">
@@ -12,14 +13,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../shared/order-confirmation.css">
-    <link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="checkout-order-summary.css?v=20261221-coupon">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
+    <link rel="stylesheet" href="../shared/order-confirmation.css?v=2">
+    <link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="checkout-order-summary.css?v=20261226-card">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="../shared/coupon-panel.css?v=2">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
+    <script src="/legacy/shared/localization.js?v=20261227-2"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -48,7 +49,21 @@
                         <label class="pay-option" id="jopacc-option" hidden>
                             <input class="visually-hidden" type="radio" name="payment_method" value="jopacc">
                             <span class="pay-radio"></span>
-                            <span class="pay-name">JoPACC CliQ <small>Demo · no real money</small></span>
+                            <span class="pay-name">CliQ <small>JoPACC test payment · no real money</small></span>
+                        </label>
+                        <form class="card-form" id="card-form" novalidate autocomplete="off" hidden>
+                            <label class="card-form-wide">Cardholder name<input id="card-name" type="text" maxlength="60" autocomplete="off" aria-describedby="card-name-error"><small id="card-name-error" role="alert"></small></label>
+                            <label class="card-form-wide">Card number<input id="card-number" type="text" inputmode="numeric" dir="ltr" maxlength="23" placeholder="0000 0000 0000 0000" autocomplete="off" aria-describedby="card-number-error"><small id="card-number-error" role="alert"></small></label>
+                            <label>Expiry date (MM/YY)<input id="card-expiry" type="text" inputmode="numeric" dir="ltr" maxlength="7" placeholder="MM/YY" autocomplete="off" aria-describedby="card-expiry-error"><small id="card-expiry-error" role="alert"></small></label>
+                            <label>CVV<input id="card-cvv" type="password" inputmode="numeric" dir="ltr" maxlength="4" placeholder="•••" autocomplete="off" aria-describedby="card-cvv-error"><small id="card-cvv-error" role="alert"></small></label>
+                            <div class="card-form-note card-form-wide"><p>For testing only. The card details stay on this page and are never sent or saved. The test payment itself goes through JoPACC CliQ.</p><p>Approved test card: <bdi dir="ltr" data-no-translate>4242 4242 4242 4242</bdi></p><p>Declined test card: <bdi dir="ltr" data-no-translate>4000 0000 0000 0002</bdi></p></div>
+                            <button class="visually-hidden" type="submit" tabindex="-1">Pay</button>
+                        </form>
+                        <label class="pay-option" id="paypal-option" hidden>
+                            <input class="visually-hidden" type="radio" name="payment_method" value="paypal">
+                            <span class="pay-radio"></span>
+                            <span class="pay-name"><span data-no-translate>PayPal</span> <small id="paypal-note">Pay with your PayPal account</small></span>
+                            <svg class="icon pay-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20 9.5 4H15a4.2 4.2 0 0 1 0 8.6h-4.2L9.6 20z"/></svg>
                         </label>
                         <label class="pay-option">
                             <input class="visually-hidden" type="radio" name="payment_method" value="cod" checked>
@@ -99,6 +114,7 @@
                     <button class="coupon-remove" type="button" hidden>Remove coupon</button>
                 </section>
                     <button class="btn-primary btn--xl btn--block btn--upper proceed-button" id="checkout-continue" type="button">Proceed to Payment</button>
+                    <div class="paypal-area" id="paypal-area" hidden><p class="paypal-amount" id="paypal-amount"></p><div id="paypal-button"></div><p class="address-error" id="paypal-error" role="alert" hidden></p></div>
                 </div>
             </aside>
 
@@ -122,7 +138,7 @@
                 <label class="address-optional">Apartment / floor <span>Optional</span><input id="recipient-unit" name="unit" type="text" placeholder="Apartment, floor, or unit"></label>
                 <label class="address-optional">Delivery instructions <span>Optional</span><input id="recipient-notes" name="notes" type="text" placeholder="Landmark, gate code, or other notes"></label>
             </div>
-            <div class="map-heading"><div><h3>Pin your delivery location</h3><p>Delivery is priced by distance from Irbid and capped at 5 JD. The map pin is used for the estimate.</p></div><button class="map-current-location" id="use-current-location" type="button">Use my location</button></div>
+            <div class="map-heading"><div><h3>Pin your delivery location</h3><p>Delivery is priced by distance from Irbid, from @site.MinimumDeliveryFee.ToString("0.##") to @site.MaximumDeliveryFee.ToString("0.##") JD. The map pin is used for the estimate.</p></div><button class="map-current-location" id="use-current-location" type="button">Use my location</button></div>
             <div id="delivery-map" aria-label="Map to select delivery location"></div>
             <p class="map-selection" id="map-selection">No exact map point selected yet.</p>
             <input id="delivery-latitude" name="latitude" type="hidden">
@@ -149,18 +165,21 @@
             <img src="" alt="Order item" hidden>
             <div><h3>Order item</h3><p></p><span></span></div>
         </div>
+        <dl class="payment-receipt" id="payment-receipt" hidden></dl>
         <div class="confirmation-actions">
             <a class="btn-primary" href="../user-buying/user-buying.html">View Order</a>
             <a class="btn-secondary" href="../home/home.html">Continue Shopping</a>
         </div>
     </dialog>
-    <script src="../navbar/navbar.js?v=28"></script>
+    <script src="../navbar/navbar.js?v=29"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.js"></script>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
     <script src="../shared/jordan-phone.js"></script>
     <script src="../shared/coupon-panel.js" defer></script>
-    <script src="checkout-order-summary.js?v=20261225-2" defer></script>
+    <script src="../shared/paypal-button.js?v=1" defer></script>
+    <script src="test-card.js?v=1" defer></script>
+    <script src="checkout-order-summary.js?v=20261226-2" defer></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>

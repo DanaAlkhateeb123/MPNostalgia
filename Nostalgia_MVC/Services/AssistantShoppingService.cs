@@ -10,16 +10,18 @@ public sealed class AssistantShoppingService(DiscoveryService discovery, Applica
 {
     private static readonly Regex Asks = new(@"\b(i\s+(need|want)|i'?m\s+looking|looking\s+for|do\s+you\s+have|have\s+you\s+got|any|show\s+me|find|search|recommend|suggest|gift)\b|بدي|بدنا|محتاج|أريد|اريد|ابحث|أبحث|بدور|دورلي|دوّرلي|لاقيلي|ورجيني|فرجيني|اعطيني|أعطيني|عندكم|عندكو|عندك|(?<!\p{L})في(?!\p{L})|هدي[ةه]|اقترح", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     // Questions about the site or the person's own account are not shopping, even when they start with "I want".
-    private static readonly Regex Other = new(@"\b(orders?|cancel|refund|return|account|password|profile|settings?|sell|selling|my\s+(orders?|items?|stuff|listings?|account|sales?|purchases?|bids?|favou?rites?)|listing|courier|deliver\w*|shipping|track\w*|auctions?|bids?|bidding|pay|payment|fee|commission|invoice|contact|support|how|why|when|who|review|feedback|help|users?|notifications?|total)\b|طلب|ألغ|الغي|إلغاء|الغاء|حساب|كلم[ةه]|باسوورد|ملفي|إعداد|اعداد|أبيع|ابيع|بيع|إعلان|اعلان|مندوب|توصيل|شحن|تتبع|مزاد|زايد|دفع|رسوم|عمول[ةه]|فاتور|تواصل|كيف|ليش|لماذا|متى|مين|وين|أين|تقييم|مساعد|مشكل|إشعار|اشعار|غرضي|أغراضي|اغراضي|كم\s+عدد|مستخدم", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex Other = new(@"\b(orders?|cancel|refund|return|account|password|profile|settings?|sell|selling|my\s+(orders?|items?|stuff|listings?|account|sales?|purchases?|bids?|favou?rites?)|listing|courier|deliver\w*|shipping|track\w*|auctions?|bids?|bidding|pay|payment|fee|commission|invoice|contact|support|how|why|when|who|review|feedback|help|users?|notifications?|total)\b|طلب|ألغ|الغي|إلغاء|الغاء|حساب|كلم[ةه]|باسوورد|ملفي|إعداد|اعداد|أبيع|ابيع|بيع|إعلان|اعلان|مندوب|توصيل|شحن|تتبع|مزاد|زايد|دفع|رسوم|عمول[ةه]|فاتور|تواصل|كيف|ليش|لماذا|متى|مين|وين|أين|تقييم|مساعد|مشكل|إشعار|اشعار|غرضي|أغراضي|اغراضي|كم\s+عدد|مستخدم|يوزر|عضو|[أا]عضاء|سؤال|سوال|[أا]سئل|(?<!ر)س[أا]ل|[أا]عرف|[أا]حكي|(?<!\p{L})[أا]كم(?!\p{L})|إحصائي|احصائي|تقرير|تقارير|موثق|verified|statistics?|question", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     public sealed record Card(int Id, string Title, decimal? Price, string Condition, string? ImageUrl);
     public sealed record Answer(string Reply, Card[] Items, string? SearchUrl);
 
-    public async Task<Answer?> TryAnswerAsync(int userId, string question, CancellationToken ct)
+    public async Task<Answer?> TryAnswerAsync(int userId, bool shopper, string question, CancellationToken ct)
     {
         question = question.Trim();
         var wishes = DiscoveryService.Understand(question);
         var hasLimits = wishes.MinPrice is not null || wishes.MaxPrice is not null || wishes.CheapestFirst || wishes.Condition is not null;
+        // Administrators and couriers ask about their work; for them only a price or a condition means shopping.
+        if (!shopper && !hasLimits) return null;
         if (question.Length > 150 || Other.IsMatch(question) || !(hasLimits || Asks.IsMatch(question)) || !LocalAi.Allow("chat-search:" + userId, 12)) return null;
         DiscoveryService.SearchResult found;
         try { found = await discovery.SearchAsync(question, ct); }

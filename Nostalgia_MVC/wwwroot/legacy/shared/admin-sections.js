@@ -70,15 +70,16 @@
         if (page === 'users') resource = 'users';
         try {
             if (page === 'reports') { window.adminReportData = await window.NostalgiaAPI.admin.dashboard({ range: reportRange }); renderReports(); return; }
-            if (page === 'settings') { renderSettings(); await loadSettings(); return; }
+            if (page === 'settings') { renderKpis([]); await window.NostalgiaAdminSettings(contentHost, showToast); return; }
             var rows = listify(await window.NostalgiaAPI.admin.resource(resource)).slice().sort(newestFirst);
             if (page === 'users') data.users = rows.map(function (x) { var joinedAt = x.createdAt || x.joinedAt || ''; return { id: x.id || x.userId, name: x.name || [x.firstName, x.lastName].filter(Boolean).join(' '), email: x.email, location: x.city || x.location || '', joinedAt: joinedAt, joined: window.NostalgiaTime.date(joinedAt), activity: x.activity || x.activitySummary || '', isAdmin: Boolean(x.isAdministrator), isCourier: Boolean(x.isCourier), isVerified: Boolean(x.isVerified), canVerify: Boolean(x.canVerify), status: x.status || 'Active' }; });
             if (page === 'listings') data.listings = rows.map(function (x) { var date = x.submittedAt || x.createdAt; return Object.assign({}, x, { id: x.id || x.listingId, createdAt: date, title: x.title, seller: x.sellerName || x.seller && x.seller.name || '', category: x.categoryName || x.category || '', price: Number(x.price) || 0, status: String(x.status || 'pending').toLowerCase(), image: photoUrl(x.imageUrl || x.image), type: x.listingType || x.type, condition: x.itemCondition || x.condition, location: x.itemLocation || x.location, date: window.NostalgiaTime.dateTime(date) }); });
             if (page === 'orders') data.orders = rows.map(function (x) { return { createdAt: x.createdAt, id: x.id || x.orderId, number: x.orderNumber || x.id || x.orderId, item: x.listingTitle || x.title || '', image: photoUrl(x.image), buyer: x.buyerName || '', seller: x.sellerName || '', amount: Number(x.totalAmount) || 0, status: x.status || 'Pending', date: window.NostalgiaTime.dateTime(x.createdAt) }; });
             if (page === 'auctions') data.auctions = rows.map(function (x) { var end = window.NostalgiaTime.parse(x.endsAt || x.endTime || Date.now()), status = String(x.status || 'active').toLowerCase(); return { createdAt: x.createdAt || x.startsAt, id: x.id || x.auctionId, image: photoUrl(x.image), title: x.title || x.listing && x.listing.title, seller: x.sellerName || '', bid: Number(x.currentBid || x.price) || 0, bids: Number(x.bidCount || x.bids) || 0, watchers: Number(x.watcherCount || x.participants) || 0, remaining: Math.max(0, Math.floor((end - Date.now()) / 1000)), endsAt: x.endsAt || x.endTime, status: status === 'active' || status === 'live' ? 'Live' : status === 'paused' ? 'Paused' : (status.charAt(0).toUpperCase() + status.slice(1)).replace(/_/g, ' ') }; });
-            if (page === 'feedback') data.feedback = rows.map(function (x) { return { createdAt: x.submittedAt || x.createdAt || x.date, id: x.id || x.feedbackId, name: x.name || x.reviewerName || 'Member', email: x.email || '', type: x.type || 'Buyer', rating: x.satisfactionRating || x.rating, subject: x.subject || x.topic || 'Review', message: x.message || x.messageText || x.reviewText || '', date: window.NostalgiaTime.dateTime(x.date || x.submittedAt || x.createdAt), status: x.status === 'In progress' ? 'Follow-up' : x.status === 'Resolved' || x.status === 'Closed' ? 'Reviewed' : x.status || 'New', contactId: x.contactId || null }; });
+            if (page === 'feedback') data.feedback = rows.map(function (x) { return { createdAt: x.submittedAt || x.createdAt || x.date, id: x.id || x.feedbackId, name: x.name || x.reviewerName || 'Member', email: x.email || '', type: x.type || 'Buyer', rating: x.satisfactionRating || x.rating, subject: x.subject || x.topic || 'Review', message: x.message || x.messageText || x.reviewText || '', date: window.NostalgiaTime.dateTime(x.date || x.submittedAt || x.createdAt), status: x.status === 'In progress' ? 'Follow-up' : x.status === 'Resolved' || x.status === 'Closed' ? 'Reviewed' : x.status || 'New', contactId: x.contactId || null, reply: x.reply || '' }; });
             ({ users: renderUsers, listings: renderListings, orders: renderOrders, auctions: renderAuctions, feedback: renderFeedback })[page]();
             if (page === 'feedback') readContactMessages();
+            if (page === 'listings') checkPendingListings();
         } catch (error) {
             data[page] = [];
             showToast(error.message || 'Could not load admin data.');
@@ -95,7 +96,7 @@
         return '<article class="panel span-12 admin-data-panel ' + (extraClass || '') + '"><div class="panel-head"><div><h3>' + esc(title) + '</h3><p>' + esc(subtitle) + '</p></div></div>' + body + '</article>';
     }
     function tablePanel(title, subtitle, tools, headers, rows, emptyText) {
-        return panel(title, subtitle, '<div class="admin-table-tools">' + tools + '</div><div class="table-wrap"><table class="dtable"><thead><tr>' + headers.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody data-admin-rows>' + rows + '</tbody></table></div><p class="empty" data-admin-empty hidden>' + esc(emptyText || 'No results match your filters.') + '</p>');
+        return panel(title, subtitle, '<div class="admin-table-tools">' + tools + '</div><div class="table-wrap"><table class="dtable"><thead><tr>' + headers.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody data-admin-rows data-paged="admin-' + page + '">' + rows + '</tbody></table></div><p class="empty" data-admin-empty hidden>' + esc(emptyText || 'No results match your filters.') + '</p>');
     }
     function verifyControl(u, i) {
         if (u.isAdmin || u.isCourier) return '';
@@ -114,8 +115,54 @@
             var i = data.listings.indexOf(item);
             var decision = '<button class="admin-action admin-action--primary" data-admin-action="listing-details" data-index="' + i + '">Review details</button>';
             var details = item.image ? '<a href="' + esc(item.image) + '" target="_blank" rel="noopener">Photo</a> · ' : '';
-            return '<tr><td><div class="cell-item">' + photo(item.image) + '<div class="strong">' + esc(item.title) + '<small>' + esc(item.category) + ' · ' + details + esc(item.description || '') + '</small></div></div></td><td>' + esc(item.seller || item.owner || 'Seller') + '</td><td class="num strong">' + money(item.price) + '</td><td class="muted">' + esc(item.date || '') + '</td><td>' + pill(item.status) + (item.reviewReason ? '<small class="admin-muted">' + esc(item.reviewReason) + '</small>' : '') + '</td><td>' + decision + '</td></tr>';
+            return '<tr><td><div class="cell-item">' + photo(item.image) + '<div class="strong">' + esc(item.title) + '<small>' + esc(item.category) + ' · ' + details + esc(item.description || '') + '</small></div></div></td><td>' + esc(item.seller || item.owner || 'Seller') + '</td><td class="num strong">' + money(item.price) + '</td><td class="muted">' + esc(item.date || '') + '</td><td>' + pill(item.status) + (item.reviewReason ? '<small class="admin-muted admin-row-reason">' + esc(item.reviewReason) + '</small>' : '') + '<span data-check-badge="' + esc(item.id) + '">' + checkBadge(item) + '</span></td><td>' + decision + '</td></tr>';
         }).join('');
+    }
+    // What the assistant noticed about each listing, by listing id. It only points things out; the administrator decides.
+    var checks = {}, checking = {};
+    function checkBadge(item) {
+        if (item.status !== 'pending') return '';
+        if (checking[item.id]) return '<small class="admin-check-badge is-reading">Checking…</small>';
+        var found = checks[item.id];
+        if (!found || found.assistantOff && !found.notes.length) return '';
+        return found.notes.length ? '<small class="admin-check-badge admin-check-badge--notes">' + (found.notes.length === 1 ? '1 thing to check' : found.notes.length + ' things to check') + '</small>'
+            : found.photoRead ? '<small class="admin-check-badge">Nothing unusual</small>' : '';
+    }
+    function showCheck(id) {
+        var item = data.listings.find(function (row) { return String(row.id) === String(id); });
+        var badge = contentHost.querySelector('[data-check-badge="' + id + '"]'), box = contentHost.querySelector('[data-check-box="' + id + '"]');
+        if (item && badge) badge.innerHTML = checkBadge(item);
+        if (item && box) box.innerHTML = checkBox(item);
+    }
+    async function checkListing(id) {
+        if (checking[id]) return;
+        checking[id] = true; showCheck(id);
+        try { checks[id] = await window.NostalgiaAPI.request('/admin/listings/' + id + '/check', { method: 'POST', body: {} }); }
+        catch (_) { checks[id] = { notes: [], reason: '', photoRead: false, assistantOff: true }; }
+        delete checking[id]; showCheck(id);
+    }
+    async function checkPendingListings() {
+        var waiting = data.listings.filter(function (item) { return item.status === 'pending'; });
+        if (!waiting.length) return;
+        try { (await window.NostalgiaAPI.request('/admin/listings/checks')).forEach(function (row) { checks[row.id] = row; showCheck(row.id); }); } catch (_) { return; }
+        for (var i = 0; i < waiting.length; i++) {
+            if (checks[waiting[i].id] || waiting[i].status !== 'pending') continue;
+            await checkListing(waiting[i].id);
+            // The model is off: the others wait for the next visit.
+            if (checks[waiting[i].id] && checks[waiting[i].id].assistantOff) break;
+        }
+    }
+    function checkBox(item) {
+        var found = checks[item.id], arabic = document.documentElement.lang === 'ar', head = '<h3>Assistant’s check</h3>';
+        if (checking[item.id]) return head + '<p class="admin-triage-note is-reading">The assistant is looking at this listing…</p>';
+        var again = '<button class="admin-action" type="button" data-admin-action="listing-check" data-id="' + esc(item.id) + '">' + (found ? 'Try again' : 'Check this listing') + '</button>';
+        if (!found) return head + '<p>Compares the photo with the title, the price with similar items, and reads the text.</p>' + again;
+        var notes = found.notes.length ? '<ul data-no-translate dir="auto">' + found.notes.map(function (note) { return '<li>' + esc(arabic ? note.arabic : note.text) + '</li>'; }).join('') + '</ul>' : '';
+        if (found.assistantOff) return head + notes + '<p>The assistant is not available now, so the photo and the price were not checked.</p>' + again;
+        if (!notes) notes = found.photoRead ? '<p>The photo matches the title, and nothing unusual was found.</p>' : '<p>Nothing unusual was found.</p>';
+        var canReturn = found.reason && (item.status === 'pending' || item.status === 'blocked');
+        return head + notes + (found.photoRead ? '' : found.notes.some(function (note) { return note.key === 'photo'; }) ? '' : '<p class="admin-check-small">The photo could not be read, so look at it yourself.</p>')
+            + (canReturn ? '<button class="admin-action" type="button" data-admin-action="listing-check-reason" data-id="' + esc(item.id) + '">Use these notes as the return reason</button>' : '') + (found.notes.length ? '<p class="admin-check-small">The assistant can be wrong. The decision is yours.</p>' : '');
     }
     function orderRows(records) {
         return records.map(function (order) {
@@ -154,7 +201,7 @@
         var bidCount = data.auctions.reduce(function (total, item) { return total + (Number(item.bids) || 0); }, 0);
         var highest = data.auctions.reduce(function (top, item) { return Math.max(top, Number(item.bid) || 0); }, 0);
         renderKpis([{ label: 'Live auctions', value: String(live.length), note: 'running now', icon: 'gavel' }, { label: 'Auction watchers', value: String(bidderCount), note: 'across all auctions', icon: 'users' }, { label: 'Bids', value: String(bidCount), note: 'across all auctions', icon: 'trend' }, { label: 'Highest bid', value: money(highest), note: 'current highest', icon: 'coin' }]);
-        contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Auction room</h3><p>Search auctions and monitor their current status.</p></div><span class="pill pill--gold" data-auction-count></span></div><div class="admin-table-tools admin-auction-tools"><label class="search">' + icon('gavel') + '<input type="search" data-auction-search placeholder="Search auction or seller" aria-label="Search auctions"></label><select class="select" data-auction-status aria-label="Filter auction status"><option value="all">All statuses</option><option>Live</option><option>Paused</option><option>Ended</option><option>Pending approval</option><option>Cancelled</option></select><span class="admin-muted">Newest first</span></div><div class="admin-auction-grid" data-auction-grid></div><p class="empty" data-auction-empty hidden>No auctions match your filters.</p></article>';
+        contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Auction room</h3><p>Search auctions and monitor their current status.</p></div><span class="pill pill--gold" data-auction-count></span></div><div class="admin-table-tools admin-auction-tools"><label class="search">' + icon('gavel') + '<input type="search" data-auction-search placeholder="Search auction or seller" aria-label="Search auctions"></label><select class="select" data-auction-status aria-label="Filter auction status"><option value="all">All statuses</option><option>Live</option><option>Paused</option><option>Ended</option><option>Pending approval</option><option>Cancelled</option></select><span class="admin-muted">Newest first</span></div><div class="admin-auction-grid" data-auction-grid data-paged="admin-auctions" data-paged-cards></div><p class="empty" data-auction-empty hidden>No auctions match your filters.</p></article>';
         var search = contentHost.querySelector('[data-auction-search]');
         var status = contentHost.querySelector('[data-auction-status]');
         search.value = auctionFilters.query;
@@ -198,8 +245,9 @@
         var reportPeriod = snapshot.periods && snapshot.periods[reportRange];
         var reportMembers = (reportPeriod && reportPeriod.newMembers || []).reduce(function (total, n) { return total + n; }, 0);
         renderKpis([{ label: 'Gross sales', value: money(snapshot.grossSales || 0), note: 'selected period', icon: 'coin' }, { label: 'Completed orders', value: String(snapshot.completedOrders || 0), note: 'selected period', icon: 'order' }, { label: 'New members', value: String(reportMembers), note: 'selected period', icon: 'users' }, { label: 'Conversion', value: (Number(snapshot.conversionRate) || 0) + '%', note: 'orders completed', icon: 'trend' }]);
-        contentHost.innerHTML = '<article class="panel span-8 admin-data-panel"><div class="panel-head"><div><h3>Marketplace performance</h3><p>Sales over time</p></div><div class="seg" role="group" aria-label="Report period"><button type="button" data-report-range="7d" aria-pressed="true">7D</button><button type="button" data-report-range="30d" aria-pressed="false">30D</button><button type="button" data-report-range="90d" aria-pressed="false">90D</button><button type="button" data-report-range="12m" aria-pressed="false">12M</button></div></div><div class="admin-report-chart" id="admin-report-chart"></div></article><article class="panel span-4 admin-data-panel"><div class="panel-head"><div><h3>Category mix</h3><p>Sales by category</p></div></div><div id="admin-category-chart" class="admin-report-chart"></div></article><article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Export report</h3><p>Download the selected report period as CSV</p></div><button class="d-btn d-btn--ghost" type="button" data-admin-action="report-export">Export CSV</button></div></article>';
+        contentHost.innerHTML = '<article class="panel span-8 admin-data-panel"><div class="panel-head"><div><h3>Marketplace performance</h3><p>Sales over time</p></div><div class="seg" role="group" aria-label="Report period"><button type="button" data-report-range="7d" aria-pressed="true">7D</button><button type="button" data-report-range="30d" aria-pressed="false">30D</button><button type="button" data-report-range="90d" aria-pressed="false">90D</button><button type="button" data-report-range="12m" aria-pressed="false">12M</button></div></div><div class="admin-report-chart" id="admin-report-chart"></div></article><article class="panel span-4 admin-data-panel"><div class="panel-head"><div><h3>Category mix</h3><p>Sales by category</p></div></div><div id="admin-category-chart" class="admin-report-chart"></div></article><article class="panel span-12 admin-data-panel report-maker" data-report-maker></article>';
         drawReport(reportRange);
+        window.NostalgiaReportMaker(contentHost.querySelector('[data-report-maker]'));
         contentHost.querySelectorAll('[data-report-range]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.reportRange === reportRange)); button.addEventListener('click', function () {
             reportRange = button.dataset.reportRange;
             loadPageData();
@@ -266,9 +314,10 @@
     }
     function replyBox(item) {
         var found = triage[item.contactId];
-        if (!found || item.status === 'Reviewed') return '';
+        if (item.status === 'Reviewed') return item.reply ? '<details class="admin-reply"><summary>Reply sent</summary><p class="admin-reply-sent" dir="auto" data-no-translate>' + esc(item.reply) + '</p></details>' : '';
+        if (!found) return '';
         var options = triageKinds.map(function (kind) { return '<option value="' + esc(kind.key) + '"' + (kind.key === found.kind ? ' selected' : '') + '>' + esc(kind.label) + '</option>'; }).join('');
-        return '<details class="admin-reply" data-reply-for="' + item.contactId + '"><summary>Suggested reply</summary><div class="admin-reply-body"><label class="admin-reply-kind"><span>This message is about</span><select class="select" data-triage-kind>' + options + '</select></label><textarea data-reply dir="auto" data-no-translate aria-label="Reply">' + esc(found.reply) + '</textarea><div class="admin-actions-cell"><button type="button" class="admin-action admin-action--primary" data-reply-send>Open in email</button><button type="button" class="admin-action" data-reply-copy>Copy reply</button></div></div></details>';
+        return '<details class="admin-reply" data-reply-for="' + item.contactId + '"><summary>Suggested reply</summary><div class="admin-reply-body"><label class="admin-reply-kind"><span>This message is about</span><select class="select" data-triage-kind>' + options + '</select></label><textarea data-reply dir="auto" data-no-translate aria-label="Reply">' + esc(found.reply) + '</textarea><div class="admin-actions-cell"><button type="button" class="admin-action admin-action--primary" data-reply-send>Send reply</button><button type="button" class="admin-action" data-reply-copy>Copy reply</button></div></div></details>';
     }
     function fitReply(box) { box.style.height = 'auto'; box.style.height = box.scrollHeight + 2 + 'px'; }
     window.addEventListener('resize', function () { contentHost.querySelectorAll('.admin-reply[open] [data-reply]').forEach(fitReply); });
@@ -276,7 +325,7 @@
         try { await navigator.clipboard.writeText(text); return true; } catch (_) { return false; }
     }
     contentHost.addEventListener('toggle', function (event) {
-        if (event.target.matches && event.target.matches('.admin-reply[open]')) fitReply(event.target.querySelector('[data-reply]'));
+        if (event.target.matches && event.target.matches('.admin-reply[open]') && event.target.querySelector('[data-reply]')) fitReply(event.target.querySelector('[data-reply]'));
     }, true);
     contentHost.addEventListener('input', function (event) { if (event.target.matches('[data-reply]')) fitReply(event.target); });
     contentHost.addEventListener('change', async function (event) {
@@ -295,11 +344,17 @@
         var box = event.target.closest('[data-reply-for]'), text = box.querySelector('[data-reply]').value.trim();
         if (copy) { showToast(await copyReply(text) ? 'Reply copied.' : 'The reply could not be copied. Select the text and copy it.'); return; }
         var item = data.feedback.find(function (row) { return String(row.contactId) === box.dataset.replyFor; });
-        var link = 'mailto:' + encodeURIComponent(item.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Re: ' + item.subject);
-        var full = link + '&body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
-        // Windows cuts longer mail links, so a long reply is copied and pasted instead.
-        if (full.length > 2000) { full = link; showToast(await copyReply(text) ? 'This reply is long, so it was copied. Paste it into the email.' : 'This reply is long. Copy it into the email yourself.'); }
-        window.location.href = full;
+        var agreed = await window.NostalgiaDialogs.confirm('The reply goes to ' + item.email + ' from the Nostalgia email.', { title: 'Send this reply?', confirmText: 'Send reply', cancelText: 'Go back' });
+        if (!agreed) return;
+        send.disabled = true; send.textContent = 'Sending…';
+        try {
+            await window.NostalgiaAPI.request('/admin/contact-messages/' + item.contactId + '/reply', { method: 'POST', body: { text: text } });
+            item.status = 'Reviewed'; item.reply = text;
+            renderFeedback(); showToast('Reply sent.');
+        } catch (error) {
+            send.disabled = false; send.textContent = 'Send reply';
+            window.NostalgiaDialogs.alert(error.message || 'The email could not be sent. Try again, or copy the reply and send it from your own email.', { title: 'Reply not sent', tone: 'error' });
+        }
     });
     function renderFeedback() {
         syncContactMessages();
@@ -313,7 +368,7 @@
         contentHost.innerHTML = '<article class="panel span-12 admin-data-panel"><div class="panel-head"><div><h3>Feedback &amp; contact messages</h3><p>Manage marketplace reviews and contact inquiries</p></div></div>' +
             '<div class="admin-feedback-tabs" role="tablist" aria-label="Message type"><button type="button" role="tab" data-feedback-tab="feedback">Feedback</button><button type="button" role="tab" data-feedback-tab="contact">Contact messages</button></div>' +
             '<div class="admin-table-tools"><label class="search">' + icon('star') + '<input type="search" data-feedback-search placeholder="Search name, email, subject or message" aria-label="Search messages"></label><select class="select" data-feedback-filter aria-label="Filter status"><option value="all">All statuses</option><option>New</option><option>Follow-up</option><option>Reviewed</option></select></div>' +
-            '<p class="admin-triage-note" data-triage-note role="status" hidden></p><div class="admin-feedback-list" data-feedback-list role="tabpanel"></div><p class="empty" data-feedback-empty hidden>No messages match your filters.</p></article>';
+            '<p class="admin-triage-note" data-triage-note role="status" hidden></p><div class="admin-feedback-list" data-feedback-list data-paged="admin-messages" role="tabpanel"></div><p class="empty" data-feedback-empty hidden>No messages match your filters.</p></article>';
         contentHost.querySelectorAll('[data-feedback-tab]').forEach(function (button) {
             button.setAttribute('aria-selected', String(button.dataset.feedbackTab === feedbackTab));
             button.addEventListener('click', function () {
@@ -336,31 +391,11 @@
             var found = item.contactId && item.status !== 'Reviewed' && triage[item.contactId], kind = found && triageKinds.find(function (row) { return row.key === found.kind; });
             var marker = found ? '<span class="admin-triage-tags"><span class="pill pill--' + priorities[found.priority][1] + '">' + priorities[found.priority][0] + '</span>' + (kind ? '<span class="admin-contact-tag">' + esc(kind.label) + '</span>' : '') + '</span>' : item.contactId ? '<span class="admin-contact-tag">Contact Us</span>' : '<span class="admin-rating" aria-label="' + item.rating + ' out of 5">' + String(item.rating) + '/5</span>';
             var sender = item.contactId && item.email ? '<a class="admin-contact-email" href="mailto:' + esc(item.email) + '">' + esc(item.email) + '</a>' : '';
-            var action = item.contactId && item.email && !found ? '<a class="admin-action admin-action--primary" href="mailto:' + esc(item.email) + '?subject=' + encodeURIComponent('Re: ' + item.subject) + '">Reply by email</a>' : '';
+            var action = item.contactId && item.email && !found && !item.reply ? '<a class="admin-action admin-action--primary" href="mailto:' + esc(item.email) + '?subject=' + encodeURIComponent('Re: ' + item.subject) + '">Reply by email</a>' : '';
             var reviewAction = item.contactId ? '<button class="admin-action" data-admin-action="feedback-review" data-index="' + i + '"' + (item.status === 'Reviewed' ? ' disabled' : '') + '>' + (item.status === 'Reviewed' ? 'Reviewed' : 'Mark reviewed') + '</button>' : '';
             return '<article class="admin-feedback-card' + (item.contactId ? ' admin-feedback-card--contact' : '') + (found && found.priority === 0 ? ' is-urgent' : '') + '"><div class="admin-feedback-card-head"><div class="admin-feedback-person"><span class="admin-initials">' + esc(initials(item.name)) + '</span><div><strong>' + esc(item.name) + ' <span class="admin-muted">- ' + esc(item.type) + '</span></strong><small><span>' + esc(item.subject) + '</span> · ' + esc(item.date) + '</small>' + sender + '</div></div>' + marker + '</div><p dir="auto">' + esc(item.message) + '</p><div class="admin-feedback-meta">' + pill(item.status) + '<div class="admin-actions-cell">' + action + reviewAction + '</div></div>' + replyBox(item) + '</article>';
         }).join('');
         contentHost.querySelector('[data-feedback-empty]').hidden = matches.length > 0;
-    }
-    function renderSettings() {
-        renderKpis([]);
-        contentHost.innerHTML = '<form class="grid admin-settings-grid span-12" data-settings-form><article class="panel admin-data-panel admin-setting-panel"><div class="panel-head"><div><h3>What the assistant tells you</h3><p>The robot speaks up when one of these is waiting</p></div></div><label class="admin-setting-toggle"><span><strong>New listings</strong><small>A listing is waiting for your approval</small></span><input class="admin-switch" type="checkbox" name="listingAlerts"></label><label class="admin-setting-toggle"><span><strong>Orders and messages</strong><small>An order needs a courier, or a customer wrote to you</small></span><input class="admin-switch" type="checkbox" name="orderAlerts"></label><label class="admin-setting-toggle"><span><strong>Auctions ending today</strong><small>A live auction closes before midnight</small></span><input class="admin-switch" type="checkbox" name="auctionAlerts"></label></article><article class="panel admin-data-panel admin-setting-panel"><div class="panel-head"><div><h3>Support email</h3><p>Customers see it on the Contact Us page</p></div></div><div class="admin-setting-group"><div class="admin-setting-field"><label for="setting-support-email">Email address</label><input id="setting-support-email" name="supportEmail" type="email" dir="ltr" maxlength="256" placeholder="support@nostalgia.com"><small class="admin-muted">Leave it empty to keep support@nostalgia.com.</small></div></div></article><div class="admin-save-row"><button class="d-btn d-btn--ghost" type="reset">Undo changes</button><button class="d-btn" type="submit">Save settings</button></div></form>';
-        contentHost.querySelector('[data-settings-form]').addEventListener('submit', function (event) { event.preventDefault(); saveSettings(event.currentTarget); });
-        contentHost.querySelector('[data-settings-form]').addEventListener('reset', function () { window.setTimeout(loadSettings, 0); });
-    }
-    async function loadSettings() {
-        var form = contentHost.querySelector('[data-settings-form]');
-        if (!form) return;
-        try {
-            var saved = await window.NostalgiaAPI.admin.resource('settings');
-            Object.keys(saved).forEach(function (key) { if (form.elements[key]) { if (form.elements[key].type === 'checkbox') form.elements[key].checked = Boolean(saved[key]); else form.elements[key].value = saved[key] || ''; } });
-        } catch (error) { showToast(error.message || 'Could not load admin settings.'); }
-    }
-    async function saveSettings(form) {
-        var settings = {};
-        Array.from(form.elements).forEach(function (field) { if (field.name) settings[field.name] = field.type === 'checkbox' ? field.checked : field.value; });
-        try { await window.NostalgiaAPI.request('/admin/settings', { method: 'PUT', body: settings }); showToast('Settings saved.'); }
-        catch (error) { showToast(error.message || 'Could not save settings.'); }
     }
     function bindFilteredTable(records, renderRows) {
         function update() {
@@ -412,15 +447,27 @@
             detailsHost.innerHTML = '<p class="dash-eyebrow">Listing review</p><h2 id="listing-dialog-title">' + esc(item.title || 'Untitled listing') + '</h2>' +
                 (item.image ? '<div class="admin-listing-photo"><img src="' + esc(item.image) + '" alt="Photo of ' + esc(item.title) + '"></div>' : '') +
                 '<div class="admin-listing-facts"><p><span>Seller</span><strong>' + esc(sellerName) + '</strong></p><p><span>Seller email</span><strong>' + esc(ownerEmail || 'Not provided') + '</strong></p><p><span>Category</span><strong>' + esc(item.category || 'Not provided') + '</strong></p><p><span>Condition</span><strong>' + esc(item.condition || 'Not provided') + '</strong></p><p><span>' + (String(item.type).toLowerCase() === 'auction' ? 'Starting bid' : 'Price') + '</span><strong>' + money(item.price) + '</strong></p>' + (String(item.type).toLowerCase() === 'auction' ? '<p><span>Auction starts</span><strong>' + esc(item.startsAt ? window.NostalgiaTime.dateTime(item.startsAt) + ' · Jordan' : 'Not set') + '</strong></p><p><span>Auction ends</span><strong>' + esc(item.endAt ? window.NostalgiaTime.dateTime(item.endAt) + ' · Jordan' : 'Not set') + '</strong></p>' : '') + '<p><span>Material</span><strong>' + esc(item.material || 'Not provided') + '</strong></p><p><span>Listing type</span><strong>' + esc(item.type || 'Not provided') + '</strong></p><p><span>Location</span><strong>' + esc(item.location || 'Not provided') + '</strong></p><p><span>Status</span><strong>' + esc(item.status) + '</strong></p><p><span>Submitted</span><strong>' + esc(window.NostalgiaTime.dateTime(item.submittedAt || item.date) || 'Not provided') + '</strong></p></div><section class="admin-listing-description"><h3>Description</h3><p>' + esc(item.description || 'No description provided.') + '</p></section>' + ((item.reviewReason || item.previousReviewReason) ? '<p class="admin-listing-current-reason"><strong>Previous return reason:</strong> ' + esc(item.reviewReason || item.previousReviewReason) + '</p>' : '');
+            if (item.status !== 'sold') {
+                var checkHost = document.createElement('section'); checkHost.className = 'admin-check'; checkHost.dataset.checkBox = item.id; checkHost.innerHTML = checkBox(item);
+                detailsHost.insertBefore(checkHost, detailsHost.querySelector('.admin-listing-facts'));
+            }
             var storyHost = document.createElement('section'); storyHost.hidden = true; detailsHost.appendChild(storyHost);
             window.NostalgiaStory.load(storyHost, item.id);
             var reasonControl = detailDialog.querySelector('.admin-listing-reason');
             var errorNode = detailDialog.querySelector('[data-listing-error]');
-            reasonControl.hidden = !isReviewable; errorNode.hidden = true; detailDialog.querySelector('[data-listing-reason]').value = '';
+            reasonControl.hidden = !isReviewable; errorNode.hidden = true; detailDialog.querySelector('[data-listing-reason]').value = ''; detailDialog.querySelector('[data-listing-reason]').style.height = '';
             detailDialog.querySelector('[data-admin-action="listing-approve"]').hidden = !isReviewable;
             detailDialog.querySelector('[data-admin-action="listing-block"]').hidden = !isReviewable;
             detailDialog.querySelectorAll('[data-admin-action="listing-approve"], [data-admin-action="listing-block"]').forEach(function (button) { button.dataset.index = String(index); });
             detailDialog.showModal();
+        } else if (action === 'listing-check') {
+            await checkListing(button.dataset.id);
+        } else if (action === 'listing-check-reason') {
+            var reasonBox = contentHost.querySelector('[data-listing-reason]');
+            reasonBox.value = checks[button.dataset.id].reason;
+            contentHost.querySelector('[data-listing-error]').hidden = true;
+            reasonBox.style.height = 'auto'; reasonBox.style.height = reasonBox.scrollHeight + 2 + 'px';
+            reasonBox.focus({ preventScroll: true }); reasonBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
         } else if (action === 'listing-review') {
             showToast('Listing details are ready for review.');
         } else if (action === 'order-advance') {
@@ -443,27 +490,11 @@
             var feedback = data.feedback[index];
             try { feedback.status = 'Reviewed'; await saveContactMessageStatus(feedback); renderFeedback(); showToast('Feedback marked as reviewed.'); }
             catch (error) { showToast(error.message || 'Could not update feedback.'); }
-        } else if (action === 'report-export') {
-            exportReport();
         }
     }
-    function exportReport() {
-        var rows = [['Period', 'Sales', 'Orders']];
-        var rangeButton = contentHost.querySelector('[data-report-range][aria-pressed="true"]');
-        var range = rangeButton ? rangeButton.dataset.reportRange : '7d';
-        var series = window.adminReportData && window.adminReportData.periods && window.adminReportData.periods[range];
-        if (!series) { showToast('No report data is available for export.'); return; }
-        series.labels.forEach(function (label, index) { rows.push([label, series.sales[index], series.orders[index]]); });
-        var csv = rows.map(function (row) { return row.join(','); }).join('\n');
-        var link = document.createElement('a');
-        link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-        link.download = 'nostalgia-admin-report-' + range + '.csv';
-        document.body.appendChild(link); link.click(); link.remove();
-        window.setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
-        showToast('Report exported.');
-    }
-
     contentHost.addEventListener('click', handleAction);
+    var toMaker = document.querySelector('[data-to-report-maker]');
+    if (toMaker) toMaker.addEventListener('click', function () { var maker = contentHost.querySelector('[data-report-maker]'); if (maker) maker.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
     loadPageData();
 })();
 

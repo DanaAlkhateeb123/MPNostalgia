@@ -81,3 +81,4 @@ html[dir="rtl"] .note.is-unread { background: linear-gradient(270deg, #fdf5e6, #
     .note-options { position: absolute; top: 7px; inset-inline-end: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { .note, .task-button, .notes-tab::after { transition: none; } }
+.note-body { white-space: pre-line; }

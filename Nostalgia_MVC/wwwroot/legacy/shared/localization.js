@@ -92,6 +92,16 @@
     var messagePatterns = [
         [/^Sold for (\S+) JD · Commission: (\S+) JD$/, 'بيعت بـ {1} دينار · العمولة: {2} دينار'],
         [/^I collected (\S+) JD from the buyer\.$/, 'استلمت {1} دينار من المشتري.'],
+        [/^Pay (\S+) JD$/, 'ادفع {1} دينار'],
+        [/^JoPACC CliQ · (\S+) JD$/, 'كليك CliQ · {1} دينار'],
+        [/^PayPal · (\S+) JD$/, 'PayPal · {1} دينار'],
+        [/^PayPal charges in US dollars: (\S+) USD$/, 'يحسب PayPal المبلغ بالدولار الأمريكي: {1} دولار'],
+        [/^Number of payments: (\d+)$/, 'عدد الدفعات: {1}'],
+        [/^A test payment of (\S+) JD will be sent to the JoPACC sandbox\. No real money is transferred\.$/, 'ستُرسل دفعة تجريبية بقيمة {1} دينار إلى بيئة JoPACC التجريبية. لا تُحوّل أموال حقيقية.'],
+        [/^(The JoPACC sandbox did not answer\.|The JoPACC sandbox refused the payment request\.|The payment was rejected by the JoPACC sandbox\.|The amount reported by the JoPACC sandbox does not match the order\.|PayPal did not answer\.|PayPal declined the payment\.|PayPal refused the payment request\.|PayPal did not accept the site's keys\.|This PayPal payment has expired\.|The amount reported by PayPal does not match the order\.) Your order is saved, and you can try the payment again from Buying\.$/, '{t1} طلبك محفوظ، ويمكنك إعادة محاولة الدفع من صفحة مشترياتي.'],
+        [/^The JoPACC sandbox answered with error (\d+)\.$/, 'أعادت بيئة JoPACC التجريبية الخطأ {1}.'],
+        [/^The JoPACC sandbox answered with error (\d+)\. Your order is saved, and you can try the payment again from Buying\.$/, 'أعادت بيئة JoPACC التجريبية الخطأ {1}. طلبك محفوظ، ويمكنك إعادة محاولة الدفع من صفحة مشترياتي.'],
+        [/^The payment for order #(\S+) is complete\. Please prepare the item for pickup\.$/, 'اكتمل دفع الطلب رقم {1}. جهّز القطعة للاستلام.'],
         [/^You receive (\S+) JD$/, 'لك {1} دينار'],
         [/^(\d+) deliveries$/, 'التوصيلات: {1}'],
         [/^(\d+) min$/, '{1} دقيقة'],
@@ -154,6 +164,23 @@
         [/^(.+(?:[.!]|❤️)) · (.+)$/, '{t1} · {t2}'],
         [/^Between (\d{4}) and (\d{4})$/, 'بين {1} و{2}'],
         [/^About (\d+) to (\d+) years old$/, 'عمرها بين {1} و{2} سنة تقريبًا'],
+        [/^The reply goes to (\S+) from the Nostalgia email\.$/, 'سيُرسل الرد إلى {1} من بريد Nostalgia.'],
+        [/^(\d+) things to check$/, '{1} ملاحظات للمراجعة'],
+        [/^Delivery is priced by distance from Irbid, from (\S+) to (\S+) JD\. The map pin is used for the estimate\.$/, 'تُحسب رسوم التوصيل حسب المسافة من إربد، من {1} إلى {2} دينار. تُستخدم نقطة الخريطة للتقدير.'],
+        [/^You can cancel only before the seller starts preparing\. Nostalgia keeps its commission of (\S+) JD and returns the rest, including delivery\.$/, 'يمكنك الإلغاء فقط قبل أن يبدأ البائع بالتجهيز. تحتفظ نوستالجيا بعمولتها {1} دينار، وتُعيد لك الباقي مع رسوم التوصيل.'],
+        [/^Order cancelled\. (\S+) JD was sent back to your PayPal account; Nostalgia keeps its commission\.$/, 'أُلغي الطلب. أُعيد {1} دينار إلى حسابك في PayPal بعد خصم العمولة.'],
+        [/^Order #(\S+) was cancelled and (\S+) JOD was sent back to your PayPal account\. Nostalgia kept its commission of (\S+) JOD\.$/, 'أُلغي الطلب رقم {1} وأُعيد {2} دينار إلى حسابك في PayPal. احتفظت نوستالجيا بعمولتها {3} دينار.'],
+        [/^Order #(\S+) was cancelled and (\S+) JOD was sent back to your PayPal account\.$/, 'أُلغي الطلب رقم {1} وأُعيد {2} دينار إلى حسابك في PayPal.'],
+        [/^The order was cancelled and (\S+) JOD went back to the buyer through PayPal\. Nostalgia kept its commission of (\S+) JOD\.$/, 'أُلغي الطلب وأُعيد {1} دينار إلى المشتري عبر PayPal. احتفظت نوستالجيا بعمولتها {2} دينار.'],
+        [/^The order was cancelled and (\S+) JOD went back to the buyer through PayPal\.$/, 'أُلغي الطلب وأُعيد {1} دينار إلى المشتري عبر PayPal.'],
+        [/^Nostalgia sent you (\S+) JD for order #(\S+)\. Transfer reference: (.+)$/, 'حوّلت لك نوستالجيا {1} دينار عن الطلب رقم {2}. رقم الحوالة: {3}'],
+        [/^You owe sellers: (\S+) JD$/, 'مستحق للبائعين: {1} دينار'],
+        [/^Paid to sellers: (\S+) JD$/, 'دُفع للبائعين: {1} دينار'],
+        [/^Send (\S+) JD to (.+) from your bank or CliQ first\. Then write the transfer reference here, and the seller is told\.$/, 'حوّل أولًا {1} دينار إلى {2} من البنك أو كليك، ثم اكتب رقم الحوالة هنا وسيصل إشعار إلى البائع.'],
+        [/^Refunded: (\S+) JD$/, 'أُعيد: {1} دينار'],
+        [/^Refund pending: (\S+) JD$/, 'بانتظار الإعادة: {1} دينار'],
+        [/^PayPal refused the refund \((.+)\)\.$/, 'رفض PayPal الاسترداد ({1}).'],
+        [/^Order cancelled\. Refund of (\S+) JD is pending; Nostalgia keeps its commission\.$/, 'أُلغي الطلب. سُجّل {1} دينار للاسترداد بعد خصم العمولة.'],
         [/^More than (\d+) years old$/, 'عمرها أكثر من {1} سنة'],
         [/^Less than (\d+) years old$/, 'عمرها أقل من {1} سنة'],
         [/^Order #(\S+)$/, 'طلب رقم #{1}'],
@@ -206,8 +233,8 @@
         [/^(.+) · (Pending|Accepted|Declined|Expired|Cancelled)$/, '{1} · {t2}'],
         [/^(.+), Jordan$/, '{1}، الأردن'],
         [/^Order cancelled\. Refund of (\S+) JOD?(.*)$/, 'أُلغي الطلب. مبلغ الاسترداد {1} دينار.'],
-        [/^Your order was cancelled\. (\S+) JOD is marked for refund;.*$/, 'أُلغي طلبك. سُجّل {1} دينار للاسترداد بعد خصم عمولة 5%.'],
-        [/^Buyer cancelled before seller preparation\. A refund of (\S+) JOD.*$/, 'ألغى المشتري الطلب قبل التجهيز. مبلغ الاسترداد {1} دينار، بعد خصم عمولة 5%.'],
+        [/^Your order was cancelled\. (\S+) JOD is marked for refund;.*$/, 'أُلغي طلبك. سُجّل {1} دينار للاسترداد بعد خصم العمولة.'],
+        [/^Buyer cancelled before seller preparation\. A refund of (\S+) JOD.*$/, 'ألغى المشتري الطلب قبل التجهيز. مبلغ الاسترداد {1} دينار، بعد خصم العمولة.'],
         [/^The minimum next bid is (\S+) JOD\.$/, 'أقل مزايدة تالية هي {1} دينار.'],
         [/^A new bid of (\S+) JOD was placed on ‘(.+)’\.$/, 'مزايدة جديدة بقيمة {1} دينار على «{2}».'],
         [/^A higher bid was placed on ‘(.+)’\. Place another bid before the auction ends\.$/, 'توجد مزايدة أعلى على «{1}». زايد مجددًا قبل انتهاء المزاد.'],
@@ -254,6 +281,9 @@
             var match = normalized.match(messagePatterns[i][0]);
             if (match) return messagePatterns[i][1].replace(/\{(t?)(\d+)\}/g, function (_, nested, n) { var part = match[Number(n)] || ''; return nested ? translate(part) : part; });
         }
+        // The commission can change, so its sentences are kept once, with the usual 5%.
+        var share = normalized.match(/\d+(?:\.\d+)?%/), usual = share && dictionary.get(normalized.replace(/\d+(?:\.\d+)?%/g, '5%'));
+        if (usual) return usual.replace(/5%/g, share[0]);
         return value;
     }
     function applyText(node) {

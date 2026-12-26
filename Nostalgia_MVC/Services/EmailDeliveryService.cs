@@ -1,5 +1,3 @@
-using System.Net;
-using System.Net.Mail;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
@@ -9,11 +7,11 @@ using System.Text;
 
 namespace Nostalgia_MVC.Services;
 
-public sealed class EmailDeliveryService(IServiceScopeFactory scopes, IConfiguration config, ILogger<EmailDeliveryService> logger) : BackgroundService
+public sealed class EmailDeliveryService(IServiceScopeFactory scopes, EmailSender email, ILogger<EmailDeliveryService> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        if (string.IsNullOrWhiteSpace(config["Email:SmtpPassword"]))
+        if (!email.Ready)
         {
             logger.LogInformation("Email delivery is waiting for the SMTP app password.");
             return;
@@ -79,14 +77,7 @@ public sealed class EmailDeliveryService(IServiceScopeFactory scopes, IConfigura
                         if (subject.Length == 0) job.Status = "Skipped";
                         else
                         {
-                            using var message = new MailMessage(config["Email:From"], user!.Email!, subject, body);
-                            using var smtp = new SmtpClient(config["Email:Host"] ?? "smtp.gmail.com", config.GetValue("Email:Port", 587))
-                            {
-                                EnableSsl = true,
-                                Credentials = new NetworkCredential(config["Email:From"], config["Email:SmtpPassword"]),
-                                Timeout = 30000
-                            };
-                            await smtp.SendMailAsync(message, stoppingToken);
+                            await email.SendAsync(user!.Email!, subject, body, stoppingToken);
                             job.Status = "Sent";
                             job.SentAt = DateTime.UtcNow;
                         }

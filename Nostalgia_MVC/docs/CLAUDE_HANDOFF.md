@@ -47,7 +47,7 @@ Order tracking events are stored and returned to buyer/seller/admin views. Statu
 - A buyer cannot buy their own listing.
 - A listing with an active order is not available for another order.
 - Buyer cancellation is allowed only while the order is in an eligible initial state and before seller pickup details/preparation make it non-cancellable. Check live order state rather than promising cancellation.
-- If a paid order is cancelled under the applicable rule, the 5% item commission is retained and the remaining amount is recorded as a pending refund. This is a workflow record, not proof that a real bank transfer occurred.
+- If a paid order is cancelled under the applicable rule, the 5% item commission is retained and the rest is returned: a PayPal payment is refunded automatically (`PaymentService.RefundAsync`, retried by `PaymentRefundService`), and other methods stay a pending refund. This is a workflow record, not proof that a real bank transfer occurred.
 - Card and Apple Pay are not integrated. Payment intent returns 501 until a provider is configured. Any JoPACC mode is demo/simulation only; never describe it as a real bank transfer.
 - Delivery fees are calculated from the destination coordinates using the configured fee range and distance logic; checkout quote is the source of the final displayed amount.
 

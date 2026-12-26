@@ -8,7 +8,7 @@ using Nostalgia_MVC.Data;
 namespace Nostalgia_MVC.Services;
 
 // Read-only, bounded projections. Identity always comes from the authenticated API.
-public sealed class AssistantSiteContext(ApplicationDbContext db, IConfiguration configuration)
+public sealed class AssistantSiteContext(ApplicationDbContext db, SiteRules rules)
 {
     // Arabic stays readable for the model instead of being written as \u escapes.
     private static readonly JsonSerializerOptions Json = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -58,9 +58,10 @@ public sealed class AssistantSiteContext(ApplicationDbContext db, IConfiguration
                 .Select(o => new { o.OrderNumber, title = o.Listing.Title, o.Status, o.TotalAmount, o.CurrencyCode, o.DeliveryFee,
                     role = o.BuyerId == userId ? "buyer" : "seller",
                     paymentStatus = o.Payment == null ? null : o.Payment.PaymentMethod == "Cash on Delivery" && o.Delivery != null && o.Delivery.CashCollectedAt != null ? "Paid" : o.Payment.PaymentStatus,
+                    refundAmount = o.BuyerId == userId && o.Payment != null ? o.Payment.RefundAmount : 0m,
                     paymentMethod = o.Payment == null ? null : o.Payment.PaymentMethod, o.CreatedAt }).ToListAsync(ct))
             .OrderBy(o => o.Status == "Cancelled" ? 2 : o.Status == "Completed" ? 1 : 0)
-            .Select(o => new { o.OrderNumber, o.title, whereIsItNow = WhereIsItNow(o.Status, o.role == "seller", arabic), o.TotalAmount, o.CurrencyCode, o.DeliveryFee, o.role, o.paymentStatus, o.paymentMethod, orderedAt = JordanText(o.CreatedAt) });
+            .Select(o => new { o.OrderNumber, o.title, whereIsItNow = WhereIsItNow(o.Status, o.role == "seller", arabic), o.TotalAmount, o.CurrencyCode, o.DeliveryFee, o.role, o.paymentStatus, o.refundAmount, o.paymentMethod, orderedAt = JordanText(o.CreatedAt) });
         var listings = Has("my listing", "my item", "my sell", "إعلاناتي", "اعلاناتي", "قطعي", "معروضي", "بضاعتي")
             ? await db.Listings.AsNoTracking().Where(l => l.SellerId == userId).OrderByDescending(l => l.CreatedAt).Take(10)
                 .Select(l => new { id = l.ListingId, l.Title, l.Status, l.Price }).ToListAsync(ct) : null;
@@ -80,9 +81,10 @@ public sealed class AssistantSiteContext(ApplicationDbContext db, IConfiguration
         var role = roles.Contains("ADMIN") ? "administrator" : roles.Contains("COURIER") ? "courier" : "member";
         var statistics = role == "administrator" ? await StatisticsAsync(ct) : null;
         var courierWork = role == "courier" ? await CourierWorkAsync(userId, ct) : null;
-        return JsonSerializer.Serialize(new { signedInRole = role, categories, matchingPublicListings = catalog.Values.Take(12), ownOrders = orders, ownListings = listings, relevantAuctions = auctions, ownFavorites = favorites, ownNotificationSettings = settings,
+        var site = await rules.CurrentAsync(ct);
+        return JsonSerializer.Serialize(new { signedInRole = role, categories, matchingPublicListings = catalog.Values.Take(12), ownOrders = role == "administrator" ? null : orders, ownListings = listings, relevantAuctions = auctions, ownFavorites = favorites, ownNotificationSettings = settings,
             siteStatisticsForAdministrator = statistics, ownCourierWork = courierWork, timeNowInJordan = JordanText(DateTime.UtcNow),
-            deliveryFeeRangeJod = new { minimum = configuration.GetValue<decimal?>("Checkout:MinimumDeliveryFeeJod") ?? 2m, maximum = configuration.GetValue<decimal?>("Checkout:MaximumDeliveryFeeJod") ?? 5m },
+            deliveryFeeRangeJod = new { minimum = site.MinimumDeliveryFee, maximum = site.MaximumDeliveryFee }, siteAnnouncement = site.AnnouncementOn ? site.Announcement ?? site.AnnouncementArabic : null,
             minimumBidIncrementJod = "1 below 20 JOD, 2 below 50, 5 below 200, 10 below 500, otherwise 25" }, Json);
     }
 
@@ -115,6 +117,10 @@ public sealed class AssistantSiteContext(ApplicationDbContext db, IConfiguration
         return new
         {
             accountsTotal = await db.Users.CountAsync(ct),
+            verifiedMembers = await db.VerifiedMemberIds().CountAsync(ct),
+            accountsWithConfirmedEmail = await db.Users.CountAsync(u => u.EmailConfirmed, ct),
+            suspendedAccounts = await db.Users.CountAsync(u => u.LockoutEnabled && u.LockoutEnd > DateTimeOffset.UtcNow, ct),
+            accountsByRole = await (from ur in db.UserRoles join r in db.Roles on ur.RoleId equals r.Id group r by r.Name into g select new { role = g.Key, count = g.Count() }).ToListAsync(ct),
             accountsCreatedToday = await db.Users.CountAsync(u => u.CreatedAt >= dayStart, ct),
             accountsCreatedLast7Days = await db.Users.CountAsync(u => u.CreatedAt >= weekStart, ct),
             ordersTotal = await db.Orders.CountAsync(ct),
@@ -123,6 +129,14 @@ public sealed class AssistantSiteContext(ApplicationDbContext db, IConfiguration
             ordersLast30Days = await db.Orders.CountAsync(o => o.CreatedAt >= monthStart, ct),
             ordersByStatus = await db.Orders.GroupBy(o => o.Status).Select(g => new { status = g.Key, count = g.Count() }).ToListAsync(ct),
             completedSalesTotalJod = await completed.SumAsync(o => o.TotalAmount, ct),
+            completedSalesTodayJod = await completed.Where(o => o.CreatedAt >= dayStart).SumAsync(o => o.TotalAmount, ct),
+            completedSalesLast7DaysJod = await completed.Where(o => o.CreatedAt >= weekStart).SumAsync(o => o.TotalAmount, ct),
+            completedSalesLast30DaysJod = await completed.Where(o => o.CreatedAt >= monthStart).SumAsync(o => o.TotalAmount, ct),
+            averageCompletedOrderJod = Math.Round(await completed.AverageAsync(o => (decimal?)o.TotalAmount, ct) ?? 0, 2),
+            completedSalesByCategoryBestFirst = (await completed.GroupBy(o => o.Listing.Category.CategoryName).Select(g => new { category = g.Key, completedOrders = g.Count(), salesJod = g.Sum(o => o.TotalAmount) }).ToListAsync(ct)).OrderByDescending(x => x.salesJod),
+            publishedListingsByCategory = await db.Listings.Where(l => l.Status == "approved" || l.Status == "active" || l.Status == "published").GroupBy(l => l.Category.CategoryName).Select(g => new { category = g.Key, count = g.Count() }).ToListAsync(ct),
+            averageSatisfactionOutOf5 = Math.Round(await db.Reviews.AverageAsync(r => (double?)r.SatisfactionRating, ct) ?? 0, 1),
+            notRecordedAnywhere = "visitors and page views; no page of the site shows them",
             siteCommissionTotalJod = await completed.SumAsync(o => o.CommissionAmount, ct),
             listingsByStatus = await db.Listings.GroupBy(l => l.Status).Select(g => new { status = g.Key, count = g.Count() }).ToListAsync(ct),
             listingsWaitingForReview = await db.Listings.CountAsync(l => l.Status == "pending", ct),

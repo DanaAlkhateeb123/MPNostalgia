@@ -11,6 +11,19 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddHttpClient("nostalgia-ollama", client => client.Timeout = Timeout.InfiniteTimeSpan);
+builder.Services.AddHttpClient<Nostalgia_MVC.Services.JoPaccGateway>(client =>
+    {
+        if (Uri.TryCreate(builder.Configuration["JoPacc:BaseUrl"], UriKind.Absolute, out var address)) client.BaseAddress = address;
+        client.Timeout = TimeSpan.FromSeconds(20);
+    })
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(8) });
+builder.Services.AddHttpClient<Nostalgia_MVC.Services.PayPalGateway>(client =>
+    {
+        if (Uri.TryCreate(builder.Configuration["PayPal:BaseUrl"], UriKind.Absolute, out var address)) client.BaseAddress = address;
+        client.Timeout = TimeSpan.FromSeconds(25);
+    })
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(8) });
+builder.Services.AddScoped<Nostalgia_MVC.Services.PaymentService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantChatService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantSiteContext>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.ListingPhotoService>();
@@ -19,11 +32,17 @@ builder.Services.AddScoped<Nostalgia_MVC.Services.LocalAi>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.DiscoveryService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantShoppingService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantOrdersService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantNumbersService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.DeliveryAssignmentService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AuditTrail>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AdminTodayService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.ContactTriageService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.ListingCheckService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AdminReportService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.SiteRules>();
+builder.Services.AddSingleton<Nostalgia_MVC.Services.ReportFiles>();
+builder.Services.AddSingleton<Nostalgia_MVC.Services.EmailSender>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.PickupCodeService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.NotificationViewService>();
 builder.Services.AddSingleton<Nostalgia_MVC.Services.AuctionLiveFeed>();
@@ -32,6 +51,7 @@ builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionBiddingService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionLifecycleService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.AuctionClosingWorker>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.PaymentDeadlineService>();
+builder.Services.AddHostedService<Nostalgia_MVC.Services.PaymentRefundService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.EmailDeliveryService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.DeliveryOfferExpirationService>();
 builder.Services.AddDataProtection();

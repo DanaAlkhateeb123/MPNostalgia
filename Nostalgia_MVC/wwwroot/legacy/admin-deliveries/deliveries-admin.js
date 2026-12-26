@@ -6,12 +6,9 @@
     const search = document.getElementById('delivery-search');
     const clearSearch = document.getElementById('clear-delivery-search');
     const countEl = document.getElementById('delivery-result-count');
-    const pagination = document.getElementById('delivery-pagination');
     const notice = document.getElementById('courier-admin-toast');
-    const pageSize = 10;
     let deliveries = [];
     let couriers = [];
-    let page = 1;
     let timer;
 
     function esc(value) {
@@ -66,25 +63,9 @@
     }
     function render() {
         const matching = getFiltered();
-        const totalPages = Math.max(1, Math.ceil(matching.length / pageSize));
-        page = Math.min(page, totalPages);
-        const start = (page - 1) * pageSize;
-        const visible = matching.slice(start, start + pageSize);
         clearSearch.hidden = !search.value;
-        countEl.textContent = matching.length ? `Showing ${start + 1}–${Math.min(start + pageSize, matching.length)} of ${matching.length} deliveries` : '0 deliveries';
-        rowsEl.innerHTML = visible.length ? visible.map(card).join('') : `<div class="delivery-empty"><span>⌕</span><strong>No deliveries found</strong><p>Try another search or change the status filter.</p></div>`;
-        if (totalPages <= 1) { pagination.innerHTML = ''; return; }
-        const buttons = [];
-        buttons.push(`<button type="button" class="page-arrow" data-page="${page - 1}" ${page === 1 ? 'disabled' : ''} aria-label="Previous page">‹</button>`);
-        for (let n = 1; n <= totalPages; n++) {
-            if (totalPages > 7 && n > 2 && n < totalPages - 1 && Math.abs(n - page) > 1) {
-                if (n === 3 || n === totalPages - 2) buttons.push('<span class="page-ellipsis">…</span>');
-                continue;
-            }
-            buttons.push(`<button type="button" class="page-number ${n === page ? 'active' : ''}" data-page="${n}" aria-current="${n === page ? 'page' : 'false'}">${n}</button>`);
-        }
-        buttons.push(`<button type="button" class="page-arrow" data-page="${page + 1}" ${page === totalPages ? 'disabled' : ''} aria-label="Next page">›</button>`);
-        pagination.innerHTML = `<span class="page-caption">Page ${page} of ${totalPages}</span><div class="page-buttons">${buttons.join('')}</div>`;
+        countEl.textContent = `${matching.length} deliveries`;
+        rowsEl.innerHTML = matching.length ? matching.map(card).join('') : `<div class="delivery-empty"><span>⌕</span><strong>No deliveries found</strong><p>Try another search or change the status filter.</p></div>`;
     }
     async function load() {
         rowsEl.innerHTML = '<div class="delivery-loading">Loading delivery records…</div>';
@@ -100,19 +81,11 @@
             render();
         } catch (error) {
             rowsEl.innerHTML = `<div class="delivery-empty"><strong>Could not load deliveries</strong><p>${esc(error.message || 'Please try again.')}</p></div>`;
-            pagination.innerHTML = '';
         }
     }
-    filter.addEventListener('change', () => { page = 1; load(); });
-    search.addEventListener('input', () => { page = 1; render(); });
-    clearSearch.addEventListener('click', () => { search.value = ''; page = 1; render(); search.focus(); });
-    pagination.addEventListener('click', event => {
-        const button = event.target.closest('[data-page]');
-        if (!button || button.disabled) return;
-        page = Number(button.dataset.page);
-        render();
-        document.querySelector('.delivery-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    filter.addEventListener('change', () => load());
+    search.addEventListener('input', () => render());
+    clearSearch.addEventListener('click', () => { search.value = ''; render(); search.focus(); });
     rowsEl.addEventListener('click', async event => {
         const button = event.target.closest('[data-assign]');
         if (!button) return;

@@ -62,7 +62,7 @@
         $('perf-sub').textContent = 'Compared with the previous period';
         var isMoney = metric === 'gmv';
         NC.line($('perf-chart'), { labels: labels, height: 310, format: isMoney ? fmt.moneyCompact : fmt.compact, tipFormat: isMoney ? fmt.money : fmt.num, label: label + ' over time', series: [{ name: 'This period', color: '#8E3B46', values: values }, { name: 'Previous period', color: '#a99a93', values: previousValues, dashed: true }] });
-        $('perf-table').innerHTML = '<table class="dtable"><thead><tr><th>Date</th><th>This period</th><th>Previous</th></tr></thead><tbody>' + labels.map(function (day, i) { return '<tr><td>' + esc(day) + '</td><td>' + esc(values[i]) + '</td><td>' + esc(previousValues[i] == null ? '—' : previousValues[i]) + '</td></tr>'; }).join('') + '</tbody></table>';
+        $('perf-table').innerHTML = '<table class="dtable"><thead><tr><th>Date</th><th>This period</th><th>Previous</th></tr></thead><tbody data-paged="performance">' + labels.map(function (day, i) { return '<tr><td>' + esc(day) + '</td><td>' + esc(values[i]) + '</td><td>' + esc(previousValues[i] == null ? '—' : previousValues[i]) + '</td></tr>'; }).join('') + '</tbody></table>';
     }
     function renderBreakdowns() {
         var categories = arr(snapshot.categoryMix).map(function (x, i) { return { name: x.name, value: Number(x.value) || 0, color: categoryColors[i] }; });
@@ -130,20 +130,42 @@
         var options = item.key === 'auctions' ? { hour: 'numeric', minute: '2-digit' } : { day: 'numeric', month: 'short' };
         return new Intl.DateTimeFormat(arabic ? 'ar-JO-u-nu-latn' : 'en-GB', Object.assign({ timeZone: 'Asia/Amman' }, options)).format(at);
     }
+    function todayNote(item) {
+        return item.when ? '<span>' + (item.key === 'auctions' ? (item.count === 1 ? 'Ends at' : 'First one ends at') : item.count === 1 ? 'Waiting since' : 'Oldest from') + '</span> <span data-no-translate>' + esc(todayWhen(item)) + '</span>' : '';
+    }
+    var todayIcons = {
+        'sign-ins': '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
+        complaints: '<path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3.5M12 13.6v.1"/>',
+        messages: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>',
+        deliveries: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+        listings: '<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
+        auctions: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'
+    };
+    var todayOne = { complaints: 'New complaint', messages: 'Unread message', deliveries: 'Order waiting for a courier', listings: 'Listing waiting for approval', auctions: 'Auction ending today' };
+    function todayCard(item) {
+        var words = item.key === 'complaints' || item.key === 'messages';
+        return '<li><a href="' + esc(item.href) + '"><span class="today-tile"><svg viewBox="0 0 24 24" aria-hidden="true">' + (todayIcons[item.key] || '') + '</svg>' +
+            (item.photo ? '<img src="' + esc(item.photo) + '" alt="" data-photo>' : '') + '</span>' +
+            '<span class="today-text"><span class="today-name"><b>' + esc(fmt.num(item.count)) + '</b> <strong>' + esc(item.count === 1 && todayOne[item.key] || item.label) + '</strong></span>' +
+            (item.about ? '<span class="today-about" dir="auto" data-no-translate>' + esc(words ? '“' + item.about.trim() + '”' : item.about) + '</span>' : '') +
+            '<small>' + todayNote(item) + '</small></span><svg class="today-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>';
+    }
     async function loadToday() {
         if (document.hidden) return;
-        var list = $('today-list'), advice = $('today-advice'), items;
+        var list = $('today-list'), advice = $('today-advice'), note = $('today-note'), items;
         try { items = arr((await window.NostalgiaAPI.admin.resource('today')).items); }
-        catch (_) { if (!list.children.length) list.innerHTML = '<li class="today-clear">The summary could not be loaded.</li>'; return; }
-        list.innerHTML = items.map(function (item) {
-            return '<li><a href="' + esc(item.href) + '"><b>' + esc(fmt.num(item.count)) + '</b><span><strong>' + esc(item.label) + '</strong>' + (item.when ? '<small><span>' + (item.key === 'auctions' ? 'First one ends at' : 'Oldest from') + '</span> <span data-no-translate>' + esc(todayWhen(item)) + '</span></small>' : '') + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>';
-        }).join('') || '<li class="today-clear"><strong>All clear</strong><span>Nothing is waiting for you right now.</span></li>';
-        if (!items.length) { advice.hidden = true; return; }
-        try {
-            var text = (await window.NostalgiaAPI.admin.resource('today-advice')).advice;
-            if (text) advice.lastElementChild.textContent = document.documentElement.lang === 'ar' ? text.arabic : text.english;
-            advice.hidden = !text;
-        } catch (_) { advice.hidden = true; }
+        catch (_) { if (!list.children.length) note.textContent = 'The summary could not be loaded.'; return; }
+        // Drawn again only when something changed, so the photos do not blink every two minutes.
+        var drawn = document.documentElement.lang + JSON.stringify(items);
+        if (list.dataset.drawn !== drawn) {
+            list.dataset.drawn = drawn; list.dataset.count = items.length;
+            list.innerHTML = items.map(todayCard).join('');
+            note.textContent = items.length ? 'What is waiting for you now' : 'Nothing is waiting for you right now.';
+        }
+        var text = null;
+        try { text = items.length ? (await window.NostalgiaAPI.admin.resource('today-advice')).advice : null; } catch (_) { /* The plain line stays. */ }
+        advice.textContent = !text ? '' : document.documentElement.lang === 'ar' ? text.arabic : text.english;
+        advice.hidden = !text; note.hidden = !!text;
     }
     async function load() {
         try {

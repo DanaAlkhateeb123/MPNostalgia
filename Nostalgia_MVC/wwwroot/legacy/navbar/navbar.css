@@ -650,3 +650,12 @@ html[dir="rtl"] .site-header .nav-search input { font-size: 13px; }
     .site-header .search-open .nav-search { animation: none; }
     .site-header.is-toned::before, .site-header.is-toned :is(a, button, span) { transition: none; }
 }
+
+/* The administrator's line above the bar */
+.site-announcement { position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 40px; padding: 8px 52px; background: #432421; color: #f6e9d3; font-family: 'Cormorant Garamond', 'Tajawal', Georgia, serif; font-size: 16px; font-weight: 500; line-height: 1.4; text-align: center; }
+html[dir="rtl"] .site-announcement { font-family: 'Tajawal', 'Segoe UI', sans-serif; font-size: 14.5px; }
+.site-announcement p { margin: 0; overflow-wrap: anywhere; }
+.site-announcement button { font-family: Arial, sans-serif; position: absolute; inset-inline-end: 10px; top: 50%; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; transform: translateY(-50%); }
+.site-announcement button:hover { background: rgb(255 240 228 / 14%); }
+.site-announcement button:focus-visible { outline: 2px solid #e5c68e; }
+@media (min-width: 1001px) { body:has(.site-announcement) .home { --home-header-height: 40px; } }

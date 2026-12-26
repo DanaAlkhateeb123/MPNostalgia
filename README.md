@@ -185,8 +185,7 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), SQL Server an
 **Optional: smart help.** Install Ollama and download the models. The rest of the site works without them.
 
 ```bash
-ollama pull qwen3.5:9b   # the assistant
-ollama pull gemma3:4b    # photos
+ollama pull gemma3:4b    # the assistant and the photos
 ollama pull bge-m3       # search
 ```
 

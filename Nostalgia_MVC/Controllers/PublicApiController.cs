@@ -8,7 +8,7 @@ using Nostalgia_MVC.Models;
 namespace Nostalgia_MVC.Controllers;
 
 [ApiController]
-public sealed class PublicApiController(ApplicationDbContext db) : ControllerBase
+public sealed class PublicApiController(ApplicationDbContext db, Services.SiteRules rules) : ControllerBase
 {
     [HttpGet("/api/public/stats")]
     public async Task<IActionResult> Stats()
@@ -23,6 +23,14 @@ public sealed class PublicApiController(ApplicationDbContext db) : ControllerBas
         var members = await db.Users.CountAsync(u => !db.UserRoles.Any(ur => ur.UserId == u.Id && db.Roles.Any(r => r.Id == ur.RoleId && (r.Name == "ADMIN" || r.Name == "COURIER"))));
         var categories = await db.Categories.CountAsync();
         return Ok(new { piecesRehomed = completed, averageRating = average, citiesCount = cities, piecesAvailable = pieces, membersCount = members, categoriesCount = categories });
+    }
+
+    /// <summary>The line on top of the site, in the languages the administrator wrote it in. Empty when it is switched off.</summary>
+    [HttpGet("/api/public/announcement")]
+    public async Task<IActionResult> Announcement(CancellationToken cancellationToken)
+    {
+        var site = await rules.CurrentAsync(cancellationToken);
+        return Ok(new { english = site.AnnouncementOn ? site.Announcement ?? site.AnnouncementArabic : null, arabic = site.AnnouncementOn ? site.AnnouncementArabic ?? site.Announcement : null });
     }
 
     public sealed record ContactInput([Required, MinLength(2), MaxLength(160)] string Name,

@@ -8,8 +8,6 @@
 .audit-change { min-width: 150px; }
 .audit-change .audit-arrow { display: inline-block; margin-inline: 6px; color: var(--color-accent-dark); }
 .audit-change s { color: var(--color-muted); text-decoration: none; }
-.audit-pages { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 18px; color: var(--color-muted); font-size: 13px; }
-.audit-pages[hidden] { display: none; }
 html[dir="rtl"] .audit-table th { text-align: right; }
 .audit-table[aria-busy="true"] { opacity: .55; }
 

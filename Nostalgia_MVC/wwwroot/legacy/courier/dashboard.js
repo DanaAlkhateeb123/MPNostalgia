@@ -85,7 +85,7 @@
     }
 
     function list(title, rows, kind, h) {
-        return rows.length ? '<section class="section"><h2>' + title + '</h2><div class="stack">' + rows.map(function (x) { return h.card(x, kind); }).join('') + '</div></section>' : '';
+        return rows.length ? '<section class="section"><h2>' + title + '</h2><div class="stack" data-paged="courier-' + kind + '">' + rows.map(function (x) { return h.card(x, kind); }).join('') + '</div></section>' : '';
     }
 
     window.CourierDashboard = function (d, h) {

@@ -23,7 +23,7 @@ public sealed class AssistantOrdersService(ApplicationDbContext db)
     // Every Arabic pattern below is matched after Plain(), which writes أ إ آ as ا, ة as ه and ى as ي.
     private static readonly Regex Open = Words(@"\b(open|take\s+me|bring\s+me|go\s+to)\b|افتح|وديني|ودني|توديني|تودني|يوديني|خذني|خدني|تاخذني|انقلني|حولني");
     private static readonly Regex Show = Words(@"\b(show\s+me|where\s+(is|are|can|do)|find)\b|ورجيني|فرجيني|اعرضلي|وين|اين");
-    private static readonly Regex Order = Words(@"طلبي|طلباتي|الطلب(?!ات)|اوردر|اشتريت|شريت|مشترياتي|غرضي|اغراضي|\b(my|the|this)\s+(orders?|package|parcel|purchases?|stuff|delivery)\b|\bi\s+(bought|ordered|purchased)\b|\border\s+status\b|\b(talabi|talabaty|talabati)\b");
+    private static readonly Regex Order = Words(@"طلبي|طلباتي|(?<!\p{L})طلب(?!\p{L})|الطلب(?!ات)|اوردر|اشتريت|شريت|مشترياتي|غرضي|اغراضي|\b(my|the|this)\s+(orders?|package|parcel|purchases?|stuff|delivery)\b|\bi\s+(bought|ordered|purchased)\b|\border\s+status\b|\b(talabi|talabaty|talabati)\b");
     private static readonly Regex Sale = Words(@"مبيعاتي|(?<!\p{L})(بعت|بعته|بعتها|بعتهم)(?!\p{L})|\bi\s+sold\b|\bmy\s+sales?\b");
     private static readonly Regex Status = Words(@"وين|اين|حاله|وضع|صار|وصل|يصل|متي|ايمت|تتبع|اتبع|تاخر|\b(where|status|track\w*|arriv\w*|when|happen\w*|update|late|wen|ween)\b");
     // These need an explanation rather than a status, so the chat model answers them from the help guide.
@@ -37,12 +37,13 @@ public sealed class AssistantOrdersService(ApplicationDbContext db)
         new("ADMIN", "Users", "المستخدمين", "/legacy/admin-users/admin-users.html", Words(@"مستخدم|يوزر|اعضاء|\b(users?|members?|accounts)\b")),
         new("ADMIN", "Couriers", "المندوبين", "/legacy/admin-couriers/admin-couriers.html", Words(@"مندوب|موصل|\bcouriers?\b")),
         new("ADMIN", "Deliveries", "التوصيلات", "/legacy/admin-deliveries/admin-deliveries.html", Words(@"توصيل|\bdeliver(y|ies)\b")),
+        new("ADMIN", "Payments", "المدفوعات", "/legacy/admin-payments/admin-payments.html", Words(@"مدفوعات|\bpayments?\b")),
         new("ADMIN", "Audit log", "سجل النشاط", "/legacy/admin-audit/admin-audit.html", Words(@"سجل\s+(ال)?(نشاط|تدقيق|عمليات)|\baudit(\s+logs?)?\b")),
         new("ADMIN", "Reports", "التقارير", "/legacy/admin-reports/admin-reports.html", Words(@"تقرير|تقارير|\breports?\b")),
         new("ADMIN", "Listings", "الإعلانات", "/legacy/admin-listings/admin-listings.html", Words(@"اعلان|القطع|\blistings?\b")),
         new("ADMIN", "Auctions", "المزادات", "/legacy/admin-auctions/admin-auctions.html", Words(@"مزاد|\bauctions?\b")),
         new("ADMIN", "Orders", "الطلبات", "/legacy/admin-orders/admin-orders.html", Words(@"طلبات|\borders?\b")),
-        new("ADMIN", "Feedback", "الآراء", "/legacy/admin-feedback/admin-feedback.html", Words(@"الاراء|رسايل|رسائل|\b(feedback|messages)\b")),
+        new("ADMIN", "Feedback", "التقييمات", "/legacy/admin-feedback/admin-feedback.html", Words(@"الاراء|التقييمات|رسايل|رسائل|\b(feedback|messages)\b")),
         new("ADMIN", "Settings", "الإعدادات", "/legacy/admin-settings/admin-settings.html", Words(@"اعداد|\bsettings?\b")),
         new("ADMIN", "Dashboard", "لوحة التحكم", "/legacy/admin-dashboard/admin-dashboard.html", Words(@"لوحه|داشبورد|\bdashboard\b")),
 
@@ -206,6 +207,6 @@ public sealed class AssistantOrdersService(ApplicationDbContext db)
     // "الكاميرا" and "كاميرا", "camera" and "cameras" are the same word here.
     private static string Bare(string word) => word.StartsWith("ال", StringComparison.Ordinal) && word.Length > 4 ? word[2..] : word.Length > 4 && word[^1] == 's' && word[^2] != 's' ? word[..^1] : word;
 
-    private static string Plain(string text) => Regex.Replace(text.ToLowerInvariant(), "[\u064B-\u0652\u0640]", "")
+    internal static string Plain(string text) => Regex.Replace(text.ToLowerInvariant(), "[\u064B-\u0652\u0640]", "")
         .Replace('أ', 'ا').Replace('إ', 'ا').Replace('آ', 'ا').Replace('ى', 'ي').Replace('ة', 'ه');
 }

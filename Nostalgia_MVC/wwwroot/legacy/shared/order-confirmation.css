@@ -35,3 +35,10 @@
     .order-confirmation-dialog { padding: 32px 20px 22px; }
     .confirmation-actions { flex-direction: column; }
 }
+
+/* What JoPACC answered */
+.payment-receipt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 16px; margin: 16px 0 0; text-align: start; font-size: 12.5px; }
+.payment-receipt[hidden] { display: none; }
+.payment-receipt dt { color: var(--color-muted); }
+.payment-receipt dd { margin: 0; overflow-wrap: anywhere; text-align: end; }
+.order-confirmation-dialog[data-payment="failed"] .confirmation-icon { color: #a23c3c; background: #fbf1f0; border-color: #e6c5c2; }

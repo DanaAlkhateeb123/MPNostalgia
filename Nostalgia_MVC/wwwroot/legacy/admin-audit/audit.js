@@ -3,11 +3,13 @@
     'use strict';
     var table = document.querySelector('.audit-table');
     if (!table || !window.NostalgiaAPI) return;
-    var rows = document.getElementById('audit-rows'), empty = document.getElementById('audit-empty'), pager = document.getElementById('audit-pages');
+    var rows = document.getElementById('audit-rows'), empty = document.getElementById('audit-empty');
     var search = document.getElementById('audit-search'), category = document.getElementById('audit-category'), range = document.getElementById('audit-range');
     var exportLink = document.getElementById('audit-export'), exportPath = exportLink.getAttribute('href');
-    var page = 1, pages = 1, latest = 0, typing;
-    var tones = { 'Listing approved': 'success', 'Member verified': 'success', 'Account reactivated': 'success', 'Courier activated': 'success', 'Courier added': 'success', 'Auction resumed': 'success',
+    var page = window.NostalgiaPager.savedPage('audit'), latest = 0, typing;
+    var pager = window.NostalgiaPager.bar('audit', window.NostalgiaPager.rows, function (to, moved) { page = to; load().then(function () { if (moved) window.NostalgiaPager.toTop(table); }); });
+    empty.after(pager.node);
+    var tones = { 'Listing approved': 'success', 'Seller paid': 'success', 'Member verified': 'success', 'Account reactivated': 'success', 'Courier activated': 'success', 'Courier added': 'success', 'Auction resumed': 'success',
         'Listing rejected': 'error', 'Order cancelled': 'error', 'Auction cancelled': 'error', 'Account suspended': 'error', 'Courier deactivated': 'error', 'Sign-in failed': 'error',
         'Listing returned': 'warning', 'Auction paused': 'warning', 'Verification removed': 'warning', 'Courier password reset': 'warning', 'Password changed': 'warning' };
 
@@ -88,20 +90,16 @@
         exportLink.href = exportPath + '?' + new URLSearchParams(picked);
         table.setAttribute('aria-busy', 'true');
         try {
-            var answer = await window.NostalgiaAPI.admin.resource('audit-logs', Object.assign({ page: page }, picked));
+            var answer = await window.NostalgiaAPI.admin.resource('audit-logs', Object.assign({ page: page, size: pager.size }, picked));
             // A slower answer to an earlier search must not replace this one.
             if (turn !== latest) return;
-            page = answer.page; pages = answer.pages;
+            page = pager.draw(answer.total, answer.page);
             summary(answer.summary);
             rows.replaceChildren.apply(rows, answer.items.map(row));
             say(answer.total ? '' : Object.keys(picked).length ? 'No entries match your filters.' : 'Nothing has been recorded yet.');
-            pager.hidden = pages < 2;
-            pager.querySelector('span').textContent = page + ' / ' + pages;
-            pager.querySelector('[data-step="-1"]').disabled = page <= 1;
-            pager.querySelector('[data-step="1"]').disabled = page >= pages;
         } catch (error) {
             if (turn !== latest) return;
-            pager.hidden = true;
+            pager.draw(0, 1);
             say('The audit log could not be loaded. Please try again.');
         } finally {
             if (turn === latest) table.removeAttribute('aria-busy');
@@ -112,12 +110,6 @@
     category.addEventListener('change', restart);
     range.addEventListener('change', restart);
     search.addEventListener('input', function () { clearTimeout(typing); typing = setTimeout(restart, 300); });
-    pager.addEventListener('click', function (event) {
-        var button = event.target.closest('[data-step]');
-        if (!button) return;
-        page = Math.max(1, Math.min(pages, page + Number(button.dataset.step)));
-        load();
-        table.scrollIntoView({ block: 'nearest' });
-    });
+    window.addEventListener('nostalgia-language-changed', load);
     load();
 })();

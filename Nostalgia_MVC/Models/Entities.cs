@@ -35,6 +35,32 @@ public sealed class AuctionAutoBid { public int AuctionId { get; set; } public i
 public sealed class AuctionReminder { public int UserId { get; set; } public int AuctionId { get; set; } public DateTime CreatedAt { get; set; } = DateTime.UtcNow; public NostalgiaUser User { get; set; } = null!; public Auction Auction { get; set; } = null!; }
 public sealed class Order { public int OrderId { get; set; } public string OrderNumber { get; set; } = ""; public int BuyerId { get; set; } public int SellerId { get; set; } public int ListingId { get; set; } public string Status { get; set; } = "Order Confirmed"; public decimal ItemPrice { get; set; } public decimal DiscountAmount { get; set; } public string? CouponCode { get; set; } public decimal DeliveryFee { get; set; } public decimal CommissionAmount { get; set; } public decimal SellerAmount { get; set; } public decimal CancellationFee { get; set; } public DateTime? CancelledAt { get; set; } public decimal TotalAmount { get; set; } public string CurrencyCode { get; set; } = "JOD"; public DateTime CreatedAt { get; set; } = DateTime.UtcNow; public NostalgiaUser Buyer { get; set; } = null!; public NostalgiaUser Seller { get; set; } = null!; public Listing Listing { get; set; } = null!; public Payment? Payment { get; set; } public Delivery? Delivery { get; set; } public ICollection<OrderTrackingEvent> TrackingEvents { get; set; } = new List<OrderTrackingEvent>(); public Review? Review { get; set; } }
 public sealed class Payment { public int PaymentId { get; set; } public int OrderId { get; set; } public string PaymentMethod { get; set; } = ""; public string PaymentStatus { get; set; } = "Pending"; public decimal Amount { get; set; } public string CurrencyCode { get; set; } = "JOD"; public string? ProviderReference { get; set; } public DateTime? PaidAt { get; set; } public decimal RefundAmount { get; set; } public string? RefundStatus { get; set; } = "None"; public DateTime? RefundedAt { get; set; } public string SellerPayoutStatus { get; set; } = "Pending"; public DateTime? SellerPaidAt { get; set; } public DateTime CreatedAt { get; set; } = DateTime.UtcNow; public Order Order { get; set; } = null!; }
+/// <summary>One attempt to pay online. It never holds card details. For PayPal, MessageId is the PayPal order, ConfirmationId the capture and InstructionId the refund.</summary>
+public sealed class PaymentTransaction
+{
+    public int PaymentTransactionId { get; set; }
+    public int PaymentId { get; set; }
+    public string Provider { get; set; } = "";
+    public string Reference { get; set; } = "";
+    public Guid RequestKey { get; set; } = Guid.NewGuid();
+    public Guid ConfirmationKey { get; set; } = Guid.NewGuid();
+    public decimal Amount { get; set; }
+    public string CurrencyCode { get; set; } = "JOD";
+    /// <summary>What the provider charges. PayPal has no dinar, so it is in US dollars there.</summary>
+    public decimal ChargedAmount { get; set; }
+    public string ChargedCurrency { get; set; } = "JOD";
+    public string Status { get; set; } = "Pending";
+    public string? MessageId { get; set; }
+    public string? InstructionId { get; set; }
+    public string? ConfirmationId { get; set; }
+    public string? FailureReason { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? ConfirmationSentAt { get; set; }
+    public DateTime? CompletedAt { get; set; }
+    public DateTime? LockedUntil { get; set; }
+    public Payment Payment { get; set; } = null!;
+}
 public sealed class Delivery { public int DeliveryId { get; set; } public int OrderId { get; set; } public int? CourierId { get; set; } public DateTime? AssignedAt { get; set; } public DateTime? AcceptedAt { get; set; } public DateTime? PickedUpAt { get; set; } public DateTime? OutForDeliveryAt { get; set; } public DateTime? DeliveredAt { get; set; } public DateTime? BuyerConfirmedAt { get; set; } public DateTime? CashCollectedAt { get; set; } public decimal? CashCollectedAmount { get; set; } public string RecipientName { get; set; } = ""; public string PhoneNumber { get; set; } = ""; public string Governorate { get; set; } = ""; public string City { get; set; } = ""; public string Street { get; set; } = ""; public string Building { get; set; } = ""; public string? Unit { get; set; } public string? DeliveryNotes { get; set; } public decimal? Latitude { get; set; } public decimal? Longitude { get; set; } public string Status { get; set; } = "Pending"; public Order Order { get; set; } = null!; public NostalgiaUser? Courier { get; set; } public ICollection<DeliveryAssignmentOffer> Offers { get; set; } = new List<DeliveryAssignmentOffer>(); public PickupDetails? PickupDetails { get; set; } }
 public sealed class PickupDetails { public int PickupDetailsId { get; set; } public int DeliveryId { get; set; } public string ContactName { get; set; } = ""; public string PhoneNumber { get; set; } = ""; public string Governorate { get; set; } = ""; public string City { get; set; } = ""; public string Street { get; set; } = ""; public string Building { get; set; } = ""; public string? Unit { get; set; } public string? PickupNotes { get; set; } public DateTime? PreferredPickupAt { get; set; } public decimal Latitude { get; set; } public decimal Longitude { get; set; } public string Status { get; set; } = "scheduled"; public string? VerificationCodeSalt { get; set; } public string? VerificationCodeHash { get; set; } public string? VerificationCodeProtected { get; set; } public DateTime? VerificationCodeExpiresAt { get; set; } public int VerificationCodeAttempts { get; set; } public DateTime? VerificationCodeLockedUntil { get; set; } public DateTime? VerifiedAt { get; set; } public DateTime? CourierArrivedAt { get; set; } public DateTime UpdatedAt { get; set; } = DateTime.UtcNow; public Delivery Delivery { get; set; } = null!; }
 public sealed class CourierProfile { public int UserId { get; set; } public bool IsActive { get; set; } = true; public string Availability { get; set; } = "Available"; public string? TransportMethod { get; set; } public decimal? HomeLatitude { get; set; } public decimal? HomeLongitude { get; set; } public DateTime UpdatedAt { get; set; } = DateTime.UtcNow; public NostalgiaUser User { get; set; } = null!; }

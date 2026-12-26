@@ -9,13 +9,13 @@
     <title>Buying | Nostalgia</title>
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
-    <link rel="stylesheet" href="../navbar/navbar.css?v=20261225-11">
+    <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="../shared/dashboard.css">
     <link rel="stylesheet" href="../shared/dialogs.css">
-    <link rel="stylesheet" href="../user-orders/user-orders.css?v=20261225-2">
+    <link rel="stylesheet" href="../user-orders/user-orders.css?v=20261226-1">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261226-2"></script>
+    <script src="/legacy/shared/localization.js?v=20261227-2"></script><link rel="stylesheet" href="/legacy/shared/pager.css?v=1"><script src="/legacy/shared/pager.js?v=1" defer></script><script src="/legacy/shared/count-up.js?v=3" defer></script>
 </head>
 <body data-require-auth="true" data-orders="buying">
     <div id="site-header"></div>
@@ -50,7 +50,7 @@
                     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="order-search" type="search" placeholder="Search purchases" aria-label="Search purchases"></label>
                 </div>
                 <div class="chips" id="status-chips" role="group" aria-label="Filter by status"></div>
-                <ul class="order-list" id="order-list"></ul>
+                <ul class="order-list" id="order-list" data-paged="buying"></ul>
                 <p class="empty" id="order-empty" hidden>No purchases here yet. <a href="../categories/categories.html">Explore Nostalgia</a></p>
             </article>
             <div class="side-stack span-4">
@@ -71,13 +71,21 @@
         </section>
     </main>
 
+    <dialog class="paypal-dialog" id="paypal-dialog" aria-labelledby="paypal-dialog-title">
+        <button class="paypal-dialog-close" type="button" aria-label="Close">&times;</button>
+        <h2 id="paypal-dialog-title">Pay with PayPal</h2>
+        <p id="paypal-dialog-amount"></p>
+        <div id="paypal-button"></div>
+        <p class="paypal-dialog-error" id="paypal-dialog-error" role="alert" hidden></p>
+    </dialog>
     <div class="toast-stack" id="toasts" aria-live="polite"></div>
     <script src="../shared/auth.js"></script>
     <script src="../shared/dialogs.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="../navbar/navbar.js?v=28"></script>
+    <script src="../navbar/navbar.js?v=29"></script>
     <script src="../shared/charts.js?v=20261226-3"></script>
-    <script src="../user-orders/user-orders.js?v=20261225-2"></script>
+    <script src="../shared/paypal-button.js?v=1"></script>
+    <script src="../user-orders/user-orders.js?v=20261227-1"></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>

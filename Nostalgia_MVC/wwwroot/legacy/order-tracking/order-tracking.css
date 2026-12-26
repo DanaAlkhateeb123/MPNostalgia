@@ -1,257 +1,167 @@
 /* Order tracking page */
+.track-main { width: 100%; max-width: 1400px; margin-inline: auto; padding: 18px 24px 40px; }
+.track-main :is(a, button):focus-visible { outline: 2px solid #b89a62; outline-offset: 4px; }
+.track-main .label { display: block; margin-bottom: 6px; color: #766b60; font-size: 14px; }
+.track-main p { margin: 0; }
 
-.track-main { width: 100%; max-width: 72rem; margin-inline: auto; padding: 40px 24px; }
+.track-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+.track-back { display: block; width: fit-content; margin-bottom: 10px; color: #756b66; font-size: 15px; }
+.track-eyebrow { display: none; }
+.track-main .track-heading { margin: 0; color: #302b29; }
+.track-main .track-subtitle { margin-top: 8px; color: #756b66; font-size: 16px; }
+.track-ref { flex: none; text-align: end; }
+.track-ref span { display: block; margin-bottom: 2px; color: #766b60; font-size: 13px; }
+.track-ref strong { color: #665247; font-size: 15px; font-weight: 500; }
 
-.track-head {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 40px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
-}
+/* Where the order is now */
+.order-now, .journey-panel, .track-aside { border: 1px solid #e8dac2; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px #4324190d; animation: journey-enter .6s both; }
+.order-now { margin-bottom: 16px; overflow: hidden; }
+/* Photo, status and date touch each other and the edges of the card */
+.now-top { display: grid; grid-template-columns: 300px minmax(0, 1fr) minmax(270px, 340px); align-items: stretch; }
+.now-photo.aside-product { position: relative; min-height: 236px; overflow: hidden; background: #f6f1eb; }
+.now-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.now-photo img[hidden] { display: none; }
+.now-copy { align-self: center; padding: 24px 32px; }
+.track-main .now-copy h2 { margin: 0; color: var(--color-primary); font: 500 28px/1.2 var(--font-heading); }
+.track-main .now-updated { margin-top: 6px; color: #766b60; font-size: 15px; }
+.now-item { margin-top: 18px; padding-top: 16px; border-top: 1px solid #efe7df; }
+.now-item h4 { margin: 0; color: #423630; font: 500 18px/1.4 var(--font-heading); }
+.track-main .aside-price { margin-top: 4px; color: #654a36; font-size: 17px; font-weight: 600; }
+.aside-price-note { color: #766b60; font-size: 14px; }
+.now-side { display: grid; align-content: center; padding: 24px 30px; border-inline-start: 1px solid #c3a066; background: linear-gradient(155deg, #54302a, #3a1c18); }
+.now-side .label { color: #dcc08c; }
+.now-side .strong { color: #fff8ec; font: 500 25px/1.3 var(--font-heading); }
+.track-main #estimated-note:not(:empty) { margin-top: 6px; color: #efcf96; font-size: 14px; }
+.track-main .tracking-chip { color: #fff8ec; font-size: 17px; line-height: 1.5; }
+.now-action { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 99px; background: linear-gradient(#ecd3a0, #d5b06b); color: #3a1c18; font: 600 15px var(--font-body, inherit); text-decoration: none; cursor: pointer; }
+.now-action:hover { background: #f1dcb0; color: #3a1c18; }
+.now-side [hidden] { display: none; }
+.has-no-side .now-side { display: none; }
+.has-no-side .now-top { grid-template-columns: 300px minmax(0, 1fr); }
 
-.track-eyebrow {
-    display: block;
-    margin-bottom: 4px;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-}
+/* The road: five stops on one line, and the truck that drives between them.
+   --at is the stop where the truck is, from 0 to 4. */
+.road { --at: 0; --drive: 0s; --icon: 50px; --truck: 104px; --line: 74px; position: relative; padding: calc(var(--line) - var(--icon) / 2) 0 20px; overflow: hidden; border-top: 1px solid #eadfcd; background: linear-gradient(#fffdf9, #fbf5ea); }
+.road[hidden] { display: none; }
+.road-line { position: absolute; top: var(--line); inset-inline: 0; height: 2px; background: repeating-linear-gradient(90deg, #dccbb0 0 8px, transparent 8px 15px); }
+.road-line::after { content: ''; position: absolute; inset-block: -.5px; inset-inline-start: 0; width: calc(10% + 20% * var(--at)); background: linear-gradient(90deg, #d9bb83, #b98f4b); transition: width var(--drive) cubic-bezier(.45, .05, .3, 1); }
+[dir="rtl"] .road-line::after { background: linear-gradient(270deg, #d9bb83, #b98f4b); }
+.road-truck { position: absolute; z-index: 2; top: calc(var(--line) - var(--truck) * .57); inset-inline-start: calc(10% + 20% * var(--at) - var(--truck) / 2); width: var(--truck); aspect-ratio: 210 / 143; background: url("stages/truck.webp") 0 0 / 3600% 100% no-repeat; transition: inset-inline-start var(--drive) cubic-bezier(.45, .05, .3, 1); }
+[dir="rtl"] .road-truck { transform: scaleX(-1); }
+.is-driving .road-truck { animation: stage-frames 1.2s steps(36, jump-none) infinite; }
+.stages { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.stage-icon { display: grid; width: var(--icon); height: var(--icon); place-items: center; border: 1px solid #dfcfb2; border-radius: 50%; background: #fffdf9; color: #b09a78; box-shadow: 0 0 0 7px #fefbf6; transition: background .5s, border-color .5s, color .5s, opacity .3s, transform .45s; }
+.stage-icon svg { width: 50%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.is-done .stage-icon { border-color: #c3a066; background: linear-gradient(155deg, #5d362f, #3f201b); color: #ecd3a0; }
+.has-truck .stage-icon { opacity: 0; transform: scale(.6); }
+.stage-name { margin-top: 14px; color: #4b3c34; font: 600 18px/1.25 var(--font-heading); }
+.stage-date { min-height: 20px; margin-top: 2px; color: #766b60; font-size: 14px; }
+.is-current .stage-name { color: var(--color-primary); font-weight: 700; }
+.is-pending .stage-name { color: #857a70; font-weight: 500; }
 
-.track-heading { position: relative; display: inline-block; margin: 0; font-size: 1.875rem; }
-
-.track-heading::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 48px;
-    height: 2px;
-    border-radius: var(--radius-pill);
-    background: #D8C3A5;
-}
-
-.track-ref span { display: block; margin-bottom: 2px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
-
-.track-ref strong {
-    display: inline-block;
-    padding: 4px 10px;
-    background: rgba(243, 234, 228, 0.5);
-    border: 1px solid var(--color-card-border);
-    border-radius: 4px;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.025em;
-}
-
-.track-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
-
-/* Timeline */
-.track-list { margin: 0; padding: 0; padding-inline-start: 8px; list-style: none; }
-
-.track-step { position: relative; display: flex; align-items: flex-start; }
-
-.track-step::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 13px;
-    top: 26px;
-    bottom: 0;
-    width: 2px;
-    background: var(--color-card-border);
-}
-
-.track-step.is-done::before { background: var(--color-primary); }
+/* Every update, and the details beside it */
+.track-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.journey-panel, .track-aside { min-width: 0; padding: 24px 26px; }
+.journey-panel { display: flex; flex-direction: column; animation-delay: .1s; }
+.track-aside { display: flex; flex-direction: column; animation-delay: .18s; }
+.track-aside > .aside-delivery { flex: 1; align-content: start; }
+.is-expanded .track-aside { position: sticky; top: 100px; align-self: start; }
+/* A cancelled order has little to show, so its cards are full width */
+.track-grid.is-cancelled { grid-template-columns: minmax(0, 1fr); }
+.is-cancelled .aside-delivery { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.is-cancelled .help-button { align-self: start; padding: 0 28px; }
+.journey-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.journey-heading h2, .summary-heading { margin: 0; color: #302b29; font: 400 25px var(--font-heading); }
+.journey-heading > span { color: #766b60; font-size: 14px; }
+.all-steps { padding: 6px 0; border: 0; background: none; color: #80654a; font: 500 15px var(--font-body, inherit); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.track-step[hidden] { display: none; }
+/* The steps share the height of the card, so nothing is left empty under them */
+.track-list { display: grid; flex: 1; align-content: stretch; margin: 0; padding: 0; list-style: none; }
+.track-step { position: relative; display: flex; align-items: flex-start; gap: 16px; }
+.track-step::before { content: ''; position: absolute; inset-inline-start: 12px; top: 26px; bottom: 0; width: 1px; background: #dcc9a6; }
 .track-step.is-last::before { display: none; }
-
-.track-marker {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border: 2px solid transparent;
-    border-radius: 50%;
-    background: var(--color-primary);
-    color: var(--color-white);
-    box-shadow: 0 0 0 4px var(--color-white);
-}
-
-.track-marker .icon { width: 14px; height: 14px; stroke-width: 3; }
-
-.track-step-icon {
-    display: grid;
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    place-items: center;
-    margin: -6px 0 0 20px;
-    border-radius: 50%;
-    background: var(--color-tint);
-    color: var(--color-primary);
-}
-
-.track-step-icon svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.65;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.is-pending .track-step-icon {
-    background: var(--color-white);
-    color: var(--color-muted);
-}
-
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-border); }
-.dot--white { width: 10px; height: 10px; background: var(--color-white); }
-
-.is-current .track-marker { box-shadow: 0 0 0 4px var(--color-primary-tint); }
-
-.is-pending .track-marker { background: var(--color-white); border-color: var(--color-border); }
-
-.track-body { min-width: 0; margin-left: 14px; padding-bottom: 36px; }
+.track-marker { display: grid; width: 25px; height: 25px; flex: none; place-items: center; border: 1px solid #d9c6a8; border-radius: 50%; background: #f3eadc; color: #8a6731; font-size: 13px; }
+.track-step.is-current .track-marker { border: 7px solid var(--color-primary); background: #fff; }
+.track-step.is-current::before, .track-step.is-next::before { width: 0; border-inline-start: 1px dashed #dfd3c3; background: none; }
+.track-step.is-next .track-marker { border: 1px dashed #cfc0ab; background: #fff; }
+.track-step.is-next :is(h3, p) { color: #857a70; }
+.track-body { display: grid; min-width: 0; flex: 1; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: baseline; gap: 2px 16px; padding-bottom: 18px; }
 .is-last .track-body { padding-bottom: 0; }
+.track-body h3 { margin: 0; color: #4b3c34; font: 500 18px/1.4 var(--font-heading); }
+.track-step.is-current h3 { color: var(--color-primary); font-weight: 700; }
+.track-body time { color: #766b60; font-size: 14px; white-space: nowrap; }
+.track-body p { grid-column: 1 / -1; color: #6f645c; font-size: 15px; line-height: 1.55; }
+.track-body p .step-place { text-transform: capitalize; white-space: nowrap; }
 
-.track-title { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
-.track-heading-copy { display: grid; justify-items: start; gap: 3px; }
-.track-title h3 { margin: 0; font-size: 1.125rem; }
-.step-time { display: block; text-align: left; font-size: 12px; color: var(--color-muted); }
-
-.track-body p { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--color-muted); }
-
-.is-current .track-title h3 { font-weight: 500; color: var(--color-primary); }
-.is-current .step-time { font-weight: 500; color: color-mix(in srgb, var(--color-primary) 80%, transparent); }
-.is-current .track-body p { margin-top: 6px; }
-
-.current-badge {
-    padding: 2px 8px;
-    background: var(--color-primary-tint);
-    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
-    border-radius: 4px;
-    color: var(--color-primary);
-    font-size: 11px;
-    font-weight: 500;
-}
-
-.is-pending .track-title h3 { color: color-mix(in srgb, var(--color-muted) 80%, transparent); }
-.is-pending .track-body p { color: color-mix(in srgb, var(--color-muted) 70%, transparent); }
-
-.confirm-link { margin: 32px 0 0 8px; padding: 12px 28px; }
-
-/* Aside */
-.track-aside { padding: 24px; box-shadow: 0 1px 3px color-mix(in srgb, var(--color-text) 8%, transparent); transition: box-shadow 0.3s ease; }
-.track-aside:hover { box-shadow: 0 6px 18px color-mix(in srgb, var(--color-text) 8%, transparent); }
-
-.aside-product { display: flex; align-items: center; gap: 16px; }
-.aside-product .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.seller-track-avatar { overflow: hidden; }
+.summary-heading { margin-bottom: 16px; }
+.aside-seller-info { display: flex; align-items: center; gap: 14px; }
+.seller-track-avatar { display: grid; overflow: hidden; place-items: center; color: var(--color-primary); font-weight: 600; }
 .seller-track-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.aside-product h4 { margin: 0; font-size: 1rem; font-weight: 500; }
-.aside-price { margin: 2px 0 0; font-size: 14px; font-weight: 500; color: var(--color-primary); }
-.aside-price-note { font-size: 11px; color: var(--color-muted); }
-.aside-qty { font-size: 11px; color: var(--color-muted); }
+.aside-seller-info p { color: #423630; font-size: 17px; font-weight: 500; line-height: 1.3; }
+.aside-seller-info span:not(.avatar) { color: #3f7857; font-size: 14px; }
+.aside-delivery { display: grid; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #efe7df; }
+.aside-delivery h5 { display: none; }
+.aside-delivery > [hidden] { display: none; }
+.aside-delivery .strong { color: #4c3d35; font-size: 17px; font-weight: 500; }
+.aside-delivery .small { color: #6f645c; font-size: 15px; line-height: 1.5; }
+.payment-summary { padding: 16px 18px; border-radius: 14px; background: #faf6f0; }
+.payment-status-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.payment-status-line .label { margin: 0; }
+.payment-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+.payment-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.payment-status.is-pending { background: #f5e7c9; color: #7a5519; }
+.payment-status.is-paid { background: #e0ecdf; color: #3f6745; }
+.track-main .payment-method { margin-top: 8px; color: #6f645c; font-size: 15px; line-height: 1.5; }
+.help-button { display: flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; padding: 0 16px; border: 1px solid #e8ddd0; border-radius: 99px; background: #faf6f0; color: #6f5438; font-size: 15px; font-weight: 500; transition: background .15s ease; }
+.help-button:hover { background: #f4ebdf; }
+.help-button .icon { width: 17px; height: 17px; }
+.invoice-button { border-color: var(--color-primary); background: var(--color-primary); color: #fff; }
+.invoice-button:hover { background: var(--color-primary-dark); }
+.invoice-button + .help-button { margin-top: 10px; }
 
-.aside-seller {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+/* The words change with who is looking, so nothing is shown until that is known */
+.track-main.is-loading :is(.track-head > div:first-child, .order-now, .track-aside) { visibility: hidden; }
+.track-main.is-unavailable :is(.order-now, .track-aside) { display: none; }
+.track-main.is-unavailable .track-grid { grid-template-columns: 1fr; }
+
+@keyframes journey-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes stage-frames { from { background-position: 0 0; } to { background-position: 100% 0; } }
+
+@media (max-width: 1100px) {
+    .now-top, .has-no-side .now-top { grid-template-columns: 220px minmax(0, 1fr); }
+    .now-side { grid-column: 1 / -1; padding: 18px 28px; }
+    .road { --icon: 46px; --truck: 96px; --line: 68px; }
 }
-
-.aside-seller-info { display: flex; align-items: center; gap: 12px; }
-.aside-seller-info p { margin: 0; font-size: 14px; font-weight: 500; line-height: 1; }
-.aside-seller-info span:not(.avatar) { font-size: 11px; color: var(--color-muted); }
-.aside-seller a { font-size: 12px; font-weight: 500; color: var(--color-primary); text-decoration: underline; }
-.aside-seller a:hover { color: var(--color-primary-dark); }
-
-.track-aside hr { margin: 24px 0; border: none; border-top: 1px solid var(--color-card-border); }
-
-.aside-delivery { display: grid; gap: 16px; }
-.aside-delivery h5 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
-.aside-delivery .label { display: block; margin-bottom: 2px; font-size: 12px; color: var(--color-muted); }
-.aside-delivery p { margin: 0; }
-.aside-delivery .strong { font-size: 14px; font-weight: 500; }
-.aside-delivery .small { font-size: 12px; color: var(--color-muted); }
-.with-icon { display: flex; align-items: center; }
-.with-icon .icon { width: 16px; height: 16px; margin-right: 6px; color: color-mix(in srgb, var(--color-primary) 70%, transparent); }
-
-.tracking-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    background: var(--color-white);
-    border: 1px solid var(--color-card-border);
-    border-radius: 6px;
-    color: var(--color-muted);
-    font-size: 12px;
-    font-weight: 500;
+@media (max-width: 960px) {
+    .track-grid { grid-template-columns: minmax(0, 1fr); }
+    .is-expanded .track-aside { position: static; }
 }
-
-.tracking-chip .icon { width: 12px; height: 12px; margin-right: 6px; color: var(--color-accent); }
-
-.help-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    margin-top: 28px;
-    padding: 12px 16px;
-    background: var(--color-primary-tint);
-    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
-    border-radius: 12px;
-    color: var(--color-primary);
-    font-size: 12px;
-    font-weight: 500;
-    transition: background 0.15s ease;
+@media (max-width: 600px) {
+    .track-main { padding: 14px 12px 28px; }
+    .track-head { flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .track-ref { text-align: start; }
+    .track-ref span { display: none; }
+    .now-top, .has-no-side .now-top { grid-template-columns: 116px minmax(0, 1fr); }
+    .now-photo.aside-product { min-height: 0; }
+    .now-copy { padding: 16px; }
+    .now-item { margin-top: 12px; padding-top: 12px; }
+    .now-side { padding: 16px; }
+    .now-side .strong { font-size: 21px; }
+    .road { --icon: 38px; --truck: 64px; --line: 48px; padding-bottom: 14px; }
+    .stage-icon { box-shadow: 0 0 0 4px #fefbf6; }
+    .stage-name { margin-top: 10px; font-size: 14px; }
+    .stage-date { max-width: 66px; font-size: 12px; line-height: 1.3; }
+    .track-main .now-copy h2 { font-size: 22px; }
+    .journey-panel, .track-aside { padding: 20px 16px; }
+    .journey-heading > span { display: none; }
+    .is-cancelled .aside-delivery { grid-template-columns: minmax(0, 1fr); }
+    .track-body { grid-template-columns: minmax(0, 1fr); }
+    .track-body p { grid-row: 3; }
 }
-
-.help-button:hover { background: #F8EAEA; }
-.help-button .icon { width: 16px; height: 16px; }
-
-@media (min-width: 640px) {
-    .track-main { padding-block: 48px; }
-    .track-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
-    .track-ref { text-align: right; }
-    .track-aside { padding: 28px; }
-    .track-list { padding-left: 16px; }
-    .confirm-link { margin-left: 16px; }
+@media (prefers-reduced-motion: reduce) {
+    .order-now, .journey-panel, .track-aside { animation: none; }
 }
-
-@media (max-width: 480px) {
-    .track-list { padding-left: 4px; }
-    .track-step-icon { width: 34px; height: 34px; flex-basis: 34px; margin-left: 12px; }
-    .track-step-icon svg { width: 17px; height: 17px; }
-    .track-body { margin-left: 10px; }
-    .track-step::before { inset-inline-start: 13px; }
-}
-
-@media (min-width: 768px) {
-    .track-heading { font-size: 2.25rem; }
-}
-
-@media (min-width: 1024px) {
-    .track-grid { grid-template-columns: 7fr 5fr; }
-}
-
-@media (min-width: 1280px) {
-    .track-grid { gap: 56px; }
-}
-
-
 
 /* Confirm delivery dialog */
 .delivery-dialog {
@@ -283,7 +193,6 @@
 .delivery-dialog-actions #confirm-received-item { min-width: 0; padding: 12px 10px; font-size: 12px; white-space: nowrap; }
 .delivery-dialog-actions a { min-height: 46px; padding: 12px 18px; }
 .delivery-dialog-actions .btn-secondary:hover { background: var(--color-surface); }
-.confirm-link { cursor: pointer; }
 
 @media (min-width: 520px) {
     .delivery-dialog { padding: 42px; }
@@ -308,108 +217,3 @@
     .completion-total { grid-column: 2; }
     .completion-delivery-note { text-align: left; }
 }
-
-/* Refined order journey */
-.track-main { max-width: 1320px; padding: 30px 28px 56px; }
-.track-head { margin-bottom: 30px; padding-bottom: 0; border: 0; }
-.track-back { display: block; width: fit-content; margin-bottom: 26px; color: #756b66; font-size: 12px; }
-.track-eyebrow { margin-bottom: 12px; color: #826b45; font-size: 11px; letter-spacing: .2em; }
-.track-heading { color: #302b29; font: 400 clamp(30px, 4vw, 46px)/1.13 var(--font-heading); letter-spacing: -.035em; }
-.track-heading::after { display: none; }
-.track-subtitle { margin: 12px 0 0; color: #756b66; font-size: 13px; line-height: 1.7; }
-.track-ref span { color: #766b60; font-size: 11px; }
-.track-ref strong { padding: 0; border: 0; background: none; color: #665247; font-size: 13px; }
-.track-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
-.journey-panel, .track-aside { display: flex; flex-direction: column; min-width: 0; min-height: 640px; padding: 34px; border: 1px solid #eee7e1; border-radius: 22px; background: #fff; box-shadow: 0 8px 28px #302b2904; animation: journey-enter .6s .1s both; }
-.journey-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 30px; }
-.journey-heading h2, .summary-heading { margin: 0; color: #302b29; font: 400 24px var(--font-heading); }
-.journey-heading > span { color: #766b60; font-size: 11px; }
-.track-list { flex: 1; padding: 0 0 28px; }
-.track-step::before { width: 1px; background: #e9e1d6; }
-.track-step.is-done::before { background: #c9b28a; }
-.track-marker { background: #fff; border-color: #e0d5c7; box-shadow: none; }
-.is-done .track-marker { border-color: #d9c6a8; background: #ede2d1; color: #95713d; }
-.is-current .track-marker { border-color: var(--color-primary); background: var(--color-primary); box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-primary) 5%, transparent); }
-.track-step-icon { width: 34px; height: 34px; flex-basis: 34px; margin-left: 14px; margin-top: -3px; border-radius: 10px; background: #f6f1eb; color: #a48a65; }
-.is-current .track-step-icon { background: #f0e7e6; color: var(--color-primary); }
-.is-pending .track-step-icon { background: #faf8f5; color: #b7ab9d; }
-.track-body { flex: 1; padding-bottom: 28px; }
-.track-title h3 { color: #4b3c34; font: 500 14px var(--font-heading); }
-.step-time { color: #aa9888; font-size: 11px; }
-.track-body p { margin-top: 7px; color: #786c64; font-size: 11px; line-height: 1.7; }
-.is-current .track-title h3 { color: var(--color-primary); font-weight: 600; }
-.current-badge { padding: 4px 7px; border: 0; border-radius: 6px; background: #f0e7e6; color: #79555b; font-size: 10.5px; }
-.is-pending .track-title h3 { color: #9e9287; }
-.confirm-link { width: 100%; margin: auto 0 0; padding: 13px 16px; border-color: #dacbb7; border-radius: 11px; color: #795f43; font-size: 11px; letter-spacing: .04em; text-transform: none; }
-.summary-heading { margin-bottom: 24px; }
-.aside-product { padding: 16px; border-radius: 14px; background: #faf8f5; }
-.aside-product .thumb { flex-shrink: 0; overflow: hidden; border-radius: 11px; }
-.aside-product h4 { color: #423630; font: 500 13px/1.5 var(--font-heading); }
-.aside-price { margin-top: 7px; color: #654a36; font-size: 15px; font-weight: 600; }
-.aside-price-note { color: #766b60; font-size: 11px; }
-.aside-seller { padding-top: 0; border-top: 0; }
-.aside-seller-info span:not(.avatar) { color: #4b8864; font-size: 11px; }
-.aside-delivery { gap: 24px; padding-bottom: 28px; }
-.aside-delivery h5 { color: #7a6c5d; font-size: 11px; font-weight: 500; letter-spacing: .1em; }
-.aside-delivery .label { margin-bottom: 6px; color: #766b60; font-size: 11px; }
-.aside-delivery .strong { color: #4c3d35; font-size: 13px; }
-.tracking-chip { padding: 0; border: 0; background: none; color: #796d5f; font-size: 11px; }
-.help-button { margin-top: auto; border-color: #e8ddd0; border-radius: 11px; background: #faf6f0; color: #80654a; font-size: 11px; }
-.track-main :is(a, button):focus-visible { outline: 2px solid #b89a62; outline-offset: 4px; }
-@keyframes journey-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 850px) { .track-grid { grid-template-columns: 1fr; } }
-@media (max-width: 600px) {
- .track-main { padding: 22px 14px 36px; }
- .track-head { gap: 18px; }
- .track-ref { display: flex; align-items: center; gap: 10px; text-align: left; }
- .track-ref span { margin: 0; }
- .journey-panel, .track-aside { padding: 22px 18px; }
- .journey-heading > span, .track-step-icon { display: none; }
- .track-body { margin-left: 12px; }
- .track-grid { gap: 18px; }
-}
-@media (prefers-reduced-motion: reduce) { .delivery-overview, .journey-panel, .track-aside { animation: none; } }
-/* The animated ring and dot identify the current order stage. */
-.track-step.is-current .track-marker::after { content: ''; position: absolute; inset: -2px; border: 1px solid #9c737c; border-radius: 50%; pointer-events: none; animation: order-status-ring 2.4s ease-out infinite; }
-.track-step.is-current .dot--white { animation: order-status-dot 2.4s ease-in-out infinite; }
-.track-step.is-current .current-badge { display: inline-flex; align-items: center; gap: 6px; }
-.track-step.is-current .current-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #79555b; animation: order-status-dot 2.4s ease-in-out infinite; }
-@keyframes order-status-ring { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(1.85); opacity: 0; } }
-@keyframes order-status-dot { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-@media (max-width: 850px) { .journey-panel, .track-aside { min-height: 0; } .confirm-link { margin-top: 20px; } }
-@media (prefers-reduced-motion: reduce) { .track-step.is-current .track-marker::after, .track-step.is-current .dot--white, .track-step.is-current .current-badge::before { animation: none; } }
-/* Match the detailed notification illustrations across all journey stages. */
-.track-step .track-step-icon { display: grid; width: 44px; height: 44px; flex: 0 0 44px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle at 30% 20%, #fffaf2, #f0e4d7); box-shadow: inset 0 1px 1px #fffdf8; }
-.track-step .track-step-icon svg { width: 33px; height: 33px; fill: none; stroke: #94715d; stroke-width: 1.15; filter: drop-shadow(0 2px 1px #805a3818); }
-.track-step .track-step-icon[data-kind="bag"] { background: radial-gradient(circle at 30% 20%, #fff8f3, #efdfd9); }
-.track-step .track-step-icon[data-kind="bag"] svg { stroke: #9a7470; }
-.track-step .track-step-icon[data-kind="box"] svg { stroke: #967b56; }
-.track-step .track-step-icon[data-kind="truck"] { background: radial-gradient(circle at 30% 20%, #f9faf4, #e3e8df); }
-.track-step .track-step-icon[data-kind="truck"] svg { stroke: #7e9087; }
-.track-step .track-step-icon[data-kind="check"] svg { stroke: #8a9473; }
-.track-body { padding-bottom: 20px; }
-.track-step.is-current .track-body { margin-inline-start: 8px; padding: 10px 12px 12px; border: 1px solid #eee5da; border-radius: 12px; background: #fbf8f4; }
-.track-step.is-current.is-last .track-body { padding-bottom: 12px; }
-.track-step--pickup .track-marker { border-color: #c7a568; }
-@media(max-width:600px) {
- .track-step .track-step-icon { width: 34px; height: 34px; flex-basis: 34px; margin-left: 8px; margin-top: -3px; }
- .track-step .track-step-icon svg { width: 27px; height: 27px; }
- .track-body { margin-left: 10px; }
-}
-.payment-summary { padding: 14px 16px; border: 1px solid #e9dfd1; border-radius: 11px; background: #faf7f1; }
-.payment-status-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.payment-status-line .label { margin: 0; color: #715c4c; font-size: 12px; }
-.payment-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-.payment-status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.payment-status.is-pending { background: #f5e7c9; color: #845f22; }
-.payment-status.is-paid { background: #e0ecdf; color: #48714e; }
-.aside-delivery .payment-method { margin-top: 10px; color: #7c6b5a; font-size: 11px; line-height: 1.6; }
-
-/* The words change with who is looking, so nothing is shown until that is known */
-.track-main.is-loading :is(.track-head > div:first-child, .track-aside) { visibility: hidden; }
-.seller-track-avatar { display: grid; place-items: center; color: var(--color-primary); font-weight: 600; }
-.sale-next { display: inline-flex; min-height: 40px; align-items: center; margin-top: 12px; padding: 0 18px; border-radius: 99px; background: var(--color-primary); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
-.sale-next:hover { background: var(--color-primary-dark); }
-.invoice-button { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-.invoice-button:hover { background: var(--color-primary-dark); }
-.invoice-button + .help-button { margin-top: 10px; }

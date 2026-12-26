@@ -9,12 +9,12 @@ Open `Nostalgia_MVC_2.slnx` in Visual Studio, or open `Nostalgia_MVC_2.csproj` d
 ## Run
 
 1. Ensure SQL Server is running and the connection string in `appsettings.json` points to your local instance. The current connection targets the existing `NostalgiaDB` on `localhost` using Windows authentication.
-2. From this folder run `dotnet ef database update` to apply the checked-in Code First migrations. There are 14 migrations in `Migrations/`.
+2. From this folder run `dotnet ef database update` to apply the checked-in Code First migrations. There are 16 migrations in `Migrations/`.
 3. Run with `dotnet run` or use Visual Studio's Run button.
 
-The frontend pages are MVC Razor views under `Views/Pages` and are available from the root home page and their `/legacy/.../*.html` routes. CSS, JavaScript, images, and reusable page fragments are in `wwwroot/legacy`. Backend source, EF models, context, and migrations live outside `wwwroot`. Existing marketplace prices and new listing prices use JOD. The delivery fee depends on distance and stays between `Checkout:MinimumDeliveryFeeJod` and `Checkout:MaximumDeliveryFeeJod` in `appsettings.json`. Payment deadlines for auction winners and unpaid online orders are under `PaymentDeadlines`.
+The frontend pages are MVC Razor views under `Views/Pages` and are available from the root home page and their `/legacy/.../*.html` routes. CSS, JavaScript, images, and reusable page fragments are in `wwwroot/legacy`. Backend source, EF models, context, and migrations live outside `wwwroot`. Existing marketplace prices and new listing prices use JOD. The delivery fee depends on distance and stays between the lowest and highest fee. An administrator sets both on the Settings page, with the commission, coupons and site announcement. Payment deadlines for auction winners and unpaid online orders are under `PaymentDeadlines`.
 
-Checkout offers cash on delivery and a CliQ demo that never moves real money. Cash on delivery, listing creation/review, favorites, auction bids/reminders, delivery addresses, orders, tracking, notifications, reviews, and contact messages use the database.
+Checkout offers CliQ through the JoPACC sandbox, PayPal (sandbox) and cash on delivery; the first two never move real money ([setup](docs/jopacc-sandbox.md)). Cash on delivery, listing creation/review, favorites, auction bids/reminders, delivery addresses, orders, tracking, notifications, reviews, and contact messages use the database.
 
 ## Administrator
 

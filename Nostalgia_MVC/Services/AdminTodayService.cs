@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Nostalgia_MVC.Data;
+using Nostalgia_MVC.Models;
 
 namespace Nostalgia_MVC.Services;
 
@@ -9,8 +10,9 @@ namespace Nostalgia_MVC.Services;
 public sealed class AdminTodayService(ApplicationDbContext db, LocalAi ai, ILogger<AdminTodayService> logger)
 {
     /// <param name="When">For most items since when the oldest one waits; for auctions when the first one ends.</param>
+    /// <param name="About">The one that waits longest (for auctions, the first to end): the piece or the customer's own words.</param>
     /// <param name="Newest">Lets the assistant tell something new from what it has already said.</param>
-    public sealed record TodayItem(string Key, string Label, int Count, DateTime? When, DateTime? Newest, string Href);
+    public sealed record TodayItem(string Key, string Label, int Count, DateTime? When, DateTime? Newest, string Href, string? About = null, string? Photo = null);
     public sealed record Advice(string English, string Arabic);
 
     private static readonly SemaphoreSlim OneWriter = new(1, 1);
@@ -29,16 +31,25 @@ public sealed class AdminTodayService(ApplicationDbContext db, LocalAi ai, ILogg
         async Task<TodayItem> Item(string key, string label, string href, IQueryable<DateTime> dates) =>
             new(key, label, await dates.CountAsync(ct), await dates.MinAsync(x => (DateTime?)x, ct), await dates.MaxAsync(x => (DateTime?)x, ct), href);
 
+        async Task<string?> Words(bool isComplaint) => await db.Feedback.AsNoTracking().Where(x => x.Status == "New" && (x.Topic == "Complaint") == isComplaint).OrderBy(x => x.SubmittedAt).Select(x => x.MessageText.Substring(0, 160)).FirstOrDefaultAsync(ct);
+        async Task<(string? Title, string? Photo)> Piece(IQueryable<Listing> pieces) =>
+            await pieces.Select(x => new { x.Title, Photo = x.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource.StartsWith("data:") ? "/api/admin/images/" + i.ListingImageId : i.ImageSource).FirstOrDefault() }).FirstOrDefaultAsync(ct) is { } piece ? (piece.Title, piece.Photo) : default;
+
         var security = await Item("sign-ins", "Failed sign-ins to your account", "../admin-audit/admin-audit.html", signIns);
+        var complaint = await Words(true); var message = await Words(false);
+        var courier = await Piece(db.Deliveries.AsNoTracking().Where(x => x.CourierId == null && x.PickupDetails != null && x.Order.Status == "Preparing").OrderBy(x => x.Order.CreatedAt).Select(x => x.Order.Listing));
+        var listing = await Piece(db.Listings.AsNoTracking().Where(x => x.Status == "pending").OrderBy(x => x.SubmittedAt));
+        var auction = await Piece(db.Auctions.AsNoTracking().Where(x => (x.Status == "active" || x.Status == "live") && x.StartsAt <= now && x.EndsAt > now && x.EndsAt < endOfDay).OrderBy(x => x.EndsAt).Select(x => x.Listing));
+
         return new[]
         {
             // One mistyped password is nothing to worry about.
             security.Count >= 3 ? security : security with { Count = 0 },
-            await Item("complaints", "New complaints", "../admin-feedback/admin-feedback.html", complaints),
-            await Item("deliveries", "Orders waiting for a courier", "../admin-deliveries/admin-deliveries.html", deliveries),
-            await Item("listings", "Listings waiting for approval", "../admin-listings/admin-listings.html", listings),
-            await Item("auctions", "Auctions ending today", "../admin-auctions/admin-auctions.html", auctions),
-            await Item("messages", "Unread messages", "../admin-feedback/admin-feedback.html", messages)
+            await Item("complaints", "New complaints", "../admin-feedback/admin-feedback.html", complaints) with { About = complaint },
+            await Item("deliveries", "Orders waiting for a courier", "../admin-deliveries/admin-deliveries.html", deliveries) with { About = courier.Title, Photo = courier.Photo },
+            await Item("listings", "Listings waiting for approval", "../admin-listings/admin-listings.html", listings) with { About = listing.Title, Photo = listing.Photo },
+            await Item("auctions", "Auctions ending today", "../admin-auctions/admin-auctions.html", auctions) with { About = auction.Title, Photo = auction.Photo },
+            await Item("messages", "Unread messages", "../admin-feedback/admin-feedback.html", messages) with { About = message }
         }.Where(x => x.Count > 0).ToArray();
     }
 
@@ -55,6 +66,8 @@ public sealed class AdminTodayService(ApplicationDbContext db, LocalAi ai, ILogg
         var items = await ItemsAsync(ct);
         if (items.Length == 0) return null;
         var first = items[0];
+        // Security is said in fixed words; the model took this one for customers who cannot sign in.
+        if (first.Key == "sign-ins") return new("Someone may be guessing your password. Look at the attempts, and change it if they were not yours.", "ربما يحاول أحدهم تخمين كلمة مرورك. راجع المحاولات، وغيّرها إن لم تكن أنت.");
         var complaint = first.Key != "complaints" ? null : await db.Feedback.AsNoTracking().Where(x => x.Status == "New" && x.Topic == "Complaint").OrderBy(x => x.SubmittedAt).Select(x => new { x.FeedbackId, x.MessageText }).FirstOrDefaultAsync(ct);
         var about = $"{JordanTime.Now:yyyy-MM-dd}|{string.Join(',', items.Select(x => x.Key))}|{complaint?.FeedbackId}";
         await OneWriter.WaitAsync(ct);

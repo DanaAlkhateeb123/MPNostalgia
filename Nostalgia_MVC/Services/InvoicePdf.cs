@@ -46,7 +46,7 @@ public sealed class InvoicePdf
     private const string CheckMark = "<svg viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"10\" cy=\"10\" r=\"10\" fill=\"#B08A4C\"/><path d=\"M5.8 10.4l2.8 2.8 5.6-6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
     private static readonly string[] Serif = ["Georgia", "Lato"];
     private static readonly string[] Body = ["Segoe UI", "Lato"];
-    private static readonly Dictionary<string, string> Categories = new(StringComparer.OrdinalIgnoreCase)
+    internal static readonly Dictionary<string, string> Categories = new(StringComparer.OrdinalIgnoreCase)
     {
         ["antiques"] = "تحف", ["furniture"] = "أثاث", ["electronics"] = "إلكترونيات", ["clothes"] = "ملابس", ["books"] = "كتب",
         ["games"] = "ألعاب", ["accessories"] = "إكسسوارات", ["bags"] = "حقائب", ["shoes"] = "أحذية", ["other"] = "أخرى"
@@ -217,6 +217,8 @@ public sealed class InvoicePdf
                         : data.PaymentMethod switch
                         {
                             "Cash on Delivery" => T("Cash, paid to the courier on delivery.", "نقدًا للمندوب عند الاستلام."),
+                            PaymentService.PayPal => T("PayPal", "باي بال PayPal"),
+                            PaymentService.CliQ => T("CliQ through the JoPACC sandbox. This was a test payment; no real money was transferred.", "كليك عبر بيئة JoPACC التجريبية. هذا دفع تجريبي ولم تُحوّل أموال حقيقية."),
                             "JoPACC Demo" => T("CliQ through JoPACC. This was a demo payment; no real money was transferred.", "كليك عبر JoPACC. هذا دفع تجريبي ولم تُحوّل أموال حقيقية."),
                             _ => data.PaymentMethod ?? "—"
                         });
@@ -233,7 +235,7 @@ public sealed class InvoicePdf
         })).WithMetadata(new DocumentMetadata { Title = title + " " + data.OrderNumber, Author = "Nostalgia", Language = arabic ? "ar" : "en" }).GeneratePdf();
     }
 
-    private static string? Condition(string? value, bool arabic) => (value ?? "").Trim().ToLowerInvariant().Replace('-', ' ') switch
+    internal static string? Condition(string? value, bool arabic) => (value ?? "").Trim().ToLowerInvariant().Replace('-', ' ') switch
     {
         "" => null,
         "new" => arabic ? "جديدة" : "New",

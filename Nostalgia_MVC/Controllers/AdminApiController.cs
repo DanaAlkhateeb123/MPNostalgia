@@ -10,9 +10,9 @@ using Nostalgia_MVC.Services;
 namespace Nostalgia_MVC.Controllers;
 
 [ApiController, Authorize(Roles = "ADMIN"), Route("api/admin")]
-public sealed class AdminApiController(ApplicationDbContext db, UserManager<Models.NostalgiaUser> users, AuditTrail audit) : ControllerBase
+public sealed class AdminApiController(ApplicationDbContext db, UserManager<Models.NostalgiaUser> users, AuditTrail audit, SiteRules rules) : ControllerBase
 {
-    private sealed record AdminFeedbackRow(int Id, int? ContactId, string Name, string? Email, string Type, int? Rating, string Subject, string Message, string Status, DateTime Date);
+    private sealed record AdminFeedbackRow(int Id, int? ContactId, string Name, string? Email, string Type, int? Rating, string Subject, string Message, string Status, DateTime Date, string? Reply = null);
 
     [HttpGet("overview")]
     public async Task<IActionResult> Overview() => Ok(new { Users = await db.Users.CountAsync(), PendingListings = await db.Listings.CountAsync(l => l.Status == "pending"), Orders = await db.Orders.CountAsync(), OpenFeedback = await db.Feedback.CountAsync(f => f.Status == "New"), Auctions = await db.Auctions.CountAsync(a => a.Status == "active" || a.Status == "live") });
@@ -107,6 +107,13 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
     [HttpGet("listings")]
     public async Task<IActionResult> Listings([FromQuery] string? status = null) => Ok(await db.Listings.AsNoTracking().Where(l => status == null || status == "all" || l.Status.ToLower() == status.ToLower()).OrderByDescending(l => l.SubmittedAt).Select(l => new { id = l.ListingId, listingId = l.ListingId, l.Title, l.Description, status = l.Status == "approved" || l.Status == "active" ? "published" : l.Status, price = l.Price, l.CurrencyCode, submittedAt = l.SubmittedAt, l.CreatedAt, l.ReviewReason, previousReviewReason = l.PreviousReviewReason, sellerName = l.Seller.FirstName + " " + l.Seller.LastName, seller = l.Seller.Email, sellerEmail = l.Seller.Email, categoryName = l.Category.CategoryName, category = l.Category.CategoryName, condition = l.ItemCondition, itemCondition = l.ItemCondition, material = l.Material, location = l.ItemLocation, type = l.ListingType, listingType = l.ListingType, image = l.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource.StartsWith("data:") ? "/api/admin/images/" + i.ListingImageId : i.ImageSource).FirstOrDefault(), startsAt = l.Auction == null ? (DateTime?)null : l.Auction.StartsAt, endAt = l.Auction == null ? (DateTime?)null : l.Auction.EndsAt }).ToListAsync());
 
+    /// <summary>What the assistant already noticed about the listings that wait for a decision.</summary>
+    [HttpGet("listings/checks")]
+    public async Task<IActionResult> ListingChecks([FromServices] ListingCheckService checks, CancellationToken cancellationToken) => Ok(await checks.SavedAsync(cancellationToken));
+
+    [HttpPost("listings/{id:int}/check")]
+    public async Task<IActionResult> CheckListing(int id, [FromServices] ListingCheckService checks, CancellationToken cancellationToken) => await checks.CheckAsync(id, cancellationToken) is { } result ? Ok(result) : NotFound();
+
     public sealed record ReviewListingRequest(string Decision, string? Reason);
     [HttpPatch("listings/{id:int}"), HttpPost("listings/{id:int}/review")]
     public async Task<IActionResult> ReviewListing(int id, ReviewListingRequest request)
@@ -134,11 +141,11 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
     {
         var messages = await db.Feedback.AsNoTracking().OrderByDescending(f => f.SubmittedAt)
             .Select(f => new AdminFeedbackRow(f.FeedbackId, f.FeedbackId, f.Name, f.Email, "Contact", null, f.Topic, f.MessageText,
-                f.Status == "In progress" ? "Follow-up" : f.Status == "Resolved" || f.Status == "Closed" ? "Reviewed" : f.Status, f.SubmittedAt))
+                f.Status == "In progress" ? "Follow-up" : f.Status == "Resolved" || f.Status == "Closed" ? "Reviewed" : f.Status, f.SubmittedAt, f.AdminNote))
             .ToListAsync();
         var reviews = await db.Reviews.AsNoTracking().Where(r => r.Order.Status == "Completed").OrderByDescending(r => r.CreatedAt)
             .Select(r => new AdminFeedbackRow(r.ReviewId, null, r.Order.Buyer.FirstName + " " + r.Order.Buyer.LastName,
-                r.FollowUpEmail, "Buyer review", r.SellerRating, "Marketplace review", r.ReviewText, "Reviewed", r.CreatedAt))
+                r.FollowUpEmail, "Buyer review", r.SellerRating, "Marketplace review", r.ReviewText, "Reviewed", r.CreatedAt, null))
             .ToListAsync();
         IEnumerable<AdminFeedbackRow> rows = messages.Concat(reviews).OrderByDescending(row => row.Date);
         if (!string.IsNullOrWhiteSpace(status)) rows = rows.Where(row => string.Equals(row.Status, status, StringComparison.OrdinalIgnoreCase));
@@ -153,7 +160,7 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         if (status.Length == 0) return BadRequest(new { message = "Invalid feedback status." });
         var item = await db.Feedback.SingleOrDefaultAsync(f => f.FeedbackId == id); if (item is null) return NotFound();
         if (item.Status != status) await audit.AddAsync("Feedback", "Message status changed", id, $"{item.Name} · {item.Topic}", item.Status, status);
-        item.Status = status; item.AdminNote = input.AdminNote?.Trim(); item.ReviewedAt = DateTime.UtcNow; await db.SaveChangesAsync(); return NoContent();
+        item.Status = status; if (input.AdminNote is not null) item.AdminNote = input.AdminNote.Trim(); item.ReviewedAt = DateTime.UtcNow; await db.SaveChangesAsync(); return NoContent();
     }
 
     /// <summary>Sorts open contact messages by importance, a few new ones at a time.</summary>
@@ -165,12 +172,44 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
     public async Task<IActionResult> ChooseKind(int id, TriageInput input, [FromServices] ContactTriageService triage, CancellationToken cancellationToken)
         => await triage.ChooseAsync(id, input.Kind ?? "", cancellationToken) is { } row ? Ok(row) : BadRequest(new { message = "Choose what this message is about." });
 
+    public sealed record ReplyInput(string? Text);
+    /// <summary>Emails the administrator's reply to the customer. A sent reply is kept with the message, which then counts as reviewed.</summary>
+    [HttpPost("contact-messages/{id:int}/reply")]
+    public async Task<IActionResult> Reply(int id, ReplyInput input, [FromServices] EmailSender email, [FromServices] ILogger<AdminApiController> logger, CancellationToken cancellationToken)
+    {
+        var text = input.Text?.Trim() ?? "";
+        if (text.Length is < 10 or > 4000) return BadRequest(new { message = "Write a reply between 10 and 4000 characters." });
+        var item = await db.Feedback.AsNoTracking().SingleOrDefaultAsync(f => f.FeedbackId == id, cancellationToken); if (item is null) return NotFound();
+        if (!email.Ready) return StatusCode(503, new { message = "The site's email is not set up. Copy the reply and send it from your own email." });
+        // The message is taken first, so two clicks or two administrators never send two replies.
+        var taken = await db.Feedback.Where(f => f.FeedbackId == id && (f.Status == "New" || f.Status == "In progress"))
+            .ExecuteUpdateAsync(s => s.SetProperty(f => f.Status, "Resolved"), cancellationToken);
+        if (taken == 0) return Conflict(new { message = "This message has already been answered or reviewed." });
+        try { await email.SendAsync(item.Email, "Re: " + string.Join(' ', item.Topic.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)), text, CancellationToken.None); }
+        catch (Exception error) when (error is System.Net.Mail.SmtpException or FormatException or InvalidOperationException or IOException)
+        {
+            logger.LogWarning("The reply to message {MessageId} was not sent ({ErrorType}).", id, error.GetType().Name);
+            await db.Feedback.Where(f => f.FeedbackId == id).ExecuteUpdateAsync(s => s.SetProperty(f => f.Status, item.Status), CancellationToken.None);
+            return StatusCode(502, new { message = "The email could not be sent. Try again, or copy the reply and send it from your own email." });
+        }
+        var saved = await db.Feedback.SingleAsync(f => f.FeedbackId == id, CancellationToken.None);
+        saved.AdminNote = text; saved.ReviewedAt = DateTime.UtcNow;
+        await audit.AddAsync("Feedback", "Reply sent", id, $"{item.Name} · {item.Topic}", item.Status, "Resolved");
+        await db.SaveChangesAsync(CancellationToken.None);
+        return NoContent();
+    }
+
     [HttpGet("settings")]
     public async Task<IActionResult> Settings()
     {
         var adminId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var settings = await db.AdminSettings.AsNoTracking().SingleOrDefaultAsync(s => s.AdminUserId == adminId);
-        return Ok(new { supportEmail = settings?.SupportEmail, listingAlerts = settings?.ListingAlerts ?? true, orderAlerts = settings?.OrderAlerts ?? true, auctionAlerts = settings?.AuctionAlerts ?? true });
+        var site = await db.SiteSettings.AsNoTracking().SingleOrDefaultAsync() ?? new SiteSetting();
+        return Ok(new
+        {
+            supportEmail = await rules.SavedSupportEmailAsync(), usualSupportEmail = rules.UsualSupportEmail, listingAlerts = settings?.ListingAlerts ?? true, orderAlerts = settings?.OrderAlerts ?? true, auctionAlerts = settings?.AuctionAlerts ?? true,
+            site.MinimumDeliveryFee, site.MaximumDeliveryFee, site.CommissionPercent, site.AnnouncementOn, site.Announcement, site.AnnouncementArabic
+        });
     }
 
     [HttpPut("settings")]
@@ -180,17 +219,41 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         var settings = await db.AdminSettings.SingleOrDefaultAsync(s => s.AdminUserId == adminId);
         if (settings is null) { settings = new Models.AdminSetting { AdminUserId = adminId }; db.AdminSettings.Add(settings); }
         var email = string.IsNullOrWhiteSpace(input.SupportEmail) ? null : input.SupportEmail.Trim();
-        if (email is not null && (email.Length > 256 || !System.Net.Mail.MailAddress.TryCreate(email, out var address) || address.Address != email)) return BadRequest(new { message = "Enter a valid email address." });
+        if (email is not null && (email.Length > 255 || !System.Net.Mail.MailAddress.TryCreate(email, out var address) || address.Address != email)) return BadRequest(new { message = "Enter a valid email address." });
+        static bool Amount(decimal? value, decimal most) => value is { } x && x >= 0 && x <= most && decimal.Round(x, 2) == x;
+        if (!Amount(input.MinimumDeliveryFee, 100) || !Amount(input.MaximumDeliveryFee, 100)) return BadRequest(new { message = "Write delivery fees from 0 to 100 JD." });
+        if (input.MinimumDeliveryFee > input.MaximumDeliveryFee) return BadRequest(new { message = "The lowest delivery fee cannot be more than the highest." });
+        if (!Amount(input.CommissionPercent, 50)) return BadRequest(new { message = "Write a commission from 0 to 50." });
+        string? english = Line(input.Announcement), arabic = Line(input.AnnouncementArabic);
+        if (english?.Length > 160 || arabic?.Length > 160) return BadRequest(new { message = "Keep the announcement under 160 letters." });
+        if (input.AnnouncementOn && english is null && arabic is null) return BadRequest(new { message = "Write the announcement before you show it." });
         var changed = new List<string>();
         void Compare(string name, object? before, object? after) { if (!Equals(before, after)) changed.Add(name); }
-        Compare("Support email", settings.SupportEmail ?? "", email ?? "");
+        var (shownBefore, shownAfter) = (await rules.SavedSupportEmailAsync() ?? rules.UsualSupportEmail, email ?? rules.UsualSupportEmail);
+        if (shownBefore != shownAfter) await audit.AddAsync("Settings", "Support email changed", before: shownBefore, after: shownAfter);
         Compare("Listing alerts", settings.ListingAlerts, input.ListingAlerts); Compare("Order alerts", settings.OrderAlerts, input.OrderAlerts); Compare("Auction alerts", settings.AuctionAlerts, input.AuctionAlerts);
+        var site = await db.SiteSettings.SingleOrDefaultAsync();
+        if (site is null) { site = new SiteSetting(); db.SiteSettings.Add(site); }
+        // Prices matter to everyone, so the log keeps what they were.
+        async Task Record(string action, string before, string after) { if (before != after) await audit.AddAsync("Settings", action, before: before, after: after); }
+        await Record("Delivery fees changed", $"{site.MinimumDeliveryFee:0.00} to {site.MaximumDeliveryFee:0.00} JD", $"{input.MinimumDeliveryFee:0.00} to {input.MaximumDeliveryFee:0.00} JD");
+        await Record("Commission changed", SiteRules.Percent(site.CommissionPercent), SiteRules.Percent(input.CommissionPercent!.Value));
+        string Shown(bool on, string? en, string? ar) => (on ? "On" : "Off") + ((en ?? ar) is { } text ? ": " + text : "");
+        if ((site.AnnouncementOn, site.Announcement, site.AnnouncementArabic) != (input.AnnouncementOn, english, arabic)) await audit.AddAsync("Settings", "Announcement changed", before: Shown(site.AnnouncementOn, site.Announcement, site.AnnouncementArabic), after: Shown(input.AnnouncementOn, english, arabic));
+        site.MinimumDeliveryFee = input.MinimumDeliveryFee!.Value; site.MaximumDeliveryFee = input.MaximumDeliveryFee!.Value; site.CommissionPercent = input.CommissionPercent.Value;
+        site.AnnouncementOn = input.AnnouncementOn; site.Announcement = english; site.AnnouncementArabic = arabic;
         if (changed.Count > 0) await audit.AddAsync("Settings", "Settings changed", details: string.Join(", ", changed));
+        // One address for the whole site, so one saved earlier by another administrator gives way.
+        foreach (var other in await db.AdminSettings.Where(s => s.AdminUserId != adminId && s.SupportEmail != null).ToListAsync()) other.SupportEmail = null;
         settings.SupportEmail = email; settings.ListingAlerts = input.ListingAlerts; settings.OrderAlerts = input.OrderAlerts; settings.AuctionAlerts = input.AuctionAlerts;
         await db.SaveChangesAsync(); return NoContent();
     }
 
-    public sealed record AdminSettingsInput(string? SupportEmail, bool ListingAlerts, bool OrderAlerts, bool AuctionAlerts);
+    private static string? Line(string? text) => string.IsNullOrWhiteSpace(text) ? null : System.Text.RegularExpressions.Regex.Replace(text.Trim(), @"\s+", " ");
+
+    public sealed record AdminSettingsInput(string? SupportEmail, bool ListingAlerts, bool OrderAlerts, bool AuctionAlerts,
+        decimal? MinimumDeliveryFee, decimal? MaximumDeliveryFee, decimal? CommissionPercent, bool AnnouncementOn, string? Announcement, string? AnnouncementArabic);
+
     [HttpGet("orders")]
     public async Task<IActionResult> Orders() => Ok(await db.Orders.AsNoTracking().OrderByDescending(o => o.CreatedAt).Select(o => new { id=o.OrderId, orderId=o.OrderId,o.OrderNumber,status=o.Status,totalAmount=o.TotalAmount,o.CurrencyCode,createdAt=o.CreatedAt,image=o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource.StartsWith("data:") ? "/api/admin/images/" + i.ListingImageId : i.ImageSource).FirstOrDefault(),listingTitle=o.Listing.Title,categoryName=o.Listing.Category.CategoryName,buyerName=o.Buyer.FirstName+" "+o.Buyer.LastName,sellerName=o.Seller.FirstName+" "+o.Seller.LastName,Listing=o.Listing.Title,Buyer=o.Buyer.Email,Seller=o.Seller.Email }).ToListAsync());
     [HttpGet("orders/{id:int}/details")]
@@ -212,7 +275,11 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
             delivery = o.Delivery == null ? null : new { name = o.Delivery.RecipientName, recipientName = o.Delivery.RecipientName, phone = o.Delivery.PhoneNumber, o.Delivery.Governorate, o.Delivery.City, o.Delivery.Street, o.Delivery.Building, o.Delivery.Unit, notes = o.Delivery.DeliveryNotes, latitude = o.Delivery.Latitude, longitude = o.Delivery.Longitude, status = o.Delivery.Status, courierName = o.Delivery.Courier == null ? null : o.Delivery.Courier.FirstName + " " + o.Delivery.Courier.LastName },
             trackingEvents = o.TrackingEvents.OrderBy(e => e.EventAt).Select(e => new { e.Status, e.Description, eventAt = e.EventAt, e.Location }),
             auctionId = o.Listing.Auction == null ? (int?)null : o.Listing.Auction.AuctionId,
-            estimatedDelivery = (DateTime?)null, trackingNumber = (string?)null, sellerVerified = db.VerifiedMemberIds().Contains(o.SellerId),
+            estimatedFrom = o.Status == "Cancelled" ? null : o.TrackingEvents.Where(e => e.Status == "Order Confirmed").Min(e => (DateTime?)e.EventAt.AddDays(DeliveryEstimate.FirstDay)),
+            estimatedTo = o.Status == "Cancelled" ? null : o.TrackingEvents.Where(e => e.Status == "Order Confirmed").Min(e => (DateTime?)e.EventAt.AddDays(DeliveryEstimate.LastDay)),
+            deliveredAt = o.Delivery != null && o.Delivery.DeliveredAt != null ? o.Delivery.DeliveredAt
+                : o.TrackingEvents.Where(e => e.Status == "Delivered" || e.Status == "Delivered Awaiting Buyer" || e.Status == "Delivery Confirmed").Min(e => (DateTime?)e.EventAt),
+            sellerVerified = db.VerifiedMemberIds().Contains(o.SellerId),
             sellerAvatarUrl = o.Seller.ProfilePhoto, buyerConfirmedDelivery = o.Status == "Completed", adminView = true
         }).SingleOrDefaultAsync();
         return order is null ? NotFound() : Ok(order);

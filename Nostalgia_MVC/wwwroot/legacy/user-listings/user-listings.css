@@ -69,3 +69,5 @@
 .resubmit-help { margin: 9px 0 0; color: var(--color-muted); font-size: 12px; }
 .resubmit-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--color-card-border); }
 @media (max-width: 480px) { .listing-resubmit-dialog { padding: 19px; } .resubmit-actions { flex-direction: column-reverse; } .resubmit-actions button { justify-content: center; } }
+/* The reason may be a list of things to change, one on each line. */
+.lcard-ai { white-space: pre-line; overflow-wrap: anywhere; }

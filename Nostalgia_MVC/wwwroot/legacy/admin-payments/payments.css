@@ -1,0 +1,12 @@
+/* The payment history on the admin pages. The table itself uses the audit log's style. */
+.payments-table .payments-amount { white-space: nowrap; font-weight: 600; }
+.payments-table .payments-ids { max-width: 380px; overflow-wrap: anywhere; }
+.payments-ids small + small { margin-top: 2px; }
+.payments-ids bdi { color: var(--color-text); }
+.payouts-table .payouts-day { white-space: nowrap; }
+.payouts-table bdi { color: var(--color-text); }
+#payouts-total { font-size: 17px; color: var(--color-primary, #4a1f1f); }
+/* An English title in the Arabic page still starts under its order number. */
+html[dir="rtl"] .payouts-table .piece-title { text-align: right; }
+/* A transfer reference is one short line. */
+.nostalgia-message-dialog .nmd-input { height: 52px; min-height: 0; resize: none; }

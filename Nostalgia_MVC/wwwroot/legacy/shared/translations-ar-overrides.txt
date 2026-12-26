@@ -214,11 +214,11 @@ COLLECTIBLES|المقتنيات
 MORE|المزيد
 See the item price and delivery fee before placing your order. You can pay in cash when it arrives.|اطّلع على سعر القطعة ورسوم التوصيل قبل تقديم طلبك. يمكنك الدفع نقدًا عند الاستلام.
 You will receive an order notification. Save your pickup location, prepare the item, and hand it to the Nostalgia Courier with your pickup code. You can follow every step from Selling.|سيصلك إشعار بالطلب. احفظ موقع الاستلام، وجهّز القطعة، ثم سلّمها لمندوب نوستالجيا مع رمز الاستلام. يمكنك متابعة كل خطوة من صفحة مبيعاتي.
-After the buyer confirms receipt, your payout is marked as due: the item price minus the 5% commission. Automatic transfers to sellers are not connected yet.|بعد أن يؤكد المشتري الاستلام، تُسجَّل مستحقاتك: سعر القطعة ناقص عمولة 5%. التحويل التلقائي للبائعين غير متاح بعد.
+After the buyer confirms receipt, your payout is marked as due: the item price minus the 5% commission. We then send it to you and give you the transfer reference.|بعد أن يؤكد المشتري الاستلام، تُسجَّل مستحقاتك: سعر القطعة ناقص عمولة 5%. بعدها نحوّلها إليك ونعطيك رقم الحوالة.
 A Nostalgia Courier collects the item from the seller and delivers it to the buyer. The delivery fee depends on the distance and is shown before you confirm the order.|يستلم مندوب نوستالجيا القطعة من البائع ويوصلها إلى المشتري. تعتمد رسوم التوصيل على المسافة وتظهر قبل تأكيد الطلب.
 Yes, from Buying, until the seller saves the pickup details. After that the order cannot be cancelled online, so contact support if something needs attention.|نعم، من صفحة مشترياتي، إلى أن يحفظ البائع تفاصيل الاستلام. بعد ذلك لا يمكن إلغاء الطلب من الموقع، لذا تواصل مع الدعم عند الحاجة.
 Yes. Nostalgia keeps 5% of the item price from each sale. The delivery fee is separate and paid by the buyer.|نعم. تحتفظ نوستالجيا بنسبة 5% من سعر القطعة عن كل عملية بيع. رسوم التوصيل منفصلة ويدفعها المشتري.
-Cancelling an unpaid order is free. If the order was already paid, Nostalgia keeps 5% of the item price and marks the rest, including the delivery fee, for refund.|إلغاء الطلب غير المدفوع مجاني. إذا كان الطلب مدفوعًا، تحتفظ نوستالجيا بنسبة 5% من سعر القطعة ويُسجَّل الباقي، مع رسوم التوصيل، للاسترداد.
+Cancelling an unpaid order is free. If the order was already paid, Nostalgia keeps 5% of the item price and returns the rest, including the delivery fee. PayPal payments are returned automatically.|إلغاء الطلب غير المدفوع مجاني. إذا كان الطلب مدفوعًا، تحتفظ نوستالجيا بنسبة 5% من سعر القطعة وتُعيد الباقي مع رسوم التوصيل. مدفوعات PayPal تُعاد تلقائيًا.
 If the order was not paid, no commission is charged. If it was paid and the buyer cancels, Nostalgia keeps the 5% commission.|إذا لم يكن الطلب مدفوعًا فلا تُحتسب عمولة. إذا كان مدفوعًا وألغاه المشتري، تحتفظ نوستالجيا بعمولة 5%.
 Some antiques and vintage pieces can be offered through timed auctions. Buyers place bids while the auction is live. The highest bidder wins and has 72 hours after the auction ends to complete checkout.|يمكن عرض بعض التحف والقطع القديمة في مزادات محددة الوقت. يقدّم المشترون عروضهم أثناء المزاد، ويفوز صاحب أعلى عرض ولديه 72 ساعة بعد انتهاء المزاد لإتمام الشراء.
 A Nostalgia Courier collects and delivers the item, and every status update stays with the order.|يستلم مندوب نوستالجيا القطعة ويوصلها، وتبقى كل تحديثات الحالة مع الطلب.
@@ -236,7 +236,7 @@ An online order that is not paid within 24 hours is cancelled and the item retur
 Auctions|المزادات
 A bid is a commitment to buy at that price. The highest bidder has 72 hours after the auction ends to complete checkout. After that, the win expires.|المزايدة التزام بالشراء بذلك السعر. لدى صاحب أعلى عرض 72 ساعة بعد انتهاء المزاد لإتمام الشراء، وبعدها ينتهي حقه في الفوز.
 Commission and cancellation|العمولة والإلغاء
-Nostalgia keeps 5% of the item price from each sale. A buyer can cancel until the seller saves the pickup details. If a paid order is cancelled, the 5% is kept and the rest is marked for refund.|تحتفظ نوستالجيا بنسبة 5% من سعر القطعة عن كل عملية بيع. يمكن للمشتري الإلغاء إلى أن يحفظ البائع تفاصيل الاستلام. إذا أُلغي طلب مدفوع، تُحتفظ نسبة 5% ويُسجَّل الباقي للاسترداد.
+Nostalgia keeps 5% of the item price from each sale. A buyer can cancel until the seller saves the pickup details. If a paid order is cancelled, the 5% is kept and the rest is returned to the buyer.|تحتفظ نوستالجيا بنسبة 5% من سعر القطعة عن كل عملية بيع. يمكن للمشتري الإلغاء إلى أن يحفظ البائع تفاصيل الاستلام. إذا أُلغي طلب مدفوع، تُحتفظ نسبة 5% ويُعاد الباقي إلى المشتري.
 Breaking the rules|مخالفة القواعد
 Nostalgia can return or block a listing, cancel an auction, or suspend an account that breaks these terms.|يمكن لنوستالجيا إعادة إعلان أو حظره، أو إلغاء مزاد، أو تعليق حساب يخالف هذه الشروط.
 This page explains what information Nostalgia keeps and who can see it.|توضح هذه الصفحة المعلومات التي تحتفظ بها نوستالجيا ومن يمكنه رؤيتها.
@@ -741,8 +741,6 @@ Approve listing|الموافقة على الإعلان
 Awaiting Payment|بانتظار الدفع
 Marketplace performance|أداء السوق
 Sales and order activity over time|المبيعات والطلبات مع الوقت
-Export report|تصدير التقرير
-Download the selected report period as CSV|حمّل تقرير الفترة المحددة كملف CSV
 new or follow-up|جديدة أو للمتابعة
 records reviewed|تمت مراجعتها
 Marketplace defaults|إعدادات السوق
@@ -858,7 +856,6 @@ Could not load orders.|تعذر تحميل الطلبات.
 Receipt confirmed. Thank you!|تم تأكيد الاستلام. شكرًا لك!
 Could not confirm receipt.|تعذر تأكيد الاستلام.
 The demo payment could not be completed.|تعذر إكمال الدفع التجريبي.
-You can cancel only before the seller starts preparing. Nostalgia will retain 5% of the item price and mark the remaining paid amount, including delivery, for refund.|يمكنك الإلغاء فقط قبل أن يبدأ البائع بالتجهيز. تحتفظ نوستالجيا بنسبة 5% من سعر القطعة، ويُسجَّل باقي المبلغ المدفوع مع التوصيل للاسترداد.
 You can cancel only before the seller starts preparing this order. Would you like to cancel it?|يمكنك الإلغاء فقط قبل أن يبدأ البائع بتجهيز الطلب. هل تريد إلغاءه؟
 Cancel order|إلغاء الطلب
 Keep order|إبقاء الطلب
@@ -1400,7 +1397,6 @@ Any time|كل الأوقات
 Related to|يخص
 Today's summary|ملخص اليوم
 What is waiting for you now|ما ينتظرك الآن
-Where to start|من أين تبدأ
 Failed sign-ins to your account|محاولات دخول فاشلة إلى حسابك
 New complaints|شكاوى جديدة
 Orders waiting for a courier|طلبات تنتظر مندوبًا
@@ -1448,7 +1444,6 @@ Orders not cancelled|طلبات لم تُلغَ
 Messages you reviewed|رسائل راجعتها
 Verified members|أعضاء موثّقون
 Ended on|انتهى في
-Choose what the assistant tells you, and how customers reach you.|اختر ما ينبهك إليه المساعد، وكيف يتواصل معك الزبائن.
 What the assistant tells you|ما ينبهك إليه المساعد
 The robot speaks up when one of these is waiting|يخبرك الروبوت عندما يكون أحد هذه الأمور بانتظارك
 A listing is waiting for your approval|إعلان بانتظار موافقتك
@@ -1456,7 +1451,6 @@ Orders and messages|الطلبات والرسائل
 An order needs a courier, or a customer wrote to you|طلب يحتاج إلى مندوب، أو رسالة وصلتك من زبون
 A live auction closes before midnight|مزاد مباشر ينتهي قبل منتصف الليل
 Customers see it on the Contact Us page|يظهر للزبائن في صفحة تواصل معنا
-Leave it empty to keep support@nostalgia.com.|اتركه فارغًا ليبقى support@nostalgia.com.
 Undo changes|تراجع عن التغييرات
 Was due to end|كان سينتهي في
 Starting price|السعر الابتدائي
@@ -1589,12 +1583,9 @@ Can wait|يمكن أن تنتظر
 Suggested reply|الرد المقترح
 This message is about|موضوع الرسالة
 Reply|الرد
-Open in email|افتح في البريد
 Copy reply|نسخ الرد
 Reply copied.|تم نسخ الرد.
 The reply could not be copied. Select the text and copy it.|تعذّر نسخ الرد. حدّد النص وانسخه.
-This reply is long, so it was copied. Paste it into the email.|الرد طويل، لذلك نسخناه لك. الصقه في البريد.
-This reply is long. Copy it into the email yourself.|الرد طويل. انسخه إلى البريد بنفسك.
 The assistant is reading the new messages…|المساعد يقرأ الرسائل الجديدة…
 The assistant is not available now, so new messages are shown by date.|المساعد غير متاح الآن، لذلك تظهر الرسائل الجديدة حسب التاريخ.
 Sorted by importance. In each group, the message that has waited longest comes first.|مرتبة حسب الأهمية، وفي كل مجموعة تظهر الرسالة الأقدم انتظارًا أولًا.
@@ -1615,3 +1606,232 @@ Auction question|سؤال عن المزاد
 General question|سؤال عام
 Kind words|كلام لطيف
 Unclear or spam|غير واضحة أو مزعجة
+Send this reply?|إرسال هذا الرد؟
+Send reply|إرسال الرد
+Sending…|جارٍ الإرسال…
+Reply sent.|تم إرسال الرد.
+Reply sent|تم إرسال الرد
+Reply not sent|لم يُرسل الرد
+Write a reply between 10 and 4000 characters.|اكتب ردًا بين 10 و4000 حرف.
+The site's email is not set up. Copy the reply and send it from your own email.|بريد الموقع غير مُعد. انسخ الرد وأرسله من بريدك.
+This message has already been answered or reviewed.|تم الرد على هذه الرسالة أو مراجعتها من قبل.
+The email could not be sent. Try again, or copy the reply and send it from your own email.|تعذّر إرسال البريد. حاول مرة أخرى، أو انسخ الرد وأرسله من بريدك.
+Assistant’s check|فحص المساعد
+Checking…|جارٍ الفحص…
+1 thing to check|ملاحظة واحدة للمراجعة
+2 things to check|ملاحظتان للمراجعة
+Nothing unusual|لا ملاحظات
+The assistant is looking at this listing…|المساعد يفحص هذه القطعة…
+Check this listing|افحص هذه القطعة
+Compares the photo with the title, the price with similar items, and reads the text.|يقارن الصورة بالعنوان، والسعر بالقطع المشابهة، ويقرأ النص.
+The assistant is not available now, so the photo and the price were not checked.|المساعد غير متاح الآن، لذلك لم تُفحص الصورة والسعر.
+The photo matches the title, and nothing unusual was found.|الصورة تطابق العنوان، ولا توجد ملاحظات.
+Nothing unusual was found.|لا توجد ملاحظات.
+The photo could not be read, so look at it yourself.|تعذّر فحص الصورة، فراجعها بنفسك.
+Use these notes as the return reason|استخدم الملاحظات كسبب للإرجاع
+The assistant can be wrong. The decision is yours.|قد يخطئ المساعد. القرار لك.
+Download a report|تنزيل تقرير
+Report downloaded|تنزيل تقرير
+Reports|التقارير
+Start here|ابدأ من هنا
+Open|فتح
+Run the site from here: fees, coupons, the announcement and what the assistant tells you.|أدِر الموقع من هنا: الرسوم والكوبونات والإعلان وما ينبهك إليه المساعد.
+Write delivery fees from 0 to 100 JD.|اكتب رسوم توصيل من 0 إلى 100 دينار.
+The lowest delivery fee cannot be more than the highest.|لا يمكن أن تكون أقل رسوم توصيل أكبر من أعلى رسوم.
+Write a commission from 0 to 50.|اكتب عمولة من 0 إلى 50.
+Keep the announcement under 160 letters.|اجعل الإعلان أقل من 160 حرفًا.
+Write the announcement before you show it.|اكتب الإعلان قبل إظهاره.
+Write a code of 3 to 40 English letters and numbers, without spaces.|اكتب رمزًا من 3 إلى 40 حرفًا إنجليزيًا ورقمًا، دون مسافات.
+Write a discount from 1 to 100.|اكتب خصمًا من 1 إلى 100.
+The last day cannot be in the past.|لا يمكن أن يكون آخر يوم في الماضي.
+This code already exists.|هذا الرمز موجود من قبل.
+This coupon is no longer there.|لم يعد هذا الكوبون موجودًا.
+Coupon added.|أُضيف الكوبون.
+Coupon saved.|حُفظ الكوبون.
+Coupon deleted.|حُذف الكوبون.
+Coupon turned on.|تم تفعيل الكوبون.
+Coupon turned off.|تم إيقاف الكوبون.
+Could not save the coupon.|تعذّر حفظ الكوبون.
+Could not load the coupons.|تعذّر تحميل الكوبونات.
+The total has changed. Check the new amount before you confirm.|تغيّر المجموع. راجع المبلغ الجديد قبل التأكيد.
+Delivery fees changed|تغيير رسوم التوصيل
+Commission changed|تغيير العمولة
+Announcement changed|تغيير الإعلان
+Coupon added|إضافة كوبون
+Coupon changed|تغيير كوبون
+Coupon deleted|حذف كوبون
+Close announcement|إغلاق الإعلان
+Support email changed|تغيير بريد الدعم
+Waiting since|بالانتظار منذ
+Ends at|ينتهي عند
+New complaint|شكوى جديدة
+Unread message|رسالة جديدة
+Order waiting for a courier|طلب ينتظر مندوبًا
+Listing waiting for approval|إعلان ينتظر الموافقة
+Auction ending today|مزاد ينتهي اليوم
+JoPACC test payment · no real money|دفع تجريبي عبر JoPACC · بدون أموال حقيقية
+CliQ|كليك CliQ
+Cardholder name|اسم حامل البطاقة
+Card number|رقم البطاقة
+Expiry date (MM/YY)|تاريخ الانتهاء (شهر/سنة)
+CVV|رمز الأمان CVV
+Pay|ادفع
+For testing only. The card details stay on this page and are never sent or saved. The test payment itself goes through JoPACC CliQ.|للتجربة فقط. تبقى بيانات البطاقة في هذه الصفحة ولا تُرسل ولا تُحفظ. أما الدفعة التجريبية نفسها فتمر عبر كليك JoPACC.
+Approved test card:|بطاقة تجريبية مقبولة:
+Declined test card:|بطاقة تجريبية مرفوضة:
+Enter the name on the card.|اكتب الاسم الموجود على البطاقة.
+Use letters only for the name.|استخدم الحروف فقط في الاسم.
+Enter the card number.|اكتب رقم البطاقة.
+The card number must have 16 digits.|يجب أن يتكون رقم البطاقة من 16 رقمًا.
+This card number is not correct. Check the digits.|رقم البطاقة غير صحيح. راجع الأرقام.
+This test card is declined. Try another one.|هذه البطاقة التجريبية مرفوضة. جرّب بطاقة أخرى.
+Real cards are not accepted here. Use one of the test cards below.|لا تُقبل البطاقات الحقيقية هنا. استخدم البطاقة التجريبية المكتوبة بالأسفل.
+Enter the expiry date.|اكتب تاريخ الانتهاء.
+Write the date as MM/YY, such as 08/29.|اكتب التاريخ بصيغة شهر/سنة، مثل 08/29.
+This card has expired.|انتهت صلاحية هذه البطاقة.
+Check the expiry year.|راجع سنة الانتهاء.
+Enter the CVV.|اكتب رمز الأمان.
+The CVV has 3 digits.|يتكون رمز الأمان من 3 أرقام.
+Confirm test payment?|تأكيد الدفع التجريبي؟
+Pay now|ادفع الآن
+Contacting JoPACC…|جارٍ الاتصال مع JoPACC…
+Test payment complete|اكتمل الدفع التجريبي
+Payment failed|فشل الدفع
+JoPACC confirmed the test payment and your order is confirmed. No real money was transferred.|أكدت JoPACC الدفعة التجريبية وتم تأكيد طلبك. لم تُحوّل أموال حقيقية.
+We could not check the payment. Your order is saved, and you can try the payment again from Buying.|تعذر التحقق من الدفع. طلبك محفوظ، ويمكنك إعادة محاولة الدفع من صفحة مشترياتي.
+This payment is already being processed. Check it again in a moment.|هذه الدفعة قيد المعالجة. تحقق منها بعد لحظات.
+The JoPACC sandbox has not finished this payment yet.|لم تُنهِ بيئة JoPACC التجريبية هذه الدفعة بعد.
+This order was cancelled before the payment finished. The amount is marked for refund.|أُلغي هذا الطلب قبل اكتمال الدفع. سُجّل المبلغ للاسترداد.
+The order was cancelled before the payment finished.|أُلغي الطلب قبل اكتمال الدفع.
+The JoPACC sandbox did not answer.|لم تستجب بيئة JoPACC التجريبية.
+The JoPACC sandbox refused the payment request.|رفضت بيئة JoPACC التجريبية طلب الدفع.
+The payment was rejected by the JoPACC sandbox.|رفضت بيئة JoPACC التجريبية الدفعة.
+The amount reported by the JoPACC sandbox does not match the order.|المبلغ الذي أعادته بيئة JoPACC التجريبية لا يطابق الطلب.
+Open Buying|افتح مشترياتي
+Transaction reference|مرجع العملية
+Message ID|رقم الرسالة
+Confirmation ID|رقم التأكيد
+Complete test payment|إتمام الدفع التجريبي
+Test payment complete. Your order is confirmed.|اكتمل الدفع التجريبي. تم تأكيد طلبك.
+The test payment could not be completed.|تعذر إكمال الدفع التجريبي.
+Test payment confirmed by the JoPACC sandbox. The order is ready for seller preparation.|أكدت بيئة JoPACC التجريبية الدفعة. الطلب جاهز للتجهيز.
+Online payments are turned off.|الدفع الإلكتروني متوقف.
+Search by order, buyer or ID|ابحث برقم الطلب أو المشتري أو المرجع
+Search payments|البحث في المدفوعات
+Successful|ناجحة
+Failed|فاشلة
+All payments|كل الدفعات
+References|المراجع
+No payments match your filters.|لا توجد دفعات تطابق بحثك.
+No online payments yet.|لا توجد دفعات إلكترونية بعد.
+The payments could not be loaded. Please try again.|تعذر تحميل المدفوعات. حاول مرة أخرى.
+Pay with your PayPal account|ادفع من حسابك على PayPal
+Not available yet|غير متاح بعد
+Pay with PayPal|الدفع عبر PayPal
+Payment complete|اكتمل الدفع
+PayPal confirmed your payment and your order is confirmed.|أكد PayPal دفعتك وتم تأكيد طلبك.
+PayPal order|رقم طلب PayPal
+Charged amount|المبلغ المخصوم
+PayPal could not be loaded. Check your connection and try again.|تعذر تحميل PayPal. تحقق من اتصالك وحاول مرة أخرى.
+You closed PayPal before paying. Your order is saved, and you can pay from Buying.|أغلقت PayPal قبل الدفع. طلبك محفوظ، ويمكنك الدفع من صفحة مشترياتي.
+PayPal could not complete the payment. Your order is saved, and you can try again from Buying.|تعذر على PayPal إكمال الدفع. طلبك محفوظ، ويمكنك المحاولة مرة أخرى من صفحة مشترياتي.
+The order could not be placed. Please try again.|تعذر تسجيل الطلب. حاول مرة أخرى.
+The delivery fee is not ready yet. Try again in a moment.|لم تُحسب أجرة التوصيل بعد. حاول بعد لحظات.
+The PayPal payment has not been approved yet.|لم تتم الموافقة على دفعة PayPal بعد.
+PayPal has not finished this payment yet.|لم يُنهِ PayPal هذه الدفعة بعد.
+PayPal did not answer.|لم يستجب PayPal.
+PayPal declined the payment.|رفض PayPal الدفعة.
+PayPal refused the payment request.|رفض PayPal طلب الدفع.
+PayPal did not accept the site's keys.|لم يقبل PayPal مفاتيح الموقع.
+This PayPal payment has expired.|انتهت صلاحية دفعة PayPal هذه.
+The amount reported by PayPal does not match the order.|المبلغ الذي أعاده PayPal لا يطابق الطلب.
+Payment confirmed by PayPal. The order is ready for seller preparation.|أكد PayPal الدفعة. الطلب جاهز للتجهيز.
+Payment complete. Your order is confirmed.|اكتمل الدفع. تم تأكيد طلبك.
+CliQ and PayPal payments. Card details are never stored.|دفعات كليك وPayPal. لا تُحفظ بيانات البطاقات أبدًا.
+All methods|كل الطرق
+Method|الطريقة
+PayPal test payment · no real money|دفع تجريبي عبر PayPal · بدون أموال حقيقية
+Delivered on|تاريخ التوصيل
+2 to 4 days after payment|خلال يومين إلى 4 أيام بعد الدفع
+It is taking longer than expected.|التوصيل يتأخر عن الموعد المتوقع.
+Last update:|آخر تحديث:
+Ordered|تم الطلب
+Confirmed|مؤكد
+Order placed|تم الطلب
+Complete payment|أكمل الدفع
+Waiting for your payment|بانتظار دفعك
+Waiting for the buyer to pay|بانتظار دفع المشتري
+Waiting for payment|بانتظار الدفع
+Your order is confirmed|تم تأكيد طلبك
+You have a new sale|لديك عملية بيع جديدة
+The order is confirmed|تم تأكيد الطلب
+The seller is preparing your item|البائع يجهّز قطعتك
+You are preparing the item|أنت تجهّز القطعة
+A courier will collect your item|سيستلم المندوب قطعتك من البائع
+A courier will collect the item|سيستلم المندوب القطعة
+A courier is collecting your item|المندوب يستلم قطعتك الآن
+The courier is at your address|المندوب عند عنوانك
+The courier is at the seller|المندوب عند البائع
+The courier has your item|قطعتك مع المندوب
+The courier has the item|القطعة مع المندوب
+The item is on its way|القطعة في الطريق
+The item reached the buyer|وصلت القطعة إلى المشتري
+Your order is complete|اكتمل طلبك
+This sale is complete|اكتملت عملية البيع
+This order is complete|اكتمل الطلب
+This order was cancelled|أُلغي هذا الطلب
+This sale was cancelled|أُلغيت عملية البيع
+YOUR FIND|قطعتك
+It is finally|وصلت أخيرًا
+We hope you love it as much as its last owner did.|نتمنى أن تحبها كما أحبها صاحبها السابق.
+YOUR ORDER|طلبك
+This order was|هذا الطلب
+cancelled.|ملغي.
+You can still find something with a story.|ما زالت هناك قطع كثيرة لها حكاية.
+home.|إلى بيتك.
+Payment confirmed|تم تأكيد الدفع
+Awaiting confirmation|بانتظار التأكيد
+Not paid|لم يُدفع
+The order is confirmed once the payment goes through.|يتأكد الطلب بعد نجاح الدفع.
+The seller packs the item and a courier collects it.|يغلّف البائع القطعة ويستلمها المندوب.
+The courier brings the item to the delivery address.|يوصل المندوب القطعة إلى عنوان التوصيل.
+The order is complete once receipt is confirmed.|يكتمل الطلب بعد تأكيد الاستلام.
+Coupon|كوبون
+Show all steps|كل الخطوات
+Show less|عرض أقل
+Contact Nostalgia support if a seller cannot complete an order. The team will look into it with you.|تواصل مع دعم نوستالجيا إذا لم يتمكن البائع من إتمام الطلب، وسيتابع الفريق الأمر معك.
+Your money was sent back|أُعيد مبلغك إليك
+The refund was sent|أُعيد المبلغ
+The refund is on its way|المبلغ في طريقه إليك
+Refund ID|رقم الاسترداد
+PayPal is still working on this refund.|ما زال PayPal يعالج هذا الاسترداد.
+PayPal could not complete the refund.|لم يتمكن PayPal من إتمام الاسترداد.
+This order is already cancelled or being prepared.|أُلغي هذا الطلب مسبقًا أو بدأ تجهيزه.
+You have already used this coupon. It works once for each customer.|استخدمت هذه القسيمة من قبل. تعمل مرة واحدة لكل زبون.
+Write a highest amount from 0.50 to 10,000 JD, or leave it empty.|اكتب أعلى خصم من 0.50 إلى 10,000 دينار، أو اتركه فارغًا.
+What you owe sellers, and the CliQ and PayPal payments from buyers.|مستحقات البائعين، ومدفوعات المشترين عبر كليك وباي بال.
+Seller payouts|مستحقات البائعين
+A seller is owed the money once the buyer confirms receipt.|يستحق البائع مبلغه بعد أن يؤكد المشتري الاستلام.
+Online payments|المدفوعات الإلكترونية
+Search by order, seller or reference|ابحث بالطلب أو البائع أو رقم الحوالة
+Search seller payouts|البحث في مستحقات البائعين
+Due since|مستحق منذ
+Paid on|تاريخ الدفع
+Transfer|الحوالة
+Mark as paid|تسجيل كمدفوع
+Transfer reference|رقم الحوالة
+Did you send the money?|هل حوّلت المبلغ؟
+Write the transfer reference.|اكتب رقم الحوالة.
+Write the transfer reference, from 3 to 60 characters.|اكتب رقم الحوالة، من 3 إلى 60 حرفًا.
+This amount is not due, or it was already marked as paid.|هذا المبلغ غير مستحق، أو سُجّل كمدفوع من قبل.
+This order is no longer there.|لم يعد هذا الطلب موجودًا.
+The payment could not be saved. Please try again.|تعذّر حفظ الدفع. حاول مرة أخرى.
+Not saved|لم يُحفظ
+No sellers match your search.|لا يوجد بائعون يطابقون بحثك.
+No seller has been marked as paid yet.|لم يُسجّل أي بائع كمدفوع بعد.
+You do not owe any seller right now.|لا توجد مستحقات لأي بائع الآن.
+The seller payouts could not be loaded. Please try again.|تعذّر تحميل مستحقات البائعين. حاول مرة أخرى.
+Seller paid|دُفع للبائع
+Your money was sent|تم تحويل مبلغك
+Paid to you|دُفع لك
+Nostalgia sent you this amount. The transfer reference is in your notifications.|حوّلت لك نوستالجيا هذا المبلغ. رقم الحوالة موجود في إشعاراتك.

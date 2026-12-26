@@ -7,6 +7,7 @@
         { label: 'Listings', page: 'admin-listings', href: '../admin-listings/admin-listings.html', icon: '<path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9"/>' },
         { label: 'Auctions', page: 'admin-auctions', href: '../admin-auctions/admin-auctions.html', icon: '<path d="m13 4 7 7M9 8l7 7M4 20l7-7M10.5 3.5l4 4-5 5-4-4zM14 11l4 4-3 3-4-4z"/>' },
         { label: 'Orders', page: 'admin-orders', href: '../admin-orders/admin-orders.html', icon: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>' },
+        { label: 'Payments', page: 'admin-payments', href: '../admin-payments/admin-payments.html', icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>' },
         { label: 'Deliveries', page: 'admin-deliveries', href: '../admin-deliveries/admin-deliveries.html', icon: '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>' },
         { label: 'Couriers', page: 'admin-couriers', href: '../admin-couriers/admin-couriers.html', icon: '<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0M18 8l2 2 4-4"/>' },
         { heading: 'Management' },
@@ -57,7 +58,7 @@
         var backdrop = document.getElementById('admin-sidebar-backdrop');
         var pinButton = document.getElementById('admin-sidebar-pin');
         var currentPage = window.location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/i, '');
-        var pinnablePages = ['admin-dashboard', 'admin-users', 'admin-listings', 'admin-orders', 'admin-deliveries', 'admin-couriers', 'admin-auctions', 'admin-reports', 'admin-feedback', 'admin-audit', 'admin-settings', 'profile'];
+        var pinnablePages = ['admin-dashboard', 'admin-users', 'admin-listings', 'admin-orders', 'admin-payments', 'admin-deliveries', 'admin-couriers', 'admin-auctions', 'admin-reports', 'admin-feedback', 'admin-audit', 'admin-settings', 'profile'];
         var canPinOnThisPage = pinnablePages.indexOf(currentPage) !== -1;
 
         if (!root || !panel || !trigger) return;

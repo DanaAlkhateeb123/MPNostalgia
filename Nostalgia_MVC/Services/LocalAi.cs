@@ -14,6 +14,9 @@ public sealed class LocalAi(IHttpClientFactory clients, IConfiguration configura
     // When Ollama is off, Windows takes seconds to say so. For a short while after that, nobody waits for it again.
     private static long offUntil;
     private static readonly ConcurrentDictionary<string, Queue<DateTime>> Requests = new();
+    /// <summary>The chat and the short questions share one model. The same size everywhere keeps it loaded instead of loading it again for each of them.</summary>
+    public const int ContextSize = 8192;
+    public const string KeepLoaded = "20m";
     // Arabic letters as they are; written as codes, an example teaches the model nothing.
     private static readonly JsonSerializerOptions Readable = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
     private readonly HttpClient client = clients.CreateClient("nostalgia-ollama");
@@ -39,8 +42,8 @@ public sealed class LocalAi(IHttpClientFactory clients, IConfiguration configura
         {
             model = visionModel, stream = false,
             // Released soon after use, because the chat assistant needs the same graphics memory.
-            keep_alive = "2m",
-            options = new { temperature = 0, num_predict = maximumTokens, num_ctx = 4096 },
+            keep_alive = KeepLoaded,
+            options = new { temperature = 0, num_predict = maximumTokens, num_ctx = ContextSize },
             format = new { type = "object", properties = shape, required = shape.Keys },
             messages = (object[])[new { role = "system", content = instructions }, .. (examples ?? []).SelectMany(e => new object[] { new { role = "user", content = e.Question }, new { role = "assistant", content = JsonSerializer.Serialize(e.Answer, Readable) } }), user]
         }, cancellationToken);
