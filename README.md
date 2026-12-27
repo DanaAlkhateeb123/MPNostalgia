@@ -1,113 +1,108 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/screenshots/nostalgia-logo-dark.svg"><img src="Nostalgia_MVC/docs/screenshots/nostalgia-logo-light.svg" alt="Nostalgia" width="220"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/screenshots/nostalgia-logo-dark.svg"><img src="Nostalgia_MVC/docs/screenshots/nostalgia-logo-light.svg" alt="Nostalgia" width="190"></picture>
 
-<br><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/hero-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/hero-light.svg" alt="Old finds. New stories. A wooden shelf with books, headphones, sneakers, a camera, a vase and a brass peacock, and the Nostalgia robot at the end." width="100%">
+</picture>
 
-<img src="https://img.shields.io/badge/.NET-10-8A5A4A?style=for-the-badge&labelColor=2C1715" alt=".NET 10">
-<img src="https://img.shields.io/badge/Database-SQL_Server-8A5A4A?style=for-the-badge&labelColor=2C1715" alt="SQL Server">
-<img src="https://img.shields.io/badge/Auctions-Live-B89A62?style=for-the-badge&labelColor=2C1715" alt="Live auctions">
-<img src="https://img.shields.io/badge/Languages-Arabic_%2B_English-B89A62?style=for-the-badge&labelColor=2C1715" alt="Arabic and English">
-
-<br>
-
-**[Project files](#-project-files)** · **[Live auctions](#-live-auctions)** · **[Smart help](#-smart-help)** · **[Features](#-features)** · **[Run it locally](#-run-it-locally)**
-
-<br>
-
-<img src="Nostalgia_MVC/docs/screenshots/home-page.webp" alt="The Nostalgia home page" width="100%">
+<h3>
+  <a href="#-one-camera-six-stops">📷&nbsp;The&nbsp;story</a> &nbsp;
+  <a href="#-going-going-gone">🔨&nbsp;Auctions</a> &nbsp;
+  <a href="#-who-is-who">🗝️&nbsp;The&nbsp;people</a> &nbsp;
+  <a href="#-open-the-shop">🚀&nbsp;Run&nbsp;it</a> &nbsp;
+  <a href="Nostalgia_MVC/docs/Nostalgia_Documentation_Dana_Complete.docx?raw=true">📘&nbsp;Documentation</a> &nbsp;
+  <a href="Nostalgia_MVC/docs/Nostalgia_Presentation_EN.pdf">🎬&nbsp;Presentation</a>
+</h3>
 
 </div>
 
-<div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
+**Nostalgia is a marketplace in Arabic and English where pre-loved pieces find their next owner. Buy at a fixed price, bid in a live auction, or sell what you no longer use, and a courier takes it from one door to the other.**
 
-## 📄 Project files
+There is a camera in a drawer somewhere in your house. It still works. Nobody has touched it in years. What happens if you let it go?
 
-| File | What is inside | Download |
+## 📷 One camera, six stops
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/journey-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/journey-light.svg" alt="A small truck carries a camera past six stops: listed, checked, sold, prepared, on the way and home." width="100%">
+</picture>
+
+**Salma** finds her grandfather's camera and takes one photo of it. The site suggests a title, a category and its condition. She fixes a word, sets a price and sends it. The admin approves it, and **Omar** buys it that evening.
+
+Salma packs the camera. A courier types her **6-digit code** to collect it, and Omar watches the little truck move along his tracking page. He opens the box, presses *confirm*, and leaves her five stars.
+
+<sub>Salma and Omar are made up. The steps and the rules are the real ones on the website.</sub>
+
+Not every story goes that smoothly, so there is a rule for the other days too:
+
+| 🕰️ When this happens | 🗝️ Nostalgia does this |
+|---|---|
+| Someone bids in the last two minutes | The clock goes back to two minutes, for everyone |
+| The winner disappears | After 72 hours the win expires, and the seller can list the piece again |
+| An online order is never paid | It is cancelled after 24 hours |
+| The courier does not answer | The offer ends after 10 minutes and goes to another courier who is free |
+| The buyer changes their mind | They can cancel until the seller starts preparing it. If they already paid online, they get everything back except the 5% commission |
+| Someone tries a coupon twice | Once per customer. A cancelled order gives it back |
+
+## 🔨 Going, going, gone
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/auction-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/auction-light.svg" alt="Two people bid on a camera from 80 to 95 JD. A late bid moves the clock back to two minutes, then the gavel falls and the camera is sold." width="100%">
+</picture>
+
+Every auction has its own room. Bids and the clock move for everybody at the same moment, with no refresh. Too busy to stay? Set your maximum, and the site bids for you, only as high as it needs to.
+
+At the end the gavel falls, with sound, and the winner gets a certificate.
+
+## 💰 Where the money goes
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/money-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/money-light.svg" alt="A camera is sold for 100 JD. After the buyer confirms, 95 JD go to the seller and 5 JD stay with Nostalgia." width="100%">
+</picture>
+
+Listing is free. Nostalgia earns only when something sells: **5%** of the item price. The buyer also pays delivery, **2 to 5 JD** by distance, and sees it before ordering.
+
+The seller's share becomes due after the buyer confirms. The admin transfers it, saves the transfer reference, and the seller sees that reference on the order and in the sale statement.
+
+> [!NOTE]
+> **No real money moves on this project.** PayPal runs in its sandbox, where paying and refunding both work with test accounts. CliQ is connected to the JoPACC sandbox, but a full CliQ payment has not been confirmed yet. Cash on delivery is there too.
+
+## 🗝️ Who is who
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/cast-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/cast-light.svg" alt="Five cabinets with a lamp in each: a bag for the buyer, a camera for the seller, a truck for the courier, a sealed letter for the admin, and the robot." width="100%">
+</picture>
+
+| Who | What they do here | What they never have to do |
 |---|---|---|
-| **Documentation** (Word) | Requirements, system design, database diagrams, testing and user guides | [Nostalgia_Documentation.docx](Nostalgia_MVC/docs/Nostalgia_Documentation_Dana_Complete.docx) |
-| **Presentation** (PDF) | 8 slides that explain the idea, the main features and the business model | [Nostalgia_Presentation.pdf](Nostalgia_MVC/docs/Nostalgia_Presentation_EN.pdf) |
+| **Buyer** | Searches, saves, buys, bids, follows the order and rates the seller | Ask "where is my order?" |
+| **Seller** | Lists a piece or starts an auction, prepares it and follows the payment | Write the description alone |
+| **Courier** | Accepts deliveries, collects with a code and updates the road | Carry more than 3 open deliveries |
+| **Admin** | Reviews listings, sets fees and coupons, pays sellers, answers messages and downloads reports | Remember who did what: the audit log does |
 
-For developers: [API routes](Nostalgia_MVC/docs/API.md) · [Developer guide](Nostalgia_MVC/README.md)
-
-## 💡 The idea
-
-A piece does not lose its value when its first owner lets it go. That is where its next story begins.
-
-Nostalgia lets people buy at a fixed price, bid in live auctions, or sell what they no longer use. A courier then carries the item from the seller to the buyer, and everyone can follow the order.
-
-## 🔨 Live auctions
-
-<img src="Nostalgia_MVC/docs/screenshots/auction-room.jpg" alt="Live auction room with a countdown, the current bid and bid buttons" width="100%">
-
-- **Real-time room:** bids and the countdown update for everyone at once.
-- **Automatic bids:** set a maximum, and the system bids up to it for you.
-- **Fair ending:** a late bid adds two more minutes.
-- **A real finish:** the gavel falls with sound, and the winner gets a certificate and 72 hours to check out.
-
-<img src="Nostalgia_MVC/docs/screenshots/live-auctions.jpg" alt="The auctions page, with a vintage camera and the auction on stage now" width="100%">
+One account can buy and sell. There is no need to choose a side.
 
 <div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
 
-## 🤖 Smart help
+## 👀 Look through the window
 
-The models run on your own computer through Ollama. If Ollama is off, the rest of the site keeps working.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/peek-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/peek-light.svg" alt="Real screens of Nostalgia, one after another: the home page, the categories, a live auction room, the selling form, order tracking and the admin dashboard." width="100%">
+</picture>
 
-- **Search in your own words:** write "camera under 80 JD" in English or Arabic, or search with a photo.
-- **Sell from a photo:** the site suggests a title, description, category and material. The seller checks them before publishing.
-- **Compare prices:** see what similar pieces cost before choosing a price.
-- **A personal assistant:** it answers from the person's own role and data, and tells the administrator what is waiting.
-
-## ✨ Features
-
-Click a role to see what it can do.
-
-<details open>
-<summary><b>🛍️ Buyer</b></summary>
-
-- Search by words or photo, and save favorites
-- Buy at a fixed price or bid
-- Track orders, download invoices and rate sellers
-
-</details>
+<p align="center"><sub>Real screens. The accounts and orders in them are sample data.</sub></p>
 
 <details>
-<summary><b>🏷️ Seller</b></summary>
+<summary><b>🖼️ See some of them without the animation</b></summary>
+<br>
 
-- List items with photos and suggested details
-- Set a price or start an auction
-- Prepare orders for pickup
-
-</details>
-
-<details>
-<summary><b>🚚 Courier</b></summary>
-
-- Accept deliveries
-- See the day's work on a dashboard
-- Collect items with a 6-digit code
-- Update the delivery status
-
-</details>
-
-<details>
-<summary><b>🛡️ Admin</b></summary>
-
-- Start with a summary of what is waiting today
-- Review listings and verify members
-- Manage users, auctions, orders and deliveries
-- Read reports and customer messages
-- See every admin action in the audit log
-
-</details>
-
-**Also included**
-
-- Full Arabic and English interface
-- Email confirmation and optional Google sign-in
-- Cash on delivery, plus a CliQ demo that never moves real money
-
-## 🖼️ A look inside
+<img src="Nostalgia_MVC/docs/screenshots/home-page.webp" alt="The Nostalgia home page" width="100%">
 
 <table>
 <tr>
@@ -115,107 +110,139 @@ Click a role to see what it can do.
 <td width="50%"><img src="Nostalgia_MVC/docs/screenshots/listing-create.jpg" alt="The form for selling an item"></td>
 </tr>
 <tr>
-<td align="center"><em>Explore ten categories</em></td>
-<td align="center"><em>Sell your own item</em></td>
-</tr>
-<tr>
-<td colspan="2"><img src="Nostalgia_MVC/docs/screenshots/admin-dashboard.webp" alt="The administrator's dashboard with the key figures, sales over time and sales by category"></td>
-</tr>
-<tr>
-<td align="center" colspan="2"><em>The administrator's day at a glance</em></td>
+<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/live-auctions.jpg" alt="The auctions page with the auction on stage now"></td>
+<td width="50%"><img src="Nostalgia_MVC/docs/screenshots/auction-room.jpg" alt="A live auction room with the countdown and the bid buttons"></td>
 </tr>
 </table>
 
-<sub>The screenshots use sample data.</sub>
+</details>
+
+## 🤖 The robot in the red beret
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/robot-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/robot-light.svg" alt="The Nostalgia robot finds a camera under 80 JD, describes a brass peacock from its photo, and tells a buyer where the order is." width="100%">
+</picture>
+
+- 🔎 **Finds** a piece from your own words, in Arabic or English, or from a photo.
+- 🏷️ **Helps you sell:** a title, a description, a category and an honest condition from your photo, with prices of similar pieces next to it.
+- 📜 **Tells a story:** an antique gets its own story and a timeline. The age is a guess from the photo, and the page says so unless the seller gave it.
+- 💬 **Answers** from your own account: where the order is, what is waiting, which page to open.
+
+It never buys, bids or publishes for you. The models run on the same computer through [Ollama](https://ollama.com), and when they are off the marketplace keeps working.
+
+## 🧩 Know your antiques?
+
+Three questions. Guess before you open them.
+
+<details>
+<summary><b>You lead an auction at 80 JD with a private maximum of 120, and nobody else bids. What do you pay?</b></summary>
+<br>
+
+**80 JD**, plus delivery. The maximum is only used when someone bids against you.
+
+</details>
+
+<details>
+<summary><b>Can a courier collect a piece without the seller?</b></summary>
+<br>
+
+No. The courier needs the **6-digit code** that the seller has.
+
+</details>
+
+<details>
+<summary><b>Can the admin quietly erase what they did?</b></summary>
+<br>
+
+No. The website refuses to change or delete the **audit log**, even for the admin.
+
+</details>
+
+## 🔧 Behind the counter
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="Nostalgia_MVC/docs/readme/parts-dark.svg">
+  <img src="Nostalgia_MVC/docs/readme/parts-light.svg" alt="The browser talks to Nostalgia, an ASP.NET Core MVC website. Nostalgia saves everything in SQL Server, asks the AI models in Ollama, and uses the PayPal and CliQ sandboxes." width="100%">
+</picture>
+
+| Folder | What it holds |
+|---|---|
+| 🧭 [Controllers](Nostalgia_MVC/Controllers/) | Pages and API endpoints |
+| ⚙️ [Services](Nostalgia_MVC/Services/) | The rules: auctions, deliveries, payments, email and the robot |
+| 🗄️ [Models](Nostalgia_MVC/Models/), [Data](Nostalgia_MVC/Data/) and [Migrations](Nostalgia_MVC/Migrations/) | The database, 38 tables, built Code First |
+| 🖼️ [Views](Nostalgia_MVC/Views/Pages/) | The Razor pages |
+| 🎨 [wwwroot](Nostalgia_MVC/wwwroot/legacy/) | Styles, scripts and pictures |
+| 📚 [docs](Nostalgia_MVC/docs/) | The documentation, the [API list](Nostalgia_MVC/docs/API.md) and the drawings on this page |
+
+Built with C# on .NET 10, Entity Framework Core 10, ASP.NET Core Identity and SQL Server. The pages use HTML, CSS and plain JavaScript, with a full right-to-left view in Arabic.
 
 <div align="center"><img src="Nostalgia_MVC/docs/screenshots/divider.svg" alt="" width="70%"></div>
 
-## 📦 How an order moves
+## 🚀 Open the shop
 
-```mermaid
-flowchart LR
-    A[Seller lists an item] --> B[Admin reviews it]
-    B --> C[Buyer orders or wins]
-    C --> D[Courier picks it up with a code]
-    D --> E[Buyer receives it and pays]
-    E --> F[Buyer confirms and rates]
-```
-
-## 💰 Business model
-
-- Listing an item is free.
-- Nostalgia keeps **5%** of the item price from each sale.
-- The buyer pays a delivery fee of **2 to 5 JOD**, based on distance and shown before ordering.
-
-## 🧰 Built with
-
-| Part | Technology |
-|---|---|
-| Backend | ASP.NET Core MVC (.NET 10), ASP.NET Core Identity |
-| Database | SQL Server, Entity Framework Core 10 (Code First) |
-| Frontend | Razor views, HTML, CSS, vanilla JavaScript |
-| Live updates | Server-Sent Events |
-| Smart help | Local models through [Ollama](https://ollama.com) |
-
-## 🚀 Run it locally
+You need Windows, the [.NET 10 SDK](https://dotnet.microsoft.com/download) and SQL Server on `localhost`. Commands are PowerShell.
 
 <details>
-<summary><b>Show the steps</b></summary>
+<summary><b>🧰 First time only</b></summary>
+<br>
 
-You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), SQL Server and the EF Core tool (`dotnet tool install --global dotnet-ef`).
-
-1. Clone the project:
-
-   ```bash
-   git clone https://github.com/DanaAlkhateeb123/MPNostalgia.git
-   cd MPNostalgia/Nostalgia_MVC
-   ```
-
-2. Check the connection string in `appsettings.json`. It uses `NostalgiaDB` on `localhost` with Windows authentication.
-
-3. Create the database and start the site:
-
-   ```bash
-   dotnet ef database update
-   dotnet run
-   ```
-
-4. Open `http://localhost:5255`.
-
-**Optional: smart help.** Install Ollama and download the models. The rest of the site works without them.
-
-```bash
-ollama pull gemma3:4b    # the assistant and the photos
-ollama pull bge-m3       # search
+```powershell
+git clone https://github.com/DanaAlkhateeb123/MPNostalgia.git
+cd MPNostalgia\Nostalgia_MVC
+dotnet tool install --global dotnet-ef
+dotnet ef database update
 ```
 
-The administrator account, Google sign-in and other settings are explained in the [developer guide](Nostalgia_MVC/README.md).
+If your SQL Server is not on `localhost`, change the connection string in `appsettings.json` first.
 
 </details>
 
-## 📁 Project structure
+<details>
+<summary><b>🔑 Every time</b></summary>
+<br>
+
+```powershell
+dotnet run --launch-profile http
+```
+
+Then open http://localhost:5255.
+
+</details>
 
 <details>
-<summary><b>Show the folders</b></summary>
+<summary><b>🤖 Wake the robot (optional)</b></summary>
+<br>
 
-```text
-Nostalgia_MVC/
-├── Controllers/      Pages and API endpoints
-├── Services/         Auctions, delivery, email and the assistant
-├── Models/           Database entities
-├── Data/             Database context and roles
-├── Migrations/       Database changes
-├── Views/Pages/      Razor pages
-├── wwwroot/legacy/   Styles, scripts and images
-└── docs/             API list, documentation and screenshots
+Install [Ollama](https://ollama.com), then download the two models: the first for the assistant and the photos, the second for search.
+
+```powershell
+ollama pull gemma3:4b
+ollama pull bge-m3
 ```
 
 </details>
 
----
+<details>
+<summary><b>🛡️ Admin account, Google sign-in and payments (optional)</b></summary>
+<br>
+
+The [developer guide](Nostalgia_MVC/README.md) explains the settings, and [this page](Nostalgia_MVC/docs/jopacc-sandbox.md) covers the CliQ sandbox. Keep private keys in [user secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets), never in the source code.
+
+</details>
+
+## 🚧 Still on the workbench
+
+Nostalgia runs on a local computer today and has no public address yet. Payments are tests, and the admin transfers the sellers' money outside the website. Returning a damaged piece after delivery and automatic transfers to sellers are plans for later.
+
+<br>
 
 <div align="center">
 
-Graduation project by **Dana Alkhateeb**
+📷 ➜ 🔨 ➜ 🚚 ➜ 🏡
+
+*So, what is in your drawer?*
+
+<sub>Graduation project by **Dana Alkhateeb**</sub>
 
 </div>
