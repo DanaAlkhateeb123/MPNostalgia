@@ -14,13 +14,14 @@
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="../shared/order-confirmation.css?v=2">
-    <link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="checkout-order-summary.css?v=20261226-card">
+    <link rel="stylesheet" href="../shared/address-editor.css"><link rel="stylesheet" href="checkout-order-summary.css?v=20261228-9">
     <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="../shared/coupon-panel.css?v=2">
     <link rel="stylesheet" href="../shared/headings.css">
+    <link rel="stylesheet" href="/legacy/shared/cards.css?v=1">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261227-3"></script>
+    <script src="/legacy/shared/localization.js?v=20261228-6"></script>
 </head>
 <body data-require-auth="true">
     <div id="site-header"></div>
@@ -45,18 +46,19 @@
 
                 <div class="checkout-block">
                     <h4>Payment Method</h4>
+                    <p id="payment-methods-note" class="payment-methods-note" role="status" hidden></p>
                     <div class="pay-options">
                         <label class="pay-option" id="jopacc-option" hidden>
                             <input class="visually-hidden" type="radio" name="payment_method" value="jopacc">
                             <span class="pay-radio"></span>
-                            <span class="pay-name">CliQ <small>JoPACC test payment · no real money</small></span>
+                            <span class="pay-name">CliQ <small>Pay online through JoPACC</small></span>
                         </label>
                         <form class="card-form" id="card-form" novalidate autocomplete="off" hidden>
                             <label class="card-form-wide">Cardholder name<input id="card-name" type="text" maxlength="60" autocomplete="off" aria-describedby="card-name-error"><small id="card-name-error" role="alert"></small></label>
                             <label class="card-form-wide">Card number<input id="card-number" type="text" inputmode="numeric" dir="ltr" maxlength="23" placeholder="0000 0000 0000 0000" autocomplete="off" aria-describedby="card-number-error"><small id="card-number-error" role="alert"></small></label>
                             <label>Expiry date (MM/YY)<input id="card-expiry" type="text" inputmode="numeric" dir="ltr" maxlength="7" placeholder="MM/YY" autocomplete="off" aria-describedby="card-expiry-error"><small id="card-expiry-error" role="alert"></small></label>
                             <label>CVV<input id="card-cvv" type="password" inputmode="numeric" dir="ltr" maxlength="4" placeholder="•••" autocomplete="off" aria-describedby="card-cvv-error"><small id="card-cvv-error" role="alert"></small></label>
-                            <div class="card-form-note card-form-wide"><p>For testing only. The card details stay on this page and are never sent or saved. The test payment itself goes through JoPACC CliQ.</p><p>Approved test card: <bdi dir="ltr" data-no-translate>4242 4242 4242 4242</bdi></p><p>Declined test card: <bdi dir="ltr" data-no-translate>4000 0000 0000 0002</bdi></p></div>
+                            <div class="card-form-note card-form-wide"><p>The card details stay on this page and are never sent or saved. The payment itself goes through JoPACC CliQ.</p><p>Approved test card: <bdi dir="ltr" data-no-translate>4242 4242 4242 4242</bdi></p><p>Declined test card: <bdi dir="ltr" data-no-translate>4000 0000 0000 0002</bdi></p></div>
                             <button class="visually-hidden" type="submit" tabindex="-1">Pay</button>
                         </form>
                         <label class="pay-option" id="paypal-option" hidden>
@@ -171,7 +173,7 @@
             <a class="btn-secondary" href="../home/home.html">Continue Shopping</a>
         </div>
     </dialog>
-    <script src="../navbar/navbar.js?v=30"></script>
+    <script src="../navbar/navbar.js?v=32"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@@1.9.4/dist/leaflet.js"></script>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
@@ -179,7 +181,7 @@
     <script src="../shared/coupon-panel.js" defer></script>
     <script src="../shared/paypal-button.js?v=1" defer></script>
     <script src="test-card.js?v=1" defer></script>
-    <script src="checkout-order-summary.js?v=20261226-2" defer></script>
+    <script src="checkout-order-summary.js?v=20261228-3" defer></script>
     <script src="../shared/motion.js" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>

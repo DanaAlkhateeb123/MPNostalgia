@@ -1,0 +1,11 @@
+/* Every light card on the site: a gold edge and a soft shadow on the right and below. The administrator's pages have their own file. */
+:root:root :is(.piece, .why-card, .category-header, .product-card, .auction-card, .auction-empty, .antique-card, .item-card, .item-panel, .panel:not(.panel--dark), .kpi, .lcard, .note, .sell-form, .dashboard-panel, .favorites-empty, .about-story-chapter, .about-purpose-card, .about-value-card, .contact-form-card, .feedback-card, .journey-panel, .track-aside, .checkout-block, .summary-card, .order-now, main > article:not([class]), .card:not(.address-box, .empty), .availability-card) {
+    box-shadow: 3px 3px 0 #d3b57f, 14px 18px 30px -14px rgb(84 44 30 / 22%);
+}
+:root:root :is(.piece, .why-card, .product-card, .auction-card, .antique-card, .kpi, .lcard, .note, .about-value-card):hover { box-shadow: 4px 4px 0 #b98f4c, 18px 24px 38px -14px rgb(84 44 30 / 28%); }
+/* Cards inside a card stay quieter */
+:root:root .panel :is(.lcard, .panel) { box-shadow: 2px 2px 0 #e2cfa9, 8px 10px 20px -10px rgb(84 44 30 / 16%); }
+/* No second gold line on the other sides */
+:root:root :is(.summary-card, .contact-form-card) { border: 1px solid #f0e7dc; }
+/* The story card keeps its thin inner frame */
+:root:root #item-story { box-shadow: rgb(253, 248, 238) 0px 0px 0px 5px inset, color(srgb 0.862745 0.796078 0.690196 / 0.65) 0px 0px 0px 6px inset, 3px 3px 0 #d3b57f, 14px 18px 30px -14px rgb(84 44 30 / 22%); }

@@ -276,7 +276,7 @@
                     const response = await fetch('/api/users/me/notifications/preview', { credentials: 'include', cache: 'no-store', headers: { Accept: 'application/json' } });
                     if (!response.ok) throw new Error('Could not load notifications.');
                     const payload = await response.json();
-                    // Many bids on one auction are one row, and what waits for the user comes first.
+                    // Many bids on one auction are one row, and the newest comes first.
                     const stacks = {};
                     const rows = (Array.isArray(payload) ? payload : payload.items || []).filter(n => {
                         n.members = [n];
@@ -285,7 +285,8 @@
                         if (n.stackKey) stacks[n.stackKey] = n;
                         return true;
                     });
-                    const items = rows.filter(n => nextStep[n.needs]).concat(rows.filter(n => !nextStep[n.needs]));
+                    const time = n => window.NostalgiaTime.parse(n.createdAt) || 0;
+                    const items = rows.slice().sort((a, b) => time(b) - time(a) || Number(b.id) - Number(a.id));
                     panel.querySelector('.nav-notification-summary').textContent = items.filter(n => !n.isRead).length + ' unread';
                     previewLoadedAt = Date.now();
                     list.replaceChildren();
@@ -442,7 +443,7 @@
         renderNavUser();
         if (signedInUser && !document.querySelector('script[data-nostalgia-assistant]')) {
             const assistantScript = document.createElement('script');
-            assistantScript.src = '/legacy/assistant/assistant.js?v=10';
+            assistantScript.src = '/legacy/assistant/assistant.js?v=11';
             assistantScript.dataset.nostalgiaAssistant = 'true';
             document.body.appendChild(assistantScript);
         }

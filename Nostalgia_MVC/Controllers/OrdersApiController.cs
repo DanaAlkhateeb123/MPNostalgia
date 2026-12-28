@@ -437,26 +437,58 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
 
     /// <summary>The buyer's invoice or the seller's sale statement for a completed order.</summary>
     [HttpGet("{id:int}/invoice")]
-    public async Task<IActionResult> Invoice(int id, [FromServices] InvoicePdf invoices, string? lang = null)
+    public async Task<IActionResult> Invoice(int id, [FromServices] PaperPdf papers, [FromServices] InvoicePdf invoices, string? lang = null)
+    {
+        var (data, photo, problem) = await ReadInvoiceAsync(id);
+        if (data is null) return problem!;
+        // The browser on this computer prints the same paper the page shows. The serializer escapes < and >, so the facts are safe inside the page.
+        var paper = JsonSerializer.Serialize(InvoiceFacts(data, photo?.ImageSource), JsonSerializerOptions.Web);
+        var pdf = await papers.CreateAsync(paper, lang == "ar", $"{Request.Scheme}://localhost:{HttpContext.Connection.LocalPort}", HttpContext.RequestAborted)
+            ?? invoices.Create(data with { ItemPhoto = PhotoBytes(photo?.ImageSource) }, lang == "ar");
+        Response.Headers.CacheControl = "no-store";
+        return File(pdf, "application/pdf", $"Nostalgia-{(data.ForSeller ? "sale" : "invoice")}-{data.OrderNumber}.pdf");
+    }
+
+    /// <summary>The same paper as facts, for the invoice and sale contract drawn on the page.</summary>
+    [HttpGet("{id:int}/invoice/details")]
+    public async Task<IActionResult> InvoiceDetails(int id)
+    {
+        var (data, photo, problem) = await ReadInvoiceAsync(id);
+        if (data is null) return problem!;
+        Response.Headers.CacheControl = "no-store";
+        return Ok(InvoiceFacts(data, photo is null ? null : photo.ImageSource.StartsWith("data:", StringComparison.OrdinalIgnoreCase) ? "/api/orders/images/" + photo.ListingImageId : photo.ImageSource));
+    }
+
+    private static object InvoiceFacts(InvoiceData data, string? image) => new
+        {
+            data.ForSeller, data.OrderNumber, data.ItemTitle, data.FromAuction, data.SellerName, data.PickupPlace, data.BuyerName, data.BuyerAddress, data.BuyerPhone, data.CourierName,
+            data.ItemPrice, data.Discount, data.CouponCode, data.DeliveryFee, data.Total, data.Commission, data.NetAmount, data.PaymentMethod, data.Paid, data.PaidAt,
+            data.PayoutStatus, data.PayoutSentAt, data.PayoutReference, data.OrderedAt, data.PickedUpAt, data.DeliveredAt, data.CompletedAt,
+            category = new { en = data.CategoryName, ar = InvoicePdf.Categories.GetValueOrDefault(data.CategoryKey ?? "", data.CategoryName ?? "") },
+            condition = new { en = InvoicePdf.Condition(data.ItemCondition, false), ar = InvoicePdf.Condition(data.ItemCondition, true) },
+            image
+        };
+
+    private async Task<(InvoiceData? Data, ListingImage? Photo, IActionResult? Problem)> ReadInvoiceAsync(int id)
     {
         var userId = UserId;
         var order = await db.Orders.AsNoTracking().Include(o => o.Buyer).Include(o => o.Seller).Include(o => o.Listing).ThenInclude(l => l.Auction).Include(o => o.Listing).ThenInclude(l => l.Category).Include(o => o.Payment)
             .Include(o => o.Delivery).ThenInclude(d => d!.Courier).Include(o => o.Delivery).ThenInclude(d => d!.PickupDetails)
             .SingleOrDefaultAsync(o => o.OrderId == id && (o.BuyerId == userId || o.SellerId == userId));
-        if (order is null) return NotFound();
-        if (order.Status != "Completed") return Conflict(new { message = "The invoice is ready once the order is completed." });
+        if (order is null) return (null, null, NotFound());
+        if (order.Status != "Completed") return (null, null, Conflict(new { message = "The invoice is ready once the order is completed." }));
         var selling = order.SellerId == userId;
         var completedAt = order.Delivery?.BuyerConfirmedAt
             ?? await db.OrderTrackingEvents.Where(e => e.OrderId == id).MaxAsync(e => (DateTime?)e.EventAt) ?? order.CreatedAt;
         static string Place(params string?[] parts) => string.Join(", ", parts.Where(part => !string.IsNullOrWhiteSpace(part)).Select(part => char.ToUpperInvariant(part!.Trim()[0]) + part.Trim()[1..]).Distinct(StringComparer.OrdinalIgnoreCase));
-        var photo = await db.ListingImages.Where(i => i.ListingId == order.ListingId).OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefaultAsync();
+        var photo = await db.ListingImages.AsNoTracking().Where(i => i.ListingId == order.ListingId).OrderBy(i => i.SortOrder).FirstOrDefaultAsync();
         var delivery = order.Delivery; var pickup = delivery?.PickupDetails;
         (DateTime? SentAt, string? Reference) transfer = selling && order.Payment?.SellerPayoutStatus == "Paid" ? await SellerTransfer.ForOrderAsync(db, id) : default;
         // The seller never receives the buyer's name, address, phone or payment details.
-        var pdf = invoices.Create(new InvoiceData
+        return (new InvoiceData
         {
             ForSeller = selling, OrderNumber = order.OrderNumber, ItemTitle = order.Listing.Title, ItemCondition = order.Listing.ItemCondition,
-            CategoryKey = order.Listing.Category.CategoryKey, CategoryName = order.Listing.Category.CategoryName, ItemPhoto = PhotoBytes(photo), FromAuction = order.Listing.Auction is not null,
+            CategoryKey = order.Listing.Category.CategoryKey, CategoryName = order.Listing.Category.CategoryName, FromAuction = order.Listing.Auction is not null,
             SellerName = (order.Seller.FirstName + " " + order.Seller.LastName).Trim(), PickupPlace = selling && pickup is not null ? Place(pickup.City, pickup.Governorate) : null,
             BuyerName = selling ? null : delivery?.RecipientName ?? (order.Buyer.FirstName + " " + order.Buyer.LastName).Trim(),
             BuyerAddress = selling || delivery is null ? null : Place(delivery.Street, delivery.Building, delivery.Unit, delivery.City, delivery.Governorate),
@@ -466,14 +498,18 @@ public sealed class OrdersApiController(ApplicationDbContext db, IConfiguration 
             Commission = selling ? order.CommissionAmount : 0, NetAmount = selling ? order.SellerAmount : 0,
             PaymentMethod = selling ? null : order.Payment?.PaymentMethod, Paid = !selling && order.Payment?.PaymentStatus == "Paid", PaidAt = selling ? null : order.Payment?.PaidAt, PayoutStatus = selling ? order.Payment?.SellerPayoutStatus : null, PayoutSentAt = transfer.SentAt, PayoutReference = transfer.Reference,
             OrderedAt = order.CreatedAt, PickedUpAt = delivery?.PickedUpAt, DeliveredAt = delivery?.DeliveredAt, CompletedAt = completedAt
-        }, lang == "ar");
-        Response.Headers.CacheControl = "no-store";
-        return File(pdf, "application/pdf", $"Nostalgia-{(selling ? "sale" : "invoice")}-{order.OrderNumber}.pdf");
+        }, photo, null);
     }
 
-    /// <summary>Listing photos are stored inside the database as data addresses. Anything else, or a damaged photo, is left out of the invoice.</summary>
-    private static byte[]? PhotoBytes(string? source)
+    /// <summary>Uploaded photos are stored inside the database as data addresses, and a few come with the site. Anything else, or a damaged photo, is left out of the PDF.</summary>
+    private byte[]? PhotoBytes(string? source)
     {
+        const string own = "/legacy/assets/images/";
+        if (source?.StartsWith(own, StringComparison.Ordinal) == true)
+        {
+            var file = Path.Combine(HttpContext.RequestServices.GetRequiredService<IWebHostEnvironment>().WebRootPath, "legacy", "assets", "images", Path.GetFileName(source));
+            return System.IO.File.Exists(file) ? System.IO.File.ReadAllBytes(file) : null;
+        }
         var comma = source?.IndexOf(";base64,", StringComparison.Ordinal) ?? -1;
         if (comma < 0 || !source!.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase)) return null;
         try

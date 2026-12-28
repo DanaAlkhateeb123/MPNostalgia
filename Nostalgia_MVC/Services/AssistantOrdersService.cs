@@ -66,8 +66,16 @@ public sealed class AssistantOrdersService(ApplicationDbContext db)
         new("USER", "Contact Us", "تواصل معنا", "/legacy/contact-us/contact-us.html", Words(@"تواصل|الدعم|\bcontact(\s+us)?\b|\bsupport\b")),
     ];
 
+    /// <summary>The pages of a role under the names the chat model uses for them.</summary>
+    internal static IEnumerable<(string Key, string Name)> PagesFor(string role) => Pages.Where(p => p.Role == role).Select(p => (Key(p), p.English));
+    // The chat shows "my listings" and "my deliveries" itself, so their pages need a name of their own.
+    private static string Key(Page page) => page.English.ToLowerInvariant().Replace(' ', '-') is var key && key.StartsWith("my-") && key != "my-profile" ? key + "-page" : key;
+    internal static PageLink LinkTo(string role, string key, bool arabic) => Pages.First(p => p.Role == role && Key(p) == key) is var page && arabic ? new("افتح " + page.Arabic, page.Url) : new("Open " + page.English, page.Url);
+    internal static string? NameOf(string role, string key, bool arabic) => Pages.FirstOrDefault(p => p.Role == role && Key(p) == key) is { } page ? arabic ? page.Arabic : page.English : null;
+    internal static bool AsksToOpen(string text) => Open.IsMatch(text);
+
     // What people call things in everyday Arabic, beside the words the photo helper already knows.
-    private static readonly (string English, string Arabic)[] Everyday =
+    internal static readonly (string English, string Arabic)[] Everyday =
     [
         ("bag", "شنط"), ("handbag", "شنط"), ("handbag", "حقيب"), ("sofa", "كنب"), ("table", "طاول"), ("bicycle", "دراج"), ("bicycle", "بسكليت"), ("bike", "بسكليت"), ("shirt", "قميص"), ("jacket", "جاكيت"), ("dress", "فستان"),
         ("shoe", "كندر"), ("shoe", "بوط"), ("clock", "ساع"), ("watch", "ساع"), ("vase", "مزهري"), ("quilt", "لحاف"), ("candlestick", "شمع"), ("book", "كتب"), ("literature", "كتب"), ("mirror", "مراي"), ("earring", "حلق")
@@ -167,7 +175,7 @@ public sealed class AssistantOrdersService(ApplicationDbContext db)
         var rows = orders.ToArray();
         var ids = rows.Select(o => o.Id).ToArray();
         var photos = await db.Orders.AsNoTracking().Where(o => ids.Contains(o.OrderId))
-            .Select(o => new { o.OrderId, Image = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource).FirstOrDefault() }).ToDictionaryAsync(o => o.OrderId, o => o.Image, ct);
+            .Select(o => new { o.OrderId, Image = o.Listing.Images.OrderBy(i => i.SortOrder).Select(i => i.ImageSource.StartsWith("data:") ? "/api/assistant/images/" + i.ListingImageId : i.ImageSource).FirstOrDefault() }).ToDictionaryAsync(o => o.OrderId, o => o.Image, ct);
         return rows.Select(o => o with { Image = photos.GetValueOrDefault(o.Id) }).ToArray();
     }
 
@@ -205,7 +213,7 @@ public sealed class AssistantOrdersService(ApplicationDbContext db)
     }
 
     // "الكاميرا" and "كاميرا", "camera" and "cameras" are the same word here.
-    private static string Bare(string word) => word.StartsWith("ال", StringComparison.Ordinal) && word.Length > 4 ? word[2..] : word.Length > 4 && word[^1] == 's' && word[^2] != 's' ? word[..^1] : word;
+    internal static string Bare(string word) => word.StartsWith("ال", StringComparison.Ordinal) && word.Length > 4 ? word[2..] : word.Length > 4 && word[^1] == 's' && word[^2] != 's' ? word[..^1] : word;
 
     internal static string Plain(string text) => Regex.Replace(text.ToLowerInvariant(), "[\u064B-\u0652\u0640]", "")
         .Replace('أ', 'ا').Replace('إ', 'ا').Replace('آ', 'ا').Replace('ى', 'ي').Replace('ة', 'ه');

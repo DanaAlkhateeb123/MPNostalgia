@@ -59,7 +59,7 @@ public sealed class AuctionsApiController(ApplicationDbContext db, AuctionBiddin
                 a.StartingPrice, a.CurrentBid, a.CurrencyCode, a.StartsAt, a.EndsAt, a.Status, a.WinnerUserId,
                 bidCount = a.Bids.Count, participantCount = a.Bids.Select(b => b.BidderId).Distinct().Count(),
                 sellerId = a.Listing.SellerId, sellerName = a.Listing.Seller.FirstName + " " + a.Listing.Seller.LastName,
-                bids = a.Bids.OrderByDescending(b => b.BidAmount).ThenByDescending(b => b.BidId).Take(20).Select(b => new { b.BidId, b.BidAmount, b.BidTime, bidder = b.Bidder.FirstName, mine = userId != null && b.BidderId == userId }),
+                bids = a.Bids.OrderByDescending(b => b.BidAmount).ThenByDescending(b => b.BidId).Take(20).Select(b => new { b.BidId, b.BidderId, b.BidAmount, b.BidTime, bidder = b.Bidder.FirstName, mine = userId != null && b.BidderId == userId }),
                 currentUserBid = userId == null ? null : a.Bids.Where(b => b.BidderId == userId).OrderByDescending(b => b.BidAmount).Select(b => (decimal?)b.BidAmount).FirstOrDefault(),
                 leaderId = a.Bids.OrderByDescending(b => b.BidAmount).ThenBy(b => b.BidTime).ThenBy(b => b.BidId).Select(b => (int?)b.BidderId).FirstOrDefault(),
                 isWatching = userId != null && db.AuctionReminders.Any(r => r.AuctionId == a.AuctionId && r.UserId == userId)
@@ -68,6 +68,9 @@ public sealed class AuctionsApiController(ApplicationDbContext db, AuctionBiddin
         // Asked for on its own: joined to the bids, every picture would be repeated once per bid.
         var images = await db.ListingImages.AsNoTracking().Where(i => i.ListingId == row.ListingId).OrderBy(i => i.SortOrder)
             .Select(i => i.ImageSource.StartsWith("data:") ? "/api/auctions/images/" + i.ListingImageId : i.ImageSource).ToListAsync();
+        // Every bidder has a paddle number, in the order they joined. The numbers say nothing about who they are.
+        var history = await db.Bids.AsNoTracking().Where(b => b.AuctionId == id).OrderBy(b => b.BidId).Select(b => new { b.BidId, b.BidderId, b.BidAmount }).ToListAsync();
+        var paddles = history.Select(b => b.BidderId).Distinct().Select((bidder, index) => (bidder, number: index + 1)).ToDictionary(x => x.bidder, x => x.number);
         decimal? autoBidMaximum = userId is null ? null : await db.AuctionAutoBids.Where(x => x.AuctionId == id && x.UserId == userId).Select(x => (decimal?)x.MaxAmount).SingleOrDefaultAsync();
         var ordered = row.Status == "ended" && await db.Orders.AnyAsync(o => o.ListingId == row.ListingId && o.Status != "Cancelled");
         var won = row.Status == "ended" && userId.HasValue && row.WinnerUserId == userId;
@@ -75,7 +78,10 @@ public sealed class AuctionsApiController(ApplicationDbContext db, AuctionBiddin
             minimumIncrement = AuctionBiddingService.IncrementFor(row.CurrentBid), row.AuctionId, row.ListingId, id = row.AuctionId, listing = row.Title, row.Title, row.Description,
             row.ItemCondition, condition = row.ItemCondition, row.Material, row.location, row.category,
             row.StartingPrice, row.CurrentBid, price = row.CurrentBid, row.CurrencyCode, row.StartsAt, row.EndsAt,
-            row.Status, row.bidCount, row.participantCount, image = images.FirstOrDefault(), row.sellerId, row.sellerName, row.bids,
+            row.Status, row.bidCount, row.participantCount, image = images.FirstOrDefault(), row.sellerId, row.sellerName,
+            bids = row.bids.Select(b => new { b.BidId, b.BidAmount, b.BidTime, b.bidder, b.mine, paddle = paddles.GetValueOrDefault(b.BidderId) }),
+            seats = paddles.Select(p => new { number = p.Value, mine = userId == p.Key, leads = row.leaderId == p.Key }).OrderBy(p => p.number),
+            climb = history.TakeLast(60).Select(b => new { b.BidId, amount = b.BidAmount, paddle = paddles[b.BidderId], mine = userId == b.BidderId }),
             row.currentUserBid, row.isWatching, currentUserWon = won, isCurrentUserWinner = won, canCheckout = won && !ordered, isOwner = userId.HasValue && row.sellerId == userId,
             autoBidMaximum, images, row.winnerName, row.ClosedAt, serverTime = now, extraTimeSeconds = (int)AuctionBiddingService.ExtraTime.TotalSeconds,
             userWinning = (row.Status == "active" || row.Status == "live") && userId.HasValue && row.leaderId == userId,

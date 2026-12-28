@@ -141,14 +141,11 @@
         listings: '<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
         auctions: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'
     };
+    var todayStep = { listings: 'Review', complaints: 'Read', messages: 'Read' };
     var todayOne = { complaints: 'New complaint', messages: 'Unread message', deliveries: 'Order waiting for a courier', listings: 'Listing waiting for approval', auctions: 'Auction ending today' };
     function todayCard(item) {
-        var words = item.key === 'complaints' || item.key === 'messages';
-        return '<li><a href="' + esc(item.href) + '"><span class="today-tile"><svg viewBox="0 0 24 24" aria-hidden="true">' + (todayIcons[item.key] || '') + '</svg>' +
-            (item.photo ? '<img src="' + esc(item.photo) + '" alt="" data-photo>' : '') + '</span>' +
-            '<span class="today-text"><span class="today-name"><b>' + esc(fmt.num(item.count)) + '</b> <strong>' + esc(item.count === 1 && todayOne[item.key] || item.label) + '</strong></span>' +
-            (item.about ? '<span class="today-about" dir="auto" data-no-translate>' + esc(words ? '“' + item.about.trim() + '”' : item.about) + '</span>' : '') +
-            '<small>' + todayNote(item) + '</small></span><svg class="today-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>';
+        var picture = item.photo ? '<img data-photo src="' + esc(item.photo) + '" alt="">' : '';
+        return '<li><a href="' + esc(item.href) + '"><span class="today-tile"><svg viewBox="0 0 24 24" aria-hidden="true">' + (todayIcons[item.key] || todayIcons.listings) + '</svg>' + picture + '</span><span class="today-text"><span><b>' + esc(fmt.num(item.count)) + '</b> <strong>' + esc(item.count === 1 && todayOne[item.key] || item.label) + '</strong></span><small>' + todayNote(item) + '</small></span><span class="today-step">' + (todayStep[item.key] || 'Open') + '</span></a></li>';
     }
     async function loadToday() {
         if (document.hidden) return;

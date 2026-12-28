@@ -146,11 +146,15 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById('pay-now').hidden = Boolean(order.adminView) || orderStatus !== 'Awaiting Payment';
     }
     if (order.status === 'Completed' && !order.adminView) {
+        var paper = document.createElement('a');
+        paper.className = 'help-button invoice-button'; paper.href = '../invoice/invoice.html?order=' + encodeURIComponent(orderId);
+        paper.textContent = selling ? 'View sale contract' : 'View invoice';
+        document.querySelector('.help-button').before(paper);
         var invoice = document.createElement('a');
-        invoice.className = 'help-button invoice-button'; invoice.download = ''; invoice.dataset.invoice = '';
+        invoice.className = 'help-button'; invoice.download = ''; invoice.dataset.invoice = '';
         invoice.href = '/api/orders/' + encodeURIComponent(orderId) + '/invoice?lang=' + (document.documentElement.lang === 'ar' ? 'ar' : 'en');
-        invoice.textContent = selling ? 'Download sale statement' : 'Download invoice';
-        document.querySelector('.help-button').before(invoice);
+        invoice.textContent = 'Download PDF';
+        paper.after(invoice);
     }
     // The day it arrived, or the days it should arrive.
     function showDeliveryDate() {
@@ -275,14 +279,16 @@ document.addEventListener('DOMContentLoaded', async function () {
         var body = document.createElement('div'); body.className = 'track-body';
         var stepNames = { 'Awaiting Payment': 'Order placed', 'Delivered Awaiting Buyer': 'Delivered' };
         var title = document.createElement('h3'); title.textContent = (selling ? wording.saleStatus(entry.status) : stepNames[entry.status] || entry.status) || 'Order update';
-        var description = eventStatus === 'out for delivery' && entry.description === 'The item is on its way to the buyer.'
-            ? 'Your item is on its way to you! ❤️' : entry.description;
-        if (selling) description = wording.saleEvent(entry.description);
+        // Orders from before still carry a heart at the end of the sentence.
+        var written = String(entry.description || '').replace(/\s*\u2764\uFE0F?/g, '').replace(/^(?:Demo payment completed|Test payment confirmed by the JoPACC sandbox)\./, 'Payment confirmed by CliQ.');
+        var description = eventStatus === 'out for delivery' && written === 'The item is on its way to the buyer.'
+            ? 'Your item is on its way to you!' : written;
+        if (selling) description = wording.saleEvent(written);
         if (order.isBuyer) {
             var buyerCopy = {
                 'The order was placed.': 'Your order has been placed.',
-                'The Courier marked the item delivered. Buyer confirmation is still required.': 'Your item has been delivered! Please confirm that you received it. ❤️',
-                'The order was marked delivered. The buyer can confirm receipt.': 'Your item has been delivered! Please confirm that you received it. ❤️',
+                'The Courier marked the item delivered. Buyer confirmation is still required.': 'Your item has been delivered! Please confirm that you received it.',
+                'The order was marked delivered. The buyer can confirm receipt.': 'Your item has been delivered! Please confirm that you received it.',
                 'Buyer confirmed receipt of the order.': 'You confirmed that you received your item.',
                 'Buyer cancelled before seller preparation.': 'You cancelled your order before the seller started preparing it.'
             };

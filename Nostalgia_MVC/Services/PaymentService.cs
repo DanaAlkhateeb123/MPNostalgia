@@ -116,7 +116,7 @@ public sealed class PaymentService(ApplicationDbContext db, JoPaccGateway gatewa
                 var status = await gateway.StatusAsync(transaction.MessageId, ct);
                 if (status.Outcome == JoPaccGateway.Outcome.Rejected) return await FailAsync(transaction, status.Problem!);
                 if (status.Outcome != JoPaccGateway.Outcome.Accepted || (status.InstructionId ?? transaction.InstructionId) is not { } instruction) return await WaitAsync(transaction, status.Problem);
-                if (status.Amount != transaction.Amount || status.Currency != transaction.CurrencyCode) return await FailAsync(transaction, "The amount reported by the JoPACC sandbox does not match the order.");
+                if (status.Amount != transaction.Amount || status.Currency != transaction.CurrencyCode) return await FailAsync(transaction, "The amount reported by JoPACC does not match the order.");
                 transaction.InstructionId = instruction;
             }
 
@@ -187,7 +187,7 @@ public sealed class PaymentService(ApplicationDbContext db, JoPaccGateway gatewa
         return await FinishAsync(transaction.PaymentTransactionId, CancellationToken.None);
     }
 
-    private async Task<Result> WaitAsync(PaymentTransaction transaction, string? problem, string waiting = "The JoPACC sandbox has not finished this payment yet.")
+    private async Task<Result> WaitAsync(PaymentTransaction transaction, string? problem, string waiting = "JoPACC has not finished this payment yet.")
     {
         transaction.FailureReason = problem;
         transaction.UpdatedAt = DateTime.UtcNow;
@@ -220,7 +220,7 @@ public sealed class PaymentService(ApplicationDbContext db, JoPaccGateway gatewa
         {
             payment.PaymentStatus = "Paid";
             order.Status = "Order Confirmed";
-            db.OrderTrackingEvents.Add(new OrderTrackingEvent { OrderId = order.OrderId, Status = "Order Confirmed", Description = transaction.Provider == PayPal ? "Payment confirmed by PayPal. The order is ready for seller preparation." : "Test payment confirmed by the JoPACC sandbox. The order is ready for seller preparation.", EventAt = now, RecordedByUserId = order.BuyerId });
+            db.OrderTrackingEvents.Add(new OrderTrackingEvent { OrderId = order.OrderId, Status = "Order Confirmed", Description = transaction.Provider == PayPal ? "Payment confirmed by PayPal. The order is ready for seller preparation." : "Payment confirmed by CliQ. The order is ready for seller preparation.", EventAt = now, RecordedByUserId = order.BuyerId });
             db.Notifications.Add(new Notification { UserId = order.SellerId, Category = "selling", NotificationType = "seller_order_received", Title = "New Order Received", Body = $"The payment for order #{order.OrderNumber} is complete. Please prepare the item for pickup.", OrderId = order.OrderId });
         }
         else

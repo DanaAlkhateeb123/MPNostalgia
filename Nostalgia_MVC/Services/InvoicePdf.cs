@@ -220,8 +220,8 @@ public sealed class InvoicePdf
                         {
                             "Cash on Delivery" => T("Cash, paid to the courier on delivery.", "نقدًا للمندوب عند الاستلام."),
                             PaymentService.PayPal => T("PayPal", "باي بال PayPal"),
-                            PaymentService.CliQ => T("CliQ through the JoPACC sandbox. This was a test payment; no real money was transferred.", "كليك عبر بيئة JoPACC التجريبية. هذا دفع تجريبي ولم تُحوّل أموال حقيقية."),
-                            "JoPACC Demo" => T("CliQ through JoPACC. This was a demo payment; no real money was transferred.", "كليك عبر JoPACC. هذا دفع تجريبي ولم تُحوّل أموال حقيقية."),
+                            PaymentService.CliQ => T("Paid with CliQ through JoPACC.", "دُفعت عن طريق كليك عبر JoPACC."),
+                            "JoPACC Demo" => T("Paid with CliQ through JoPACC.", "دُفعت عن طريق كليك عبر JoPACC."),
                             _ => data.PaymentMethod ?? "—"
                         });
                     if (data.PayoutReference is { } reference && data.PayoutSentAt is { } sentAt)

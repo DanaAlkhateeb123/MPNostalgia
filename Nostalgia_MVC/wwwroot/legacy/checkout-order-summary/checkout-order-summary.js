@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById('summary-total').textContent = auctionTotal == null ? 'Choose a delivery location' : auctionTotal + ' JD';
         var auctionImage = document.getElementById('summary-product-image');
         auctionImage.hidden = false;
-        auctionImage.src = /^(data:image\/|https?:\/\/|\/api\/)/i.test(String(auctionOrder.image || '')) ? auctionOrder.image : '../assets/images/' + String(auctionOrder.image || '').replace(/\.png$/i, '.jpg');
+        auctionImage.src = /^(data:image\/|https?:\/\/|\/)/i.test(String(auctionOrder.image || '')) ? auctionOrder.image : '../assets/images/' + String(auctionOrder.image || '').replace(/\.png$/i, '.jpg');
         auctionImage.alt = auctionOrder.title;
         auctionImage.addEventListener('error', function () { auctionImage.hidden = true; }, { once: true });
         document.querySelector('#cash-confirm-dialog p strong').textContent = auctionOrder.title;
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         var itemImage = document.getElementById('summary-product-image');
         itemImage.hidden = false;
         var checkoutImage = checkoutItem.imageUrl || checkoutItem.image || '';
-        itemImage.src = /^(data:image\/|https?:\/\/)/i.test(String(checkoutImage)) ? checkoutImage : '../assets/images/' + String(checkoutImage).replace(/\.png$/i, '.jpg');
+        itemImage.src = /^(data:image\/|https?:\/\/|\/)/i.test(String(checkoutImage)) ? checkoutImage : '../assets/images/' + String(checkoutImage).replace(/\.png$/i, '.jpg');
         itemImage.alt = checkoutItem.title || 'Selected item';
         itemImage.addEventListener('error', function () { itemImage.hidden = true; }, { once: true });
         var cashCopy = document.querySelector('#cash-confirm-dialog p');
@@ -149,10 +149,17 @@ document.addEventListener('DOMContentLoaded', async function () {
         var payPalChoice = document.querySelector('input[name="payment_method"][value="paypal"]');
         payPalChoice.disabled = !payPal;
         if (!payPal) document.getElementById('paypal-note').textContent = 'Not available yet';
-        else if (payPal.test) document.getElementById('paypal-note').textContent = 'PayPal test payment · no real money';
+        else if (payPal.test) document.getElementById('paypal-note').textContent = 'Pay online with PayPal';
         document.getElementById('paypal-option').hidden = false;
         updateContinueButton();
-    }).catch(function () {});
+    }).catch(function (error) {
+        // The other ways to pay stay hidden without this list, so the page says why.
+        var note = document.getElementById('payment-methods-note');
+        var notBuyer = error && error.status === 403;
+        note.textContent = notBuyer ? 'You are signed in as an administrator. Sign in with a buyer account to place an order.' : 'The other payment methods could not be loaded. Refresh the page to try again.';
+        note.hidden = false;
+        if (notBuyer) { document.querySelector('.pay-options').hidden = true; continueButton.hidden = true; }
+    });
 
     function updateContinueButton() {
         var selected = chosenMethod(), total = checkoutQuote && checkoutQuote.totalAmount;
@@ -237,8 +244,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         var amountText = cashCopy.querySelectorAll('strong')[2];
         if (amountText) amountText.textContent = moneyJd(checkoutQuote.totalAmount);
         if (method !== 'cod') {
-            cashTitle.textContent = 'Confirm test payment?';
-            cashCopy.textContent = 'A test payment of ' + Number(checkoutQuote.totalAmount).toFixed(2) + ' JD will be sent to the JoPACC sandbox. No real money is transferred.';
+            cashTitle.textContent = 'Confirm payment?';
+            cashCopy.textContent = 'A payment of ' + Number(checkoutQuote.totalAmount).toFixed(2) + ' JD will be sent through JoPACC CliQ.';
         }
         confirmOrder.textContent = method === 'cod' ? 'Confirm order' : 'Pay now';
         cashConfirmDialog.showModal();
@@ -262,8 +269,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         var done = payment.status === 'Succeeded', dialog = orderConfirmationDialog;
         dialog.dataset.payment = done ? 'done' : payment.status === 'Failed' ? 'failed' : 'pending';
         dialog.querySelector('.confirmation-icon path').setAttribute('d', done ? 'm5 12 4.5 4.5L19 7' : payment.status === 'Failed' ? 'M7 7l10 10M17 7 7 17' : 'M12 6v6l4 2');
-        document.getElementById('order-confirmation-title').textContent = done ? (payment.provider === 'PayPal' ? 'Payment complete' : 'Test payment complete') : payment.status === 'Failed' ? 'Payment failed' : 'Payment pending';
-        dialog.querySelector('.confirmation-copy').textContent = !done ? payment.message : payment.provider === 'PayPal' ? 'PayPal confirmed your payment and your order is confirmed.' : 'JoPACC confirmed the test payment and your order is confirmed. No real money was transferred.';
+        document.getElementById('order-confirmation-title').textContent = done ? 'Payment complete' : payment.status === 'Failed' ? 'Payment failed' : 'Payment pending';
+        dialog.querySelector('.confirmation-copy').textContent = !done ? payment.message : payment.provider === 'PayPal' ? 'PayPal confirmed your payment and your order is confirmed.' : 'JoPACC confirmed your payment and your order is confirmed.';
         dialog.querySelector('.confirmation-item span').textContent = (chosenMethod() === 'paypal' ? 'PayPal' : 'JoPACC CliQ') + ' · ' + Number(currentOrder.totalAmount).toFixed(2) + ' JD';
         var receipt = document.getElementById('payment-receipt');
         receipt.replaceChildren();

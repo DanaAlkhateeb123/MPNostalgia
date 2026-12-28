@@ -323,8 +323,8 @@ public sealed class AdminApiController(ApplicationDbContext db, UserManager<Mode
         {
             "Preparing" => "The seller started preparing the order.",
             "Picked Up" => "Nostalgia picked up the item from the seller.",
-            "Out for Delivery" => "Your item is on its way to you! ❤️",
-            "Delivered" => "Your item has been delivered! Please confirm that you received it. ❤️",
+            "Out for Delivery" => "Your item is on its way to you!",
+            "Delivered" => "Your item has been delivered! Please confirm that you received it.",
             _ => "The marketplace cancelled the order before pickup."
         };
         order.TrackingEvents.Add(new Models.OrderTrackingEvent { Status = input.Status, Description = description, EventAt = now, Location = location, RecordedByUserId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!) });

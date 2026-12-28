@@ -14,11 +14,11 @@
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
     <link rel="stylesheet" href="../shared/headings.css">
-    <link rel="stylesheet" href="auction-room.css?v=20261225-2">
+    <link rel="stylesheet" href="auction-room.css?v=20261228-1">
     <link rel="prefetch" href="gavel.webp" as="image">
     <link rel="stylesheet" href="../shared/antique-story.css?v=3">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
-    <script src="/legacy/shared/localization.js?v=20261227-3"></script>
+    <script src="/legacy/shared/localization.js?v=20261228-6"></script>
 </head>
 <body class="room-page">
     <div id="site-header"></div>
@@ -28,6 +28,7 @@
             <div class="room-dust" id="room-dust"></div>
         </div>
         <div class="room-curtain" aria-hidden="true"><i></i><i></i></div>
+        <div class="room-hush" aria-hidden="true"></div>
 
         <div class="room-bar">
             <a class="room-back" href="../auctions/auctions.html"><span aria-hidden="true" class="room-back-arrow">&larr;</span> <span>All auctions</span></a>
@@ -42,9 +43,11 @@
 
         <div class="room-layout" id="room-layout" hidden>
             <section class="room-stage" aria-label="Item on stage">
-                <div class="room-frame"><img id="room-photo" src="data:," alt=""></div>
+                <i class="room-cone" aria-hidden="true"></i>
+                <div class="room-frame" id="room-frame"><img id="room-photo" src="data:," alt=""><span class="room-lens" id="room-lens" aria-hidden="true"><i></i></span></div>
                 <div class="room-pedestal" aria-hidden="true"><i></i></div>
                 <div class="room-thumbs" id="room-thumbs"></div>
+                <div class="room-seats" id="room-seats" aria-hidden="true"></div>
                 <div class="room-call" id="room-call" role="status" aria-live="assertive"></div>
             </section>
 
@@ -67,6 +70,7 @@
                 <p class="room-standing" id="room-standing" role="status" aria-live="polite" hidden></p>
 
                 <div class="room-bidding" id="room-bidding" hidden>
+                    <button class="room-answer" id="room-answer" type="button" hidden><span>Take it back for</span> <b id="room-answer-amount" data-no-translate></b> <span>JD</span></button>
                     <div class="room-quick" id="room-quick" role="group" aria-label="Quick bids"></div>
                     <form class="room-custom" id="room-custom" novalidate>
                         <label for="room-amount">Your own amount</label>
@@ -96,7 +100,9 @@
 
             <section class="room-feed" aria-labelledby="room-feed-title">
                 <h2 id="room-feed-title">Bids as they land</h2>
+                <div class="room-climb" id="room-climb" aria-hidden="true" data-no-translate hidden></div>
                 <ol id="room-bids"></ol>
+                <button class="room-link room-more" id="room-more" type="button" aria-expanded="false" hidden>Show all bids</button>
                 <p id="room-no-bids">No bids yet. The first one could be yours.</p>
             </section>
 
@@ -136,9 +142,9 @@
     </main>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="../navbar/navbar.js?v=30"></script>
+    <script src="../navbar/navbar.js?v=32"></script>
     <script src="../shared/antique-story.js?v=3"></script>
-    <script src="auction-room.js?v=20261226-1" defer></script>
+    <script src="auction-room.js?v=20261228-1" defer></script>
     <script src="../footer/footer.js?v=20261205-1" defer></script>
 </body>
 </html>

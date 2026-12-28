@@ -1,0 +1,13 @@
+/* The administrator's pages: white cards on a warm page, with a gold edge and a soft shadow on the right and below */
+body:has(#admin-app, .admin-section-page) { background: linear-gradient(180deg, #fcf8f4, #f5ece2 420px) #f5ece2; }
+:is(#admin-app, .admin-section-page) :is(.today, .panel, .kpi, .admin-auction-card, .delivery-section, .courier-create-card, .courier-accounts-section):not(.panel--dark) {
+    border-color: #f0e7dc;
+    background: linear-gradient(180deg, #fff, #fffcf8);
+    box-shadow: 3px 3px 0 #d3b57f, 14px 18px 30px -14px rgb(84 44 30 / 24%);
+}
+:is(#admin-app, .admin-section-page) :is(.today, .panel, .kpi, .admin-auction-card, .delivery-section, .courier-create-card, .courier-accounts-section):not(.panel--dark):hover { border-color: #f0e7dc; box-shadow: 4px 4px 0 #b98f4c, 18px 24px 38px -14px rgb(84 44 30 / 30%); }
+/* Cards inside a card stay quieter */
+:is(#admin-app, .admin-section-page) :is(.admin-feedback-card, .delivery-card, .courier-account-card, .panel .panel, .panel .admin-auction-card) { box-shadow: 2px 2px 0 #e2cfa9, 8px 10px 20px -10px rgb(84 44 30 / 16%); }
+/* The delivery totals had their line on the left */
+.delivery-operations .summary-box { box-shadow: 3px 3px 0 #d3b57f, 10px 12px 22px -12px rgb(84 44 30 / 20%); }
+.delivery-operations .summary-box::before { display: none; }

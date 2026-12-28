@@ -180,3 +180,7 @@ html[dir="rtl"] .card-form input[dir="ltr"] { text-align: right; }
 
 /* A taller column does not stretch the cards of the other one */
 .checkout-steps, .checkout-summary { align-self: start; }
+
+/* Why the ways to pay are missing */
+.payment-methods-note { margin: 0 0 14px; color: #5b1f22; font-size: 16px; line-height: 1.5; }
+.payment-methods-note[hidden], .pay-options[hidden] { display: none; }

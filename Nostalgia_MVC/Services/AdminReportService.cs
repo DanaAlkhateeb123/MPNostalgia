@@ -102,7 +102,7 @@ public sealed class AdminReportService(ApplicationDbContext db)
             rows = [.. found.Select(o => new Dictionary<string, object?>
             {
                 ["number"] = o.OrderNumber, ["date"] = JordanTime.ToJordan(o.CreatedAt), ["item"] = o.Title, ["category"] = Category(o.CategoryKey, o.CategoryName), ["buyer"] = o.Buyer, ["seller"] = o.Seller, ["city"] = o.City, ["status"] = Word(OrderStatuses, o.Status),
-                ["payment"] = o.Method switch { "Cash on Delivery" => T("Cash on delivery", "نقدًا عند الاستلام"), "JoPACC Demo" or PaymentService.CliQ => T("CliQ (demo)", "كليك (تجريبي)"), _ => o.Method },
+                ["payment"] = o.Method switch { "Cash on Delivery" => T("Cash on delivery", "نقدًا عند الاستلام"), "JoPACC Demo" or PaymentService.CliQ => T("CliQ", "كليك"), _ => o.Method },
                 ["itemPrice"] = o.ItemPrice, ["discount"] = o.DiscountAmount, ["delivery"] = o.DeliveryFee, ["total"] = o.TotalAmount, ["commission"] = o.CommissionAmount, ["sellerAmount"] = o.SellerAmount
             })];
             var done = found.Where(o => o.Status == "Completed").ToList();

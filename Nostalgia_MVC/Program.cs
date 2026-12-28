@@ -33,6 +33,7 @@ builder.Services.AddScoped<Nostalgia_MVC.Services.DiscoveryService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantShoppingService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantOrdersService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantNumbersService>();
+builder.Services.AddScoped<Nostalgia_MVC.Services.AssistantActionsService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.DeliveryAssignmentService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AuditTrail>();
@@ -47,6 +48,7 @@ builder.Services.AddScoped<Nostalgia_MVC.Services.PickupCodeService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.NotificationViewService>();
 builder.Services.AddSingleton<Nostalgia_MVC.Services.AuctionLiveFeed>();
 builder.Services.AddSingleton<Nostalgia_MVC.Services.InvoicePdf>();
+builder.Services.AddSingleton<Nostalgia_MVC.Services.PaperPdf>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionBiddingService>();
 builder.Services.AddScoped<Nostalgia_MVC.Services.AuctionLifecycleService>();
 builder.Services.AddHostedService<Nostalgia_MVC.Services.AuctionClosingWorker>();

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function escapeHtml(value) { return String(value).replace(/[&<>"']/g, function (character) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]; }); }
     function icon(name) { return '<svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#' + name + '"></use></svg>'; }
     function imageMarkup(item, extraClass) {
-        var source = item.image && /^(data:image\/|https:\/\/|\/api\/)/i.test(item.image) ? item.image : '../assets/images/' + (item.image || '');
+        var source = item.image && /^(data:image\/|https:\/\/|\/)/i.test(item.image) ? item.image : '../assets/images/' + (item.image || '');
         return '<div class="auction-image-frame ' + extraClass + '" data-art="' + (item.art || 'listing') + '"><img src="' + escapeHtml(source) + '" alt="' + escapeHtml(item.title) + '" loading="lazy"><span class="auction-image-fallback" aria-hidden="true"><span class="auction-fallback-mark">N</span><small>' + escapeHtml(item.category) + '</small></span></div>';
     }
     function roomUrl(item) { return '../auction-room/auction-room.html?auction=' + encodeURIComponent(item.id); }

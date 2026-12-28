@@ -24,7 +24,7 @@
             '<div><h4 class="order-title" data-no-translate>' + escapeHtml(o.title) + '</h4><div class="order-meta"><span data-no-translate>#' + escapeHtml(o.number) + '</span><span>' + (o.bought ? 'Seller: ' + escapeHtml(o.seller) : 'Buyer: Nostalgia buyer') + '</span><span>' + escapeHtml(window.NostalgiaTime.date(o.closedAt)) + '</span></div>' +
             '<div class="history-pills"><span class="pill pill--' + (o.bought ? 'info' : 'gold') + '">' + (o.bought ? 'Purchase' : 'Sale') + '</span><span class="pill pill--' + (o.completed ? 'success' : 'muted') + '">' + (o.completed ? 'Completed' : 'Cancelled') + '</span></div></div>' +
             (amount ? '<div class="history-amount">' + amount + '</div>' : '<span class="history-none"></span>') +
-            '<div class="history-actions">' + (o.completed ? '<a class="d-btn d-btn--sm" href="/api/orders/' + id + '/invoice?lang=' + language() + '" download data-invoice>' + (o.bought ? 'Download invoice' : 'Download sale statement') + '</a>' : '') +
+            '<div class="history-actions">' + (o.completed ? '<a class="d-btn d-btn--sm" href="../invoice/invoice.html?order=' + id + '">' + (o.bought ? 'View invoice' : 'View sale contract') + '</a><a class="d-btn d-btn--ghost d-btn--sm" href="/api/orders/' + id + '/invoice?lang=' + language() + '" download data-invoice>Download PDF</a>' : '') +
             '<a class="d-btn d-btn--ghost d-btn--sm" href="../order-tracking/order-tracking.html?order=' + id + '">Details</a></div></li>';
     }
 

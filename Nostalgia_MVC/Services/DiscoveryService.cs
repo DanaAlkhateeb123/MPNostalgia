@@ -181,7 +181,7 @@ public sealed class DiscoveryService(ApplicationDbContext db, LocalAi ai, ILogge
         return new Wishes(text, min, max, condition, cheapest);
     }
 
-    private static int Rank(string condition) => condition.Trim().ToLowerInvariant().Replace(' ', '-') switch { "new" => 6, "excellent" or "like-new" => 5, "very-good" => 4, "good" => 3, "fair" => 2, _ => 1 };
+    internal static int Rank(string condition) => condition.Trim().ToLowerInvariant().Replace(' ', '-') switch { "new" => 6, "excellent" or "like-new" => 5, "very-good" => 4, "good" => 3, "fair" => 2, _ => 1 };
     /// <summary>The last word of an English title, which names the thing itself. Empty when that word could be anything.</summary>
     private static string Thing(string title)
     {

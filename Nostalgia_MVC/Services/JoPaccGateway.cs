@@ -51,15 +51,15 @@ public sealed class JoPaccGateway(HttpClient http, IConfiguration configuration,
                 logger.LogWarning("JoPACC sandbox answered {Status}: {Body}", (int)response.StatusCode, text.Length > 500 ? text[..500] : text);
                 // Only a refused request is a failed payment. Anything else says nothing about the payment.
                 return response.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.UnprocessableEntity
-                    ? new(Outcome.Rejected, Problem: "The JoPACC sandbox refused the payment request.")
-                    : new(Outcome.Unavailable, Problem: $"The JoPACC sandbox answered with error {(int)response.StatusCode}.");
+                    ? new(Outcome.Rejected, Problem: "JoPACC refused the payment request.")
+                    : new(Outcome.Unavailable, Problem: $"JoPACC answered with error {(int)response.StatusCode}.");
             }
             return Read(JsonNode.Parse(text));
         }
         catch (Exception ex) when (!ct.IsCancellationRequested && ex is HttpRequestException or OperationCanceledException or JsonException or InvalidOperationException or IOException)
         {
             logger.LogWarning("The JoPACC sandbox could not be used: {Problem}", ex.Message);
-            return new(Outcome.Unavailable, Problem: "The JoPACC sandbox did not answer.");
+            return new(Outcome.Unavailable, Problem: "JoPACC did not answer.");
         }
     }
 
@@ -72,7 +72,7 @@ public sealed class JoPaccGateway(HttpClient http, IConfiguration configuration,
         var outcome = outcomes.Contains(Outcome.Rejected) ? Outcome.Rejected : outcomes.Contains(Outcome.Waiting) ? Outcome.Waiting : Outcome.Accepted;
         return new(outcome, Text(root?["messageId"]), Text(instruction?["instructionId"]), Text(root?["confirmationId"]),
             decimal.TryParse(Text(money?["amount"]), NumberStyles.Number, CultureInfo.InvariantCulture, out var amount) ? amount : null, Text(money?["currency"]),
-            outcome == Outcome.Rejected ? "The payment was rejected by the JoPACC sandbox." : null);
+            outcome == Outcome.Rejected ? "The payment was rejected by JoPACC." : null);
     }
 
     private static string? Text(JsonNode? node) => node is JsonValue ? node.ToString() : null;

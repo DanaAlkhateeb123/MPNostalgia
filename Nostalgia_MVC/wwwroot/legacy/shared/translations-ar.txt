@@ -1305,12 +1305,12 @@ The item was handed to the Courier after pickup code verification.|تسلّم ا
 Your item has been picked up|تم استلام قطعتك من البائع
 Pickup verified|تم التحقق من الاستلام
 The pickup must be verified before starting delivery.|يجب التحقق من الاستلام قبل بدء التوصيل.
-Your item is on its way to you! ❤️|قطعتك في الطريق إليك! ❤️
+Your item is on its way to you!|قطعتك في الطريق إليك!
 Your item is on its way|عنصرك في طريقه
 Order out for delivery|الطلب في الطريق
 Only an order out for delivery can be marked delivered.|يمكن تأكيد توصيل الطلبات التي في الطريق فقط.
 Confirm that you collected the Cash on Delivery amount before marking this order delivered.|أكّد أنك استلمت المبلغ نقدًا قبل تأكيد التوصيل.
-Your item has been delivered! Please confirm that you received it. ❤️|وصلت قطعتك! يرجى تأكيد استلامها. ❤️
+Your item has been delivered! Please confirm that you received it.|وصلت قطعتك! يرجى تأكيد استلامها.
 Confirm your delivery|تأكيد توصيلك
 Delivery completed|اكتمل التوصيل
 Set both home coordinates together, or leave both empty.|أدخل إحداثيتي المنزل معًا أو اتركهما فارغتين.

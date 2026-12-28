@@ -231,7 +231,6 @@ Use your own email address and correct details, and keep your password private. 
 Selling an item|بيع قطعة
 Only list items you own and may legally sell. Describe the condition honestly and use real photos. An administrator reviews every listing before it is published.|اعرض فقط القطع التي تملكها ويحق لك بيعها قانونيًا. صِف الحالة بصدق واستخدم صورًا حقيقية. يراجع المسؤول كل إعلان قبل نشره.
 Buying an item|شراء قطعة
-Prices are in Jordanian dinars. The delivery fee and the total are shown before you confirm an order. Cash on delivery is paid to the Courier when the item arrives. The CliQ option is a demo and does not transfer real money.|الأسعار بالدينار الأردني. تظهر رسوم التوصيل والمجموع قبل تأكيد الطلب. يُدفع المبلغ نقدًا للمندوب عند وصول القطعة. خيار كليك تجريبي ولا يحوّل أموالًا حقيقية.
 An online order that is not paid within 24 hours is cancelled and the item returns to the marketplace.|يُلغى الطلب الإلكتروني الذي لا يُدفع خلال 24 ساعة، وتعود القطعة إلى السوق.
 Auctions|المزادات
 A bid is a commitment to buy at that price. The highest bidder has 72 hours after the auction ends to complete checkout. After that, the win expires.|المزايدة التزام بالشراء بذلك السعر. لدى صاحب أعلى عرض 72 ساعة بعد انتهاء المزاد لإتمام الشراء، وبعدها ينتهي حقه في الفوز.
@@ -270,9 +269,6 @@ Your password has been changed. You can now sign in.|تم تغيير كلمة ا
 Code is invalid or expired. Request a new code.|الرمز غير صحيح أو منتهي الصلاحية. اطلب رمزًا جديدًا.
 Use at least 10 characters, with uppercase and lowercase letters and a number.|استخدم 10 أحرف على الأقل، مع حروف إنجليزية كبيرة وصغيرة ورقم.
 Your new password must be at least 10 characters.|يجب ألا تقل كلمة المرور الجديدة عن 10 أحرف.
-Complete demo payment|إتمام الدفع التجريبي
-Demo payment complete. Your order is confirmed.|اكتمل الدفع التجريبي. تم تأكيد طلبك.
-Your order was saved, but the demo payment did not go through. You can try again from Buying.|حُفظ طلبك، لكن الدفع التجريبي لم يكتمل. يمكنك المحاولة مجددًا من صفحة مشترياتي.
 That pickup code is incorrect or expired. The seller can get a new code from Selling if it expired.|رمز الاستلام غير صحيح أو منتهي الصلاحية. إذا انتهت صلاحيته، يمكن للبائع الحصول على رمز جديد من صفحة مبيعاتي.
 End now|إنهاء الآن
 Cancel auction|إلغاء المزاد
@@ -437,13 +433,8 @@ Condition not provided|الحالة غير محددة
 Location not provided|الموقع غير محدد
 Choose a delivery location to calculate the fee.|اختر موقع التوصيل لحساب الرسوم.
 Simulate CliQ payment?|تجربة الدفع عبر CliQ؟
-This is a local demo. Confirming simulates a successful payment without transferring money.|هذه تجربة فقط. التأكيد يحاكي دفعًا ناجحًا دون تحويل أي مبلغ.
 The server did not return the order ID. Check Buying before trying again.|تحقق من «مشترياتي» قبل المحاولة مجددًا.
-Demo payment complete|اكتمل الدفع التجريبي
-Your order is confirmed. The CliQ payment was simulated locally.|تم تأكيد طلبك. دفعة CliQ كانت تجريبية.
-JoPACC CliQ · Demo payment|كليك CliQ · دفع تجريبي
 JoPACC CliQ|كليك CliQ
-Demo · no real money|تجريبي · بدون مال حقيقي
 Payment pending|الدفع معلق
 Please check Buying before trying again.|يرجى التحقق من «مشترياتي» قبل المحاولة مجددًا.
 Saved for future orders|محفوظ للطلبات القادمة
@@ -855,7 +846,6 @@ Orders from people who bought your items|طلبات من اشتروا قطعك
 Could not load orders.|تعذر تحميل الطلبات.
 Receipt confirmed. Thank you!|تم تأكيد الاستلام. شكرًا لك!
 Could not confirm receipt.|تعذر تأكيد الاستلام.
-The demo payment could not be completed.|تعذر إكمال الدفع التجريبي.
 You can cancel only before the seller starts preparing this order. Would you like to cancel it?|يمكنك الإلغاء فقط قبل أن يبدأ البائع بتجهيز الطلب. هل تريد إلغاءه؟
 Cancel order|إلغاء الطلب
 Keep order|إبقاء الطلب
@@ -923,7 +913,6 @@ The pickup code has expired. Request a new code.|انتهت صلاحية رمز 
 The pickup code is no longer available. Request a new code.|لم يعد رمز الاستلام متاحًا. اطلب رمزًا جديدًا.
 The current pickup code is still valid.|رمز الاستلام الحالي ما زال صالحًا.
 Pickup details were saved and pickup coordination is underway.|حُفظت تفاصيل الاستلام وبدأ تنسيقه.
-Demo payment completed. The order is ready for seller preparation.|اكتمل الدفع التجريبي. الطلب جاهز للتجهيز.
 Listings created|إعلانات أُنشئت
 Listings approved|إعلانات تمت الموافقة عليها
 Orders completed|طلبات اكتملت
@@ -957,8 +946,6 @@ This is your listing|هذا إعلانك
 Already ordered|تم طلبها
 Due|مستحقة
 Your auction has ended|انتهى مزادك
-You can pay in cash when your item arrives. The CliQ option is a demo and does not transfer real money.|يمكنك الدفع نقدًا عند استلام قطعتك. خيار كليك تجريبي ولا يحوّل أموالًا حقيقية.
-Pay in cash when the item arrives, or try the CliQ demo, which does not transfer real money.|ادفع نقدًا عند استلام القطعة، أو جرّب كليك التجريبي الذي لا يحوّل أموالًا حقيقية.
 Continue with Google|المتابعة عبر Google
 This account is suspended or inactive. Contact Nostalgia support.|هذا الحساب موقوف أو غير مفعّل. تواصل مع دعم نوستالجيا.
 Google sign-in is not available right now. Please use your email and password.|الدخول عبر Google غير متاح الآن. استخدم بريدك وكلمة المرور.
@@ -995,8 +982,12 @@ Congratulations, it is yours!|مبروك، صارت لك!
 This piece will wait for its next story.|ستنتظر هذه القطعة حكايتها القادمة.
 Extra time! Two more minutes|وقت إضافي! دقيقتان جديدتان
 The gavel is rising…|المطرقة ترتفع…
-Going once…|الأولى…
-Going twice…|الثانية…
+Going once…|أول مرة…
+Going twice…|تاني مرة…
+Your seat|مكانك
+Take it back for|رجّعها إلك بـ
+Show all bids|عرض كل المزايدات
+Show fewer bids|عرض أقل
 Someone answered right away|زايد أحدهم فورًا
 You are in the lead|أنت في المقدمة
 Someone passed you. Bid again?|سبقك أحدهم. تزايد مجددًا؟
@@ -1034,7 +1025,6 @@ Enter an amount with no more than two decimal places.|أدخل مبلغًا بم
 Enter an amount between 0.01 and 1,000,000 JOD.|أدخل مبلغًا بين 0.01 و1,000,000 دينار.
 Clothing|ملابس
 bidder|مزايد
-Pay in cash when the item arrives, or use the CliQ demo.|ادفع نقدًا عند استلام القطعة، أو استخدم كليك التجريبي.
 in cash when it’s delivered.|نقدًا عند التسليم.
 when it’s delivered.|عند التسليم.
 Overview|نظرة عامة
@@ -1669,14 +1659,12 @@ Unread message|رسالة جديدة
 Order waiting for a courier|طلب ينتظر مندوبًا
 Listing waiting for approval|إعلان ينتظر الموافقة
 Auction ending today|مزاد ينتهي اليوم
-JoPACC test payment · no real money|دفع تجريبي عبر JoPACC · بدون أموال حقيقية
 CliQ|كليك CliQ
 Cardholder name|اسم حامل البطاقة
 Card number|رقم البطاقة
 Expiry date (MM/YY)|تاريخ الانتهاء (شهر/سنة)
 CVV|رمز الأمان CVV
 Pay|ادفع
-For testing only. The card details stay on this page and are never sent or saved. The test payment itself goes through JoPACC CliQ.|للتجربة فقط. تبقى بيانات البطاقة في هذه الصفحة ولا تُرسل ولا تُحفظ. أما الدفعة التجريبية نفسها فتمر عبر كليك JoPACC.
 Approved test card:|بطاقة تجريبية مقبولة:
 Declined test card:|بطاقة تجريبية مرفوضة:
 Enter the name on the card.|اكتب الاسم الموجود على البطاقة.
@@ -1692,29 +1680,17 @@ This card has expired.|انتهت صلاحية هذه البطاقة.
 Check the expiry year.|راجع سنة الانتهاء.
 Enter the CVV.|اكتب رمز الأمان.
 The CVV has 3 digits.|يتكون رمز الأمان من 3 أرقام.
-Confirm test payment?|تأكيد الدفع التجريبي؟
 Pay now|ادفع الآن
 Contacting JoPACC…|جارٍ الاتصال مع JoPACC…
-Test payment complete|اكتمل الدفع التجريبي
 Payment failed|فشل الدفع
-JoPACC confirmed the test payment and your order is confirmed. No real money was transferred.|أكدت JoPACC الدفعة التجريبية وتم تأكيد طلبك. لم تُحوّل أموال حقيقية.
 We could not check the payment. Your order is saved, and you can try the payment again from Buying.|تعذر التحقق من الدفع. طلبك محفوظ، ويمكنك إعادة محاولة الدفع من صفحة مشترياتي.
 This payment is already being processed. Check it again in a moment.|هذه الدفعة قيد المعالجة. تحقق منها بعد لحظات.
-The JoPACC sandbox has not finished this payment yet.|لم تُنهِ بيئة JoPACC التجريبية هذه الدفعة بعد.
 This order was cancelled before the payment finished. The amount is marked for refund.|أُلغي هذا الطلب قبل اكتمال الدفع. سُجّل المبلغ للاسترداد.
 The order was cancelled before the payment finished.|أُلغي الطلب قبل اكتمال الدفع.
-The JoPACC sandbox did not answer.|لم تستجب بيئة JoPACC التجريبية.
-The JoPACC sandbox refused the payment request.|رفضت بيئة JoPACC التجريبية طلب الدفع.
-The payment was rejected by the JoPACC sandbox.|رفضت بيئة JoPACC التجريبية الدفعة.
-The amount reported by the JoPACC sandbox does not match the order.|المبلغ الذي أعادته بيئة JoPACC التجريبية لا يطابق الطلب.
 Open Buying|افتح مشترياتي
 Transaction reference|مرجع العملية
 Message ID|رقم الرسالة
 Confirmation ID|رقم التأكيد
-Complete test payment|إتمام الدفع التجريبي
-Test payment complete. Your order is confirmed.|اكتمل الدفع التجريبي. تم تأكيد طلبك.
-The test payment could not be completed.|تعذر إكمال الدفع التجريبي.
-Test payment confirmed by the JoPACC sandbox. The order is ready for seller preparation.|أكدت بيئة JoPACC التجريبية الدفعة. الطلب جاهز للتجهيز.
 Online payments are turned off.|الدفع الإلكتروني متوقف.
 Search by order, buyer or ID|ابحث برقم الطلب أو المشتري أو المرجع
 Search payments|البحث في المدفوعات
@@ -1750,7 +1726,6 @@ Payment complete. Your order is confirmed.|اكتمل الدفع. تم تأكي�
 CliQ and PayPal payments. Card details are never stored.|دفعات كليك وPayPal. لا تُحفظ بيانات البطاقات أبدًا.
 All methods|كل الطرق
 Method|الطريقة
-PayPal test payment · no real money|دفع تجريبي عبر PayPal · بدون أموال حقيقية
 Delivered on|تاريخ التوصيل
 2 to 4 days after payment|خلال يومين إلى 4 أيام بعد الدفع
 It is taking longer than expected.|التوصيل يتأخر عن الموعد المتوقع.
@@ -1849,3 +1824,34 @@ This account has bids in auctions, and deleting them would change the results. S
 People have bid on this account’s auctions. Suspend the account instead.|زايد آخرون في مزادات هذا الحساب. أوقف الحساب بدلًا من حذفه.
 This courier has deliveries, and they are part of customers’ orders. Suspend the account instead.|لهذا المندوب عمليات توصيل، وهي جزء من طلبات الزبائن. أوقف الحساب بدلًا من حذفه.
 This account is being used right now, so nothing was deleted. Please try again.|الحساب قيد الاستخدام الآن، فلم يُحذف شيء. حاول مرة أخرى.
+Which auctions are live now?|ما هي المزادات المباشرة الآن؟
+Show me the newest items|اعرض لي أحدث القطع
+What is waiting for me now?|ماذا ينتظرني الآن؟
+Show me the latest orders|اعرض لي أحدث الطلبات
+Payouts due to sellers|كم المستحق للبائعين؟
+My open deliveries|توصيلاتي المفتوحة
+Thinking|أفكر
+View invoice|عرض الفاتورة
+View sale contract|عرض عقد البيع
+Download PDF|تنزيل PDF
+Print|طباعة
+This invoice could not be opened.|تعذّر فتح هذه الفاتورة.
+You can pay in cash when your item arrives, or pay online with CliQ or PayPal.|يمكنك الدفع نقدًا عند استلام قطعتك، أو إلكترونيًا عن طريق كليك أو باي بال.
+Pay in cash when the item arrives, or pay online with CliQ or PayPal.|ادفع نقدًا عند استلام القطعة، أو إلكترونيًا عن طريق كليك أو باي بال.
+Pay online through JoPACC|ادفع إلكترونيًا عبر JoPACC
+Pay online with PayPal|ادفع إلكترونيًا عبر PayPal
+The card details stay on this page and are never sent or saved. The payment itself goes through JoPACC CliQ.|تبقى بيانات البطاقة في هذه الصفحة ولا تُرسل ولا تُحفظ. أما الدفعة نفسها فتتم عن طريق كليك عبر JoPACC.
+Confirm payment?|تأكيد الدفع؟
+JoPACC confirmed your payment and your order is confirmed.|أكدت JoPACC دفعتك وتم تأكيد طلبك.
+JoPACC has not finished this payment yet.|لم تُنهِ JoPACC هذه الدفعة بعد.
+JoPACC did not answer.|لم تستجب JoPACC.
+JoPACC refused the payment request.|رفضت JoPACC طلب الدفع.
+The payment was rejected by JoPACC.|رفضت JoPACC الدفعة.
+The amount reported by JoPACC does not match the order.|المبلغ الذي أعادته JoPACC لا يطابق الطلب.
+The payment could not be completed.|تعذر إكمال الدفع.
+Payment confirmed by CliQ. The order is ready for seller preparation.|تم تأكيد الدفع عن طريق كليك. الطلب جاهز للتجهيز.
+Prices are in Jordanian dinars. The delivery fee and the total are shown before you confirm an order. Cash on delivery is paid to the Courier when the item arrives. CliQ and PayPal orders are paid online before the seller prepares the item.|الأسعار بالدينار الأردني. تظهر رسوم التوصيل والمجموع قبل تأكيد الطلب. يُدفع المبلغ نقدًا للمندوب عند وصول القطعة. طلبات كليك وباي بال تُدفع إلكترونيًا قبل أن يجهّز البائع القطعة.
+Review|مراجعة
+Read|قراءة
+You are signed in as an administrator. Sign in with a buyer account to place an order.|أنت داخل بحساب الأدمن. سجّل الدخول بحساب مشترٍ لتتمكن من الطلب.
+The other payment methods could not be loaded. Refresh the page to try again.|تعذّر تحميل طرق الدفع الأخرى. حدّث الصفحة وحاول مرة أخرى.

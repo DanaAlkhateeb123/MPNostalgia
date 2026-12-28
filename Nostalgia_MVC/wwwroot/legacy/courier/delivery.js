@@ -10,14 +10,14 @@
     var events = {
         'Awaiting payment confirmation.': 'Waiting for the buyer to pay.',
         'The order was placed.': 'The buyer placed the order.',
-        'Demo payment completed. The order is ready for seller preparation.': 'The buyer paid online.',
+        'Payment confirmed by CliQ. The order is ready for seller preparation.': 'The buyer paid online.',
         'Pickup details were saved and pickup coordination is underway.': 'The seller saved the pickup details.',
         'The seller saved pickup details. Pickup coordination is underway.': 'The seller saved the pickup details.',
         'A Courier accepted the delivery assignment.': 'You accepted this delivery.',
         'The Courier arrived at the seller pickup location.': 'You arrived at the seller.',
         'The item was handed to the Courier after pickup code verification.': 'You collected the item.',
-        'Your item is on its way to you! ❤️': 'You set off to the buyer.',
-        'Your item has been delivered! Please confirm that you received it. ❤️': 'You delivered the item. The buyer still needs to confirm it.',
+        'Your item is on its way to you!': 'You set off to the buyer.',
+        'Your item has been delivered! Please confirm that you received it.': 'You delivered the item. The buyer still needs to confirm it.',
         'The Courier marked the item delivered. Buyer confirmation is still required.': 'You delivered the item. The buyer still needs to confirm it.',
         'Buyer confirmed receipt of the order.': 'The buyer confirmed receipt.'
     };
@@ -57,9 +57,9 @@
 
     function history(list, h, confirmed) {
         function line(e) {
-            var text = events[e.description] || e.description;
+            var written = String(e.description || '').replace(/\s*\u2764\uFE0F?/g, '').replace(/^(?:Demo payment completed|Test payment confirmed by the JoPACC sandbox)\./, 'Payment confirmed by CliQ.'), text = events[written] || written;
             // Once the buyer has confirmed, "still needs to confirm" is no longer true.
-            if (confirmed && text === events['Your item has been delivered! Please confirm that you received it. ❤️']) text = 'You delivered the item.';
+            if (confirmed && text === events['Your item has been delivered! Please confirm that you received it.']) text = 'You delivered the item.';
             return '<li class="' + (mine[e.status] ? 'is-mine' : '') + '"><time>' + h.time(e.eventAt) + '</time><i aria-hidden="true">' + (mine[e.status] ? icon(mine[e.status]) : '') + '</i><span class="dd-what">' + h.esc(text) + '</span><span class="dd-where">' + h.area(e.location) + '</span></li>';
         }
         function days(rows) {
