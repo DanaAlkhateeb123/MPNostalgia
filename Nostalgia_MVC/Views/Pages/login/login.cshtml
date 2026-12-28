@@ -11,30 +11,27 @@
     <link rel="stylesheet" href="../shared/global.css">
     <link rel="stylesheet" href="../shared/components.css">
     <link rel="stylesheet" href="../navbar/navbar.css?v=20261226-1">
-    <link rel="stylesheet" href="login.css?v=20261224-3">
+    <link rel="stylesheet" href="login.css?v=20261228-2">
     <link rel="stylesheet" href="../shared/headings.css">
     <link rel="stylesheet" href="/legacy/shared/localization.css">
     <script src="/legacy/shared/localization.js?v=20261227-3"></script>
 </head>
 <body class="auth-page">
-    <svg class="auth-ornament" viewBox="0 0 1600 940" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-            <linearGradient id="auth-paper-wash" x2="1" y2="1"><stop stop-color="currentColor" stop-opacity=".09"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient>
-            <g id="auth-leaf-sprig" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M64 242C59 190 36 133 14 75 8 55 4 29 4 8"/>
-                <path d="M15 80C-5 69-19 46-20 24 0 38 13 58 15 80ZM27 112C26 84 40 57 57 45 55 72 44 96 27 112ZM34 137C7 128-10 109-16 86 10 95 28 114 34 137ZM44 165C43 137 59 111 78 99 72 129 60 151 44 165ZM52 193C28 183 13 166 7 143 28 151 46 173 52 193ZM61 222C60 199 71 177 87 164 84 188 74 208 61 222Z"/>
-                <path d="m-20 24 35 56m42-35-30 67M-16 86l50 51m44-38-34 66M7 143l45 50m35-29-26 58"/>
-                <path d="m-13 41 9 2m-2 17 13 3m42 0-12 6m7 13-13 4M-5 104l15 4m4 16 11 2m45-10-16 9m9 7-14 9M17 159l14 6m44 16-11 11" stroke-opacity=".6"/>
-            </g>
-        </defs>
-        <g class="auth-linework" fill="none" stroke="currentColor" stroke-width=".8">
-            <path d="M-60 144C112 329 271 133 469 235S564 561 772 587 1320 532 1660 867"/>
-            <path d="M-70 725C132 915 260 915 409 744S659 490 875 527"/>
-            <path d="M747 108C551 107 443 394 584 487S979 514 1080 676" stroke-opacity=".45"/>
-        </g>
-        <g class="auth-paper-blocks" fill="url(#auth-paper-wash)"><rect x="495" y="151" width="205" height="353" rx="4"/><rect x="375" y="631" width="113" height="126" rx="2"/></g>
-        <g class="auth-botanicals"><use href="#auth-leaf-sprig" transform="translate(457 291) rotate(-18) scale(.93)"/><use href="#auth-leaf-sprig" transform="translate(300 685) rotate(-24) scale(1.05)"/></g>
-    </svg>
+    <div class="shop" aria-hidden="true">
+        <div class="shop-room"><img src="door/room.webp" alt=""></div>
+        <div class="shop-stage">
+            <div class="shop-scene">
+                <div class="shop-inside"></div>
+                <div class="shop-doorway"><div class="shop-leaf"><img src="door/leaf.webp" alt=""><span class="shop-key"></span></div></div>
+                <img class="shop-front" src="door/front-1.webp" alt="" fetchpriority="high">
+                <img class="shop-front shop-front--breeze" src="door/front-2.webp" alt="">
+                <span class="shop-lamp"></span>
+                <span class="shop-spill"></span>
+            </div>
+            <span class="shop-sign" data-no-translate>Nostalgia</span>
+        </div>
+        <span class="shop-dusk"></span>
+    </div>
 
     <header class="auth-topbar">
         <a class="nav-brand auth-brand" href="../home/home.html" aria-label="Nostalgia &mdash; Old Finds. New Stories">
@@ -48,15 +45,6 @@
     </header>
 
     <main class="auth-layout">
-        <aside class="auth-story" aria-label="Welcome to Nostalgia">
-            <p class="auth-story-title"><span>Welcome to</span> <em>Nostalgia</em></p>
-            <p class="auth-story-caption">Where old stories find new homes...</p>
-            <div class="auth-story-links">
-                <div class="auth-story-feature"><span class="auth-story-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><span>Buy</span></div>
-                <div class="auth-story-feature"><span class="auth-story-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#tag"/></svg></span><span>Sell</span></div>
-                <div class="auth-story-feature"><span class="auth-story-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons/icons.svg#landmark"/></svg></span><span>Antiques &amp; Auctions</span></div>
-            </div>
-        </aside>
         <section class="auth-panel" aria-labelledby="auth-heading">
             <div class="auth-box">
                 <h1 class="auth-heading" id="auth-heading">Welcome Back</h1>
@@ -145,6 +133,6 @@
     </main>
     <script src="../shared/auth.js"></script>
     <script src="../shared/api.js?v=20261224-2"></script>
-    <script src="login.js?v=20261224-3" defer></script>
+    <script src="login.js?v=20261228-2" defer></script>
 </body>
 </html>

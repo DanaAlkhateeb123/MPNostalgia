@@ -30,3 +30,17 @@
 @keyframes intro-fill { to { transform: none; } }
 @keyframes intro-show { to { opacity: 1; } }
 @keyframes intro-rise { to { transform: none; } }
+
+/* Coming in through the door of the sign-in page: the picture is already there, so only the menu and the words arrive. */
+@media (prefers-reduced-motion: no-preference) {
+    .from-shop #site-header { animation: from-shop-in .9s ease .15s backwards; }
+    .from-shop .nh :is(.nh-hero-content, .nh-hero-stats) > * { animation: from-shop-in .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
+    .from-shop .nh .nh-hero-content > :nth-child(n + 3) { animation-delay: .5s; }
+    .from-shop .nh .nh-hero-stats > * { animation-delay: .7s; }
+}
+@keyframes from-shop-in { from { opacity: 0; translate: 0 14px; } }
+/* The page itself must not fade in then, and its picture starts at the top at once instead of after the menu has loaded. */
+html.from-shop body.home-page main.home.home { animation: none; }
+/* The menu keeps its place while it loads, so the picture never jumps. */
+@media (min-width: 1001px) { html body.home-page #site-header { min-height: 72px; } }
+@media (max-width: 560px) { html body.home-page #site-header { min-height: 183px; } }

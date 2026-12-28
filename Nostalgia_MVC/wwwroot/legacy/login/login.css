@@ -1,9 +1,55 @@
-/* A quiet paper background, with all decoration drawn in SVG. */
-.auth-page { position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; color: var(--color-primary); background: radial-gradient(ellipse at 12% 42%, color-mix(in srgb, var(--color-accent) 6%, transparent), transparent 58%), var(--color-background); }
-.auth-ornament { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--color-secondary); }
-.auth-linework { opacity: .68; }
-.auth-paper-blocks { color: var(--color-secondary); }
-.auth-botanicals { color: var(--color-primary-light); opacity: .8; }
+/* The page is the front of an antique shop. Signing in turns the key, opens the door and walks in to the first picture of the home page. */
+.auth-page { position: relative; isolation: isolate; min-height: 100vh; min-height: 100dvh; color: var(--color-primary); background: #e6dac5; overflow-x: hidden; }
+.shop { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+/* The picture is 2.4 times as wide as it is high, with the door a quarter of the way in. */
+.shop-stage { --h: max(100vh, calc(100vw / 2.4)); position: absolute; bottom: 0; left: calc(var(--door) - var(--h) * .6); width: calc(var(--h) * 2.4); height: var(--h); transform-origin: 25% 45%; animation: shop-arrive 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+.shop-scene, .shop-front { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shop-front { max-width: none; }
+/* The same wall with the branches moved a little: fading between the two lets the shadows sway. */
+.shop-front--breeze { opacity: 0; animation: shop-breeze 6.5s ease-in-out infinite alternate; }
+.shop-inside, .shop-doorway { position: absolute; top: 17.931%; left: 17.816%; width: 14.368%; height: 70.69%; }
+/* The room is the first picture of the home page, with its walls and floor carried on past the edges. It lies behind the whole shop front and is seen through the doorway. login.js gives it its place. */
+.shop-room { position: absolute; top: 0; left: 0; transform-origin: 0 0; visibility: hidden; }
+.shop-room.is-placed { visibility: visible; }
+.shop-room img { position: absolute; top: -50%; left: -25%; width: 150%; max-width: none; height: 190%; }
+.shop-inside { transition: opacity 1.5s ease .35s; }
+.shop-inside::after { position: absolute; inset: 0; background: linear-gradient(0deg, #1c0e08 11%, rgba(28, 14, 8, .55) 19%, transparent 30%), linear-gradient(90deg, rgba(20, 8, 4, .5), transparent 22% 80%, rgba(20, 8, 4, .4)), linear-gradient(180deg, rgba(20, 8, 4, .5), transparent 28%); content: ""; }
+.shop-doorway { perspective: calc(var(--h) * 1.9); }
+.shop-leaf { position: absolute; inset: 0; transform-origin: 2.6% 50%; transform: rotateY(0deg); transition: transform 1.5s cubic-bezier(.5, .05, .2, 1), filter 1.5s ease; }
+.shop-leaf img { width: 100%; height: 100%; }
+.shop-key { position: absolute; top: 51.5%; left: 68.9%; width: 32%; height: 15.61%; background: url("door/key.webp") 0 0 / 1000% 100% no-repeat; filter: drop-shadow(.25vh .7vh .45vh rgba(30, 5, 5, .55)); }
+.shop-sign { position: absolute; top: 12.5%; left: 25%; color: #dcb56c; font-family: var(--font-logo); font-size: calc(var(--h) * .066); line-height: 1; white-space: nowrap; transform: translate(-50%, -50%); background: linear-gradient(170deg, #f6dfa5 15%, #c8964a 50%, #ecc983 72%, #a87432); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(.12vh .22vh .08vh rgba(35, 6, 8, .85)); padding: .12em .2em; }
+.shop-lamp { position: absolute; top: 33%; left: 39.7%; width: 13%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 196, 110, .55), rgba(255, 176, 84, .16) 34%, transparent 68%); mix-blend-mode: screen; transform: translate(-50%, -50%); animation: shop-lamp 4.7s ease-in-out infinite; }
+.shop-spill { position: absolute; top: 80%; left: 25%; width: 26%; height: 24%; background: radial-gradient(ellipse at 50% 35%, rgba(255, 190, 105, .75), transparent 66%); mix-blend-mode: soft-light; opacity: 0; transform: translateX(-50%); transition: opacity 1.3s ease .3s; }
+/* The shade that the home page lays over its picture, and the light page around it on small screens, so nothing changes when that page takes over. */
+.shop-dusk { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(35, 22, 17, .68), rgba(35, 22, 17, .44) 42%, rgba(35, 22, 17, .06) 72%), linear-gradient(rgba(35, 22, 17, .72), transparent 150px), linear-gradient(transparent 52%, rgba(35, 22, 17, .74)); box-shadow: 0 0 0 100vmax #fcf8f4; opacity: 0; }
+html[dir="rtl"] .shop-dusk { background: linear-gradient(270deg, rgba(35, 22, 17, .72), rgba(35, 22, 17, .45) 45%, rgba(35, 22, 17, .06)), linear-gradient(rgba(35, 22, 17, .72), transparent 150px), linear-gradient(transparent 52%, rgba(35, 22, 17, .74)); }
+@media (max-width: 767px) { html[dir] .shop-dusk, .shop-dusk { background: linear-gradient(180deg, rgba(35, 22, 17, .42), rgba(35, 22, 17, .62) 45%, rgba(35, 22, 17, .4)), linear-gradient(rgba(35, 22, 17, .72), transparent 150px), linear-gradient(transparent 52%, rgba(35, 22, 17, .74)); } }
+.goes-elsewhere .shop-dusk.shop-dusk { background: #f8f3ec; }
+
+/* Signing in: the key turns while the server answers, and turns back when the answer is no. */
+.shop-key { transition: background-position .45s steps(9, end); }
+.is-turning .shop-key { background-position: 100% 0; }
+.is-refused .shop-leaf { animation: shop-refused .42s ease; }
+.is-entering { overflow: hidden; }
+.is-entering :is(.auth-topbar, .auth-panel, .nostalgia-language-floating) { opacity: 0; pointer-events: none; transition: opacity .5s ease, transform .6s ease; }
+.is-entering .auth-panel { transform: translateY(14px); }
+.is-entering .shop-leaf { transform: rotateY(86deg); filter: brightness(.6); }
+.is-entering .shop-inside { opacity: 0; }
+.is-entering .shop-spill { opacity: 1; }
+.is-entering .shop-stage { animation: none; }
+@keyframes shop-arrive { from { transform: scale(1.05); } }
+@keyframes shop-breeze { from, 8% { opacity: 0; } 92%, to { opacity: 1; } }
+@keyframes shop-lamp { 0%, 100% { opacity: .82; } 22% { opacity: 1; } 41% { opacity: .88; } 63% { opacity: .97; } 80% { opacity: .85; } }
+@keyframes shop-refused { 25% { transform: rotateY(1.1deg); } 50% { transform: rotateY(0); } 75% { transform: rotateY(.7deg); } }
+
+/* Arabic: the form is on the left, so the shop is mirrored. The sign and the clock inside are not. */
+html[dir="rtl"] .shop-stage { right: calc(var(--door) - var(--h) * .6); left: auto; transform-origin: 75% 45%; }
+html[dir="rtl"] .shop-scene { transform: scaleX(-1); }
+html[dir="rtl"] .shop-sign { left: 75%; }
+
+@media (prefers-reduced-motion: reduce) { .shop *, .shop-stage { animation: none !important; transition: none !important; } }
+.reduce-motion .shop *, .reduce-motion .shop-stage { animation: none !important; transition: none !important; }
 
 .auth-topbar { display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 24px; width: min(1440px, 100%); min-height: 112px; margin-inline: auto; padding: 22px clamp(24px, 5.5vw, 84px); }
 .auth-brand.nav-brand { position: relative; left: calc((100% - 100vw) / 2 + 20px); color: var(--color-primary); }
@@ -12,16 +58,9 @@
 .auth-account-prompt { font-size: 12px; }
 .auth-switch-button { min-width: 104px; min-height: 40px; padding: 9px 20px; border-radius: 10px; font-size: 12px; font-weight: 500; }
 
-.auth-layout { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.06fr); align-items: center; gap: clamp(35px, 7vw, 110px); flex: 1; width: min(1380px, 100%); min-height: 0; margin-inline: auto; padding: 18px clamp(24px, 5.5vw, 84px) 42px; }
-.auth-story { align-self: center; min-width: 0; padding: 10px 0 20px; text-align: left; transform: translateX(calc(20px - max(0px, (100vw - 1380px) / 2) - clamp(24px, 5.5vw, 84px))); }
-.auth-story-title { display: flex; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; gap: 0 12px; margin: 0; color: var(--color-primary); font-family: var(--font-heading); font-size: clamp(32px, 3.2vw, 48px); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
-.auth-story-title em { color: var(--color-accent-dark); font-family: var(--font-logo); font-size: 1.4em; font-weight: 400; font-style: normal; white-space: nowrap; }
-.auth-story-caption { margin: 22px auto 0; color: var(--color-muted); font-size: clamp(14px, 1.45vw, 19px); line-height: 1.6; }
-.auth-story-links { display: flex; align-items: flex-start; justify-content: flex-start; gap: clamp(18px, 2.7vw, 42px); margin-top: 32px; }
-.auth-story-feature { display: grid; justify-items: center; gap: 10px; color: var(--color-primary-light); font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .045em; text-transform: uppercase; }
-.auth-story-icon { display: grid; width: 49px; height: 49px; place-items: center; border: 1px solid color-mix(in srgb, var(--color-accent) 75%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--color-white) 40%, transparent); color: var(--color-primary); }
-.auth-story-icon .icon { width: 21px; height: 21px; stroke-width: 1.4; }
-.auth-panel { position: relative; justify-self: end; width: min(100%, 600px); padding: 40px 42px 28px; border: 1px solid color-mix(in srgb, var(--color-white) 76%, transparent); border-radius: 30px; background: color-mix(in srgb, var(--color-white) 62%, var(--color-background)); box-shadow: 0 18px 55px color-mix(in srgb, var(--color-primary) 8%, transparent); }
+.auth-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; flex: 1; width: min(1380px, 100%); min-height: 0; margin-inline: auto; padding: 18px clamp(24px, 5.5vw, 84px) 42px; }
+.auth-panel { position: relative; justify-self: end; width: min(100%, 500px); padding: 36px 40px 26px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 26px; background: rgba(253, 249, 242, .95); box-shadow: 0 2px 5px rgba(67, 36, 33, .1), 0 30px 70px -18px rgba(67, 36, 33, .42); animation: auth-panel-in .8s cubic-bezier(.2, .7, .2, 1) .25s backwards; }
+@keyframes auth-panel-in { from { opacity: 0; transform: translateY(18px); } }
 .auth-box { width: 100%; }
 .auth-heading { margin: 0; color: var(--color-primary); font-family: var(--font-display); font-size: clamp(44px, 4.1vw, 62px); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; text-align: center; }
 .auth-heading-rule { display: block; width: 37px; height: 1px; margin: 15px auto 18px; background: var(--color-primary); }
@@ -75,8 +114,7 @@
     .auth-terms { margin-top: 11px; }
 }
 @media (max-width: 1000px) {
-    .auth-story { transform: translateX(-12px); }
-    .auth-layout { gap: 30px; padding-inline: 32px; }
+        .auth-layout { gap: 30px; padding-inline: 32px; }
     .auth-topbar { padding-inline: 32px; }
     .auth-panel { padding-inline: 28px; }
     .auth-account-prompt { display: none; }
@@ -86,9 +124,7 @@
     .auth-header-actions { gap: 12px; }
     .auth-switch-button { min-width: 76px; min-height: 36px; padding: 8px 12px; font-size: 11px; }
     .auth-layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 18px 20px 28px; }
-    .auth-story { display: none; }
-    .auth-panel { justify-self: center; width: min(100%, 500px); padding-inline: 26px; border-radius: 24px; }
-    .auth-ornament { opacity: .35; }
+        .auth-panel { justify-self: center; width: min(100%, 500px); padding-inline: 26px; border-radius: 24px; }
     .auth-heading { font-size: clamp(40px, 8vw, 52px); }
     .auth-input { font-size: 16px; }
 }
@@ -116,17 +152,30 @@
 .auth-input--plain { padding-left: 15px; }
 .auth-password-hint { margin: 0; color: var(--color-muted); font-size: 11px; line-height: 1.5; }
 .auth-form[hidden] { display: none; }
-button.forgot-link { font-weight: 400; }
+button.forgot-link { font-size: 14px; font-weight: 400; }
 .is-resetting :is(#auth-google, .auth-account-note, .auth-terms) { display: none; }
 .auth-feedback.is-info { border-color: var(--color-border); background: transparent; color: var(--color-text); }
-
-/* Arabic: keep the logo clear of the language button in the same corner. */
-html[dir="rtl"] .auth-brand.nav-brand { left: min(0px, calc((100vw - 100%) / 2 - 124px)); }
 
 /* Keep Register clear of the language button in the top right corner. */
 html:not([dir="rtl"]) .auth-header-actions { margin-right: max(0px, 104px - clamp(24px, 5.5vw, 84px)); }
 @media (max-width: 480px) {
     .auth-header-actions { display: none; }
-    html[dir="rtl"] .auth-topbar { padding-right: 104px; }
-    html[dir="rtl"] .auth-brand.nav-brand { left: 0; }
 }
+
+/* The sign above the door is the logo; the link lies over it. */
+.auth-page { --door: 25vw; }
+.auth-brand.nav-brand { --h: max(100vh, calc(100vw / 2.4)); position: absolute; top: calc(100vh - var(--h) * .935); left: calc(var(--door) - var(--h) * .23); width: calc(var(--h) * .46); height: calc(var(--h) * .11); color: transparent; }
+html[dir="rtl"] .auth-brand.nav-brand { right: calc(var(--door) - var(--h) * .23); left: auto; }
+.auth-brand.nav-brand > * { opacity: 0; }
+.auth-topbar { justify-content: flex-end; }
+@media (max-width: 1000px) { html:not([dir="rtl"]) .auth-header-actions { margin-right: 84px; } }
+@media (max-width: 760px) {
+    .auth-page { --door: 50vw; }
+    .auth-brand.nav-brand { width: 74vw; left: 13vw; }
+    html[dir="rtl"] .auth-brand.nav-brand { right: 13vw; }
+    /* The form starts below the sign. */
+    .auth-topbar { min-height: 17.5vh; align-items: flex-start; }
+    .auth-layout { padding-top: 6px; }
+    .auth-header-actions { display: none; }
+}
+html[dir="rtl"] body .shop-sign.shop-sign { font-family: var(--font-logo) !important; }

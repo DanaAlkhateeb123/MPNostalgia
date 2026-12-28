@@ -20,6 +20,94 @@ document.addEventListener('DOMContentLoaded', function () {
     var otpEmail = '';
     var mode = 'login';
 
+    // The shop behind the form: the key turns while the server answers, then the door opens and the page walks in.
+    var body = document.body, scene = document.querySelector('.shop');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('reduce-motion');
+    function turnKey() { body.classList.remove('is-refused'); body.classList.add('is-turning'); }
+    function refuse() { body.classList.remove('is-turning'); body.classList.add('is-refused'); }
+    var room = scene.querySelector('.shop-room'), stage = scene.querySelector('.shop-stage');
+    var look = { x: 0, y: 0 };
+    function mix(from, to, amount) { return from + (to - from) * amount; }
+    // Where the room lies now, seen through the doorway, and where the home page will show the same picture.
+    function places() {
+        var ruler = document.createElement('div');
+        ruler.style.cssText = 'position:absolute;visibility:hidden;width:60px;height:60px;overflow:scroll';
+        body.append(ruler);
+        var wide = window.innerWidth - (ruler.offsetWidth - ruler.clientWidth), high = window.innerHeight;
+        ruler.remove();
+        // On small screens the home page keeps its menu above the picture.
+        var menu = window.innerWidth > 1000 ? 0 : window.innerWidth > 560 ? 148 : 183, view = high - menu;
+        if (window.innerWidth < 768) view = Math.min(680, Math.max(560, view));
+        var width = Math.max(wide, view * 16 / 9), height = width * 9 / 16;
+        var stageBox = { width: stage.offsetWidth, height: stage.offsetHeight, left: stage.offsetLeft, top: stage.offsetTop };
+        var door = { width: stageBox.width * .14368, height: stageBox.height * .7069, top: stageBox.top + stageBox.height * .17931 };
+        door.x = stageBox.left + stageBox.width * (document.documentElement.dir === 'rtl' ? .75 : .25);
+        door.y = door.top + door.height / 2;
+        var small = door.height * .73 / height;
+        // The point of the picture that is seen in the middle of the doorway: between the lamp and the clock.
+        var point = { x: width * .728, y: height * .48 };
+        return { width: width, height: height, door: door, small: small, point: point, wide: wide, high: high, menu: menu, view: view,
+            start: { x: door.x, y: door.top + door.height * .15 + point.y * small }, end: { x: point.x - (width - wide) / 2, y: menu + point.y } };
+    }
+    function roomAt(p, x, y, scale) { return 'translate(' + (x - p.point.x * scale) + 'px,' + (y - p.point.y * scale) + 'px) scale(' + scale + ')'; }
+    function placeRoom() {
+        if (body.classList.contains('is-entering')) return;
+        var p = places();
+        room.style.width = p.width + 'px';
+        room.style.height = p.height + 'px';
+        room.style.transform = roomAt(p, p.start.x + look.x, p.start.y + look.y, p.small);
+        room.classList.add('is-placed');
+    }
+    placeRoom();
+    window.addEventListener('resize', placeRoom);
+    new MutationObserver(placeRoom).observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+    // The next page shows this picture at once if it is already here.
+    new Image().src = '../home/marketplace-hero-poster.jpg';
+
+    // One continuous walk. The shop front is close, so it grows quickly and passes by on both sides; the room is further away, so it grows slowly,
+    // until it fills the window exactly as the home page shows it.
+    function walkIn(destination) {
+        if (still || !room.animate) { window.location.assign(destination); return; }
+        var home = new URL(destination, document.baseURI).pathname.indexOf('/legacy/home/') === 0;
+        try { if (home) sessionStorage.setItem('nostalgia-from-shop', '1'); } catch (_) { /* The home page then opens as usual. */ }
+        body.classList.toggle('goes-elsewhere', !home);
+        body.classList.add('is-entering');
+        var p = places(), steps = 90, front = [], back = [], stageX = stage.offsetLeft, stageY = stage.offsetTop;
+        for (var i = 0; i <= steps; i++) {
+            var t = i / steps;
+            // Sets off gently, walks through the door and comes to rest inside.
+            var way = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            var step = Math.sin(t * Math.PI * 4) * Math.sin(t * Math.PI) * p.high * .004;
+            var near = 1 / Math.max(.03, 1 - way), far = 1 / (1 - way * (1 - p.small));
+            var turn = Math.min(1, way / .7); turn = turn * turn * (3 - 2 * turn);
+            var x = mix(p.door.x, p.wide / 2, turn), y = mix(p.door.y, p.high * .5, turn) + step * near;
+            var seen = (far - 1) / (1 / p.small - 1);
+            var past = Math.min(p.door.width * near / p.wide, p.door.height * near / p.high);
+            front.push({ offset: t, opacity: past > 1.5 ? 0 : 1, transform: 'translate(' + (x - p.door.x) + 'px,' + (y - p.door.y) + 'px) scale(' + near + ')' });
+            back.push({ offset: t, transform: roomAt(p, mix(p.start.x + look.x, p.end.x, seen), mix(p.start.y + look.y, p.end.y, seen) + step * .5, p.small * far) });
+        }
+        if (home) scene.querySelector('.shop-dusk').style.cssText = 'top:' + p.menu + 'px;height:' + p.view + 'px';
+        stage.style.transformOrigin = (p.door.x - stageX) + 'px ' + (p.door.y - stageY) + 'px';
+        var timing = { duration: 2500, delay: 480, fill: 'both' };
+        stage.animate(front, timing);
+        var ready = [room.animate(back, timing), scene.querySelector('.shop-dusk').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 750, delay: 2250, easing: 'ease', fill: 'both' })];
+        Promise.all(ready.map(function (motion) { return motion.finished; })).then(function () { window.location.assign(destination); });
+    }
+    // Coming back with the browser's Back button finds the door closed again.
+    window.addEventListener('pageshow', function (event) { if (!event.persisted) return;
+        scene.getAnimations({ subtree: true }).forEach(function (motion) { if (!motion.animationName && !motion.transitionProperty) motion.cancel(); });
+        body.classList.remove('is-entering', 'is-turning', 'is-refused');
+        submit.disabled = false; submit.textContent = 'Sign in'; password.value = '';
+        placeRoom();
+    });
+    // The room behind the glass moves a little against the door, as it does when one leans to look inside.
+    if (!still && window.matchMedia('(hover: hover)').matches) window.addEventListener('pointermove', function (event) {
+        look.x = (.5 - event.clientX / window.innerWidth) * 16;
+        look.y = (.5 - event.clientY / window.innerHeight) * 8;
+        window.cancelAnimationFrame(look.frame);
+        look.frame = window.requestAnimationFrame(placeRoom);
+    }, { passive: true });
+
     function showFeedback(message, good) {
         feedback.textContent = message || '';
         feedback.classList.toggle('is-info', good === true);
@@ -272,6 +360,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         submit.disabled = true;
         submit.textContent = mode === 'register' ? 'Creating account…' : 'Signing in…';
+        if (mode !== 'register') turnKey();
+        var entering = false;
         try {
             if (mode === 'register') {
                 var registration = await window.NostalgiaAPI.auth.register({
@@ -297,11 +387,14 @@ document.addEventListener('DOMContentLoaded', function () {
             if (mode !== 'register' && !window.NostalgiaAuth.isAdmin(user) && !window.NostalgiaAuth.isCourier(user) && returnUrl && returnUrl.startsWith('/legacy/') && !returnUrl.startsWith('/legacy/login/')) {
                 destination = new URL(returnUrl, window.location.origin).href;
             }
-            window.location.assign(destination);
+            entering = true;
+            walkIn(destination);
         } catch (error) {
+            refuse();
             showFeedback(errorMessage(error));
             if (error.status === 403) resend.hidden = false;
         } finally {
+            if (entering) return;
             submit.disabled = false;
             submit.textContent = mode === 'register' ? 'Register' : 'Sign in';
         }
