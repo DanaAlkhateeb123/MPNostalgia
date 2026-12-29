@@ -27,9 +27,9 @@ public sealed class AdminPayoutsApiController(ApplicationDbContext db, AuditTrai
         size = Math.Clamp(size, 1, 100);
         var total = await rows.CountAsync();
         page = Math.Clamp(page, 1, Math.Max(1, (int)Math.Ceiling(total / (double)size)));
-        // Whoever has waited longest comes first; paid sellers are shown newest first.
+        // Newest first, both for sellers waiting for their money and for those already paid.
         rows = showPaid ? rows.OrderByDescending(o => db.AuditLogs.Where(a => a.Action == PaidAction && a.TargetId == o.OrderId).Max(a => (DateTime?)a.CreatedAt)).ThenByDescending(o => o.OrderId)
-            : rows.OrderBy(o => o.Delivery!.BuyerConfirmedAt ?? o.CreatedAt).ThenBy(o => o.OrderId);
+            : rows.OrderByDescending(o => o.Delivery!.BuyerConfirmedAt ?? o.CreatedAt).ThenByDescending(o => o.OrderId);
         var found = await rows.Skip((page - 1) * size).Take(size).Select(o => new
         {
             id = o.OrderId, o.OrderNumber, item = o.Listing.Title, amount = o.SellerAmount, seller = o.Seller.FirstName + " " + o.Seller.LastName, email = o.Seller.Email,
