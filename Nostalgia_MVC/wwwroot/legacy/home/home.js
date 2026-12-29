@@ -317,7 +317,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             function localImage(item) { return /^(\/legacy\/|data:)/i.test(item.imageUrl || item.image || ''); }
             return Number(localImage(b)) - Number(localImage(a));
         });
-        antiques.concat(otherPieces).slice(0, 4).forEach(function (item) {
+        // Three antiques and the pearl necklace (listing 5088), then whatever else there is once it is sold.
+        var necklace = eligible.filter(function (item) { return String(item.id || item.listingId) === '5088'; });
+        var picked = antiques.slice(0, 3).concat(necklace);
+        picked = picked.concat(antiques.concat(otherPieces).filter(function (item) { return picked.indexOf(item) < 0; }));
+        picked.slice(0, 4).forEach(function (item) {
             if (!item || !item.title || !(item.id || item.listingId)) return;
             var id = String(item.id || item.listingId);
             var card = document.createElement('article'); card.className = 'piece'; card.dataset.reveal = 'up';

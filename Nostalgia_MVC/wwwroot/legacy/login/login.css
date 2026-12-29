@@ -179,3 +179,7 @@ html[dir="rtl"] .auth-brand.nav-brand { right: calc(var(--door) - var(--h) * .23
     .auth-header-actions { display: none; }
 }
 html[dir="rtl"] body .shop-sign.shop-sign { font-family: var(--font-logo) !important; }
+
+/* A shop's sign: the name in script, and under it what the shop is, in small engraved capitals */
+.shop-sign { top: 11.9%; font-size: calc(var(--h) * .05); text-align: center; }
+html body .shop-sign.shop-sign small { display: block; margin: .62em -.5em 0 0; font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: .3em; font-weight: 700; letter-spacing: .5em; line-height: 1; text-transform: uppercase; }
